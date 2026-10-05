@@ -666,7 +666,7 @@ properties = {
 physics_interpolation_mode = 2
 script = ExtResource("14_7v6gq")
 tag_name = "player_detector"
-value = Rect2(-128, -128, 256, 256)
+value = Rect2(-112, -144, 256, 256)
 
 [node name="ShootX" type="Area2D" parent="Spawns/Sentry2" unique_id=30317187 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("17_rnumf")]
 physics_interpolation_mode = 2

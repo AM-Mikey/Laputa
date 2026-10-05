@@ -14,6 +14,7 @@ const SPAWN_STEP_TIMEOUT_MS := 3000
 
 var current_level
 var is_in_transition := false
+var finished_spawning_entities: bool = false
 
 @export var development_stage: String = "Alpha"
 var internal_version: String = get_internal_version()
@@ -146,8 +147,6 @@ func setup_title_and_background():
 	ml.add_child(TITLE.instantiate())
 	add_child(TITLECAM.instantiate())
 	await spawn_entities()
-	#await get_tree().physics_frame
-	#await get_tree().physics_frame #wait for npcs to spawn #caused by camera reset time #TODO: is this actally needed without player camera?
 	setup_missions(false, "first_time")
 
 
@@ -192,8 +191,6 @@ func first_time_level_setup():
 	#wipe would go here if we want one
 	display_level_text(current_level)
 	run_conversation_on_enter(current_level)
-	await get_tree().physics_frame
-	await get_tree().physics_frame #wait for npcs to spawn #caused by camera reset time
 	setup_missions(false, "first_time")
 
 
@@ -256,11 +253,12 @@ func change_level_via_code(level_path, use_save_data):
 	run_conversation_on_enter(current_level)
 	if use_save_data:
 		SaveSystem.read_level_data_from_temp(current_level)
-	await get_tree().physics_frame
-	await get_tree().physics_frame #wait for npcs to spawn, takes 2 frames for some reason ##is it read_player_data from save related?
+	setup_missions(use_save_data, "code")
+	#await get_tree().physics_frame
+	#await get_tree().physics_frame #wait for npcs to spawn, takes 2 frames for some reason ##is it read_player_data from save related?
 	if use_save_data:
 		SaveSystem.read_dialog_data_from_temp(current_level)
-	setup_missions(use_save_data, "code")
+
 
 
 
@@ -290,10 +288,8 @@ func change_level_via_trigger(level_path, door_index):
 	do_transition(old_level_path, level_path)
 
 	SaveSystem.read_level_data_from_temp(current_level)
-	await get_tree().process_frame
-	await get_tree().process_frame #wait for npcs to spawn, takes 2 frames for some reason
-	SaveSystem.read_dialog_data_from_temp(current_level)
 	setup_missions(false, "trigger")
+	SaveSystem.read_dialog_data_from_temp(current_level)
 	setup_door(door_index, old_level_path)
 
 
