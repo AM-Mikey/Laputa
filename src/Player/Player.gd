@@ -19,6 +19,7 @@ signal xp_updated(xp, max_xp, level, max_level, do_xp_flash, cause)
 signal money_updated(money)
 signal invincibility_end()
 signal end_move_to()
+signal killed
 
 
 @export var hp: int = 16
@@ -208,6 +209,9 @@ func die(via_kill_box = false):
 
 		var dc = DEATH_CAMERA.instantiate()
 		w.add_child(dc)
+		disabled = true
+		killed.emit()
+
 		var explosion = EXPLOSION.instantiate()
 		explosion.position = global_position
 		explosion.process_mode = Node.PROCESS_MODE_ALWAYS
