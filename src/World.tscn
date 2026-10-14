@@ -109,7 +109,7 @@ transform = Transform2D(4, 0, 0, 4, 0, 0)
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=813508489]
 follow_viewport_enabled = true
 
-[node name="CutsceneLayer" type="Node" parent="." unique_id=1220918963]
+[node name="Cutscene" type="Node" parent="." unique_id=1220918963]
 
 [node name="FarthestBack" type="Node2D" parent="." unique_id=125280429]
 z_index = -1
