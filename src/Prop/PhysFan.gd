@@ -92,10 +92,6 @@ func get_column_rect() -> Rect2:
 	$WorldCast.position = column_pos
 	if $WorldCast.is_colliding():
 		end_point = $WorldCast.get_collision_point() + Vector2(0, 8).rotated(wind_dir.angle())
-		#ensures continuous movement
-		var collider = $WorldCast.get_collider()
-		if collider is Node && collider.is_in_group("Minecarts"):
-			end_point += wind_dir * 16.0
 	else:
 		#print("PhysFan didn't find a collision point, using PhysFan/WorldCast's length")
 		end_point = $WorldCast.global_position + $WorldCast.target_position.rotated($WorldCast.rotation) + Vector2(0, 8).rotated(wind_dir.angle())
