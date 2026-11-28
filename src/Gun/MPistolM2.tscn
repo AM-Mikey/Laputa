@@ -13,6 +13,10 @@ texture = ExtResource("2_be6fq")
 [node name="Muzzle" type="Marker2D" parent="." unique_id=1238097349]
 position = Vector2(-7, -1)
 
+[node name="ManualTimer" type="Timer" parent="." unique_id=1873402615]
+wait_time = 0.2
+one_shot = true
+
 [node name="CooldownTimer" type="Timer" parent="." unique_id=2035288052]
 process_callback = 0
 one_shot = true
