@@ -105,10 +105,12 @@ func explode():
 	if $ExplosionDetector/CollisionShape2D.shape.radius == 64:
 		explosion.size = "Large"
 	w.middle_front.add_child(explosion)
+	push_minecarts()
 	var tween = get_tree().create_tween()
 	tween.tween_property($ExplosionDetector, "scale", Vector2.ONE, 0.1).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	await tween.finished
 	queue_free()
+
 
 func is_world_blocking(target) -> bool:
 	var target_center_global_position: Vector2
@@ -185,8 +187,7 @@ func _on_CollisionDetector_area_entered(area): #shadows
 			queue_free()
 	if area.get_collision_layer_value(9):
 		var area_main = area.get_parent()
-		var is_breakable_enemy_bullet = area.get_collision_layer_value(14) or \
-								(area_main is CollisionObject2D and area_main.get_collision_layer_value(14))
+		var is_breakable_enemy_bullet = area.get_collision_layer_value(14) || (area_main is CollisionObject2D && area_main.get_collision_layer_value(14))
 		if is_breakable_enemy_bullet:
 			area_main.on_break("cut")
 	if $BounceGraceTimer.time_left <= 0.0 && calc_velocity.length() > minimum_speed:
@@ -196,27 +197,6 @@ func _on_CollisionDetector_area_entered(area): #shadows
 
 func _on_Timer_timeout():
 	explode()
-	$ExplosionDetector/CollisionShape2D.set_deferred("disabled", false)
-	$ExplosionDetector.top_level = true
-	$ExplosionDetector.global_position = global_position
-	$AnimationPlayer.stop()
-
-	var explosion = load("res://src/Effect/GrenadeExplosion.tscn").instantiate()
-	explosion.global_position = global_position
-
-	if $ExplosionDetector/CollisionShape2D.shape.radius == 32: #Brotha EWWWW
-		explosion.size = "Small"
-	if $ExplosionDetector/CollisionShape2D.shape.radius == 48:
-		explosion.size = "Medium"
-	if $ExplosionDetector/CollisionShape2D.shape.radius == 64:
-		explosion.size = "Large"
-	get_tree().get_root().get_node("World").middle_front.add_child(explosion)
-	push_minecarts()
-	var tween = get_tree().create_tween()
-	tween.tween_property($ExplosionDetector, "scale", Vector2.ONE, 0.1).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	await tween.finished
-	queue_free()
-
 
 func _on_ExplosionDetector_body_entered(body):
 	#breakable
@@ -225,8 +205,6 @@ func _on_ExplosionDetector_body_entered(body):
 			body.on_break("burn")
 
 
-#minecarts in the blast radius get blown away from it. Done once when it goes off, by distance, so it
-#doesn't depend on the ExplosionDetector growing in over the next frames.
 func push_minecarts():
 	var radius: float = $ExplosionDetector/CollisionShape2D.shape.radius
 	for cart in get_tree().get_nodes_in_group("Minecarts"):
@@ -238,8 +216,6 @@ func push_minecarts():
 		cart.explosion_push(self)
 
 
-#like is_world_blocking(), but ignores the target itself (a minecart is solid world+armor, so the
-#ray would always stop on its own surface)
 func is_blast_blocked(target) -> bool:
 	var exclude := [target.get_rid()]
 	if is_riders_cart(ignored_cart): exclude.append(ignored_cart.get_rid())
