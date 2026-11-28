@@ -21,6 +21,7 @@ var calc_velocity: = Vector2.ZERO
 
 func setup():
 	break_method = "burn"
+	if ignored_cart: $WorldCast.add_exception(ignored_cart)
 	$ExplosionDetector.scale = Vector2.ZERO
 	$ExplosionDetector/CollisionShape2D.set_deferred("disabled", true)
 	calc_velocity = get_initial_velocity(speed, direction)
@@ -40,14 +41,19 @@ func _on_physics_process(delta):
 	move_and_slide()
 
 	if collision:
+		var collider = collision.get_collider()
+		#minecarts: push on any hit (also when it stops dead against the side), using the face it hit, so
+		#landing on the top/corner barely pushes. Its detector area often never reaches a cart at rest.
+		var pushes_cart: bool = collider is not TileMapLayer && collider.has_method("bullet_push")
+		if pushes_cart:
+			collider.bullet_push(self, collision.get_normal())
 		if abs(calc_velocity.y) > minimum_speed:
 			calc_velocity *= bounciness
 			calc_velocity = calc_velocity.bounce(collision.get_normal())
 			touched_floor = true
 			$BounceGraceTimer.start()
 			am.play("gun_grenade_bounce", self)
-			var collider = collision.get_collider()
-			if collider is not TileMapLayer and collider.get_collision_layer_value(6):
+			if !pushes_cart and collider is not TileMapLayer and collider.get_collision_layer_value(6):
 				collider.blocked.emit(self, collider)
 		else:
 			calc_velocity = Vector2.ZERO
@@ -99,10 +105,12 @@ func explode():
 	if $ExplosionDetector/CollisionShape2D.shape.radius == 64:
 		explosion.size = "Large"
 	w.middle_front.add_child(explosion)
+	push_minecarts()
 	var tween = get_tree().create_tween()
 	tween.tween_property($ExplosionDetector, "scale", Vector2.ONE, 0.1).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	await tween.finished
 	queue_free()
+
 
 func is_world_blocking(target) -> bool:
 	var target_center_global_position: Vector2
@@ -156,7 +164,9 @@ func deflect(vel: Vector2):
 ### SIGNALS ###
 
 func _on_CollisionDetector_body_entered(body):
+	if is_riders_cart(body): return
 	if body is not TileMapLayer:
+		if body.has_method("bullet_push"): return #minecarts are pushed from the bounce, which knows the face hit
 		if body.get_collision_layer_value(6): #armor
 			armor_check(body)
 		elif body.get_collision_layer_value(18): #enemy
@@ -166,10 +176,18 @@ func _on_CollisionDetector_body_entered(body):
 
 func _on_CollisionDetector_area_entered(area): #shadows
 	#enemyhurt
+	if area.get_collision_layer_value(18):
+		if $BounceGraceTimer.time_left <= 0.0:
+			if blocked_by_armor_on_path(): return
+			var blood_dir = get_blood_dir(area.get_parent())
+			if not touched_floor:
+				area.get_parent().hit(damage, blood_dir, $PlayerCollisionDetector, blood_dir, knockback_strength)
+			else:
+				area.get_parent().hit(int(damage/2.0), blood_dir, $PlayerCollisionDetector, blood_dir, knockback_strength)
+			queue_free()
 	if area.get_collision_layer_value(9):
 		var area_main = area.get_parent()
-		var is_breakable_enemy_bullet = area.get_collision_layer_value(14) or \
-								(area_main is CollisionObject2D and area_main.get_collision_layer_value(14))
+		var is_breakable_enemy_bullet = area.get_collision_layer_value(14) || (area_main is CollisionObject2D && area_main.get_collision_layer_value(14))
 		if is_breakable_enemy_bullet:
 			area_main.on_break("cut")
 	if $BounceGraceTimer.time_left <= 0.0 && calc_velocity.length() > minimum_speed:
@@ -180,12 +198,29 @@ func _on_CollisionDetector_area_entered(area): #shadows
 func _on_Timer_timeout():
 	explode()
 
-
 func _on_ExplosionDetector_body_entered(body):
 	#breakable
 	if body.get_collision_layer_value(9):
 		if !is_world_blocking(body):
 			body.on_break("burn")
+
+
+func push_minecarts():
+	var radius: float = $ExplosionDetector/CollisionShape2D.shape.radius
+	for cart in get_tree().get_nodes_in_group("Minecarts"):
+		if !cart.has_method("explosion_push"): continue
+		var cart_rect := Rect2(cart.global_position, Vector2(16, 16))
+		var closest: Vector2 = global_position.clamp(cart_rect.position, cart_rect.end)
+		if closest.distance_to(global_position) > radius: continue
+		if is_blast_blocked(cart): continue
+		cart.explosion_push(self)
+
+
+func is_blast_blocked(target) -> bool:
+	var exclude := [target.get_rid()]
+	if is_riders_cart(ignored_cart): exclude.append(ignored_cart.get_rid())
+	var query := PhysicsRayQueryParameters2D.create(global_position, target.get_center(), 8, exclude)
+	return !get_world_2d().direct_space_state.intersect_ray(query).is_empty()
 
 
 func _on_ExplosionDetector_area_entered(area):

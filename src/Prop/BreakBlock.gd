@@ -11,9 +11,13 @@ var is_grounded = true
 @export var has_gravity = true
 @export var crush_players = false
 @export var crush_enemies = true
+@export var squish_enemies = true
+@export var squish_players = false
+var crush_min_fall_speed := 40.0
 
 
 func setup():
+	breakaway_speed = 35.0
 	if !has_gravity:
 		$Sprite2D.frame = 3
 		base_gravity_scale = 0.0
@@ -32,7 +36,7 @@ func on_break(method = "cut"):
 	explosion.global_position = global_position + Vector2(8.0, 8.0)
 	w.middle_front.add_child(explosion)
 
-	if $GroundLeft.is_colliding() && $GroundRight.is_colliding():
+	if $GroundLeft.is_colliding() && $GroundRight.is_colliding() && !rests_on_minecart():
 		match method:
 			"cut":
 				$Sprite2D.frame = 1
@@ -45,8 +49,9 @@ func on_break(method = "cut"):
 
 
 func _physics_process(_delta):
+	var supported := !broken && is_supported()
 	if !broken:
-		if !linear_velocity.y > 50.0:
+		if !linear_velocity.y > 50.0 || supported:
 			if !is_grounded:
 				is_grounded = true
 				am.play("block_thud", self)
@@ -60,14 +65,21 @@ func _physics_process(_delta):
 
 	if !($GroundLeft.is_colliding() || $GroundRight.is_colliding()) && broken:
 		$Sprite2D.visible = false
-	if !broken && linear_velocity.length_squared() > 1.0 && !broken && !crush_targets.is_empty():
-		for t in crush_targets:
+	if !broken && !crush_targets.is_empty() && linear_velocity.y >= crush_min_fall_speed && !supported:
+		for t in crush_targets.duplicate():
 			crush(t[0], t[1])
-			print("BreakBlock Crushed", t)
 			crush_targets.erase(t)
+	if !broken:
+		squish_pinned($SquishDetector, $CrushDetector, squish_enemies, squish_players)
+
+
+func _integrate_forces(state: PhysicsDirectBodyState2D):
+	if !broken:
+		settle_on_ground(state)
 
 
 func crush(type, target):
+	if ignore_if_dead_player(target): return
 	match type:
 		"player":
 			if crush_players:
