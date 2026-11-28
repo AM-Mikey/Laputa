@@ -22,10 +22,7 @@ func _ready():
 	_add_prop_collision_exceptions()
 	setup()
 
-#props in "NoPropCollision" (chests, save disk, ammo refill) have physics against the level but shouldn't
-#push or be pushed by other props. Carts and breakblocks are on the world layer (so things can stand on
-#them), which masks can't tell apart from tiles, so the pairs are excluded here instead. Done from both
-#sides so it works whichever one spawns first.
+
 func _add_prop_collision_exceptions():
 	var others := []
 	if is_in_group("NoPropCollision"):
@@ -58,8 +55,7 @@ func apply_wind():
 const SUPPORT_SIZE := Vector2(16, 16) #props are 16x16 with their origin at the top left
 var _support_shape: RectangleShape2D
 
-#bodies holding this prop up: anything solid (world, ssp, other props, carts) in a thin strip just under
-#its bottom. Players/enemies aren't in the mask, so a prop sitting on someone's head isn't "held up".
+#bodies holding this prop up
 func get_supporters() -> Array:
 	if !_support_shape:
 		_support_shape = RectangleShape2D.new()
@@ -75,11 +71,10 @@ func get_supporters() -> Array:
 			out.append(hit.collider)
 	return out
 
-#rigid bodies rest sunk ~0.1px into what they stand on, which leaves a step the player can't walk up from
-#this prop onto a tile or cart. Call from _integrate_forces to sit exactly on a flat surface instead.
-var carry_friction := 400.0 #px/s^2, how hard a settled prop is dragged along by the body it sits on
-var settle_friction := 1.0 #friction coefficient of a settled prop on still ground (decel = gravity * this)
-var breakaway_speed := 0.0 #static friction, px/s: weaker knocks don't move it from rest (0 = off)
+#to keep the top of standable props in line with tiles
+var carry_friction := 400.0 #px/s^2, how hard a prop is dragged
+var settle_friction := 1.0 #friction coefficient, (decel = gravity * this)
+var breakaway_speed := 0.0 #static friction, px/s, (0 = off)
 var _at_rest := false
 var _rest_x := 0.0
 
@@ -98,10 +93,10 @@ func settle_on_ground(state: PhysicsDirectBodyState2D, size := SUPPORT_SIZE, ins
 	for x in [inset, size.x - inset]:
 		var query := PhysicsRayQueryParameters2D.create(Vector2(origin.x + x, bottom - 4.0), Vector2(origin.x + x, bottom + 0.5), collision_mask, [get_rid()])
 		var hit := space.intersect_ray(query)
-		if hit.is_empty(): continue #partly over an edge, settle on whatever is under the rest of it
+		if hit.is_empty(): continue #partly over an edge
 		highest = min(highest, hit.position.y)
 		lowest = max(lowest, hit.position.y)
-		if hit.collider is RigidBody2D: #riding a cart/box, move with it
+		if hit.collider is RigidBody2D: #riding a cart/box
 			floor_vy = hit.collider.linear_velocity.y
 			floor_vx = hit.collider.linear_velocity.x
 			on_body = true
@@ -113,17 +108,12 @@ func settle_on_ground(state: PhysicsDirectBodyState2D, size := SUPPORT_SIZE, ins
 	var xform := state.transform
 	xform.origin.y = highest - size.y
 	state.transform = xform
-	#gravity would otherwise keep building up and sink it again between snaps
 	if state.linear_velocity.y > floor_vy:
 		state.linear_velocity.y = floor_vy
-	#sitting exactly on top leaves no contact pressure, so friction does nothing: apply it by hand. Moving
-	#bodies/belts drag it along (same strength as a cart carrying it), still ground slows it like normal
-	#friction would (gravity * friction 1). Anything pushing harder still knocks it off / slides it.
+
 	var friction := carry_friction if on_body else state.total_gravity.y * gravity_scale * settle_friction
 	state.linear_velocity.x = move_toward(state.linear_velocity.x, floor_vx, friction * state.step)
 
-	#static friction: resting on still ground, a knock that would give it less than breakaway_speed doesn't
-	#move it at all (undo the creep the contact already caused). A harder hit breaks it loose and it slides.
 	if !on_body && breakaway_speed > 0.0:
 		if was_at_rest && abs(state.linear_velocity.x) < breakaway_speed:
 			state.linear_velocity.x = 0.0
@@ -136,7 +126,6 @@ func settle_on_ground(state: PhysicsDirectBodyState2D, size := SUPPORT_SIZE, ins
 func is_supported() -> bool:
 	return !get_supporters().is_empty()
 
-#true when resting on a minecart, directly or on top of a stack of props that is
 func rests_on_minecart(depth := 4) -> bool:
 	if depth <= 0: return false
 	for cart in get_tree().get_nodes_in_group("Minecarts"):
@@ -149,9 +138,6 @@ func rests_on_minecart(depth := 4) -> bool:
 			return true
 	return false
 
-#props don't collide with players/enemies, they step out of the way themselves. One that this prop has
-#ended up deep inside (area = the prop's shape shrunk a few px) and that can't move away from it is
-#pinned against a wall or ceiling, so it gets squished.
 func squish_pinned(area: Area2D, source: Node2D, squish_enemies := true, squish_players := true):
 	var middle: Vector2 = area.get_child(0).global_position
 	for body in area.get_overlapping_bodies():
@@ -175,12 +161,11 @@ func squish_pinned(area: Area2D, source: Node2D, squish_enemies := true, squish_
 				mover.invincible = false
 			mover.hit(999, Vector2.ZERO, source)
 
-#bodies this prop never squishes or crushes (overridden by Minecart for riders)
+#bodies this prop never squishes or crushes
 func spares(_target) -> bool:
 	return false
 
-#a player that's already dead is left alone, and stops colliding with this prop so the death
-#bounce doesn't get stuck inside it and crushed over and over. Players don't revive (a new one spawns).
+#a player that's already dead is left alone
 func ignore_if_dead_player(target) -> bool:
 	if !is_instance_valid(target) || !target.is_in_group("Players") || !target.get("dead"):
 		return false

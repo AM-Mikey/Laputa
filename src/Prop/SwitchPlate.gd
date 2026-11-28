@@ -120,8 +120,6 @@ func _on_Timer_timeout():
 	if triggering_entities.size() != 0:
 		activate()
 
-#triggering_entities holds every node currently weighing the plate down (player, enemies, npcs, minecarts).
-#The plate only goes down when the first one arrives and only comes up when the last one leaves.
 func get_triggering_entity(body: Node2D) -> Node:
 	if body.get_collision_layer_value(1) && toggle_on_player:
 		return body.get_parent() #player layer body is a child of the player

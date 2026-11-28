@@ -8,6 +8,7 @@ extends Node
 @onready var ap = pc.get_node("AnimationPlayer")
 @onready var inspect: Area2D = pc.get_node("Inspect")
 
+const CART_PUSH_CATCHUP := 15.0 #px/s of extra speed per px of gap, closes the gap to the cart smoothly
 #var saved_move_dir := Vector2.ZERO #for the 2 frame stand
 var do_edge_turn: bool
 var push_left_wall := false
@@ -18,8 +19,7 @@ func state_process(delta):
 	set_player_directions()
 	pc.velocity = calc_velocity()
 
-	#pushing a minecart: stay glued to it instead of stopping against it and running to catch up (that
-	#start-stop let the cart pull ahead and drop the push)
+	#pushing a minecart
 	var left_wall: bool = pc.get_node("WallLB").is_colliding() or pc.get_node("WallLT").is_colliding()
 	var left_cart = get_pushed_minecart(-1, "WallLB", "WallLT") if pc.move_dir.x < 0 else null
 	if left_cart:
@@ -73,7 +73,7 @@ func state_process(delta):
 		if closest_thing != null:
 			print("Interacting with ", closest_thing, " at a distance ", closest_thing_distance)
 			closest_thing.player_interact(pc)
-		else: #nothing else to interact with: get into a rideable minecart we're standing on
+		else: #nothing else to interact with, get into minecart
 			var cart := get_rideable_cart_below()
 			if cart && cart.is_ride_blocked(): #a box or enemy on top
 				am.play("ui_deny")
@@ -927,8 +927,6 @@ func is_pushing_minecart(dir: int) -> bool:
 			return true
 	return false
 
-#a rideable minecart nobody is riding that the player is standing on top of (any part of the feet). It may
-#still be blocked by something on top of it, see Minecart.gd is_ride_blocked()
 func get_rideable_cart_below() -> Node:
 	if !pc.is_on_floor(): return null
 	var space: PhysicsDirectSpaceState2D = pc.get_world_2d().direct_space_state
@@ -943,7 +941,6 @@ func get_rideable_cart_below() -> Node:
 	return null
 
 
-#the cart against the player's wall rays, or the one the player is pushing this way
 func get_pushed_minecart(dir: int, bottom_ray: String, top_ray: String) -> Node:
 	var cart = get_wall_minecart(bottom_ray, top_ray)
 	if cart: return cart
@@ -952,11 +949,7 @@ func get_pushed_minecart(dir: int, bottom_ray: String, top_ray: String) -> Node:
 			return c
 	return null
 
-const CART_PUSH_CATCHUP := 15.0 #px/s of extra speed per px of gap, closes the gap to the cart smoothly
 
-#move with the cart plus a little to close any gap, never faster than walking or backwards. Capped by the
-#top walk speed for the current input, not the current speed: touching the cart zeroes the player's speed
-#in move_and_slide, and ramping back up from 0 every time is what made the push start-stop.
 func get_cart_push_velocity(cart: Node, dir: int, _walk_vx: float) -> float:
 	var rect: Rect2 = cart._get_rect()
 	var half_width := 6.0
@@ -991,7 +984,6 @@ func get_vframe() -> int:
 		elif pc.shoot_dir.y > 0.0:
 			out += 2
 	return out
-
 
 
 ### STATE ###

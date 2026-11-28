@@ -11,14 +11,12 @@ var is_grounded = true
 @export var has_gravity = true
 @export var crush_players = false
 @export var crush_enemies = true
-@export var squish_enemies = true #enemies this block is pushed into a wall/ceiling
-@export var squish_players = false #same for the player (even when crush_players is off)
-var crush_min_fall_speed := 40.0 #slower than this (sliding, nudged on a cart) doesn't crush
+@export var squish_enemies = true
+@export var squish_players = false
+var crush_min_fall_speed := 40.0
 
 
 func setup():
-	#static friction: a player-pushed cart (max 80px/s) bumping it at rest can't budge it, a faster rolling
-	#cart knocks it loose. See PhysicsProp.breakaway_speed
 	breakaway_speed = 35.0
 	if !has_gravity:
 		$Sprite2D.frame = 3
@@ -38,7 +36,6 @@ func on_break(method = "cut"):
 	explosion.global_position = global_position + Vector2(8.0, 8.0)
 	w.middle_front.add_child(explosion)
 
-	#rubble never stays on a minecart (or on a stack on one), the cart would roll out from under it
 	if $GroundLeft.is_colliding() && $GroundRight.is_colliding() && !rests_on_minecart():
 		match method:
 			"cut":
@@ -52,7 +49,7 @@ func on_break(method = "cut"):
 func _physics_process(_delta):
 	var supported := !broken && is_supported()
 	if !broken:
-		if !linear_velocity.y > 50.0 || supported: #riding a cart downhill isn't falling either
+		if !linear_velocity.y > 50.0 || supported:
 			if !is_grounded:
 				is_grounded = true
 				am.play("block_thud", self)
@@ -66,8 +63,6 @@ func _physics_process(_delta):
 
 	if !($GroundLeft.is_colliding() || $GroundRight.is_colliding()) && broken:
 		$Sprite2D.visible = false
-	#only a block that's actually falling crushes: fast enough, and with nothing under it holding it up
-	#(a block riding a cart, falling with a cart, or stacked on another block is held up)
 	if !broken && !crush_targets.is_empty() && linear_velocity.y >= crush_min_fall_speed && !supported:
 		for t in crush_targets.duplicate():
 			crush(t[0], t[1])
@@ -78,7 +73,7 @@ func _physics_process(_delta):
 
 func _integrate_forces(state: PhysicsDirectBodyState2D):
 	if !broken:
-		settle_on_ground(state) #sit exactly level with tiles/carts so the player can walk between them
+		settle_on_ground(state)
 
 
 func crush(type, target):
