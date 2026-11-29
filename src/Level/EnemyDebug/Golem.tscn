@@ -207,7 +207,7 @@ lock_x = true
 [node name="Spikes" type="MarginContainer" parent="Spawns" unique_id=1800792368 groups=["TriggerSpawns"] instance=ExtResource("15_l44av")]
 z_index = 999
 custom_minimum_size = Vector2(8, 8)
-offset_left = 3344.0
+offset_left = 3352.0
 offset_top = 2200.0
 offset_right = 3552.0
 offset_bottom = 2208.0
@@ -769,6 +769,34 @@ properties = {
 "water_gravity": [150.0, 3, ""]
 }
 
+[node name="HealthRefill" type="Area2D" parent="Spawns" unique_id=1336151892 groups=["Entities", "PropSpawns"] instance=ExtResource("17_h8b7i")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(3280, 2112)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("18_xb7iu")
+prop_path = "res://src/Prop/HealthRefill.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": [&"HealthRefill", 4, ""]
+}
+
+[node name="AmmoRefill" type="Area2D" parent="Spawns" unique_id=1014026472 groups=["Entities", "PropSpawns"] instance=ExtResource("17_h8b7i")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(3248, 2112)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("18_xb7iu")
+prop_path = "res://src/Prop/AmmoRefill.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": [&"AmmoRefill", 4, ""]
+}
+
 [node name="Waypoints" type="Node2D" parent="." unique_id=561693217]
 
 [node name="Notes" type="Node2D" parent="." unique_id=1663908532]
@@ -805,7 +833,7 @@ script = ExtResource("23_ey4d4")
 
 [node name="SpawnPoint" type="Area2D" parent="." unique_id=1710023778 groups=["SpawnPoints"] instance=ExtResource("13_ddw3t")]
 physics_interpolation_mode = 2
-position = Vector2(3296, 2208)
+position = Vector2(3240, 2128)
 collision_layer = 16384
 collision_mask = 0
 script = ExtResource("25_v0vsj")
@@ -839,4 +867,6 @@ script = ExtResource("25_v0vsj")
 [connection signal="gui_input" from="Spawns/Ladder" to="Spawns/Ladder" method="_on_gui_input"]
 [connection signal="gui_input" from="Spawns/Ladder1" to="Spawns/Ladder1" method="_on_gui_input"]
 [connection signal="input_event" from="Spawns/Stalagtite" to="Spawns/Stalagtite" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/HealthRefill" to="Spawns/HealthRefill" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/AmmoRefill" to="Spawns/AmmoRefill" method="_on_input_event"]
 [connection signal="gui_input" from="Notes/Note" to="Notes/Note" method="_on_gui_input"]
