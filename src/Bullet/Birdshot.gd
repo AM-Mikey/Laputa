@@ -29,6 +29,11 @@ func _on_physics_process(delta):
 	var collision = move_and_collide(velocity * delta)
 	if collision:
 		var collider = collision.get_collider()
+		#spawned touching a breakable: the solid body is hit before the BreakArea overlap registers, so break it here
+		if !cool && collider is not TileMapLayer && collider.is_in_group("BreakBlocks") && !collider.broken:
+			collider.on_break(break_method)
+			queue_free()
+			return
 		cool = true
 		$AnimationPlayer.play("Cool")
 		if collider is not TileMapLayer && collider.get_collision_layer_value(6) && armor_check(collider):
