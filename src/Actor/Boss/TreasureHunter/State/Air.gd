@@ -262,7 +262,7 @@ func start_sweep():
 	flight_mode = FlightMode.SWEEPING
 	sweep_target_x = right_end_x if main.global_position.x <= arena_center_x else left_end_x
 	main.look_dir = Vector2(sign(sweep_target_x - main.global_position.x), 0.0)
-	main.ap.play("fly")
+	main.ap.play("fly_shoot_down")
 	main.fire(Vector2.DOWN)
 	$SweepFireTimer.start(sweep_shot_interval)
 
@@ -281,8 +281,11 @@ func _on_FlareTimer_timeout():
 			#sign(main.pc.global_position.x - main.global_position.x),
 			#1.0
 		#).normalized()
+	if flare_direction.x == 0.0:
+		main.ap.play("fly_shoot_down")
+	else:
+		main.ap.play("fly_shoot_down_diagonal")
 	main.fire(flare_direction)
-	main.ap.play("fly_shoot_down")
 	#$ReloadTimer.start()
 	start_flare_timer()
 	await get_tree().create_timer(0.5).timeout
@@ -292,9 +295,10 @@ func _on_FlareTimer_timeout():
 func _on_SweepFireTimer_timeout():
 	if flight_mode != FlightMode.SWEEPING:
 		return
+	main.ap.play("fly_shoot_down")
 	main.fire(Vector2.DOWN)
-	main.ap.play("fly_shoot_down") #WIP: Replace with reload animatio
 	$SweepFireTimer.start(sweep_shot_interval)
+	await get_tree().create_timer(0.2).timeout
 	main.reload(2.0)
 
 func _on_ReloadTimer_timeout():
