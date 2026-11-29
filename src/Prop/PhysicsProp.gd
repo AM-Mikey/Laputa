@@ -90,6 +90,7 @@ func settle_on_ground(state: PhysicsDirectBodyState2D, size := SUPPORT_SIZE, ins
 	var floor_vy := 0.0
 	var floor_vx := 0.0
 	var on_body := false
+	var on_platform := false
 	for x in [inset, size.x - inset]:
 		var query := PhysicsRayQueryParameters2D.create(Vector2(origin.x + x, bottom - 4.0), Vector2(origin.x + x, bottom + 0.5), collision_mask, [get_rid()])
 		var hit := space.intersect_ray(query)
@@ -103,6 +104,13 @@ func settle_on_ground(state: PhysicsDirectBodyState2D, size := SUPPORT_SIZE, ins
 		elif hit.collider is StaticBody2D && hit.collider.constant_linear_velocity != Vector2.ZERO: #conveyor belt
 			floor_vx = hit.collider.constant_linear_velocity.x
 			on_body = true
+		elif hit.collider is CharacterBody2D && hit.collider.is_in_group("MovingPlatform"): #riding an actor's Standable
+			var platform_velocity = hit.collider.get_parent().get("platform_velocity")
+			if platform_velocity is Vector2:
+				floor_vy = platform_velocity.y
+				floor_vx = platform_velocity.x
+				on_body = true
+				on_platform = true
 	if highest == INF: return #nothing under it
 	if lowest - highest > 0.5 || abs(highest - bottom) > 0.5: return #not flat, or not resting on it
 	var xform := state.transform
@@ -112,7 +120,10 @@ func settle_on_ground(state: PhysicsDirectBodyState2D, size := SUPPORT_SIZE, ins
 		state.linear_velocity.y = floor_vy
 
 	var friction := carry_friction if on_body else state.total_gravity.y * gravity_scale * settle_friction
-	state.linear_velocity.x = move_toward(state.linear_velocity.x, floor_vx, friction * state.step)
+	if on_platform:
+		state.linear_velocity.x = floor_vx
+	else:
+		state.linear_velocity.x = move_toward(state.linear_velocity.x, floor_vx, friction * state.step)
 
 	if !on_body && breakaway_speed > 0.0:
 		if was_at_rest && abs(state.linear_velocity.x) < breakaway_speed:
@@ -162,8 +173,8 @@ func squish_pinned(area: Area2D, source: Node2D, squish_enemies := true, squish_
 			mover.hit(999, Vector2.ZERO, source)
 
 #bodies this prop never squishes or crushes
-func spares(_target) -> bool:
-	return false
+func spares(target) -> bool:
+	return is_instance_valid(target) && target.get("prop_crush_immune") == true
 
 #a player that's already dead is left alone
 func ignore_if_dead_player(target) -> bool:

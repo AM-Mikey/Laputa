@@ -22,8 +22,8 @@ var did_ceiling_step = false
 @export var water_gravity = 150
 
 @export var coyote_time = 0.05 #0.05
-@export var minimum_direction_time = 1.0 #cave story forces you to jump a certain x distance when going max speed before jumping
-var jump_starting_move_dir_x: int
+#@export var minimum_direction_time = 1.0 #cave story forces you to jump a certain x distance when going max speed before jumping
+#var jump_starting_move_dir_x: int
 @export var min_x_velocity = 0.01 #0.001
 
 
@@ -152,6 +152,12 @@ func do_ceiling_push_check():
 func get_is_on_ssp() -> bool:
 	var out = false
 	var p = pc.get_node("SSPCasts")
+	#standing on a nodropssp is treated as world
+	for cast in [p.get_node("SSPLeft"), p.get_node("SSPRight")]:
+		if !cast.is_colliding(): continue
+		var collider = cast.get_collider()
+		if collider is CollisionObject2D && collider.get_collision_layer_value(20):
+			return false
 	if p.get_node("SSPLeft").is_colliding() || p.get_node("SSPRight").is_colliding():
 		if !p.get_node("WorldLeft").is_colliding() && !p.get_node("WorldRight").is_colliding():
 			out = true

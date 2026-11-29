@@ -19,7 +19,7 @@ size = Vector2(32, 32)
 size = Vector2(32, 26)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tf2u3"]
-size = Vector2(32, 33)
+size = Vector2(32, 26)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2e12y"]
 size = Vector2(32, 6)
@@ -195,7 +195,7 @@ collision_layer = 262144
 collision_mask = 196608
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1195822173]
-position = Vector2(0, -16.5)
+position = Vector2(0, -13)
 shape = SubResource("RectangleShape2D_tf2u3")
 debug_color = Color(1, 0, 0, 0.235294)
 
@@ -215,7 +215,7 @@ direction = Vector2(-1, 0)
 snap_degrees = 180.0
 
 [node name="Standable" type="CharacterBody2D" parent="." unique_id=532283458 groups=["MovingPlatform"]]
-collision_layer = 512
+collision_layer = 524800
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Standable" unique_id=1154934702]

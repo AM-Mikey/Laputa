@@ -104,6 +104,7 @@ func _integrate_forces(state: PhysicsDirectBodyState2D):
 
 func crush(type, target):
 	if ignore_if_dead_player(target): return
+	if spares(target): return #lands on it instead of crushing or breaking
 	match type:
 		"player":
 			if crush_players:
