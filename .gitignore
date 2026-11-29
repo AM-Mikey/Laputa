@@ -1,10 +1,8 @@
-# Make sure you have Git LFS installed to use .gitattributes for large files.
-# If not simply run "git LFS install" in terminal.
-
 # Editor-specific ignores
 .vscode/
 
 # Godot-specific ignores
+.stfolder/
 .godot/
 .nomedia
 .import/
