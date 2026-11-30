@@ -4,8 +4,6 @@
 [ext_resource type="Theme" uid="uid://ouysr8x0xtu5" path="res://src/UI/Theme/Floating.tres" id="2"]
 
 [node name="PauseMenu" type="MarginContainer" unique_id=117129097]
-layout_mode = 3
-anchors_preset = 0
 offset_right = 480.0
 offset_bottom = 270.0
 theme = ExtResource("2")
@@ -29,6 +27,11 @@ horizontal_alignment = 1
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+
+[node name="Skip" type="Button" parent="VBoxContainer/VBoxContainer" unique_id=592991192]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Skip"
 
 [node name="Return" type="Button" parent="VBoxContainer/VBoxContainer" unique_id=916311979]
 layout_mode = 2
@@ -55,6 +58,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 text = "Quit"
 
+[connection signal="pressed" from="VBoxContainer/VBoxContainer/Skip" to="." method="_on_Skip_pressed"]
 [connection signal="pressed" from="VBoxContainer/VBoxContainer/Return" to="." method="_on_Return_pressed"]
 [connection signal="pressed" from="VBoxContainer/VBoxContainer/Options" to="." method="_on_Options_pressed"]
 [connection signal="pressed" from="VBoxContainer/VBoxContainer/KeyGuide" to="." method="_on_KeyGuide_pressed"]

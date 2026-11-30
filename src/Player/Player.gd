@@ -104,8 +104,10 @@ func move_to(pos):
 	mm.is_moving_to_target = true
 	mm.move_target = pos
 	mm.change_state("moveto")
-	return
 
+func cancel_move_to():
+	mm.is_moving_to_target = false
+	mm.change_state("run")
 
 func do_step(): #TODO: this is a failsafe, only works with run animations. for some reason it was playing twice on animation blend time
 	if $Sprite2D.frame_coords.x == 1 or $Sprite2D.frame_coords.x == 7:

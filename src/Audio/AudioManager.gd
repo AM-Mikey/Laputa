@@ -307,8 +307,15 @@ func _clear_player(type, queue_slot):
 			music_queue.erase(queue_slot)
 		"interrupt":
 			interrupt_queue.erase(queue_slot)
-	if queue_slot[0]:
-		queue_slot[0].queue_free() #player
+	var target_player = queue_slot[0]
+	while !target_player:
+		queue_slot.pop_front()
+		if queue_slot.size() == 0:
+			break
+		target_player = queue_slot[0]
+		if target_player: #Got a feeling this cause pos_actors to mem leak
+			pos_actors.erase(target_player)
+			queue_slot[0].queue_free() #player
 
 func clear_player_by_node(player_node):
 	for s in sfx_queue:

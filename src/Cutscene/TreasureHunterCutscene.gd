@@ -1,12 +1,19 @@
 extends BossCutscene
 
-var player_audio_listener = null
+var boss_original_propeller_volume: = 0.0
+
+func setup():
+	cutscene_skip_callable = [start_skip]
 
 func start():
+	skippable = true
+	pausable = true
 	disable_player_input()
 	var player_move_to_hotspot = get_waypoint_with_id("WaypointGlobals", "cutscene_player_intro_pos")
 	var camera_move_to_hotspot = get_waypoint_with_id("WaypointGlobals", "cutscene_camera_to_pos")
 	var player = f.pc()
+	var boss = get_entity_with_id("Bosses", boss_id)
+	boss_original_propeller_volume = boss.get_node("PropellerLoop").volume_db
 
 	create_player_audio_listener()
 
@@ -18,15 +25,17 @@ func start():
 	pan_camera_to(cutscene_camera, camera_move_to_hotspot.global_position, 0.5)
 
 	await player.end_move_to
+	if cutscene_step_skipped: return
 	await get_tree().create_timer(0.5).timeout
+	if cutscene_step_skipped: return
 
 	# Boss approach
 	am.stop_music()
-	var boss = get_entity_with_id("Bosses", boss_id)
 	var boss_move_to_hotspot = get_waypoint_with_id("WaypointGlobals", "cutscene_boss_intro_pos")
 	boss.move_to(boss_move_to_hotspot.global_position, 60.0)
 
 	await boss.end_move_to
+	if cutscene_step_skipped: return
 
 	# Boss talking
 	var original_propeller_volume = boss.get_node("PropellerLoop").volume_db
@@ -36,15 +45,52 @@ func start():
 	var dialog_box = create_dialog_box()
 	dialog_box.start_printing("res://src/Dialog/TreasureHunterBossTest.json", "boss_intro_dialog", "cutscene")
 	await dialog_box.dialog_finished
+	if cutscene_step_skipped: return
 
+	pausable = false
+	skippable = false
 	boss.get_node("PropellerLoop").volume_db = original_propeller_volume
 	await boss_health_bar_filled_anim()
 
 	boss_battle_start()
 	remove_player_audio_listener()
+	cutscene_step_count += 1
+	skippable = false
+	pausable = true
 
+
+func start_skip():
+	var player = f.pc()
+	var player_move_to_hotspot = get_waypoint_with_id("WaypointGlobals", "cutscene_player_intro_pos")
+	player.global_position = player_move_to_hotspot.global_position
+	player.cancel_move_to()
+
+	## Erase any dialog box
+	for dialog_box in w.dll.get_children():
+		dialog_box.exit()
+
+	skippable = false
+	pausable = false
+	var boss = get_entity_with_id("Bosses", boss_id)
+	var boss_move_to_hotspot = get_waypoint_with_id("WaypointGlobals", "cutscene_boss_intro_pos")
+	boss.get_node("PropellerLoop").volume_db = boss_original_propeller_volume
+	boss.global_position = boss_move_to_hotspot.global_position
+	boss.ap.play("fly")
+	set_level_limit(boss_arena_rect)
+
+	if cutscene_skip_transition:
+		await cutscene_skip_transition.tree_exiting
+	await boss_health_bar_filled_anim()
+
+	boss_battle_start()
+	remove_player_audio_listener()
+	cutscene_step_count += 1
+	skippable = false
+	pausable = true
 
 func _on_boss_killed():
+	pausable = false
+	skippable = false
 	ms.progress_main_mission.call_deferred()
 	win_animation()
 
@@ -96,6 +142,9 @@ func win_animation():
 
 	await level_trans_tween.finished
 	end()
+
+
+var player_audio_listener = null
 
 func create_player_audio_listener() -> void:
 	var player = f.pc()

@@ -116,9 +116,14 @@ func _input(event):
 		if !il.has_node("Inventory") && !get_tree().paused && !f.pc().disabled && inp.can_act && !dll.has_node("DialogBox"):
 			il.add_child(INVENTORY.instantiate())
 
-	if event.is_action_pressed("pause") && !ml.has_node("Title") && !el.has_node("Editor"):
-		if !ml.has_node("PauseMenu") && !get_tree().paused && !f.pc().dead:
-			ml.add_child(PAUSEMENU.instantiate())
+	var is_in_cutscene = c.get_child_count() > 0
+	var pausable: = true
+	if is_in_cutscene:
+		pausable = c.get_children().all(func (ele): return ele.pausable)
+	if pausable:
+		if event.is_action_pressed("pause") && !ml.has_node("Title") && !el.has_node("Editor"):
+			if !ml.has_node("PauseMenu") && !get_tree().paused && !f.pc().dead:
+				ml.add_child(PAUSEMENU.instantiate())
 
 	if event.is_action_pressed("window_maximize"):
 		if DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_MAXIMIZED:

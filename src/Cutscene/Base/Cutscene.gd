@@ -4,8 +4,17 @@ class_name Cutscene
 
 const CUTSCENE_CAMERA = preload("res://src/Cutscene/Base/CutsceneCamera.tscn")
 
+@onready var TRANSITION = preload("res://src/Effect/Transition/TransitionFade.tscn")
 @onready var w = get_tree().get_root().get_node("World")
 var cutscene_camera = null
+
+var skippable: = false
+var pausable: = true
+var cutscene_skip_callable: Array[Callable] = []
+var cutscene_step_count: = 0
+var cutscene_step_skipped: = false
+var cutscene_skip_button: StringName = "fire_automatic"
+var cutscene_skip_transition = null
 
 const DB = preload("res://src/Dialog/DialogBox.tscn")
 
@@ -19,18 +28,32 @@ func _ready():
 func setup():
 	pass
 
-
 func start():
 	pass
 
 
 func end():
+	skippable = true
+	pausable = true
 	queue_free()
 	_end()
 
 func _end():
 	pass
 
+
+func skip():
+	if skippable and !cutscene_step_skipped:
+		if cutscene_skip_transition:
+			cutscene_skip_transition.queue_free()
+			cutscene_skip_transition = null
+		cutscene_skip_transition = TRANSITION.instantiate()
+		w.bl.add_child(cutscene_skip_transition)
+		cutscene_step_skipped = true
+		await get_tree().create_timer(0.3).timeout
+		var cutscene_skip_function = cutscene_skip_callable[cutscene_step_count]
+		await cutscene_skip_function.call()
+		cutscene_step_skipped = false
 
 ## UTILITY
 
