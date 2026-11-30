@@ -48,7 +48,7 @@ func skip():
 			cutscene_skip_transition.queue_free()
 			cutscene_skip_transition = null
 		cutscene_skip_transition = TRANSITION.instantiate()
-		w.bl.add_child(cutscene_skip_transition)
+		w.ml.add_child(cutscene_skip_transition)
 		cutscene_step_skipped = true
 		await get_tree().create_timer(0.3).timeout
 		var cutscene_skip_function = cutscene_skip_callable[cutscene_step_count]

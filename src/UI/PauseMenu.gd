@@ -65,10 +65,11 @@ func _on_Quit_pressed():
 	queue_free()
 
 func _on_Skip_pressed() -> void:
+	exit()
 	var all_cutscene = w.c.get_children()
 	var skippable_cutscene_idx = all_cutscene.find(func (ele): return ele.skippable)
 	all_cutscene[skippable_cutscene_idx].skip()
-	exit()
+
 
 func _resolution_scale_changed(resolution_scale):
 	set_deferred("size", get_tree().get_root().size / vs.menu_resolution_scale)

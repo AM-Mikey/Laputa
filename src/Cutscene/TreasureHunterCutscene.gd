@@ -69,6 +69,8 @@ func start_skip():
 	for dialog_box in w.dll.get_children():
 		dialog_box.exit()
 
+	am.stop_music()
+
 	skippable = false
 	pausable = false
 	var boss = get_entity_with_id("Bosses", boss_id)
