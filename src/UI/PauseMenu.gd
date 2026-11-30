@@ -67,7 +67,7 @@ func _on_Quit_pressed():
 func _on_Skip_pressed() -> void:
 	exit()
 	var all_cutscene = w.c.get_children()
-	var skippable_cutscene_idx = all_cutscene.find(func (ele): return ele.skippable)
+	var skippable_cutscene_idx = all_cutscene.find_custom(func (ele): return ele.skippable)
 	all_cutscene[skippable_cutscene_idx].skip()
 
 

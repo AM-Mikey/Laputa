@@ -64,6 +64,7 @@ func boss_battle_start():
 	await camera_tween.finished
 	cutscene_camera.position_smoothing_enabled = false
 	player_camera.make_current()
+	player_camera.control_reset()
 	player_camera.position_smoothing_enabled = true
 
 
