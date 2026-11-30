@@ -9,6 +9,9 @@
 _data = [Vector2(0, 0), 0.0, 10.229628, 0, 0, Vector2(0.22947763, 1), 0.0, 0.0, 0, 0, Vector2(0.49813432, 0), 0.0, 0.0, 0, 0, Vector2(0.7518657, 0.27721614), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 5
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sy72i"]
+size = Vector2(32, 32)
+
 [sub_resource type="Animation" id="Animation_4jdro"]
 resource_name = "Charge"
 length = 0.8
@@ -47,7 +50,8 @@ tracks/1/keys = {
 [sub_resource type="Animation" id="Animation_2e12y"]
 resource_name = "Fall"
 length = 0.1
-step = 0.1
+loop_mode = 1
+step = 0.05
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -55,10 +59,10 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.05),
+"transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [0]
+"values": [40, 41]
 }
 
 [sub_resource type="Animation" id="Animation_wvikc"]
@@ -91,6 +95,57 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_mf4wf"]
+resource_name = "TurnFall"
+length = 0.1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [32]
+}
+
+[sub_resource type="Animation" id="Animation_0ayfq"]
+resource_name = "TurnLeft"
+length = 0.1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [34]
+}
+
+[sub_resource type="Animation" id="Animation_kljak"]
+resource_name = "TurnRight"
+length = 0.1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [33]
 }
 
 [sub_resource type="Animation" id="Animation_ieiyb"]
@@ -148,24 +203,33 @@ _data = {
 &"Fall": SubResource("Animation_2e12y"),
 &"RESET": SubResource("Animation_wvikc"),
 &"Stand": SubResource("Animation_mgmqt"),
+&"TurnFall": SubResource("Animation_mf4wf"),
+&"TurnLeft": SubResource("Animation_0ayfq"),
+&"TurnRight": SubResource("Animation_kljak"),
 &"Walk": SubResource("Animation_ieiyb"),
 &"WallSlam": SubResource("Animation_tf2u3")
 }
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_sy72i"]
-size = Vector2(32, 32)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wvikc"]
 size = Vector2(32, 32)
 
 [sub_resource type="RectangleShape2D" id="1"]
-size = Vector2(32, 26)
+size = Vector2(32, 32)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tf2u3"]
 size = Vector2(32, 26)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ieiyb"]
+size = Vector2(16, 26)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4jdro"]
+size = Vector2(30, 26)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2e12y"]
 size = Vector2(32, 6)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_tf2u3"]
+points = PackedVector2Array(-16, 3, 16, -5, 16, -1, -16, 7)
 
 [node name="Golem" type="CharacterBody2D" unique_id=147745042 groups=["Actors", "Enemies", "Entities"]]
 collision_layer = 2
@@ -177,21 +241,22 @@ debug = true
 do_bubbles = false
 editor_hidden = false
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1818064119]
-position = Vector2(0, -32)
-texture = ExtResource("2_4jdro")
-hframes = 8
-vframes = 5
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=476341075]
-libraries/ = SubResource("AnimationLibrary_4jdro")
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1482682800]
 position = Vector2(0, -16)
 shape = SubResource("RectangleShape2D_sy72i")
 debug_color = Color(0, 0.588235, 0.705882, 0.235294)
 
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1818064119]
+position = Vector2(0, -32)
+texture = ExtResource("2_4jdro")
+hframes = 8
+vframes = 6
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=476341075]
+libraries/ = SubResource("AnimationLibrary_4jdro")
+
 [node name="PhysicsLayerBody" parent="." unique_id=307469918 instance=ExtResource("2_ieiyb")]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PhysicsLayerBody" unique_id=2123462247]
 position = Vector2(0, -16)
@@ -199,11 +264,12 @@ shape = SubResource("RectangleShape2D_wvikc")
 debug_color = Color(0, 0.588235, 0.705882, 0.235294)
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=205096187]
+visible = false
 collision_layer = 131072
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=2117243380]
-position = Vector2(0, -13)
+position = Vector2(0, -16)
 shape = SubResource("1")
 debug_color = Color(0, 1, 0, 0.235294)
 
@@ -211,17 +277,31 @@ debug_color = Color(0, 1, 0, 0.235294)
 collision_layer = 262144
 collision_mask = 196608
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1195822173]
+[node name="NormalShape" type="CollisionShape2D" parent="Hitbox" unique_id=1195822173]
+visible = false
 position = Vector2(0, -13)
 shape = SubResource("RectangleShape2D_tf2u3")
 debug_color = Color(1, 0, 0, 0.235294)
 
+[node name="TurnShape" type="CollisionShape2D" parent="Hitbox" unique_id=733158247]
+visible = false
+position = Vector2(0, -13)
+shape = SubResource("RectangleShape2D_ieiyb")
+debug_color = Color(1, 0, 0, 0.235294)
+
+[node name="WalkShape" type="CollisionShape2D" parent="Hitbox" unique_id=1445017442]
+position = Vector2(-3, -13)
+shape = SubResource("RectangleShape2D_4jdro")
+debug_color = Color(1, 0, 0, 0.235294)
+
 [node name="FloorDetectorL" type="RayCast2D" parent="." unique_id=1314022133]
+visible = false
 position = Vector2(-16, -8)
 target_position = Vector2(0, 24)
 collision_mask = 520
 
 [node name="FloorDetectorR" type="RayCast2D" parent="." unique_id=1337091757]
+visible = false
 position = Vector2(16, -8)
 target_position = Vector2(0, 24)
 collision_mask = 520
@@ -232,12 +312,19 @@ direction = Vector2(-1, 0)
 snap_degrees = 180.0
 
 [node name="Standable" type="CharacterBody2D" parent="." unique_id=532283458 groups=["MovingPlatform"]]
+visible = false
 collision_layer = 524800
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Standable" unique_id=1154934702]
+[node name="NormalShape" type="CollisionShape2D" parent="Standable" unique_id=1154934702]
 position = Vector2(0, -29)
 shape = SubResource("RectangleShape2D_2e12y")
+one_way_collision = true
+
+[node name="ChargeShape" type="CollisionShape2D" parent="Standable" unique_id=901218988]
+visible = false
+position = Vector2(0, -30)
+shape = SubResource("ConvexPolygonShape2D_tf2u3")
 one_way_collision = true
 
 [connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]

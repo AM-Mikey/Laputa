@@ -76,7 +76,7 @@ z_index = 1
 [node name="FarBack" type="TileMapLayer" parent="TileMap" unique_id=270500202]
 z_index = -2
 use_parent_material = true
-tile_map_data = PackedByteArray("AADAAJIAAAAAAAAAAADBAJIAAAAAAAAAAADCAJIAAAAAAAAAAADDAJIAAAAAAAAAAADEAJIAAAAAAAAAAADFAJIAAAAAAAAAAADKAIoAAAAAAAAAAAA=")
+tile_map_data = PackedByteArray("AADAAJIAAAAAAAAAAADBAJIAAAAAAAAAAADCAJIAAAAAAAAAAADDAJIAAAAAAAAAAADEAJIAAAAAAAAAAADFAJIAAAAAAAAAAADKAIoAAAAAAAAAAADBAIkAAAAAAAAAAADBAIgAAAAAAAAAAADBAIcAAAAAAAAAAADBAIYAAAAAAAAAAADBAIUAAAAAAAAAAADCAIUAAAAAAAAAAADDAIUAAAAAAAAAAADDAIYAAAAAAAAAAADDAIcAAAAAAAAAAADCAIcAAAAAAAAAAADCAIgAAAAAAAAAAADCAIkAAAAAAAAAAADCAIYAAAAAAAAAAADDAIgAAAAAAAAAAADDAIkAAAAAAAAAAADCAIoAAAAAAAAAAADEAIYAAAAAAAAAAADEAIcAAAAAAAAAAADEAIgAAAAAAAAAAADEAIkAAAAAAAAAAADFAIYAAAAAAAAAAADFAIcAAAAAAAAAAADFAIgAAAAAAAAAAADFAIkAAAAAAAAAAADGAIYAAAAAAAAAAADGAIcAAAAAAAAAAADGAIgAAAAAAAAAAADGAIkAAAAAAAAAAADHAIYAAAAAAAAAAADHAIcAAAAAAAAAAADHAIgAAAAAAAAAAADHAIkAAAAAAAAAAAA=")
 tile_set = ExtResource("5_6aw22")
 
 [node name="Back" type="TileMapLayer" parent="TileMap" unique_id=505398842]
@@ -108,7 +108,7 @@ tile_set = ExtResource("5_6aw22")
 [node name="Golem" type="Area2D" parent="Spawns" unique_id=1199277091 groups=["ActorSpawns", "Entities"] instance=ExtResource("7_jsexh")]
 physics_interpolation_mode = 2
 z_index = 999
-position = Vector2(3248, 2208)
+position = Vector2(3176, 2208)
 collision_layer = 16384
 collision_mask = 0
 script = ExtResource("8_4fel8")
@@ -132,7 +132,7 @@ collision_layer = 16384
 collision_mask = 0
 script = ExtResource("10_rg3dl")
 tag_name = "move_dir"
-direction = Vector2(-1, 8.742278e-08)
+direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Sphagnum" type="Area2D" parent="Spawns" unique_id=1360181910 groups=["ActorSpawns", "Entities"] instance=ExtResource("7_jsexh")]
@@ -678,7 +678,7 @@ properties = {
 [node name="BreakBlock" type="Area2D" parent="Spawns" unique_id=1190231730 groups=["Entities", "PropSpawns"] instance=ExtResource("17_h8b7i")]
 physics_interpolation_mode = 2
 z_index = 999
-position = Vector2(3216, 2176)
+position = Vector2(3072, 2176)
 collision_layer = 16384
 collision_mask = 0
 script = ExtResource("18_xb7iu")
@@ -698,7 +698,7 @@ properties = {
 [node name="BreakBlock1" type="Area2D" parent="Spawns" unique_id=1615314123 groups=["Entities", "PropSpawns"] instance=ExtResource("17_h8b7i")]
 physics_interpolation_mode = 2
 z_index = 999
-position = Vector2(3216, 2192)
+position = Vector2(3072, 2192)
 collision_layer = 16384
 collision_mask = 0
 script = ExtResource("18_xb7iu")
@@ -797,6 +797,26 @@ properties = {
 "id": [&"AmmoRefill", 4, ""]
 }
 
+[node name="BreakBlock2" type="Area2D" parent="Spawns" unique_id=1897879788 groups=["Entities", "PropSpawns"] instance=ExtResource("17_h8b7i")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(3200, 2192)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("18_xb7iu")
+prop_path = "res://src/Prop/BreakBlock.tscn"
+properties = {
+"break_on_fall": [false, 1, ""],
+"crush_enemies": [true, 1, ""],
+"crush_players": [false, 1, ""],
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"has_gravity": [true, 1, ""],
+"id": [&"BreakBlock2", 4, ""],
+"squish_enemies": [true, 1, ""],
+"squish_players": [false, 1, ""]
+}
+
 [node name="Waypoints" type="Node2D" parent="." unique_id=561693217]
 
 [node name="Notes" type="Node2D" parent="." unique_id=1663908532]
@@ -833,7 +853,7 @@ script = ExtResource("23_ey4d4")
 
 [node name="SpawnPoint" type="Area2D" parent="." unique_id=1710023778 groups=["SpawnPoints"] instance=ExtResource("13_ddw3t")]
 physics_interpolation_mode = 2
-position = Vector2(3240, 2128)
+position = Vector2(3208, 2192)
 collision_layer = 16384
 collision_mask = 0
 script = ExtResource("25_v0vsj")
@@ -869,4 +889,5 @@ script = ExtResource("25_v0vsj")
 [connection signal="input_event" from="Spawns/Stalagtite" to="Spawns/Stalagtite" method="_on_input_event"]
 [connection signal="input_event" from="Spawns/HealthRefill" to="Spawns/HealthRefill" method="_on_input_event"]
 [connection signal="input_event" from="Spawns/AmmoRefill" to="Spawns/AmmoRefill" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/BreakBlock2" to="Spawns/BreakBlock2" method="_on_input_event"]
 [connection signal="gui_input" from="Notes/Note" to="Notes/Note" method="_on_gui_input"]

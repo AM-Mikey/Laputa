@@ -74,7 +74,7 @@ func do_walk(_delta):
 
 func enter_stuck(_last_state):
 	speed = Vector2(0, 0)
-	$AnimationPlayer.pause()
+	$AnimationPlayer.play("Stand")
 
 func do_stuck(_delta):
 	velocity = calc_velocity(Vector2.ZERO)
@@ -107,15 +107,25 @@ func enter_wallslam(_last_state):
 	$AnimationPlayer.play("WallSlam")
 	speed = Vector2(0, 0)
 	await get_tree().create_timer(wallslam_time, false, true).timeout
-	move_dir.x = -move_dir.x
-	$Sprite2D.flip_h = sign(move_dir.x) == 1
 	if $FloorDetectorL.is_colliding() && $FloorDetectorR.is_colliding():
-		change_state("walk")
+		change_state("turn")
 	else:
+		move_dir.x = -move_dir.x
+		$Sprite2D.flip_h = sign(move_dir.x) == 1
 		change_state("fall")
 
 
-func enter_fall(_last_state):
+var _fall_id := 0 #lets a stale TurnFall wait from an earlier fall know it's outdated
+
+func enter_fall(last_state):
+	_fall_id += 1
+	var fall_id := _fall_id
+	if last_state == "wallslam" && $AnimationPlayer.has_animation("TurnFall"):
+		$Sprite2D.flip_h = false #drawn for one direction only, so never mirror it
+		$AnimationPlayer.play("TurnFall")
+		await get_tree().create_timer($AnimationPlayer.get_animation("TurnFall").length, false).timeout
+		if state != "fall" || fall_id != _fall_id || dead: return #landed or interrupted, exit_fall restored facing
+		$Sprite2D.flip_h = sign(move_dir.x) == 1
 	$AnimationPlayer.play("Fall")
 
 func do_fall(_delta):
@@ -126,13 +136,23 @@ func do_fall(_delta):
 	move_and_slide()
 
 func exit_fall(_next_state):
+	$Sprite2D.flip_h = sign(move_dir.x) == 1 #in case it lands mid-TurnFall
 	land_shake()
 
 
 func enter_turn(_last_state):
 	speed = Vector2(0, 0)
-	await get_tree().create_timer(0.1).timeout
-	if state != "turn" || dead: return
+	var turn_animation := "TurnLeft" if move_dir.x > 0 else "TurnRight" #named for the direction it ends up facing
+	var turn_time := 0.1 #fallback until the animation exists
+	if $AnimationPlayer.has_animation(turn_animation):
+		$Sprite2D.flip_h = false #turn animations are drawn per direction, so never mirror them
+		$AnimationPlayer.play(turn_animation)
+		turn_time = $AnimationPlayer.get_animation(turn_animation).length
+	#a timer rather than animation_finished, which never fires if the animation is interrupted
+	await get_tree().create_timer(turn_time, false).timeout
+	if state != "turn" || dead:
+		$Sprite2D.flip_h = sign(move_dir.x) == 1 #restore facing the turn animation cleared
+		return
 	move_dir.x = -move_dir.x
 	on_wall = false
 	$Sprite2D.flip_h = sign(move_dir.x) == 1
@@ -195,6 +215,18 @@ func land_shake():
 func _on_physics_process(delta):
 	platform_velocity = (global_position - _last_position) / delta if delta > 0.0 else Vector2.ZERO
 	_last_position = global_position
+	update_animation_speed()
+
+#walk and charge play at the rate the golem is actually moving (slower in water, up slopes, when blocked)
+func update_animation_speed():
+	var nominal_speed := 0.0
+	match state:
+		"walk": nominal_speed = walk_speed.x
+		"charge": nominal_speed = charge_speed.x
+	if nominal_speed <= 0.0:
+		$AnimationPlayer.speed_scale = 1.0
+		return
+	$AnimationPlayer.speed_scale = abs(platform_velocity.x) / nominal_speed
 
 func update_riders():
 	var standable_shape: CollisionShape2D = $Standable/CollisionShape2D
