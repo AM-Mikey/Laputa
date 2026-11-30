@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://cxdkne07ok07f"]
 
-[ext_resource type="Script" path="res://src/Bullet/Enemy/FlareTrail.gd" id="1_dxt3s"]
+[ext_resource type="Script" uid="uid://ckghykbxwdru0" path="res://src/Bullet/Enemy/FlareTrail.gd" id="1_dxt3s"]
 [ext_resource type="PackedScene" uid="uid://botclre3ffxc4" path="res://src/Bullet/PlayerCollisionDetector.tscn" id="2_8jam7"]
 [ext_resource type="PackedScene" uid="uid://7hbenrfv6p3q" path="res://src/Utility/PhysicsLayerBody.tscn" id="3_vp0om"]
-[ext_resource type="Texture2D" uid="uid://ups4wtsreu48" path="res://assets/Bullet/Birdshot.png" id="4_vcgjx"]
+[ext_resource type="Texture2D" uid="uid://crl00hxhdt2ai" path="res://assets/Bullet/Enemy/FlareSpark.png" id="4_dxt3s"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_skik2"]
 radius = 1.0
@@ -13,8 +13,8 @@ radius = 2.0
 
 [sub_resource type="Animation" id="Animation_skik2"]
 resource_name = "Burnout"
-length = 0.2
-step = 0.05
+length = 0.21429287
+step = 0.071428575
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -22,16 +22,17 @@ tracks/0/path = NodePath("Sprite2D:frame_coords:x")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.1, 0.15),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.071428575, 0.14285715),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [0, 1, 2, 3]
+"values": [0, 1, 2]
 }
 
 [sub_resource type="Animation" id="Animation_akuxm"]
 resource_name = "Cool"
-length = 0.1
-step = 0.1
+length = 0.21429287
+loop_mode = 1
+step = 0.071428575
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -39,14 +40,15 @@ tracks/0/path = NodePath("Sprite2D:frame_coords:x")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.071428575, 0.14285715),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [4]
+"values": [0, 1, 2]
 }
 
 [sub_resource type="Animation" id="Animation_ujfdw"]
 length = 0.001
+step = 0.071428575
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -96,13 +98,14 @@ shape = SubResource("CircleShape2D_akuxm")
 shape = SubResource("CircleShape2D_akuxm")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1365046941]
-texture = ExtResource("4_vcgjx")
-hframes = 5
+texture = ExtResource("4_dxt3s")
+hframes = 3
 
 [node name="End" type="Marker2D" parent="." unique_id=1084066349]
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1770478955]
 libraries/ = SubResource("AnimationLibrary_77lg8")
+autoplay = &"Cool"
 
 [connection signal="area_entered" from="EnemyCollisionDetector" to="." method="_on_CollisionDetector_area_entered"]
 [connection signal="body_entered" from="EnemyCollisionDetector" to="." method="_on_CollisionDetector_body_entered"]

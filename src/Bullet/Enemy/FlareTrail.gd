@@ -12,9 +12,7 @@ func _on_physics_process(delta):
 	var collision = move_and_collide(velocity * delta)
 	if collision:
 		cool = true
-		$AnimationPlayer.play("Burnout")
-		$EnemyCollisionDetector.set_deferred("monitoring", false)
-		$EnemyCollisionDetector.set_deferred("monitorable", false)
+		burnout()
 
 func burnout():
 	$AnimationPlayer.play("Burnout")
