@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ucr1waa8u8j1" path="res://src/Level/Level.gd" id="1_wpkaj"]
 [ext_resource type="PackedScene" uid="uid://deyh6xyl8c6tr" path="res://src/Background/LevelLimiter.tscn" id="2_eg67x"]
-[ext_resource type="Resource" uid="uid://551crugmnes0" path="res://src/Background/TiledPlains.tres" id="3_l2pb0"]
+[ext_resource type="Resource" path="res://src/Background/kbrn.tres" id="3_admop"]
 [ext_resource type="Texture2D" uid="uid://bogxmmxvagqmt" path="res://assets/Background/TiledPlainsColor.png" id="4_8e8ko"]
 [ext_resource type="TileSet" uid="uid://cjt34mqcgd6o" path="res://src/Tile/CloudFactoryExterior.tres" id="5_h58wc"]
 [ext_resource type="PackedScene" uid="uid://beorrh1dm573t" path="res://src/Editor/Spawn/PropSpawn.tscn" id="7_fv32a"]
@@ -39,7 +39,7 @@ offset_left = 1992.0
 offset_top = 1584.0
 offset_right = 3856.0
 offset_bottom = 2224.0
-background_resource = ExtResource("3_l2pb0")
+background_resource = ExtResource("3_admop")
 texture = ExtResource("4_8e8ko")
 layers = 5
 layer_scales = {
@@ -147,21 +147,7 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="TreasureHunter1" parent="Spawns" unique_id=2042592258 instance=ExtResource("13_uvnna")]
-visibility_layer = 2
-position = Vector2(2944, 2175)
-actor_path = "res://src/Actor/Boss/TreasureHunter/TreasureHunter.tscn"
-properties = {
-"base_gravity": [300.0, 3, ""],
-"debug": [false, 1, ""],
-"disabled": [false, 1, ""],
-"do_bubbles": [true, 1, ""],
-"editor_hidden": [false, 1, ""],
-"id": ["treasure_hunter_debug", 4, ""],
-"speed": [Vector2(150, 350), 5, ""],
-"water_gravity": [150.0, 3, ""]
-}
+allow_spawn = false
 
 [node name="InvisWall" parent="Spawns" unique_id=903074683 instance=ExtResource("9_ey8pi")]
 visibility_layer = 2
@@ -211,7 +197,7 @@ tag_name = "cutscene_camera_to_pos"
 
 [node name="WaypointGlobal1" parent="Waypoints" unique_id=1761111983 instance=ExtResource("15_uvnna")]
 visibility_layer = 2
-position = Vector2(3104, 2176)
+position = Vector2(3152, 2176)
 tag_name = "cutscene_player_intro_pos"
 
 [node name="WaypointGlobal2" parent="Waypoints" unique_id=864682700 instance=ExtResource("15_uvnna")]

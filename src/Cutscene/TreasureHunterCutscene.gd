@@ -13,6 +13,7 @@ func start():
 	var player_move_to_hotspot = get_waypoint_with_id("WaypointGlobals", "cutscene_player_intro_pos")
 	var camera_move_to_hotspot = get_waypoint_with_id("WaypointGlobals", "cutscene_camera_to_pos")
 	var player = f.pc()
+	await force_spawner_spawn("ActorSpawns", boss_id)
 	var boss = get_entity_with_id("Bosses", boss_id)
 	boss_original_propeller_volume = boss.get_node("PropellerLoop").volume_db
 
@@ -26,13 +27,12 @@ func start():
 	#player_camera.reset_smoothing()
 	#player_camera.enabled = false
 
+	cutscene_camera.restricted_by_level_liimter = true
 	cutscene_camera.limit_right = boss_arena_rect.end.x
 	cutscene_camera.global_position = player_camera.get_screen_center_position()
 	cutscene_camera.make_current()
 
 	pan_camera_to(cutscene_camera, camera_move_to_hotspot.global_position, 0.5)
-	#var camera_pan: Tween = cutscene_camera.create_tween()
-	#camera_pan.tween_property(cutscene_camera, "global_position", camera_move_to_hotspot.global_position, 0.5)
 
 	await player.end_move_to
 	if cutscene_step_skipped: return
@@ -73,6 +73,10 @@ func start():
 
 func start_skip():
 	ms.progress_main_mission()
+
+	var camera_move_to_hotspot = get_waypoint_with_id("WaypointGlobals", "cutscene_camera_to_pos")
+	cutscene_camera.global_position = camera_move_to_hotspot.global_position
+	cutscene_camera.restricted_by_level_liimter = true
 
 	var player = f.pc()
 	var player_move_to_hotspot = get_waypoint_with_id("WaypointGlobals", "cutscene_player_intro_pos")

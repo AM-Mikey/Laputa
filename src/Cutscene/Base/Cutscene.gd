@@ -6,15 +6,18 @@ const CUTSCENE_CAMERA = preload("res://src/Cutscene/Base/CutsceneCamera.tscn")
 
 @onready var TRANSITION = preload("res://src/Effect/Transition/TransitionFade.tscn")
 @onready var w = get_tree().get_root().get_node("World")
-var cutscene_camera = null
+var cutscene_camera: Camera2D = null
 
 var skippable: = false
 var pausable: = true
+
 var cutscene_skip_callable: Array[Callable] = []
 var cutscene_step_count: = 0
 var cutscene_step_skipped: = false
 var cutscene_skip_button: StringName = "fire_automatic"
 var cutscene_skip_transition = null
+
+var level_limit_transition: Tween = null
 
 const DB = preload("res://src/Dialog/DialogBox.tscn")
 
@@ -44,6 +47,10 @@ func _end():
 
 func skip():
 	if skippable and !cutscene_step_skipped:
+		if cutscene_step_count < 0 || cutscene_step_count >= cutscene_skip_callable.size():
+			printerr("Cannot find skip step at idx: ",  cutscene_step_count)
+			cutscene_step_skipped = true
+			return
 		if cutscene_skip_transition:
 			cutscene_skip_transition.queue_free()
 			cutscene_skip_transition = null
@@ -54,6 +61,7 @@ func skip():
 		var cutscene_skip_function = cutscene_skip_callable[cutscene_step_count]
 		await cutscene_skip_function.call()
 		cutscene_step_skipped = false
+		cutscene_step_count += 1
 
 ## UTILITY
 
@@ -61,10 +69,14 @@ func skip():
 ## Return the [Tween] responsible for the transition.
 ## To reset the LevelLimiter back to normal, use with LevelLimiter's default_limit
 func transition_level_limit(to_limit_rect: Rect2, time: float) -> Tween:
+	if level_limit_transition:
+		level_limit_transition.kill()
+		level_limit_transition = null
 	var ll = get_level_limiter()
-	var tween: Tween = create_tween().set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_OUT)
-	tween.tween_method(set_level_limit, ll.get_level_rect(), to_limit_rect, time)
-	return tween
+	level_limit_transition = create_tween().set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_OUT)
+	level_limit_transition.tween_method(set_level_limit, ll.get_level_rect(), to_limit_rect, time)
+	level_limit_transition.finished.connect(set.bind("level_limit_transition", null))
+	return level_limit_transition
 
 ## Used to force game's resolution to [param limit_rect] instantly. [br]
 ## To reset the LevelLimiter back to normal, use with LevelLimiter's default_limit
