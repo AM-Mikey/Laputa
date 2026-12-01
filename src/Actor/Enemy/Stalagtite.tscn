@@ -157,7 +157,6 @@ disabled = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PhysicsLayerBody" unique_id=1831271393]
 position = Vector2(0, -8)
-shape = SubResource("1")
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=587944831]
 collision_layer = 131072

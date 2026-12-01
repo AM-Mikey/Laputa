@@ -78,6 +78,8 @@ var breakaway_speed := 0.0 #static friction, px/s, (0 = off)
 var _at_rest := false
 var _rest_x := 0.0
 
+const PLATFORM_SNAP := 4.0 #px a moving platform's surface may move in a frame and still carry a prop
+
 func settle_on_ground(state: PhysicsDirectBodyState2D, size := SUPPORT_SIZE, inset := 2.0):
 	var was_at_rest := _at_rest
 	_at_rest = false
@@ -92,31 +94,37 @@ func settle_on_ground(state: PhysicsDirectBodyState2D, size := SUPPORT_SIZE, ins
 	var on_body := false
 	var on_platform := false
 	for x in [inset, size.x - inset]:
-		var query := PhysicsRayQueryParameters2D.create(Vector2(origin.x + x, bottom - 4.0), Vector2(origin.x + x, bottom + 0.5), collision_mask, [get_rid()])
+		#reaches further down than the 0.5px rest tolerance so a platform that an animation drops a few px is still found
+		var query := PhysicsRayQueryParameters2D.create(Vector2(origin.x + x, bottom - 4.0), Vector2(origin.x + x, bottom + PLATFORM_SNAP), collision_mask, [get_rid()])
 		var hit := space.intersect_ray(query)
 		if hit.is_empty(): continue #partly over an edge
+		#actors whose Standable reports its movement (e.g. Golem); others in the group (e.g. Crusher) aren't carried
+		var platform_velocity = hit.collider.get_parent().get("platform_velocity") if hit.collider.is_in_group("MovingPlatform") else null
+		var is_platform := platform_velocity is Vector2
+		if !is_platform && hit.position.y > bottom + 0.5: continue #only moving platforms get the extra reach
 		highest = min(highest, hit.position.y)
 		lowest = max(lowest, hit.position.y)
-		if hit.collider is RigidBody2D: #riding a cart/box
+		if is_platform: #riding an actor's Standable (an AnimatableBody2D, so checked before StaticBody2D)
+			floor_vy = platform_velocity.y
+			floor_vx = platform_velocity.x
+			on_body = true
+			on_platform = true
+		elif hit.collider is RigidBody2D: #riding a cart/box
 			floor_vy = hit.collider.linear_velocity.y
 			floor_vx = hit.collider.linear_velocity.x
 			on_body = true
 		elif hit.collider is StaticBody2D && hit.collider.constant_linear_velocity != Vector2.ZERO: #conveyor belt
 			floor_vx = hit.collider.constant_linear_velocity.x
 			on_body = true
-		elif hit.collider is CharacterBody2D && hit.collider.is_in_group("MovingPlatform"): #riding an actor's Standable
-			var platform_velocity = hit.collider.get_parent().get("platform_velocity")
-			if platform_velocity is Vector2:
-				floor_vy = platform_velocity.y
-				floor_vx = platform_velocity.x
-				on_body = true
-				on_platform = true
 	if highest == INF: return #nothing under it
-	if lowest - highest > 0.5 || abs(highest - bottom) > 0.5: return #not flat, or not resting on it
+	var tolerance := PLATFORM_SNAP if on_platform else 0.5 #platforms bob and tilt, so allow some slope and drift
+	if lowest - highest > tolerance || abs(highest - bottom) > tolerance: return #not flat, or not resting on it
 	var xform := state.transform
 	xform.origin.y = highest - size.y
 	state.transform = xform
-	if state.linear_velocity.y > floor_vy:
+	if on_platform:
+		state.linear_velocity.y = 0.0 #the snap above already follows the platform's bob; velocity would read as falling/launched
+	elif state.linear_velocity.y > floor_vy:
 		state.linear_velocity.y = floor_vy
 
 	var friction := carry_friction if on_body else state.total_gravity.y * gravity_scale * settle_friction
