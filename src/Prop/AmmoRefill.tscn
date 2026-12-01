@@ -5,19 +5,58 @@
 [ext_resource type="PackedScene" uid="uid://7hbenrfv6p3q" path="res://src/Utility/PhysicsLayerBody.tscn" id="2_mudbb"]
 
 [sub_resource type="RectangleShape2D" id="1"]
-size = Vector2(16, 16)
+size = Vector2(24, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h0cpl"]
-size = Vector2(16, 12)
+size = Vector2(24, 16)
+
+[sub_resource type="Animation" id="Animation_mudbb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_h0cpl"]
+resource_name = "Shine"
+length = 2.0
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3a34w"]
+_data = {
+&"RESET": SubResource("Animation_mudbb"),
+&"Shine": SubResource("Animation_h0cpl")
+}
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mudbb"]
-size = Vector2(16, 16)
+size = Vector2(24, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q6lfp"]
-size = Vector2(16, 16)
+size = Vector2(32, 16)
 
 [node name="AmmoRefill" type="RigidBody2D" unique_id=1749417277 groups=["Entities", "NoPropCollision", "PhysicsProps", "Props"]]
-collision_layer = 2048
+collision_layer = 16
 collision_mask = 520
 can_sleep = false
 lock_rotation = true
@@ -26,24 +65,30 @@ script = ExtResource("2")
 metadata/_custom_type_script = "uid://dgt1xd0pgkr67"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=185080534]
-position = Vector2(8, 8)
+position = Vector2(16, 8)
 shape = SubResource("1")
 
 [node name="PhysicsLayerBody" parent="." unique_id=307469918 instance=ExtResource("2_mudbb")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PhysicsLayerBody" unique_id=112096302]
-position = Vector2(8, 10)
+position = Vector2(16, 8)
 shape = SubResource("RectangleShape2D_h0cpl")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=967185470]
+position = Vector2(0, -16)
 texture = ExtResource("1")
 centered = false
+hframes = 9
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1874862090]
+libraries/ = SubResource("AnimationLibrary_3a34w")
+autoplay = &"Shine"
 
 [node name="PlayerDetector" type="Area2D" parent="." unique_id=152198848]
 collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetector" unique_id=225196702]
-position = Vector2(8, 8)
+position = Vector2(16, 8)
 shape = SubResource("RectangleShape2D_mudbb")
 
 [node name="EditorArea" type="Area2D" parent="." unique_id=626696092]
@@ -51,7 +96,7 @@ collision_layer = 0
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="EditorArea" unique_id=376221162]
-position = Vector2(8, 8)
+position = Vector2(16, 8)
 shape = SubResource("RectangleShape2D_q6lfp")
 debug_color = Color(0, 0.6, 0.69803923, 0)
 

@@ -4007,7 +4007,7 @@ _data = {
 [node name="Juniper" type="CharacterBody2D" unique_id=605706498 groups=["Players"]]
 z_index = 1
 collision_layer = 0
-collision_mask = 520
+collision_mask = 524808
 floor_constant_speed = true
 script = ExtResource("14")
 controller_death_gradient = SubResource("Gradient_sat3f")
