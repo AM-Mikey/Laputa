@@ -14,6 +14,10 @@ var walk_speed = Vector2(40, 40)
 var charge_speed = Vector2(100, 100)
 var normal_damage = 2
 var charge_damage = 4
+var horn_damage = 3
+var horn_charge_damage = 6
+var _horn_player_areas := [] #player hurtboxes currently inside HitboxHorn
+var killed_by_stalactites := true #a stalactite landing on the Standable kills the golem instead of staking on it
 @export var charge_impulse_curve : Curve
 var standable_max_move_speed := 120.0 #px/s
 var standable_max_turn_speed := 150.0 #degrees/s
@@ -103,12 +107,12 @@ func do_stuck(_delta):
 func enter_charge(_last_state):
 	$AnimationPlayer.play("Charge")
 	speed = charge_speed
-	damage_on_contact = charge_damage
 	hit_enemies_on_contact = true
+	update_contact_damage()
 
 func exit_charge(_next_state):
-	damage_on_contact = normal_damage
 	hit_enemies_on_contact = false
+	update_contact_damage.call_deferred() #state only changes after exit_, so wait for it
 
 func do_charge(_delta):
 	if on_wall:
@@ -254,6 +258,33 @@ func apply_standable_pose(delta := -1.0):
 		var target := -rot if flipped else rot
 		$Standable.rotation = target if delta < 0.0 else rotate_toward($Standable.rotation, target, deg_to_rad(standable_max_turn_speed) * delta)
 
+### HORN ###
+
+#the player reads damage_on_contact when touched and again after its iframes, without knowing which area touched it,
+#so damage_on_contact switches to the horn's value while the player is in the horn
+func update_contact_damage():
+	var charging := state == "charge"
+	var body_damage: int = charge_damage if charging else normal_damage
+	var horn: int = horn_charge_damage if charging else horn_damage
+	damage_on_contact = max(body_damage, horn) if !_horn_player_areas.is_empty() else body_damage
+
+func _on_hitbox_horn_area_entered(area):
+	if area.get_collision_layer_value(17): #playerhurt
+		if !_horn_player_areas.has(area):
+			_horn_player_areas.append(area)
+		update_contact_damage()
+		area.get_parent().enemy_entered(self)
+	elif area.get_collision_layer_value(18) && hit_enemies_on_contact: #enemyhurt
+		if area.get_parent() != self:
+			var damage: int = horn_charge_damage if state == "charge" else horn_damage
+			area.get_parent().hit(damage, Vector2(area.global_position - global_position).normalized(), $HitboxHorn)
+
+func _on_hitbox_horn_area_exited(area):
+	if area.get_collision_layer_value(17): #playerhurt
+		_horn_player_areas.erase(area)
+		update_contact_damage()
+		area.get_parent().enemy_exited(self)
+
 ### HELPERS ###
 
 func is_blocked(dir_x: float) -> bool:
@@ -349,6 +380,8 @@ func _on_physics_process(delta):
 	update_animation_speed()
 	update_shapes()
 
+const MIN_MOVE_ANIMATION_SPEED := 0.1
+
 func update_animation_speed():
 	var nominal_speed := 0.0
 	match state:
@@ -358,7 +391,7 @@ func update_animation_speed():
 		$AnimationPlayer.speed_scale = 1.0
 		return
 	var actual_speed: float = measured_velocity.length() if on_floor else abs(measured_velocity.x) #along the slope when grounded
-	$AnimationPlayer.speed_scale = actual_speed / nominal_speed
+	$AnimationPlayer.speed_scale = max(actual_speed / nominal_speed, MIN_MOVE_ANIMATION_SPEED) #never fully freezes, e.g. when pushing against something
 
 func update_riders():
 	var standable_shape: CollisionShape2D = $Standable/CollisionShape2D

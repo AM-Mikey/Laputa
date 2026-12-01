@@ -69,7 +69,13 @@ func _on_physics_process(_delta):
 		velocity = calc_velocity(move_dir)
 	velocity.y = min(velocity.y, terminal_drop_velocity)
 	set_up_direction(FLOOR_NORMAL)
+	var locked_x := global_position.x
 	move_and_slide()
+	if state in ["hang", "hangactive", "drop"]:
+		#falls straight down: move_and_slide would otherwise carry it with a moving floor it touches
+		#(e.g. a golem's Standable) or add that floor's velocity when it leaves it
+		global_position.x = locked_x
+		velocity.x = 0.0
 	_check_run_wall()
 
 
@@ -98,6 +104,13 @@ func enter_drop(_last_state):
 
 func do_drop(_delta):
 	if is_on_floor():
+		#landing on an opted-in enemy's Standable (e.g. a golem's back) kills it instead of staking on it,
+		#then the drop continues onto whatever is below
+		var victim := _get_standable_victim()
+		if victim:
+			victim.hit(enemy_damage_on_contact, Vector2.DOWN, $Hitbox)
+			add_collision_exception_with(victim.get_node("Standable")) #fall through it even before it's freed
+			return
 		if difficulty == 0: #purple
 			change_state("stake")
 			return
@@ -187,6 +200,18 @@ func enter_stake(_last_state):
 	$Standable/CollisionShape2D.set_deferred("disabled", false)
 
 ### HELPERS ###
+
+#the enemy whose Standable we just landed on, if it opts in with killed_by_stalactites
+func _get_standable_victim() -> Node:
+	for i in get_slide_collision_count():
+		var collision := get_slide_collision(i)
+		if collision.get_normal().angle_to(FLOOR_NORMAL) > floor_max_angle: continue #not underneath us
+		var collider = collision.get_collider()
+		if !(collider is Node) || collider.name != "Standable": continue
+		var owner_enemy = collider.get_parent()
+		if owner_enemy != self && owner_enemy.has_method("hit") && owner_enemy.get("killed_by_stalactites") == true:
+			return owner_enemy
+	return null
 
 func stake_shake():
 	if f.pc():

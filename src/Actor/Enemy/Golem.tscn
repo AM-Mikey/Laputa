@@ -573,5 +573,5 @@ one_way_collision = true
 
 [connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
 [connection signal="area_exited" from="Hitbox" to="." method="_on_hitbox_area_exited"]
-[connection signal="area_entered" from="HitboxHorn" to="." method="_on_hitbox_area_entered"]
-[connection signal="area_exited" from="HitboxHorn" to="." method="_on_hitbox_area_exited"]
+[connection signal="area_entered" from="HitboxHorn" to="." method="_on_hitbox_horn_area_entered"]
+[connection signal="area_exited" from="HitboxHorn" to="." method="_on_hitbox_horn_area_exited"]
