@@ -300,22 +300,19 @@ func _add_player(type, audio_string, actor = null, volume = 1.0, pitchspread := 
 
 
 func _clear_player(type, queue_slot):
+	var target_queue = null
 	match type:
 		"sfx", "pos":
-			sfx_queue.erase(queue_slot)
+			target_queue = sfx_queue
 		"music":
-			music_queue.erase(queue_slot)
+			target_queue = music_queue
 		"interrupt":
-			interrupt_queue.erase(queue_slot)
+			target_queue = interrupt_queue
+	if !target_queue: return
 	var target_player = queue_slot[0]
-	while !target_player:
-		queue_slot.pop_front()
-		if queue_slot.size() == 0:
-			break
-		target_player = queue_slot[0]
-		if target_player: #Got a feeling this cause pos_actors to mem leak
-			pos_actors.erase(target_player)
-			queue_slot[0].queue_free() #player
+	if target_player && !target_player.is_queued_for_deletion():
+		target_player.queue_free()
+	target_queue.erase(queue_slot)
 
 func clear_player_by_node(player_node):
 	for s in sfx_queue:
@@ -344,7 +341,8 @@ func _process(_delta):
 ### CONTROLS ###
 func stop_sfx():
 	for s in sfx_queue:
-		s[0].queue_free()
+		if s[0]:
+			s[0].queue_free()
 	sfx_queue.clear()
 	pos_actors.clear()
 
