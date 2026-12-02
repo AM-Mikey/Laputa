@@ -15,6 +15,7 @@ func state_end(_next_state: StringName):
 	$EndLag.stop()
 	melee_swing_hitbox.set_deferred("monitoring", false)
 	melee_swing_hitbox.set_deferred("monitorable", false)
+	main.get_node("MeleeDetector").set_deferred("monitoring", false)
 
 func state_physics_process(delta: float):
 	if $Startup.time_left <= 0.0:
