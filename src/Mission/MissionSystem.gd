@@ -44,7 +44,7 @@ const MAIN_MISSION = [ #[name, trigger_type, trigger_value, description]
 	["boss_treasure_hunter", "", "",
 	"Treasure Hunter"],
 	["boss_treasure_hunter_talking", "", "",
-	"Treasure Hunter Health Bar filled up"],
+	"Treasure Hunter talking"],
 	["boss_treasure_hunter_win", "", "",
 	"Treasure Hunter Test Win"],
 ]
@@ -284,8 +284,6 @@ func update_level_via_mission(mission_name = "Main", mission_stage = "current", 
 							f.pc().get_node("PlayerCamera").control_add(a)
 
 	if update_conversations:
-		if !w.finished_spawning_entities:
-			await w.finished_spawning
 		#npc_set_main_conversation_queue
 		var npc_set_main_conversation_queue = get_matching_entities_values(data, mission_name, mission_stage, "npc_set_main_conversation_queue", "NPCs", false)
 		for k in npc_set_main_conversation_queue.keys():

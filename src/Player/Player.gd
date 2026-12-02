@@ -211,7 +211,6 @@ func die(via_kill_box = false):
 
 		var dc = DEATH_CAMERA.instantiate()
 		w.add_child(dc)
-		disabled = true
 		killed.emit()
 
 		var explosion = EXPLOSION.instantiate()
@@ -226,8 +225,6 @@ func die(via_kill_box = false):
 		am.play("pc_die")
 		am.play_music("gameover")
 		oup.fade_to_gradient(controller_death_gradient, 0.1)
-
-
 
 		if f.hud():
 			f.hud().free()

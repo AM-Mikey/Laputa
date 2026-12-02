@@ -29,7 +29,7 @@ dialog_json = "res://src/Dialog/Village.json"
 mission_level_update = "res://src/Mission/TreasureHunterBossTest.json"
 debug_main_mission_stage_name = "boss_treasure_hunter"
 debug_guns_on_enter = Array[String](["revolver", "speeder", "mpistol", "glauncher"])
-debug_hp_on_enter = 1
+debug_hp_on_enter = 16
 controller_color_gradient = SubResource("Gradient_nkisl")
 
 [node name="LevelLimiter" parent="." unique_id=752739957 instance=ExtResource("2_eg67x")]
@@ -134,7 +134,6 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-allow_spawn = false
 
 [node name="InvisWall" parent="Spawns" unique_id=903074683 instance=ExtResource("9_ey8pi")]
 offset_left = 3048.0

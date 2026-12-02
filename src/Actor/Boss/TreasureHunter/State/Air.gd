@@ -140,6 +140,7 @@ func state_end(_next_state: StringName):
 	$ReloadTimer.stop()
 	$SweepFireTimer.stop()
 	$Phase2SmokeTimer.stop()
+	$Phase2SparkTimer.stop()
 	$Phase2BulletHellCooldown.stop()
 	$Phase2BulletHellDuration.stop()
 	$Phase2BulletHellBulletSpawn.stop()
@@ -338,7 +339,8 @@ func _on_Phase2SparkTimer_timeout():
 
 
 func _on_Phase2BulletHellCooldown_timeout() -> void:
-	phase_2_bullet_hell = true
+	if main.phase_2_active:
+		phase_2_bullet_hell = true
 
 func _on_Phase2BulletHellDuration_timeout() -> void:
 	if main.phase_2_active:
