@@ -44,28 +44,17 @@ func boss_battle_start():
 	am.play_music(boss_music)
 	var player = f.pc()
 	player.killed.connect(_on_player_killed)
-	var player_camera = get_player_camera()
-	player_camera.position_smoothing_enabled = false
-	player_camera.global_position = player.global_position
-	player_camera.control_active = true
 
-	cutscene_camera.limit_bottom = int(boss_arena_rect.end.y)
-	cutscene_camera.limit_left = int(boss_arena_rect.position.x)
-	cutscene_camera.limit_right = int(boss_arena_rect.end.x)
-	cutscene_camera.limit_top = int(boss_arena_rect.position.y)
-	var camera_tween = pan_camera_to(cutscene_camera, player.global_position, 0.2)
+	camera.position_smoothing_enabled = false
+	camera_move_to_player(15.0)
+
+	#var camera_tween = pan_camera_to(cutscene_camera, player.global_position, 0.2)
 	var boss = get_entity_with_id("Enemies", boss_id)
 	boss.killed.connect(_on_boss_killed)
 	boss.process_mode = ProcessMode.PROCESS_MODE_INHERIT
 	if boss.has_method("start_ai"):
 		boss.start_ai()
 	enable_player_input()
-
-	await camera_tween.finished
-	cutscene_camera.position_smoothing_enabled = false
-	player_camera.make_current()
-	player_camera.control_reset()
-	player_camera.position_smoothing_enabled = true
 
 
 func win_animation():
@@ -76,6 +65,7 @@ func win_animation():
 	await boss.anim_death_finished
 
 	#Make a Victory dialog
+	am.stop_music()
 	am.play_music("victory")
 	var dialog_box = create_dialog_box()
 	dialog_box.start_printing("res://src/Dialog/BossTest.json", "boss_victory", "cutscene")
@@ -87,6 +77,7 @@ func win_animation():
 
 	enable_player_input()
 
+	am.stop_music()
 	am.play_music(level.music)
 
 	await level_trans_tween.finished

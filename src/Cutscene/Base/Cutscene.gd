@@ -2,11 +2,9 @@ extends Node
 
 class_name Cutscene
 
-const CUTSCENE_CAMERA = preload("res://src/Cutscene/Base/CutsceneCamera.tscn")
-
 @onready var TRANSITION = preload("res://src/Effect/Transition/TransitionFade.tscn")
 @onready var w = get_tree().get_root().get_node("World")
-var cutscene_camera: Camera2D = null
+@onready var camera: Camera2D = get_player_camera()
 
 var skippable: = false
 var pausable: = true
@@ -24,8 +22,6 @@ const DB = preload("res://src/Dialog/DialogBox.tscn")
 func _ready():
 	if !w.is_node_ready():
 		await w.ready
-	cutscene_camera = CUTSCENE_CAMERA.instantiate()
-	add_child(cutscene_camera)
 	setup()
 
 func setup():
@@ -57,7 +53,7 @@ func skip():
 		cutscene_skip_transition = TRANSITION.instantiate()
 		w.ml.add_child(cutscene_skip_transition)
 		cutscene_step_skipped = true
-		await get_tree().create_timer(0.3).timeout
+		await get_tree().create_timer(0.25).timeout
 		var cutscene_skip_function = cutscene_skip_callable[cutscene_step_count]
 		await cutscene_skip_function.call()
 		cutscene_step_skipped = false
@@ -92,7 +88,6 @@ func get_level_limiter():
 	return w.current_level.get_node("LevelLimiter")
 
 # Camera
-## Get PlayerCamera
 func get_player_camera() -> Camera2D:
 	var player = f.pc()
 	if player:
@@ -100,12 +95,38 @@ func get_player_camera() -> Camera2D:
 		return camera
 	return null
 
-## Pan [param camera] to [param global_pos].[br]
-## Return the [Tween] responsible for the camera pan.
-func pan_camera_to(camera: Camera2D, global_pos: Vector2, time: float) -> Tween:
-	var camera_pan: Tween = camera.create_tween()
-	camera_pan.tween_property(camera, "global_position", global_pos, time)
-	return camera_pan
+# Remove all queue control in camera
+func camera_refresh():
+	camera.control_action_queue.clear()
+	camera.stop_tweens()
+
+func camera_move_to_posv(global_pos: Vector2, speed: float):
+	camera.control_add(["to_pos", global_pos.x, global_pos.y, speed])
+
+func camera_move_to_pos(global_x: float, global_y: float, speed: float):
+	camera.control_add(["to_pos", global_x, global_y, speed])
+
+func camera_move_to_posv_time(global_pos: Vector2, time: float):
+	var speed = camera.get_screen_center_position().distance_to(global_pos) / time
+	camera.control_add(["to_pos", global_pos.x, global_pos.y, speed])
+
+func camera_move_to_pos_time(global_x: float, global_y: float, time: float):
+	var speed = camera.get_screen_center_position().distance_to(Vector2(global_x, global_y)) / time
+	camera.control_add(["to_pos", global_x, global_y, speed])
+
+func camera_move_to_player(speed: float):
+	camera.control_add(["to_player", speed])
+
+func camera_move_to_waypoint(waypoint_idx: int, speed: float):
+	camera.control_add(["to_waypoint", waypoint_idx, speed])
+
+## Has a side effect of reenabled player's input
+func camera_reset():
+	camera.control_add(["reset"])
+
+func camera_hold():
+	camera.control_add(["hold"])
+
 
 ## Force the player to move to [param pos]
 func move_player_to(pos: Vector2):
@@ -125,21 +146,21 @@ func enable_player_input():
 
 ## Get an Entity with [param group], [param id].[br]
 ## Group includes: {NPCs, Enemies, Bosses, Props, Triggers}
-func get_entity_with_id(group: String, id):
+func get_entity_with_id(group: String, id: String):
 	return ms.get_entity_with_id(group, id)
 
 ## Get a Spawner with [param group], [param id].[br]
 ## Group includes: {NPCSpawners, EnemySpawners, BossSpawners, PropSpawners, TriggerSpawners}
-func get_spawner_with_id(group: String, id):
+func get_spawner_with_id(group: String, id: String):
 	return ms.get_spawner_with_id(group, id)
 
 ## Get a Waypoint with [param group], [param id].[br]
 ## Group includes: {WaypointLocals, WaypointGlobals, WaypointGlobalSpawns}
-func get_waypoint_with_id(group: String, id):
+func get_waypoint_with_id(group: String, id: String):
 	return ms.get_waypoint_with_id(group, id)
 
 ## Await function. Force the spawner with [param group], [param id] to spawn.
-func force_spawner_spawn(group: String, id):
+func force_spawner_spawn(group: String, id: String):
 	var spawner = get_spawner_with_id(group, id)
 	var og_allow_spawn = spawner.allow_spawn
 	spawner.allow_spawn = true

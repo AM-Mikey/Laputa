@@ -136,7 +136,7 @@ properties = {
 [node name="Golem" parent="Spawns" unique_id=1199277091 instance=ExtResource("11_4mq45")]
 visibility_layer = 2
 position = Vector2(880, 64)
-actor_path = "res://src/Actor/Enemy/Golem.tscn"
+actor_path = "uid://ck6rcpgpi8c1m"
 properties = {
 "base_gravity": [300.0, 3, ""],
 "charge_impulse_curve": [SubResource("Curve_wvikc"), 24, ""],
@@ -189,7 +189,7 @@ allow_spawn = false
 [node name="BossExample" parent="Spawns" unique_id=1535897352 instance=ExtResource("11_4mq45")]
 visibility_layer = 2
 position = Vector2(248, 288)
-actor_path = "uid://de40wavbvoq8j"
+actor_path = "uid://ckeh37ixn76w8"
 properties = {
 "base_gravity": [300.0, 3, ""],
 "debug": [false, 1, ""],

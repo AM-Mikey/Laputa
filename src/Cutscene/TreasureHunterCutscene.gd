@@ -4,7 +4,6 @@ var boss_original_propeller_volume: = 0.0
 
 func setup():
 	cutscene_skip_callable = [start_skip]
-	cutscene_camera.global_position = get_player_camera().global_position
 
 func start():
 	skippable = true
@@ -22,21 +21,10 @@ func start():
 	move_player_to(player_move_to_hotspot.global_position)
 	transition_level_limit(boss_arena_rect, 1.2)
 
-	var player_camera = get_player_camera()
-	player_camera.control_reset()
-	#player_camera.reset_smoothing()
-	#player_camera.enabled = false
-
-	cutscene_camera.restricted_by_level_liimter = true
-	cutscene_camera.limit_right = boss_arena_rect.end.x
-	cutscene_camera.global_position = player_camera.get_screen_center_position()
-	cutscene_camera.make_current()
-
-	pan_camera_to(cutscene_camera, camera_move_to_hotspot.global_position, 0.5)
+	camera_move_to_waypoint(camera_move_to_hotspot.index, 9.0)
 
 	await player.end_move_to
 	if cutscene_step_skipped: return
-
 
 	await get_tree().create_timer(0.5).timeout
 	if cutscene_step_skipped: return
@@ -73,10 +61,16 @@ func start():
 
 func start_skip():
 	ms.progress_main_mission()
+	camera_refresh()
+	disable_player_input()
+
+	if level_limit_transition:
+		level_limit_transition.kill()
+		level_limit_transition = null
+	set_level_limit(boss_arena_rect)
 
 	var camera_move_to_hotspot = get_waypoint_with_id("WaypointGlobals", "cutscene_camera_to_pos")
-	cutscene_camera.global_position = camera_move_to_hotspot.global_position
-	cutscene_camera.restricted_by_level_liimter = true
+	camera_move_to_waypoint(camera_move_to_hotspot.index, 200.0)
 
 	var player = f.pc()
 	var player_move_to_hotspot = get_waypoint_with_id("WaypointGlobals", "cutscene_player_intro_pos")
@@ -96,7 +90,7 @@ func start_skip():
 	boss.get_node("PropellerLoop").volume_db = boss_original_propeller_volume
 	boss.global_position = boss_move_to_hotspot.global_position
 	boss.ap.play("fly")
-	set_level_limit(boss_arena_rect)
+
 
 	if cutscene_skip_transition:
 		await cutscene_skip_transition.tree_exiting
@@ -159,6 +153,7 @@ func win_animation():
 
 	enable_player_input()
 
+	am.stop_music()
 	am.play_music(level.music)
 
 	await level_trans_tween.finished

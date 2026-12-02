@@ -5,7 +5,7 @@ func start():
 	var player = f.pc()
 	move_player_to(Vector2(592, 288))
 	transition_level_limit(boss_arena_rect, 1.2)
-	pan_camera_to(get_player_camera(), Vector2(740, 188), 0.5)
+	camera_move_to_posv_time(Vector2(740, 188),0.5 )
 	if !player.end_move_to.is_connected(_on_player_reach_intro_position):
 		player.end_move_to.connect(_on_player_reach_intro_position)
 
@@ -17,6 +17,7 @@ func _on_player_reach_intro_position():
 
 func _process(_delta: float) -> void:
 	if ms.main_mission_stage[0] == "boss_test_intro_drop":
+		force_spawner_spawn("ActorSpawns", "golem")
 		var golem_boss = get_entity_with_id("Enemies", boss_id)
 		if golem_boss and golem_boss.is_on_floor():
 			_on_boss_finished_dropping()

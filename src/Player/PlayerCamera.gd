@@ -98,10 +98,18 @@ func pan_horizontal(dir):
 	h_tween.tween_property(self, "drag_horizontal_offset", dir * dist, h_pan_time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT).set_delay(h_pan_delay)
 
 func stop_tweens():
-	if h_tween: h_tween.kill()
-	if v_tween: v_tween.kill()
-	if control_tween: control_tween.kill()
-	if control_return_tween: control_return_tween.kill()
+	if h_tween:
+		h_tween.kill()
+		h_tween = null
+	if v_tween:
+		v_tween.kill()
+		v_tween = null
+	if control_tween:
+		control_tween.kill()
+		control_tween = null
+	if control_return_tween:
+		control_return_tween.kill()
+		control_return_tween = null
 
 func reset(): #TODO: REMOVE THESE AWAITS IT CAUSES SHIT TO MULTITHREAD
 	position_smoothing_enabled = false #reset_smoothing() has issues
