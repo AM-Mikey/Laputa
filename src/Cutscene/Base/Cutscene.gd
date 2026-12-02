@@ -81,7 +81,6 @@ func set_level_limit(limit_rect: Rect2):
 	ll.global_position = limit_rect.position
 	ll.size = limit_rect.size
 	ll.update_blackbars()
-	ll.update_layers()
 
 ## Get the LevelLimiter of a level.
 func get_level_limiter():
