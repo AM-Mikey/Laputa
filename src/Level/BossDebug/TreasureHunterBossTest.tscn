@@ -175,7 +175,7 @@ allow_spawn = false
 [node name="Waypoints" type="Node2D" parent="." unique_id=1907628340]
 
 [node name="WaypointGlobal" parent="Waypoints" unique_id=1432238783 instance=ExtResource("15_uvnna")]
-position = Vector2(3283, 2064)
+position = Vector2(3285, 2064)
 tag_name = "cutscene_camera_to_pos"
 index = 1
 

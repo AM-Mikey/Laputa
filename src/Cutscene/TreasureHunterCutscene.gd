@@ -21,7 +21,7 @@ func start():
 	move_player_to(player_move_to_hotspot.global_position)
 	transition_level_limit(boss_arena_rect, 1.2)
 
-	camera_move_to_waypoint(camera_move_to_hotspot.index, 9.0)
+	camera_move_to_waypoint(camera_move_to_hotspot.index, 9.0, false)
 
 	await player.end_move_to
 	if cutscene_step_skipped: return
@@ -70,7 +70,7 @@ func start_skip():
 	set_level_limit(boss_arena_rect)
 
 	var camera_move_to_hotspot = get_waypoint_with_id("WaypointGlobals", "cutscene_camera_to_pos")
-	camera_move_to_waypoint(camera_move_to_hotspot.index, 200.0)
+	camera_move_to_waypoint(camera_move_to_hotspot.index, 200.0, false)
 
 	var player = f.pc()
 	var player_move_to_hotspot = get_waypoint_with_id("WaypointGlobals", "cutscene_player_intro_pos")

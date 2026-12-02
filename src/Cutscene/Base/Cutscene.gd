@@ -99,25 +99,25 @@ func camera_refresh():
 	camera.control_action_queue.clear()
 	camera.stop_tweens()
 
-func camera_move_to_posv(global_pos: Vector2, speed: float):
-	camera.control_add(["to_pos", global_pos.x, global_pos.y, speed])
+func camera_move_to_posv(global_pos: Vector2, speed: float, bounce_at_end: bool = true):
+	camera.control_add(["to_pos", global_pos.x, global_pos.y, speed, bounce_at_end])
 
-func camera_move_to_pos(global_x: float, global_y: float, speed: float):
-	camera.control_add(["to_pos", global_x, global_y, speed])
+func camera_move_to_pos(global_x: float, global_y: float, speed: float, bounce_at_end: bool = true):
+	camera.control_add(["to_pos", global_x, global_y, speed, bounce_at_end])
 
-func camera_move_to_posv_time(global_pos: Vector2, time: float):
+func camera_move_to_posv_time(global_pos: Vector2, time: float, bounce_at_end: bool = true):
 	var speed = camera.get_screen_center_position().distance_to(global_pos) / time
-	camera.control_add(["to_pos", global_pos.x, global_pos.y, speed])
+	camera.control_add(["to_pos", global_pos.x, global_pos.y, speed, bounce_at_end])
 
-func camera_move_to_pos_time(global_x: float, global_y: float, time: float):
+func camera_move_to_pos_time(global_x: float, global_y: float, time: float, bounce_at_end: bool = true):
 	var speed = camera.get_screen_center_position().distance_to(Vector2(global_x, global_y)) / time
-	camera.control_add(["to_pos", global_x, global_y, speed])
+	camera.control_add(["to_pos", global_x, global_y, speed, bounce_at_end])
 
-func camera_move_to_player(speed: float):
-	camera.control_add(["to_player", speed])
+func camera_move_to_player(speed: float, bounce_at_end: bool = true):
+	camera.control_add(["to_player", speed, bounce_at_end])
 
-func camera_move_to_waypoint(waypoint_idx: int, speed: float):
-	camera.control_add(["to_waypoint", waypoint_idx, speed])
+func camera_move_to_waypoint(waypoint_idx: int, speed: float, bounce_at_end: bool = true):
+	camera.control_add(["to_waypoint", waypoint_idx, speed, bounce_at_end])
 
 ## Has a side effect of reenabled player's input
 func camera_reset():

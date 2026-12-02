@@ -207,11 +207,20 @@ func control_processing():
 	var current_action = control_action_queue[0]
 	match current_action[0]: #[0]= action name
 		"to_pos":
-			control_to_position(Vector2(current_action[1],current_action[2]),current_action[3])
+			if current_action.size() == 5:
+				control_to_position(Vector2(current_action[1],current_action[2]),current_action[3], current_action[4])
+			else:
+				control_to_position(Vector2(current_action[1],current_action[2]),current_action[3])
 		"to_player":
-			control_to_player(current_action[1])
+			if current_action.size() == 3:
+				control_to_player(current_action[1],current_action[2])
+			else:
+				control_to_player(current_action[1])
 		"to_waypoint":
-			control_to_waypoint(current_action[1],current_action[2])
+			if current_action.size() == 4:
+				control_to_waypoint(current_action[1],current_action[2],current_action[3])
+			else:
+				control_to_waypoint(current_action[1],current_action[2])
 		"wait":
 			await get_tree().create_timer(current_action[1], false, true).timeout
 			control_next()
@@ -251,13 +260,14 @@ func control_stop(): #return to automatic camera
 	on_limit_camera(ll.offset_left, ll.offset_right, ll.offset_top, ll.offset_bottom)
 
 
-func control_to_position(target_pos: Vector2, speed: float, do_player_drag_offset = false):
+func control_to_position(target_pos: Vector2, speed: float, do_player_drag_offset = false, bounce_at_end: = true):
 	stop_tweens()
 	if w.dll.get_node_or_null("DialogBox"):
 		w.dll.get_node("DialogBox").busy = true
-	var overshoot_dist = (target_pos - global_position).length() / 64.0
+	var overshoot_dist = (target_pos - global_position).length() / 64.0 if bounce_at_end else 0.0
 	var overshoot_pos = target_pos + overshoot_dist * global_position.direction_to(target_pos)
 	var limited_overshoot_pos = limit_pos(target_pos) + overshoot_dist * global_position.direction_to(target_pos)
+
 
 	position_smoothing_enabled = false
 	drag_vertical_offset = 0
@@ -271,16 +281,19 @@ func control_to_position(target_pos: Vector2, speed: float, do_player_drag_offse
 		var drag_time = (limit_pos(target_pos) - global_position).length() / (speed * 16.0)
 		control_tween.tween_property(self, "global_position", limited_overshoot_pos, drag_time * 0.8).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 		await control_tween.finished
-		control_return_tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS) #camera is sampled on physics ticks
-		control_return_tween.tween_property(self, "global_position", limit_pos(target_pos), drag_time * 0.2).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		if bounce_at_end:
+			control_return_tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS) #camera is sampled on physics ticks
+			control_return_tween.tween_property(self, "global_position", limit_pos(target_pos), drag_time * 0.2).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	else:
 		var drag_time = (target_pos - global_position).length() / (speed * 16.0)
 		control_tween.tween_property(self, "global_position", overshoot_pos, drag_time * 0.8).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 		await control_tween.finished
-		control_return_tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS) #camera is sampled on physics ticks
-		control_return_tween.tween_property(self, "global_position", target_pos, drag_time * 0.2).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		if bounce_at_end:
+			control_return_tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS) #camera is sampled on physics ticks
+			control_return_tween.tween_property(self, "global_position", target_pos, drag_time * 0.2).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
-	await control_return_tween.finished
+	if bounce_at_end:
+		await control_return_tween.finished
 	print("mhm")
 	limit_enabled = true
 	position_smoothing_enabled = true
@@ -313,14 +326,14 @@ func limit_pos(pos) -> Vector2:
 		clamp(pos.y, min_y, max_y))
 
 
-func control_to_player(speed: float): #Moves camera towards player position
+func control_to_player(speed: float, bounce_at_end: = true): #Moves camera towards player position
 	var player_pos: Vector2 = pc.global_position + Vector2(0, -16)
-	await control_to_position(player_pos, speed, true)
+	await control_to_position(player_pos, speed, true, bounce_at_end)
 	if control_action_queue.size() == 0: #since there's no more in the queue, returning to the player ends manual control
 		control_stop()
 
 
-func control_to_waypoint(waypoint_index: int, speed: float):
+func control_to_waypoint(waypoint_index: int, speed: float, bounce_at_end: = true):
 	var waypoints := get_tree().get_nodes_in_group("WaypointGlobals")
 	var target_pos := Vector2(0, 0)
 	if control_target == null:
@@ -330,7 +343,7 @@ func control_to_waypoint(waypoint_index: int, speed: float):
 		if control_target == null:
 			printerr("ERROR: WAYPOINT GLOBAL NOT FOUND")
 	target_pos = control_target.global_position
-	control_to_position(target_pos, speed)
+	control_to_position(target_pos, speed, false, bounce_at_end)
 
 
 func control_reset(): #resets camera back to player instantly
