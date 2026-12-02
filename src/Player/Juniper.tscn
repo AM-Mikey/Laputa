@@ -22,9 +22,9 @@
 [ext_resource type="Texture2D" uid="uid://c07otoiolidjc" path="res://assets/Player/Death.png" id="28_7jab8"]
 [ext_resource type="Script" uid="uid://cjgn7e5vfg20e" path="res://src/Player/Jump.gd" id="29"]
 [ext_resource type="Script" uid="uid://dtadf671wpvdq" path="res://src/Player/Run.gd" id="30"]
-[ext_resource type="Script" path="res://src/Player/Minecart.gd" id="31_minecart"]
 [ext_resource type="Texture2D" uid="uid://cw8igq2ymupx3" path="res://assets/Player/Aerial.png" id="30_ypuil"]
 [ext_resource type="Texture2D" uid="uid://dxsgd516bqad" path="res://assets/Player/BackAerial.png" id="31_cd6iy"]
+[ext_resource type="Script" path="res://src/Player/Minecart.gd" id="31_minecart"]
 [ext_resource type="Texture2D" uid="uid://bvoixqk72iq1" path="res://assets/Player/BackRun.png" id="32_6evun"]
 [ext_resource type="Texture2D" uid="uid://u06a3oag5sp" path="res://assets/Player/Crouch.png" id="33_id2yr"]
 [ext_resource type="Texture2D" uid="uid://dc3xb5g5j5sp3" path="res://assets/Player/CrouchRun.png" id="34_rnx3q"]
@@ -4049,7 +4049,7 @@ position = Vector2(-6, 0)
 polygon = PackedVector2Array(0, 0, 12, 0, 12, -1, 8, -15, 4, -15, 0, -1)
 disabled = true
 
-[node name="MinecartCollision" type="CollisionShape2D" parent="."]
+[node name="MinecartCollision" type="CollisionShape2D" parent="." unique_id=498223546]
 visible = false
 z_index = 1
 position = Vector2(0, -11.5)
@@ -4399,7 +4399,7 @@ script = ExtResource("12_x1gsf")
 [node name="Death" type="Node" parent="MovementManager/States" unique_id=203505922]
 script = ExtResource("14_sat3f")
 
-[node name="Minecart" type="Node" parent="MovementManager/States"]
+[node name="Minecart" type="Node" parent="MovementManager/States" unique_id=450952972]
 script = ExtResource("31_minecart")
 
 [node name="CoyoteTimer" type="Timer" parent="MovementManager" unique_id=852056551]

@@ -185,11 +185,20 @@ func parse_command(string, command_is_first):
 			inp.can_act = false
 			match a[1]:
 				"to_pos":
-					camera.control_add(["to_pos", float(a[2]), float(a[3]), float(a[4])])
+					if a.size() == 6:
+						camera.control_add(["to_pos", float(a[2]), float(a[3]), float(a[4]), a[5] == "true"])
+					else:
+						camera.control_add(["to_pos", float(a[2]), float(a[3]), float(a[4])])
 				"to_player":
-					camera.control_add(["to_player", float(a[2])])
+					if a.size() == 4:
+						camera.control_add(["to_player", float(a[2]), a[3] == "true"])
+					else:
+						camera.control_add(["to_player", float(a[2])])
 				"to_waypoint":
-					camera.control_add(["to_waypoint", int(a[2]), float(a[3])])
+					if a.size() == 5:
+						camera.control_add(["to_waypoint", int(a[2]), float(a[3]), a[4] == "true"])
+					else:
+						camera.control_add(["to_waypoint", int(a[2]), float(a[3])])
 				"wait":
 					camera.control_add(["wait", float(a[2])])
 					db.busy = true

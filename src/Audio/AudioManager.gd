@@ -97,6 +97,22 @@ signal music_fadeout_finished
 	"shield_charge_ready": preload("res://assets/SFX/Placeholder/snd_spur_charged.ogg"), #Placeholder
 	"shield_charge_start": preload("res://assets/SFX/Placeholder/snd_block_destroy.ogg"), #Placeholder
 	"heavy_step": preload("res://assets/SFX/Placeholder/snd_quake.ogg"), #Placeholder
+
+	"boss_die": preload("res://assets/SFX/Placeholder/snd_explosion1.ogg"),
+
+	"boss_treasure_hunter_flare_shot": preload("res://assets/SFX/FlareGun.mp3"),
+	"boss_treasure_hunter_flare_reload": preload("res://assets/SFX/TreasureHunterFlareReload.mp3"),
+	"boss_treasure_hunter_flare_propeller_loop": preload("res://assets/SFX/TreasureHunterPropellerLoop.mp3"),
+	"boss_treasure_hunter_flare_propeller_open": preload("res://assets/SFX/TreasureHunterPropellerOpen.mp3"),
+	"boss_treasure_hunter_flare_propeller_rev_start": preload("res://assets/SFX/TreasureHunterPropellerRevStart.mp3"),
+	"boss_treasure_hunter_flare_propeller_rev_loop": preload("res://assets/SFX/TreasureHunterPropellerRevLoop.mp3"),
+	"boss_treasure_hunter_flare_propeller_rev_end": preload("res://assets/SFX/TreasureHunterPropellerRevEnd.mp3"),
+	"boss_treasure_hunter_rush": preload("res://assets/SFX/Placeholder/snd_block_destroy.ogg"),
+	"boss_treasure_hunter_melee": preload("res://assets/SFX/Placeholder/snd_ironh_shot_fly.ogg"),
+
+	"boss_treasure_hunter_flare_propeller_electric": preload("res://assets/SFX/TreasureHunterElectric.mp3"),
+
+	#"flare_explode": preload("res://assets/SFX/Placeholder/snd_big_crash.ogg"),
 	#"enemy_buzz":
 
 	"npc_voice_normal": preload("res://assets/SFX/Placeholder/snd_msg.ogg"),
@@ -115,6 +131,9 @@ signal music_fadeout_finished
 	"village": preload("res://assets/Music/Placeholder/Mimiga Town.ogg"),
 	"access": preload("res://assets/Music/Placeholder/Access.ogg"),
 	"safety": preload("res://assets/Music/Placeholder/Safety.ogg"),
+
+	"boss": preload("res://assets/Music/59Squared_Boss.wav"),
+	"boss_buildup": preload("res://assets/Music/Placeholder/Access.ogg"),
 
 	"shop": preload("res://assets/Music/PhiDelta_Shop.wav"),
 	"shop_intro": preload("res://assets/Music/PhiDelta_Shop_Intro.wav"),
@@ -281,15 +300,19 @@ func _add_player(type, audio_string, actor = null, volume = 1.0, pitchspread := 
 
 
 func _clear_player(type, queue_slot):
+	var target_queue = null
 	match type:
 		"sfx", "pos":
-			sfx_queue.erase(queue_slot)
+			target_queue = sfx_queue
 		"music":
-			music_queue.erase(queue_slot)
+			target_queue = music_queue
 		"interrupt":
-			interrupt_queue.erase(queue_slot)
-	pos_actors.erase(queue_slot[0])
-	queue_slot[0].queue_free() #player
+			target_queue = interrupt_queue
+	if !target_queue: return
+	var target_player = queue_slot[0]
+	if target_player && !target_player.is_queued_for_deletion():
+		target_player.queue_free()
+	target_queue.erase(queue_slot)
 
 func clear_player_by_node(player_node):
 	for s in sfx_queue:
@@ -318,7 +341,8 @@ func _process(_delta):
 ### CONTROLS ###
 func stop_sfx():
 	for s in sfx_queue:
-		s[0].queue_free()
+		if s[0]:
+			s[0].queue_free()
 	sfx_queue.clear()
 	pos_actors.clear()
 

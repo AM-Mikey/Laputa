@@ -18,6 +18,8 @@ signal guns_updated(guns, cause, do_xp_flash)
 signal xp_updated(xp, max_xp, level, max_level, do_xp_flash, cause)
 signal money_updated(money)
 signal invincibility_end()
+signal end_move_to
+signal killed
 
 
 @export var hp: int = 16
@@ -57,7 +59,6 @@ var move_dir := Vector2.LEFT
 var look_dir := Vector2i.LEFT
 var direction_lock := Vector2i.ZERO
 var shoot_dir := Vector2.LEFT
-
 
 
 enum SoundProfile {NORMAL, UNDERWATER}
@@ -100,10 +101,13 @@ func enable():
 ### ACTIONS ###
 
 func move_to(pos):
+	mm.is_moving_to_target = true
 	mm.move_target = pos
 	mm.change_state("moveto")
-	return
 
+func cancel_move_to():
+	mm.is_moving_to_target = false
+	mm.change_state("run")
 
 func do_step(): #TODO: this is a failsafe, only works with run animations. for some reason it was playing twice on animation blend time
 	if $Sprite2D.frame_coords.x == 1 or $Sprite2D.frame_coords.x == 7:
@@ -207,6 +211,8 @@ func die(via_kill_box = false):
 
 		var dc = DEATH_CAMERA.instantiate()
 		w.add_child(dc)
+		killed.emit()
+
 		var explosion = EXPLOSION.instantiate()
 		explosion.position = global_position
 		explosion.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -219,8 +225,6 @@ func die(via_kill_box = false):
 		am.play("pc_die")
 		am.play_music("gameover")
 		oup.fade_to_gradient(controller_death_gradient, 0.1)
-
-
 
 		if f.hud():
 			f.hud().free()

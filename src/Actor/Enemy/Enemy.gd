@@ -14,7 +14,12 @@ var state: String
 var disabled = false
 var protected = false
 
-var hp: int
+var hp: int:
+	set(val):
+		var old_val = hp
+		hp = val
+		if old_val != hp:
+			hp_changed.emit()
 var damage_on_contact: int
 var enemy_damage_on_contact: int
 var hit_enemies_on_contact := false
@@ -28,6 +33,10 @@ var reward := 1
 var heart_chance := 1
 var experience_chance := 3
 var ammo_chance := 1
+
+signal hp_changed
+signal killed
+signal anim_death_finished
 
 @export var debug := false
 @export var id: String
@@ -185,6 +194,7 @@ func set_damagenum(damage):
 func die(quietly = false):
 	if dead: return
 	dead = true
+	killed.emit()
 
 	if (f.pc()):
 		f.pc().enemies_touching.erase(self)
@@ -195,6 +205,7 @@ func die(quietly = false):
 		var explosion = EXPLOSION.instantiate()
 		explosion.position = $Sprite2D.global_position #more accurate for visual
 		w.middle_front.add_child(explosion)
+		anim_death_finished.emit()
 	queue_free()
 
 func do_death_routine(): #shadow this for individual enemies ##note this doesnt wait for the function to finish, so anything that requires await will be cut short

@@ -32,6 +32,7 @@ var knockback_direction: Vector2
 var knockback_velocity = Vector2.ZERO
 
 var move_target = Vector2.ZERO
+var is_moving_to_target: = false
 
 var starting_direction #for acceleration
 

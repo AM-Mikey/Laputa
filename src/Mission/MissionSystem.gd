@@ -31,6 +31,22 @@ const MAIN_MISSION = [ #[name, trigger_type, trigger_value, description]
 	"camera related dialog commands demo"],
 	["shop_test", "", "",
 	"test of shopping features"],
+	#region BossTest
+	["boss_test", "", "",
+	"Boss Test"],
+	["boss_test_intro_drop", "", "",
+	"Boss Drop into the cutscene"],
+	["boss_test_health_bar_filled_up", "", "",
+	"Boss Health Bar filled up"],
+	["boss_test_win", "", "",
+	"Boss Test Win"],
+	#endregion
+	["boss_treasure_hunter", "", "",
+	"Treasure Hunter"],
+	["boss_treasure_hunter_talking", "", "",
+	"Treasure Hunter talking"],
+	["boss_treasure_hunter_win", "", "",
+	"Treasure Hunter Test Win"],
 ]
 
 var main_mission_stage: Array = MAIN_MISSION[0]
@@ -139,13 +155,14 @@ func _progress_from_check(type: String, mission, stage, passed_variable):
 
 
 func setup_level_from_array(array, update_conversations, is_entering):
+	print("from array: ", array)
 	for i in array:
 		var mission_name = i[0]
 		var mission_stage = i[1]
 		update_level_via_mission(mission_name, mission_stage, update_conversations, is_entering) #don't update conversations, instead we load them from save
 
 func setup_level_from_mission_progress_history():
-	print("from history")
+	print("from history: ", mission_progress_history)
 	for i in mission_progress_history:
 		var mission_name = i[0]
 		var mission_stage = i[1]
@@ -161,55 +178,57 @@ func update_level_via_mission(mission_name = "Main", mission_stage = "current", 
 		else:
 			mission_stage = mission_name_to_mission(mission_name).current_stage
 
-
-#set_spawn
 	var enemy_spawn_dict = get_matching_entities_values(data, mission_name, mission_stage, "enemy_set_spawn", "EnemySpawns", true)
 	for k in enemy_spawn_dict.keys():
+		var enemy = get_entity_with_id("Enemies", k.properties["id"][0])
 		if enemy_spawn_dict[k]: #spawn
-			if !get_has_entity_with_id("Enemies", k.properties["id"][0]):
-				k.allow_spawn = true
+			k.allow_spawn = true
+			if !enemy and !k.spawning:
 				k.spawn()
 		else: #free
-			var enemy_free_dict = get_matching_entities_values(data, mission_name, mission_stage, "enemy_set_spawn", "Enemies", false)
-			for l in enemy_free_dict.keys():
-				l.free() #l.die(true) #TODO: poof effect? idk #free is faster for cases where we need to do it repeatedly on off, otherwise get_has_entity_with_id has a false positive when it flashes through all of the mission stages when loading a save file
 			k.allow_spawn = false
+			if enemy and !enemy.is_queued_for_deletion():
+				enemy.free()
+
 
 	var npc_spawn_dict = get_matching_entities_values(data, mission_name, mission_stage, "npc_set_spawn", "NPCSpawns", true)
 	for k in npc_spawn_dict.keys():
+		var npc = get_entity_with_id("NPCs", k.properties["id"][0])
 		if npc_spawn_dict[k]: #spawn
-			if !get_has_entity_with_id("NPCs", k.properties["id"][0]):
-				k.allow_spawn = true
+			k.allow_spawn = true
+			if !npc and !k.spawning:
 				k.spawn()
 		else: #free
-			var npc_free_dict = get_matching_entities_values(data, mission_name, mission_stage, "npc_set_spawn", "NPCs", false)
-			for l in npc_free_dict.keys():
-				l.free()
 			k.allow_spawn = false
+			if npc and !npc.is_queued_for_deletion():
+				npc.free()
+
 
 	var prop_spawn_dict = get_matching_entities_values(data, mission_name, mission_stage, "prop_set_spawn", "PropSpawns", true)
 	for k in prop_spawn_dict.keys():
+		var prop = get_entity_with_id("Props", k.properties["id"][0])
 		if prop_spawn_dict[k]: #spawn
-			if !get_has_entity_with_id("Props", k.properties["id"][0]):
-				k.allow_spawn = true
+			k.allow_spawn = true
+			if !prop and !k.spawning:
 				k.spawn()
 		else: #free
-			var prop_free_dict = get_matching_entities_values(data, mission_name, mission_stage, "prop_set_spawn", "Props", false)
-			for l in prop_free_dict.keys():
-				l.free()
 			k.allow_spawn = false
+			if prop and !prop.is_queued_for_deletion():
+				prop.free()
+
+
 
 	var trigger_spawn_dict = get_matching_entities_values(data, mission_name, mission_stage, "trigger_set_spawn", "TriggerSpawns", true)
 	for k in trigger_spawn_dict.keys():
+		var trigger = get_entity_with_id("Triggers", k.properties["id"][0])
 		if trigger_spawn_dict[k]: #spawn
-			if !get_has_entity_with_id("Triggers", k.properties["id"][0]):
-				k.allow_spawn = true
+			k.allow_spawn = true
+			if !trigger and !k.spawning:
 				k.spawn()
 		else: #free
-			var trigger_free_dict = get_matching_entities_values(data, mission_name, mission_stage, "trigger_set_spawn", "Triggers", false)
-			for l in trigger_free_dict.keys():
-				l.free()
 			k.allow_spawn = false
+			if trigger and !trigger.is_queued_for_deletion():
+				trigger.free()
 
 
 #position
@@ -247,6 +266,22 @@ func update_level_via_mission(mission_name = "Main", mission_stage = "current", 
 	for k in trigger_position_offset_dict.keys():
 		k.global_position += array_to_vector2(trigger_position_offset_dict[k])
 
+#level_conversation_on_enter
+	if data.has("level_conversation_on_enter"):
+		if data["level_conversation_on_enter"].has(mission_name):
+			for stage in data["level_conversation_on_enter"][mission_name]:
+				if stage == mission_stage:
+					w.current_level.conversation_on_enter = data["level_conversation_on_enter"][mission_name][stage]
+
+#camera_control_add
+	if !is_entering:
+		if data.has("camera_control_add"):
+			if data["camera_control_add"].has(mission_name):
+				for stage in data["camera_control_add"][mission_name]:
+					if stage == mission_stage:
+						#inp.can_act = false
+						for a in data["camera_control_add"][mission_name][stage]:
+							f.pc().get_node("PlayerCamera").control_add(a)
 
 	if update_conversations:
 		#npc_set_main_conversation_queue
@@ -271,23 +306,6 @@ func update_level_via_mission(mission_name = "Main", mission_stage = "current", 
 					"side": k.side_conversation_queue.append(a)
 				SaveSystem.write_dialog_data_to_temp(w.current_level, k)
 
-#level_conversation_on_enter
-	if data.has("level_conversation_on_enter"):
-		if data["level_conversation_on_enter"].has(mission_name):
-			for stage in data["level_conversation_on_enter"][mission_name]:
-				if stage == mission_stage:
-					w.current_level.conversation_on_enter = data["level_conversation_on_enter"][mission_name][stage]
-
-#camera_control_add
-	if !is_entering:
-		if data.has("camera_control_add"):
-			if data["camera_control_add"].has(mission_name):
-				for stage in data["camera_control_add"][mission_name]:
-					if stage == mission_stage:
-						#inp.can_act = false
-						for a in data["camera_control_add"][mission_name][stage]:
-							f.pc().get_node("PlayerCamera").control_add(a)
-
 ### HELPER ###
 
 func get_matching_entities_values(data, mission_name, mission_stage, data_key, group, is_spawn) -> Dictionary:
@@ -311,13 +329,26 @@ func get_matching_entities_values(data, mission_name, mission_stage, data_key, g
 	return out
 
 
-func get_has_entity_with_id(entity_group: String, id):
+func get_waypoint_with_id(waypoint_group: String, id: String):
+	for e in get_tree().get_nodes_in_group(waypoint_group):
+		if e.tag_name.nocasecmp_to(id) == 0:
+			#printerr("ERROR: entity with id: ", id, " already exists!")
+			return e
+	return null
+
+func get_entity_with_id(entity_group: String, id: String):
 	for e in get_tree().get_nodes_in_group(entity_group):
 		if e.id.nocasecmp_to(id) == 0:
-			printerr("ERROR: entity with id: ", id, " already exists!")
-			return true
-	return false
+			#printerr("ERROR: entity with id: ", id, " already exists!")
+			return e
+	return null
 
+func get_spawner_with_id(entity_group: String, id: String):
+	for e in get_tree().get_nodes_in_group(entity_group):
+		if e.properties["id"][0].nocasecmp_to(id) == 0:
+			#printerr("ERROR: entity with id: ", id, " already exists!")
+			return e
+	return null
 
 func array_to_vector2(array) -> Vector2:
 	return Vector2(array[0], array[1])

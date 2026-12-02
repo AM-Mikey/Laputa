@@ -1,0 +1,25 @@
+{
+	"trigger_set_spawn": {
+		"Main": {
+			"boss_invis_wall": {
+				"boss_test_intro_drop": true,
+				"boss_test_health_bar_filled_up": true,
+				"any": false
+			},
+			"boss_room": {
+				"boss_test": true,
+				"boss_test_win": false,
+			},
+		},
+	},
+
+	"enemy_set_spawn": {
+		"Main": {
+			"golem": {
+				"boss_test": false,
+				"boss_test_intro_drop": true,
+				"boss_test_win": false
+			},
+		},
+	},
+}

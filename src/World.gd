@@ -14,6 +14,7 @@ const SPAWN_STEP_TIMEOUT_MS := 3000
 
 var current_level
 var is_in_transition := false
+var finished_spawning_entities: bool = false
 
 @export var development_stage: String = "Alpha"
 var internal_version: String = get_internal_version()
@@ -35,6 +36,7 @@ var internal_version: String = get_internal_version()
 @onready var ml = $MenuLayer
 @onready var il = $InventoryLayer
 @onready var dll = $DialogLayer
+@onready var c = $Cutscene
 
 @onready var farthest_back = $FarthestBack
 @onready var middle_back = $MiddleBack
@@ -116,9 +118,14 @@ func _input(event):
 		if !il.has_node("Inventory") && !get_tree().paused && !f.pc().disabled && inp.can_act && !dll.has_node("DialogBox"):
 			il.add_child(INVENTORY.instantiate())
 
-	if event.is_action_pressed("pause") && !ml.has_node("Title") && !el.has_node("Editor"):
-		if !ml.has_node("PauseMenu") && !get_tree().paused && !f.pc().dead:
-			ml.add_child(PAUSEMENU.instantiate())
+	var is_in_cutscene = c.get_child_count() > 0
+	var pausable: = true
+	if is_in_cutscene:
+		pausable = c.get_children().all(func (ele): return ele.pausable)
+	if pausable:
+		if event.is_action_pressed("pause") && !ml.has_node("Title") && !el.has_node("Editor"):
+			if !ml.has_node("PauseMenu") && !get_tree().paused && !f.pc().dead:
+				ml.add_child(PAUSEMENU.instantiate())
 
 	if event.is_action_pressed("window_maximize"):
 		if DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_MAXIMIZED:
@@ -139,7 +146,10 @@ func setup_title_and_background():
 	else:
 		SaveSystem.has_save = true
 		var data = SaveSystem.read_from_file(SaveSystem.save_path)
-		current_level = load(data["player_data"]["current_level"]).instantiate()
+		var preview_level = "res://src/Level/DefaultGodot4.tscn"
+		if data && data["player_data"]["current_level"]:
+			preview_level = data["player_data"]["current_level"]
+		current_level = load(preview_level).instantiate()
 
 	bl.visible = true #TODO: this is a bandaid solution to saving in editor causing world.gd to have some layers invisible. since it's only supposed to save the current level, I'm not sure why this is affecting the world node
 	ui.visible = true
@@ -148,8 +158,6 @@ func setup_title_and_background():
 	ml.add_child(TITLE.instantiate())
 	add_child(TITLECAM.instantiate())
 	await spawn_entities()
-	#await get_tree().physics_frame
-	#await get_tree().physics_frame #wait for npcs to spawn #caused by camera reset time #TODO: is this actally needed without player camera?
 	setup_missions(false, "first_time")
 
 
@@ -194,8 +202,6 @@ func first_time_level_setup():
 	#wipe would go here if we want one
 	display_level_text(current_level)
 	run_conversation_on_enter(current_level)
-	await get_tree().physics_frame
-	await get_tree().physics_frame #wait for npcs to spawn #caused by camera reset time
 	setup_missions(false, "first_time")
 
 
@@ -214,6 +220,8 @@ func change_level_via_code(level_path, use_save_data):
 	if f.hud():
 		f.hud().free()
 	clear_spawn_layers()
+	for cut in c.get_children():
+		cut.queue_free()
 	for kb in get_tree().get_nodes_in_group("KillBoxes"):
 		kb.forbid = true
 	current_level.free()
@@ -258,11 +266,12 @@ func change_level_via_code(level_path, use_save_data):
 	run_conversation_on_enter(current_level)
 	if use_save_data:
 		SaveSystem.read_level_data_from_temp(current_level)
-	await get_tree().physics_frame
-	await get_tree().physics_frame #wait for npcs to spawn, takes 2 frames for some reason ##is it read_player_data from save related?
+	setup_missions(use_save_data, "code")
+	#await get_tree().physics_frame
+	#await get_tree().physics_frame #wait for npcs to spawn, takes 2 frames for some reason ##is it read_player_data from save related?
 	if use_save_data:
 		SaveSystem.read_dialog_data_from_temp(current_level)
-	setup_missions(use_save_data, "code")
+
 
 
 
@@ -275,6 +284,8 @@ func change_level_via_trigger(level_path, door_index):
 	if f.db(): await f.db().exit()
 	$HUDLayer/HUDAnimator.play("RESET")
 	clear_spawn_layers()
+	for cut in c.get_children():
+		cut.queue_free()
 	for kb in get_tree().get_nodes_in_group("KillBoxes"):
 		kb.forbid = true
 	var old_level_path = current_level.scene_file_path
@@ -292,10 +303,8 @@ func change_level_via_trigger(level_path, door_index):
 	do_transition(old_level_path, level_path)
 
 	SaveSystem.read_level_data_from_temp(current_level)
-	await get_tree().process_frame
-	await get_tree().process_frame #wait for npcs to spawn, takes 2 frames for some reason
-	SaveSystem.read_dialog_data_from_temp(current_level)
 	setup_missions(false, "trigger")
+	SaveSystem.read_dialog_data_from_temp(current_level)
 	setup_door(door_index, old_level_path)
 
 
@@ -339,26 +348,24 @@ func setup_missions(use_save_data: bool, type = "first_time"):
 		if type != "trigger": #Don't if we're moving thru a door or loadzone
 			if current_level.debug_main_mission_stage_name: #add all stages until we get to the one that matches.
 				var main_array = []
-				var main_array_completed = false
 				for s in ms.MAIN_MISSION:
-					if !main_array_completed:
-						main_array.append(["Main", s[0]])
-						if s[0] == current_level.debug_main_mission_stage_name:
-							ms.main_mission_stage = s
-							main_array_completed = true
+					main_array.append(["Main", s[0]])
+					if s[0] == current_level.debug_main_mission_stage_name:
+						ms.main_mission_stage = s
+						break
+				ms.mission_progress_history = main_array
 				ms.setup_level_from_array(main_array, update_conversations, is_entering)
 			else: #start with the very first main mission stage
 				ms.main_mission_stage = ms.MAIN_MISSION[0]
 				ms.update_level_via_mission("Main", "current", update_conversations, is_entering)
 		else: #trigger
 			var main_array = []
-			var main_array_completed = false
 			for s in ms.MAIN_MISSION:
-				if !main_array_completed:
-					main_array.append(["Main", s[0]])
-					if s[0] == ms.main_mission_stage[0]:
-						ms.main_mission_stage = s
-						main_array_completed = true
+				main_array.append(["Main", s[0]])
+				if s[0] == ms.main_mission_stage[0]:
+					ms.main_mission_stage = s
+					break
+			ms.mission_progress_history = main_array
 			ms.setup_level_from_array(main_array, update_conversations, is_entering)
 
 
@@ -367,14 +374,12 @@ func setup_missions(use_save_data: bool, type = "first_time"):
 			ms.start_side_mission(m) #Note: this does runtime updates for these missions
 
 		var side_array = []
-		var side_array_completed = false
 		for m in ms.side_missions:
-			if !side_array_completed:
-				for s in m.stages:
-					if !side_array_completed:
-						side_array.append([m.resource_path.get_file().trim_suffix(".tres"), s[0]])
-						if s[0] == m.current_stage:
-							side_array_completed = true
+			for s in m.stages:
+				side_array.append([m.resource_path.get_file().trim_suffix(".tres"), s[0]])
+				if s[0] == m.current_stage:
+					break
+		ms.mission_progress_history.append_array(side_array)
 		ms.setup_level_from_array(side_array, update_conversations, is_entering)
 		ms.mission_progress_check()
 
