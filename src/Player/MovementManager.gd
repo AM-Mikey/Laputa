@@ -95,10 +95,10 @@ func _apply_wind():
 		pc.velocity += strong_area.wind_dir * strong_area.speed
 
 func _input(event):
-	if not pc.disabled:
-		if event.is_action_pressed("fire_automatic") and inp.can_act:
+	if !pc.disabled:
+		if event.is_action_pressed("direction_lock") && inp.can_act:
 			pc.direction_lock = pc.look_dir
-		if event.is_action_released("fire_automatic"): #bypass inp.can_act
+		if event.is_action_released("direction_lock"):
 			pc.direction_lock = Vector2i.ZERO
 
 func do_coyote_time():

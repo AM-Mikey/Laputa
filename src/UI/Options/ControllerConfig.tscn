@@ -22,7 +22,8 @@
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_bottom = 2.0
+offset_right = -491.0
+offset_bottom = -353.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1")
@@ -72,18 +73,19 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="Label" type="Label" parent="Margin/HBox/Controls" unique_id=1352053333]
-visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Controls:"
 
 [node name="Scroll" type="ScrollContainer" parent="Margin/HBox/Controls" unique_id=178093179]
+layout_direction = 3
 layout_mode = 2
 size_flags_vertical = 3
 follow_focus = true
 
 [node name="ActionSelections" type="VBoxContainer" parent="Margin/HBox/Controls/Scroll" unique_id=756194364]
 unique_name_in_owner = true
+layout_direction = 2
 layout_mode = 2
 theme_override_constants/separation = 2
 
@@ -96,7 +98,7 @@ size_flags_horizontal = 3
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 0
 offset_top = 8.0
-offset_right = 118.0
+offset_right = 68.0
 offset_bottom = 28.0
 size_flags_horizontal = 3
 size_flags_vertical = 4
@@ -112,7 +114,7 @@ theme_override_colors/font_color = Color(0.843137, 0.682353, 0.533333, 1)
 theme_override_colors/font_shadow_color = Color(0.5176471, 0.25490198, 0.13333334, 1)
 theme_override_constants/shadow_outline_size = 0
 theme_override_fonts/font = ExtResource("5_ripyc")
-text = "Jump / Accept"
+text = "Jump"
 
 [node name="JumpButton" type="Button" parent="Margin/HBox/Controls/Scroll/ActionSelections/jump" unique_id=299049466]
 unique_name_in_owner = true
@@ -120,7 +122,7 @@ custom_minimum_size = Vector2(28, 28)
 layout_mode = 0
 offset_right = 28.0
 offset_bottom = 28.0
-focus_neighbor_right = NodePath("../../../../../Settings/JumpOnHold/CheckBox")
+focus_neighbor_right = NodePath("../../../../../Settings/Scroll/VBox/ActiveController/Button")
 toggle_mode = true
 icon = ExtResource("9_srj3u")
 icon_alignment = 1
@@ -134,7 +136,7 @@ size_flags_horizontal = 3
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 0
 offset_top = 8.0
-offset_right = 107.0
+offset_right = 59.0
 offset_bottom = 28.0
 size_flags_horizontal = 3
 size_flags_vertical = 4
@@ -150,7 +152,7 @@ theme_override_colors/font_color = Color(0.843137, 0.682353, 0.533333, 1)
 theme_override_colors/font_shadow_color = Color(0.5176471, 0.25490198, 0.13333334, 1)
 theme_override_constants/shadow_outline_size = 0
 theme_override_fonts/font = ExtResource("5_ripyc")
-text = "Fire / Cancel"
+text = "Fire"
 
 [node name="FireManualButton" type="Button" parent="Margin/HBox/Controls/Scroll/ActionSelections/fire_manual" unique_id=642095960]
 unique_name_in_owner = true
@@ -158,7 +160,7 @@ custom_minimum_size = Vector2(28, 28)
 layout_mode = 0
 offset_right = 28.0
 offset_bottom = 28.0
-focus_neighbor_right = NodePath("../../../../../Settings/JumpOnHold/CheckBox")
+focus_neighbor_right = NodePath("../../../../../Settings/Scroll/VBox/ActiveController/Button")
 toggle_mode = true
 icon = ExtResource("9_srj3u")
 icon_alignment = 1
@@ -172,7 +174,7 @@ size_flags_horizontal = 3
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 0
 offset_top = 8.0
-offset_right = 175.0
+offset_right = 89.0
 offset_bottom = 28.0
 size_flags_horizontal = 3
 size_flags_vertical = 4
@@ -188,7 +190,7 @@ theme_override_colors/font_color = Color(0.843137, 0.682353, 0.533333, 1)
 theme_override_colors/font_shadow_color = Color(0.5176471, 0.25490198, 0.13333334, 1)
 theme_override_constants/shadow_outline_size = 0
 theme_override_fonts/font = ExtResource("5_ripyc")
-text = "Auto-Fire / Lock Direction"
+text = "Auto-Fire"
 
 [node name="FireAutomaticButton" type="Button" parent="Margin/HBox/Controls/Scroll/ActionSelections/fire_automatic" unique_id=458993266]
 unique_name_in_owner = true
@@ -196,7 +198,44 @@ custom_minimum_size = Vector2(28, 28)
 layout_mode = 0
 offset_right = 28.0
 offset_bottom = 28.0
-focus_neighbor_right = NodePath("../../../../../Settings/JumpOnHold/CheckBox")
+focus_neighbor_right = NodePath("../../../../../Settings/Scroll/VBox/ActiveController/Button")
+toggle_mode = true
+icon = ExtResource("9_srj3u")
+icon_alignment = 1
+
+[node name="direction_lock" type="Control" parent="Margin/HBox/Controls/Scroll/ActionSelections" unique_id=1487380466]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Panel" type="Panel" parent="Margin/HBox/Controls/Scroll/ActionSelections/direction_lock" unique_id=1683884675]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 0
+offset_top = 8.0
+offset_right = 110.0
+offset_bottom = 28.0
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/panel = ExtResource("7_g1lek")
+
+[node name="Label" type="Label" parent="Margin/HBox/Controls/Scroll/ActionSelections/direction_lock/Panel" unique_id=310701474]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 2.0
+offset_right = 110.0
+offset_bottom = 17.0
+theme_override_colors/font_color = Color(0.843137, 0.682353, 0.533333, 1)
+theme_override_colors/font_shadow_color = Color(0.5176471, 0.25490198, 0.13333334, 1)
+theme_override_constants/shadow_outline_size = 0
+theme_override_fonts/font = ExtResource("5_ripyc")
+text = "Direction Lock"
+
+[node name="DirectionLockButton" type="Button" parent="Margin/HBox/Controls/Scroll/ActionSelections/direction_lock" unique_id=1046925628]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 0
+offset_right = 28.0
+offset_bottom = 28.0
+focus_neighbor_right = NodePath("../../../../../Settings/Scroll/VBox/JumpOnHold/CheckBox")
 toggle_mode = true
 icon = ExtResource("9_srj3u")
 icon_alignment = 1
@@ -234,6 +273,7 @@ custom_minimum_size = Vector2(28, 28)
 layout_mode = 0
 offset_right = 28.0
 offset_bottom = 28.0
+focus_neighbor_right = NodePath("../../../../../Settings/Scroll/VBox/ActiveController/Button")
 toggle_mode = true
 icon = ExtResource("9_srj3u")
 icon_alignment = 1
@@ -257,7 +297,7 @@ theme_override_styles/panel = ExtResource("7_g1lek")
 layout_mode = 0
 offset_left = 32.0
 offset_top = 2.0
-offset_right = 110.0
+offset_right = 93.0
 offset_bottom = 17.0
 theme_override_colors/font_color = Color(0.843137, 0.682353, 0.533333, 1)
 theme_override_colors/font_shadow_color = Color(0.5176471, 0.25490198, 0.13333334, 1)
@@ -271,7 +311,7 @@ custom_minimum_size = Vector2(28, 28)
 layout_mode = 0
 offset_right = 28.0
 offset_bottom = 28.0
-focus_neighbor_right = NodePath("../../../../../Settings/JumpOnHold/CheckBox")
+focus_neighbor_right = NodePath("../../../../../Settings/Scroll/VBox/ActiveController/Button")
 toggle_mode = true
 icon = ExtResource("9_srj3u")
 icon_alignment = 1
@@ -309,7 +349,7 @@ custom_minimum_size = Vector2(28, 28)
 layout_mode = 0
 offset_right = 28.0
 offset_bottom = 28.0
-focus_neighbor_right = NodePath("../../../../../Settings/JumpOnHold/CheckBox")
+focus_neighbor_right = NodePath("../../../../../Settings/Scroll/VBox/ActiveController/Button")
 toggle_mode = true
 icon = ExtResource("9_srj3u")
 icon_alignment = 1
@@ -347,7 +387,81 @@ custom_minimum_size = Vector2(28, 28)
 layout_mode = 0
 offset_right = 28.0
 offset_bottom = 28.0
-focus_neighbor_right = NodePath("../../../../../Settings/JumpOnHold/CheckBox")
+focus_neighbor_right = NodePath("../../../../../Settings/Scroll/VBox/ActiveController/Button")
+toggle_mode = true
+icon = ExtResource("9_srj3u")
+icon_alignment = 1
+
+[node name="ui_accept" type="Control" parent="Margin/HBox/Controls/Scroll/ActionSelections" unique_id=1445685068]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Panel" type="Panel" parent="Margin/HBox/Controls/Scroll/ActionSelections/ui_accept" unique_id=1892608145]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 0
+offset_top = 8.0
+offset_right = 70.0
+offset_bottom = 28.0
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/panel = ExtResource("7_g1lek")
+
+[node name="Label" type="Label" parent="Margin/HBox/Controls/Scroll/ActionSelections/ui_accept/Panel" unique_id=1966641437]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 2.0
+offset_right = 110.0
+offset_bottom = 17.0
+theme_override_colors/font_color = Color(0.843137, 0.682353, 0.533333, 1)
+theme_override_colors/font_shadow_color = Color(0.5176471, 0.25490198, 0.13333334, 1)
+theme_override_constants/shadow_outline_size = 0
+theme_override_fonts/font = ExtResource("5_ripyc")
+text = "Accept"
+
+[node name="AcceptButton" type="Button" parent="Margin/HBox/Controls/Scroll/ActionSelections/ui_accept" unique_id=954939658]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 0
+offset_right = 28.0
+offset_bottom = 28.0
+focus_neighbor_right = NodePath("../../../../../Settings/Scroll/VBox/ActiveController/Button")
+toggle_mode = true
+icon = ExtResource("9_srj3u")
+icon_alignment = 1
+
+[node name="ui_cancel" type="Control" parent="Margin/HBox/Controls/Scroll/ActionSelections" unique_id=1503002796]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Panel" type="Panel" parent="Margin/HBox/Controls/Scroll/ActionSelections/ui_cancel" unique_id=829888299]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 0
+offset_top = 8.0
+offset_right = 70.0
+offset_bottom = 28.0
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/panel = ExtResource("7_g1lek")
+
+[node name="Label" type="Label" parent="Margin/HBox/Controls/Scroll/ActionSelections/ui_cancel/Panel" unique_id=929748239]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 2.0
+offset_right = 110.0
+offset_bottom = 17.0
+theme_override_colors/font_color = Color(0.843137, 0.682353, 0.533333, 1)
+theme_override_colors/font_shadow_color = Color(0.5176471, 0.25490198, 0.13333334, 1)
+theme_override_constants/shadow_outline_size = 0
+theme_override_fonts/font = ExtResource("5_ripyc")
+text = "Cancel"
+
+[node name="CancelButton" type="Button" parent="Margin/HBox/Controls/Scroll/ActionSelections/ui_cancel" unique_id=1067210520]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 0
+offset_right = 28.0
+offset_bottom = 28.0
+focus_neighbor_right = NodePath("../../../../../Settings/Scroll/VBox/ActiveController/Button")
 toggle_mode = true
 icon = ExtResource("9_srj3u")
 icon_alignment = 1
@@ -362,96 +476,104 @@ visible = false
 layout_mode = 2
 text = "Settings:"
 
-[node name="ActiveController" type="Control" parent="Margin/HBox/Settings" unique_id=1066696266]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 64)
+[node name="Scroll" type="ScrollContainer" parent="Margin/HBox/Settings" unique_id=1279221914]
+layout_mode = 2
+size_flags_vertical = 3
+follow_focus = true
+
+[node name="VBox" type="VBoxContainer" parent="Margin/HBox/Settings/Scroll" unique_id=345092486]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Margin/HBox/Settings/ActiveController" unique_id=93561289]
+[node name="ActiveController" type="Control" parent="Margin/HBox/Settings/Scroll/VBox" unique_id=1066696266]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Margin/HBox/Settings/Scroll/VBox/ActiveController" unique_id=93561289]
 layout_mode = 0
 offset_right = 112.0
 offset_bottom = 14.0
 text = "Controller"
 
-[node name="Button" type="Button" parent="Margin/HBox/Settings/ActiveController" unique_id=238822827]
+[node name="Button" type="Button" parent="Margin/HBox/Settings/Scroll/VBox/ActiveController" unique_id=238822827]
 layout_mode = 0
 offset_top = 18.0
 offset_right = 112.0
 offset_bottom = 41.0
 tooltip_text = "Change which icons are used for buttons"
-focus_neighbor_left = NodePath("../../../Controls/Scroll/ActionSelections/jump/JumpButton")
-focus_neighbor_bottom = NodePath("../../../../../Corner/Margin/HBox/Confirm")
+focus_neighbor_left = NodePath("../../../../../Controls/Scroll/ActionSelections/jump/JumpButton")
+focus_neighbor_bottom = NodePath("../../../../../../../Corner/Margin/HBox/Confirm")
 
-[node name="JumpOnHold" type="Control" parent="Margin/HBox/Settings" unique_id=1784978760]
+[node name="JumpOnHold" type="Control" parent="Margin/HBox/Settings/Scroll/VBox" unique_id=1784978760]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 28)
 layout_mode = 2
 
-[node name="CheckBox" type="CheckBox" parent="Margin/HBox/Settings/JumpOnHold" unique_id=1529733569]
+[node name="CheckBox" type="CheckBox" parent="Margin/HBox/Settings/Scroll/VBox/JumpOnHold" unique_id=1529733569]
 layout_mode = 0
 offset_right = 112.0
 offset_bottom = 29.0
 size_flags_vertical = 0
 tooltip_text = "Forces a Jump when landing with the jump button held"
-focus_neighbor_left = NodePath("../../../Controls/Scroll/ActionSelections/jump/JumpButton")
+focus_neighbor_left = NodePath("../../../../../Controls/Scroll/ActionSelections/jump/JumpButton")
 text = "Jump on Hold"
 alignment = 1
 
-[node name="DisableAnalog" type="Control" parent="Margin/HBox/Settings" unique_id=1080625447]
+[node name="DisableAnalog" type="Control" parent="Margin/HBox/Settings/Scroll/VBox" unique_id=1080625447]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 28)
 layout_mode = 2
 
-[node name="CheckBox" type="CheckBox" parent="Margin/HBox/Settings/DisableAnalog" unique_id=2058068128]
+[node name="CheckBox" type="CheckBox" parent="Margin/HBox/Settings/Scroll/VBox/DisableAnalog" unique_id=2058068128]
 layout_mode = 0
 offset_right = 112.0
 offset_bottom = 29.0
 size_flags_vertical = 0
 tooltip_text = "Enable/disable the left analog stick"
-focus_neighbor_left = NodePath("../../../Controls/Scroll/ActionSelections/jump/JumpButton")
+focus_neighbor_left = NodePath("../../../../../Controls/Scroll/ActionSelections/jump/JumpButton")
 text = "Analog Move"
 alignment = 1
 
-[node name="DisableDPad" type="Control" parent="Margin/HBox/Settings" unique_id=447327092]
+[node name="DisableDPad" type="Control" parent="Margin/HBox/Settings/Scroll/VBox" unique_id=447327092]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 28)
 layout_mode = 2
 
-[node name="CheckBox" type="CheckBox" parent="Margin/HBox/Settings/DisableDPad" unique_id=1327345986]
+[node name="CheckBox" type="CheckBox" parent="Margin/HBox/Settings/Scroll/VBox/DisableDPad" unique_id=1327345986]
 layout_mode = 0
 offset_right = 112.0
 offset_bottom = 29.0
 size_flags_vertical = 0
 tooltip_text = "Enable/disable the left analog stick"
-focus_neighbor_left = NodePath("../../../Controls/Scroll/ActionSelections/jump/JumpButton")
+focus_neighbor_left = NodePath("../../../../../Controls/Scroll/ActionSelections/jump/JumpButton")
 text = "D-pad Move"
 alignment = 1
 
-[node name="Panel" type="Panel" parent="Margin/HBox/Settings/DisableDPad" unique_id=2022303796]
+[node name="Panel" type="Panel" parent="Margin/HBox/Settings/Scroll/VBox/DisableDPad" unique_id=2022303796]
 layout_mode = 0
 offset_top = 33.0
 offset_right = 112.0
 offset_bottom = 33.0
 
-[node name="TooltipIconType" type="Control" parent="Margin/HBox/Settings" unique_id=2084776903]
+[node name="TooltipIconType" type="Control" parent="Margin/HBox/Settings/Scroll/VBox" unique_id=2084776903]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 64)
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Margin/HBox/Settings/TooltipIconType" unique_id=819082215]
+[node name="Label" type="Label" parent="Margin/HBox/Settings/Scroll/VBox/TooltipIconType" unique_id=819082215]
 layout_mode = 0
 offset_right = 112.0
 offset_bottom = 14.0
 text = "Tooltip Icons"
 
-[node name="OptionButton" type="OptionButton" parent="Margin/HBox/Settings/TooltipIconType" unique_id=1479184691]
+[node name="OptionButton" type="OptionButton" parent="Margin/HBox/Settings/Scroll/VBox/TooltipIconType" unique_id=1479184691]
 layout_mode = 0
 offset_top = 18.0
 offset_right = 112.0
 offset_bottom = 41.0
 tooltip_text = "Change which icons are used for buttons"
-focus_neighbor_left = NodePath("../../../Controls/Scroll/ActionSelections/jump/JumpButton")
-focus_neighbor_bottom = NodePath("../../../../../Corner/Margin/HBox/Confirm")
+focus_neighbor_left = NodePath("../../../../../Controls/Scroll/ActionSelections/jump/JumpButton")
+focus_neighbor_bottom = NodePath("../../../../../../../Corner/Margin/HBox/Confirm")
 selected = 0
 item_count = 4
 popup/item_0/text = "Generic"
@@ -542,11 +664,11 @@ icon_alignment = 1
 unique_name_in_owner = true
 script = ExtResource("10_ripyc")
 
-[connection signal="pressed" from="Margin/HBox/Settings/ActiveController/Button" to="." method="on_active_controller_button_pressed"]
-[connection signal="toggled" from="Margin/HBox/Settings/JumpOnHold/CheckBox" to="." method="on_jump_on_hold_toggled"]
-[connection signal="toggled" from="Margin/HBox/Settings/DisableAnalog/CheckBox" to="." method="on_disable_analog"]
-[connection signal="toggled" from="Margin/HBox/Settings/DisableDPad/CheckBox" to="." method="on_disable_d_pad"]
-[connection signal="item_selected" from="Margin/HBox/Settings/TooltipIconType/OptionButton" to="." method="on_tooltip_icon_type_selected"]
+[connection signal="pressed" from="Margin/HBox/Settings/Scroll/VBox/ActiveController/Button" to="." method="on_active_controller_button_pressed"]
+[connection signal="toggled" from="Margin/HBox/Settings/Scroll/VBox/JumpOnHold/CheckBox" to="." method="on_jump_on_hold_toggled"]
+[connection signal="toggled" from="Margin/HBox/Settings/Scroll/VBox/DisableAnalog/CheckBox" to="." method="on_disable_analog"]
+[connection signal="toggled" from="Margin/HBox/Settings/Scroll/VBox/DisableDPad/CheckBox" to="." method="on_disable_d_pad"]
+[connection signal="item_selected" from="Margin/HBox/Settings/Scroll/VBox/TooltipIconType/OptionButton" to="." method="on_tooltip_icon_type_selected"]
 [connection signal="pressed" from="Corner/Margin/HBox/Confirm" to="." method="on_confirm"]
 [connection signal="pressed" from="Corner/Margin/HBox/Reset" to="." method="on_reset"]
 [connection signal="pressed" from="Corner/Margin/HBox/Return" to="." method="on_return"]

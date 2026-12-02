@@ -49,7 +49,6 @@ default_gun_array = Array[String](["Revolver", "Speeder", "MPistol", "GLauncher"
 default_topic_array = Array[String](["yourself"])
 default_hp = 8
 start_level_path = "res://src/Level/EnemyDebug/Golem.tscn"
-metadata/_edit_group_ = true
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=912648782]
 scroll_offset = Vector2(-11719.999, -9647.479)

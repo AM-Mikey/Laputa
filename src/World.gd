@@ -46,6 +46,8 @@ var internal_version: String = get_internal_version()
 
 
 func _ready():
+	print(AudioServer.get_output_device_list())
+	#AudioServer.output_device = de
 	get_tree().get_root().connect("close_requested", Callable(self, "on_root_window_close_requested"))
 	self.visibility_layer = 2
 	self.child_entered_tree.connect(child_layer_set)

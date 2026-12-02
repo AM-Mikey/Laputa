@@ -82,7 +82,21 @@ func input_button_pressed(button):
 			i.set_pressed(false)
 
 
+func is_within_deadzone(event: InputEventJoypadMotion) -> bool: #ignore stick/trigger drift while listening for input
+	var deadzone: float
+	match event.axis:
+		JOY_AXIS_LEFT_X, JOY_AXIS_RIGHT_X:
+			deadzone = inp.Xaxis_deadzone
+		JOY_AXIS_LEFT_Y, JOY_AXIS_RIGHT_Y:
+			deadzone = inp.Yaxis_deadzone
+		_: #triggers
+			deadzone = max(inp.Xaxis_deadzone, inp.Yaxis_deadzone)
+	return abs(event.axis_value) < deadzone
+
+
 func _input(event):
+	if event is InputEventJoypadMotion && is_within_deadzone(event):
+		return
 	if listening_for_controller:
 		if event is InputEventJoypadButton || (event is InputEventJoypadMotion && event.axis in [4, 5]): #triggers
 			get_viewport().set_input_as_handled()
@@ -154,7 +168,9 @@ func on_return():
 ### UI ###
 
 func do_focus():
-	get_node(ui_focus).grab_focus()
+	await get_tree().physics_frame
+	print("stes")
+	%JumpButton.grab_focus()
 
 ### SETTINGS ###
 
