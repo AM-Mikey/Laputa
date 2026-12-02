@@ -4,8 +4,6 @@
 [ext_resource type="Theme" uid="uid://ouysr8x0xtu5" path="res://src/UI/Theme/Floating.tres" id="2"]
 
 [node name="PauseMenu" type="MarginContainer" unique_id=117129097]
-layout_mode = 3
-anchors_preset = 0
 offset_right = 480.0
 offset_bottom = 270.0
 theme = ExtResource("2")
@@ -43,7 +41,7 @@ text = "Options"
 [node name="KeyGuide" type="Button" parent="VBoxContainer/VBoxContainer" unique_id=199232086]
 layout_mode = 2
 size_flags_horizontal = 4
-text = "How To Play"
+text = "Debug Hotkeys"
 
 [node name="Level" type="Button" parent="VBoxContainer/VBoxContainer" unique_id=1673166635]
 layout_mode = 2

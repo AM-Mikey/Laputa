@@ -18,6 +18,8 @@
 [ext_resource type="StyleBox" uid="uid://qim7rgmnpjii" path="res://src/UI/Slider/ScrollBarGrabberHighlight.tres" id="14"]
 [ext_resource type="Texture2D" uid="uid://bht7kghp51wa" path="res://assets/UI/Slider/SliderTick.png" id="14_ao67j"]
 [ext_resource type="StyleBox" uid="uid://nvs48gdh8bwm" path="res://src/UI/StyleBox/LeatherDark.tres" id="16"]
+[ext_resource type="StyleBox" uid="uid://beq2cw0fm5676" path="res://src/UI/StyleBox/SliderGrabberArea.tres" id="16_t07as"]
+[ext_resource type="StyleBox" uid="uid://6p3mwaqsbbxn" path="res://src/UI/StyleBox/SliderGrabberAreaHighlight.tres" id="17_t07as"]
 [ext_resource type="Texture2D" uid="uid://bl1htelnmympq" path="res://assets/UI/Slider/SliderGrabberHighlight.png" id="18"]
 [ext_resource type="StyleBox" uid="uid://ctw8lx7pcj6kl" path="res://src/UI/StyleBox/Leather.tres" id="21"]
 [ext_resource type="Texture2D" uid="uid://c8h4uacgruxtt" path="res://assets/UI/OptionArrowLeather.png" id="21_low3n"]
@@ -91,8 +93,8 @@ HScrollBar/styles/scroll = ExtResource("6")
 HSlider/icons/grabber = ExtResource("7")
 HSlider/icons/grabber_highlight = ExtResource("18")
 HSlider/icons/tick = ExtResource("14_ao67j")
-HSlider/styles/grabber_area = null
-HSlider/styles/grabber_area_highlight = null
+HSlider/styles/grabber_area = ExtResource("16_t07as")
+HSlider/styles/grabber_area_highlight = ExtResource("17_t07as")
 HSlider/styles/slider = ExtResource("6")
 ItemList/colors/font_color = Color(0.968627, 0.886275, 0.717647, 1)
 ItemList/colors/font_color_selected = Color(0.882353, 0.882353, 0.882353, 1)

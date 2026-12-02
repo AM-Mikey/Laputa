@@ -16,8 +16,14 @@ func _ready():
 
 
 func _input(event):
-	if event.is_action_pressed("pause") && get_tree().paused && !w.has_node("MenuLayer/Options"):
+	if event.is_action_pressed("pause") && get_tree().paused && !has_open_submenu():
 		exit()
+
+func has_open_submenu() -> bool: #don't unpause while a menu opened from the pause menu is still up
+	for submenu in ["Options", "KeyGuide", "LevelSelect"]:
+		if w.has_node("MenuLayer/" + submenu):
+			return true
+	return false
 
 func do_focus():
 	$VBoxContainer/VBoxContainer/Return.grab_focus()

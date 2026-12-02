@@ -502,7 +502,6 @@ offset_right = 112.0
 offset_bottom = 41.0
 tooltip_text = "Change which icons are used for buttons"
 focus_neighbor_left = NodePath("../../../../../Controls/Scroll/ActionSelections/jump/JumpButton")
-focus_neighbor_bottom = NodePath("../../../../../../../Corner/Margin/HBox/Confirm")
 
 [node name="JumpOnHold" type="Control" parent="Margin/HBox/Settings/Scroll/VBox" unique_id=1784978760]
 unique_name_in_owner = true

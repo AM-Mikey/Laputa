@@ -168,9 +168,7 @@ func on_return():
 ### UI ###
 
 func do_focus():
-	await get_tree().physics_frame
-	print("stes")
-	%JumpButton.grab_focus()
+	get_node(ui_focus).grab_focus()
 
 ### SETTINGS ###
 
