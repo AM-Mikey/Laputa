@@ -79,9 +79,9 @@ func set_button_text(temp = false):
 		else:
 			input = rm.convert_input_event_to_array(rm.get_action_input_event(action, "keyboard"))
 
-		if InputMap.action_get_events(action).is_empty():
+		if input == null or input.is_empty(): #no keyboard/mouse input bound to this action
 			button.set_text("No Button!")
-		elif input != null:
+		else:
 			var new_text: String
 			match input[0]:
 				"key":

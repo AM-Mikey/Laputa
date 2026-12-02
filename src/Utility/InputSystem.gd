@@ -78,12 +78,15 @@ const BUFFERED_ACTIONS: Array[String] = [
 	"jump",
 	"fire_manual",
 	"fire_automatic",
+	"direction_lock",
 	"inspect",
 	"inventory",
 	"ui_up",
 	"ui_down",
 	"ui_left",
 	"ui_right",
+	"ui_accept",
+	"ui_cancel"
 	]
 
 var buffer: Dictionary = {} #action name -> BufferedAction

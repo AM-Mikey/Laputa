@@ -28,6 +28,9 @@ func _ready():
 		%TabContainer.set_tab_title(2, "Controller")
 	vs.connect("scale_changed", Callable(self, "_resolution_scale_changed"))
 	_resolution_scale_changed(vs.resolution_scale)
+	%UnsavedConfirm/Margin/VBox/HBox/Yes.focus_entered.connect(set_unsaved_confirm_pointer.bind("yes"))
+	%UnsavedConfirm/Margin/VBox/HBox/No.focus_entered.connect(set_unsaved_confirm_pointer.bind("no"))
+	set_unsaved_confirm_pointer("no")
 
 
 func _physics_process(_delta):
@@ -149,13 +152,19 @@ func _on_TabContainer_tab_changed(tab):
 	%RightTimer.stop()
 	%RightDecayTimer.stop()
 	await get_tree().process_frame
-	focus_current_tab
+	focus_current_tab()
 
 func focus_current_tab() -> void:
 	match tabs.current_tab:
 		0: %Settings.do_focus()
 		1: %KeyConfig.do_focus()
 		2: %ControllerConfig.do_focus()
+
+func set_unsaved_confirm_pointer(focused: String) -> void: #show the pointer next to whichever button is focused
+	var visible_color := Color(1, 1, 1, 1)
+	var hidden_color := Color(1, 1, 1, 0)
+	%UnsavedConfirm/Margin/VBox/HBox/PointerYes.modulate = visible_color if focused == "yes" else hidden_color
+	%UnsavedConfirm/Margin/VBox/HBox/PointerNo.modulate = visible_color if focused == "no" else hidden_color
 
 func exit_unsaved_confirm() -> void:
 	focus_current_tab()

@@ -17,8 +17,8 @@ func _ready():
 		$VersionLabel.text = "Internal Version: " + w.development_stage + "-" + w.internal_version
 	#
 	if !SaveSystem.has_save:
-		$VBox/Continue.queue_free()
-		$VBox/Load.queue_free()
+		$VBox/Continue.free()
+		$VBox/Load.free()
 	am.play_music("title")
 	do_focus()
 	vs.connect("scale_changed", Callable(self, "_resolution_scale_changed"))
@@ -26,7 +26,6 @@ func _ready():
 
 
 func do_focus():
-	print("focusing on title screen")
 	if $VBox.has_node("Continue"):
 		$VBox/Continue.grab_focus()
 	else:
