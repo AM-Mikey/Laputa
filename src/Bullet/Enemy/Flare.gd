@@ -4,8 +4,9 @@ extends Bullet
 @onready var FLARE_EXPLOSION = preload("res://src/Effect/FlareExplosion.tscn")
 
 @export var explosion_damage: = 2.0
-@export var trail_timer: float = 0.2
-
+@export var trail_timer: = 0.2
+@export var proximity_detection: = true
+@export var player_detect_delay: = 0.3
 
 var state = "normal"
 
@@ -13,6 +14,7 @@ var state = "normal"
 func setup():
 	speed = 300.0
 	rotation_degrees = get_rot(direction)
+	$PlayerDetectionZone.monitoring = proximity_detection
 	#$TrailMercy.rotation_degrees = -rotation_degrees
 	#$TrailMercy.target_position = -40.0 * direction
 	$TrailSpawnTimer.start(0.05)
@@ -33,6 +35,10 @@ func create_flare_trail():
 		var flare_trail = FLARE_TRAIL.instantiate()
 		flare_trail.global_position = $End.global_position
 		w.player_front.add_child(flare_trail)
+
+func play_sound(sfx_name: String, volume_db: float = 0.0, pitch: float = 1.0):
+	var sfx = am.play(sfx_name, self, null, volume_db)
+	sfx.pitch_scale = pitch
 
 func explode():
 	if state != "explode":
@@ -155,8 +161,11 @@ func _on_ExplosionDetector_area_entered(area):
 
 
 func _on_PlayerDetectionZone_body_entered(body: Node2D) -> void:
+	if !proximity_detection:
+		return
 	if state ==  "normal":
-		$DetectExplosionTimer.start()
+		$PlayerDetectionZone.set_deferred("monitoring", false)
+		$DetectExplosionTimer.start(player_detect_delay)
+		$AnimationPlayer.play("BlinkingExpire")
+		$AnimationPlayer.speed_scale = 3.0
 		state = "set_off"
-		$AnimationPlayer.play("Blinking")
-		$AnimationPlayer.speed_scale = 1.0

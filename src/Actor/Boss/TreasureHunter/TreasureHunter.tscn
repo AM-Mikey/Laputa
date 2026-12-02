@@ -1003,6 +1003,7 @@ wait_time = 0.3
 one_shot = true
 
 [node name="FinishTimer" type="Timer" parent="StateMachine/GroundShoot" unique_id=1553835919]
+wait_time = 1.2
 one_shot = true
 
 [node name="Melee" type="Node" parent="StateMachine" unique_id=1507651336]
