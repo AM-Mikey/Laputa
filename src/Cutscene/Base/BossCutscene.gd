@@ -67,7 +67,7 @@ func win_animation():
 	#Make a Victory dialog
 	am.stop_music()
 	am.play_music("victory")
-	var dialog_box = create_dialog_box()
+	var dialog_box = dialog_box_create()
 	dialog_box.start_printing("res://src/Dialog/BossTest.json", "boss_victory", "cutscene")
 	await dialog_box.dialog_finished
 

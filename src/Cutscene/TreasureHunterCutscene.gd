@@ -12,7 +12,7 @@ func start():
 	var player_move_to_hotspot = get_waypoint_with_id("WaypointGlobals", "cutscene_player_intro_pos")
 	var camera_move_to_hotspot = get_waypoint_with_id("WaypointGlobals", "cutscene_camera_to_pos")
 	var player = f.pc()
-	await force_spawner_spawn("ActorSpawns", boss_id)
+	await spawner_force_spawn("ActorSpawns", boss_id)
 	var boss = get_entity_with_id("Bosses", boss_id)
 	boss_original_propeller_volume = boss.get_node("PropellerLoop").volume_db
 
@@ -42,7 +42,7 @@ func start():
 	boss.get_node("PropellerLoop").volume_db = 5.0
 	ms.progress_main_mission()
 	am.play_music("boss_buildup")
-	var dialog_box = create_dialog_box()
+	var dialog_box = dialog_box_create()
 	dialog_box.start_printing("res://src/Dialog/TreasureHunterBossTest.json", "boss_intro_dialog", "cutscene")
 	await dialog_box.dialog_finished
 	if cutscene_step_skipped: return
@@ -128,7 +128,7 @@ func win_animation():
 	## Boss Final word
 	var original_propeller_volume = boss.get_node("PropellerLoop").volume_db
 	boss.get_node("PropellerLoop").volume_db = 5.0
-	var dialog_box = create_dialog_box()
+	var dialog_box = dialog_box_create()
 	dialog_box.start_printing("res://src/Dialog/TreasureHunterBossTest.json", "boss_out_dialog", "cutscene")
 	await dialog_box.dialog_finished
 
@@ -143,7 +143,7 @@ func win_animation():
 	remove_player_audio_listener()
 	am.stop_music()
 	am.play_music("victory")
-	dialog_box = create_dialog_box()
+	dialog_box = dialog_box_create()
 	dialog_box.start_printing("res://src/Dialog/TreasureHunterBossTest.json", "boss_victory", "cutscene")
 	await dialog_box.dialog_finished
 

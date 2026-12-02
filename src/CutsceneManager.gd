@@ -1,5 +1,8 @@
 extends Node
 
+## Reponsible for managing all [Cutscene] node
+
+## Add cutscene to the scene. DOES NOT start the cutscene. Use the returned [Cutscene]'s start() to do so.
 func add_cutscene(path: String) -> Cutscene:
 	var new_cutscene_node
 	if path.ends_with(".tscn"):

@@ -2,6 +2,11 @@ extends Node
 
 class_name Cutscene
 
+## Node responsible for Cutscene event. Use [method start] to start a cutscene [br]
+## Always end the cutscene with [method end] [br]
+## [br]
+## To properly setup for skipping cutscene, make a function to define the skip behaviour then append it to [member cutscene_skip_callable] in [method setup] for tracking. After that, properly keep track of [member cutscene_step_count] while scripting to make sure its skip to the correct scene.
+
 @onready var TRANSITION = preload("res://src/Effect/Transition/TransitionFade.tscn")
 @onready var w = get_tree().get_root().get_node("World")
 @onready var camera: Camera2D = get_player_camera()
@@ -19,18 +24,23 @@ var level_limit_transition: Tween = null
 
 const DB = preload("res://src/Dialog/DialogBox.tscn")
 
+
 func _ready():
 	if !w.is_node_ready():
 		await w.ready
 	setup()
 
+
+## Setup for the cutscene on tree enter. DO NOT override [method _ready], use this instead.
 func setup():
 	pass
 
+
+## The starting point of the script
 func start():
 	pass
 
-
+## The end point of the script. Will also delete the script itself
 func end():
 	skippable = true
 	pausable = true
@@ -40,7 +50,7 @@ func end():
 func _end():
 	pass
 
-
+## Skip cutscene
 func skip():
 	if skippable and !cutscene_step_skipped:
 		if cutscene_step_count < 0 || cutscene_step_count >= cutscene_skip_callable.size():
@@ -63,7 +73,7 @@ func skip():
 
 ## Used to force game's resolution to [param to_limit_rect] via a transition.[br]
 ## Return the [Tween] responsible for the transition.
-## To reset the LevelLimiter back to normal, use with LevelLimiter's default_limit
+## To reset the LevelLimiter back to normal, set [param to_limit_rect] to LevelLimiter's default_limit
 func transition_level_limit(to_limit_rect: Rect2, time: float) -> Tween:
 	if level_limit_transition:
 		level_limit_transition.kill()
@@ -75,7 +85,7 @@ func transition_level_limit(to_limit_rect: Rect2, time: float) -> Tween:
 	return level_limit_transition
 
 ## Used to force game's resolution to [param limit_rect] instantly. [br]
-## To reset the LevelLimiter back to normal, use with LevelLimiter's default_limit
+## To reset the LevelLimiter back to normal, set [param limit_rect] to LevelLimiter's [param default_limit]
 func set_level_limit(limit_rect: Rect2):
 	var ll = get_level_limiter()
 	ll.global_position = limit_rect.position
@@ -90,7 +100,7 @@ func get_level_limiter():
 func get_player_camera() -> Camera2D:
 	var player = f.pc()
 	if player:
-		var camera = player.get_node_or_null("PlayerCamera")
+		camera = player.get_node_or_null("PlayerCamera")
 		return camera
 	return null
 
@@ -113,6 +123,7 @@ func camera_move_to_pos_time(global_x: float, global_y: float, time: float, boun
 	var speed = camera.get_screen_center_position().distance_to(Vector2(global_x, global_y)) / time
 	camera.control_add(["to_pos", global_x, global_y, speed, bounce_at_end])
 
+## May have a side effect of re-enable player's input
 func camera_move_to_player(speed: float, bounce_at_end: bool = true):
 	camera.control_add(["to_player", speed, bounce_at_end])
 
@@ -125,7 +136,6 @@ func camera_reset():
 
 func camera_hold():
 	camera.control_add(["hold"])
-
 
 ## Force the player to move to [param pos]
 func move_player_to(pos: Vector2):
@@ -159,7 +169,7 @@ func get_waypoint_with_id(group: String, id: String):
 	return ms.get_waypoint_with_id(group, id)
 
 ## Await function. Force the spawner with [param group], [param id] to spawn.
-func force_spawner_spawn(group: String, id: String):
+func spawner_force_spawn(group: String, id: String):
 	var spawner = get_spawner_with_id(group, id)
 	var og_allow_spawn = spawner.allow_spawn
 	spawner.allow_spawn = true
@@ -169,14 +179,14 @@ func force_spawner_spawn(group: String, id: String):
 
 
 ## Return the dialog box
-func create_dialog_box() -> Control:
+func dialog_box_create() -> Control:
 	var dialog_box = DB.instantiate()
 	#dialog_box.connect("dialog_finished", Callable(self, "on_dialog_finished"))
 	w.dll.add_child(dialog_box)
 	return dialog_box
 
 ## If [param dialog_box] is null, the first dialog box (if existed) will be closed instead
-func hide_dialog_box(dialog_bos: Control = null):
+func dialog_box_hide(dialog_bos: Control = null):
 	if dialog_bos:
 		dialog_bos.exit()
 	else:
