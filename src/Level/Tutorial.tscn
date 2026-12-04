@@ -1,0 +1,743 @@
+[gd_scene format=4 uid="uid://bvl5nbdp5q8m4"]
+
+[ext_resource type="Script" uid="uid://ucr1waa8u8j1" path="res://src/Level/Level.gd" id="1_pyc7k"]
+[ext_resource type="PackedScene" uid="uid://deyh6xyl8c6tr" path="res://src/Background/LevelLimiter.tscn" id="2_8rflm"]
+[ext_resource type="Resource" uid="uid://551crugmnes0" path="res://src/Background/TiledPlains.tres" id="3_4mu70"]
+[ext_resource type="Texture2D" uid="uid://bogxmmxvagqmt" path="res://assets/Background/TiledPlainsColor.png" id="4_3hybf"]
+[ext_resource type="TileSet" uid="uid://dct5q86qhnom8" path="res://src/Tile/Debug.tres" id="5_ts4l4"]
+[ext_resource type="PackedScene" uid="uid://ciahlvrcyq5yt" path="res://src/Editor/Spawn/TriggerSpawn.tscn" id="6_hi7oo"]
+[ext_resource type="PackedScene" uid="uid://cs5m8mi2rih5f" path="res://src/Editor/Spawn/ActorSpawn.tscn" id="7_71f6c"]
+[ext_resource type="PackedScene" uid="uid://beorrh1dm573t" path="res://src/Editor/Spawn/PropSpawn.tscn" id="8_owj3b"]
+[ext_resource type="PackedScene" uid="uid://bwp6sqdlvfo84" path="res://src/Editor/VisualUtility/VUVector.tscn" id="9_vk421"]
+[ext_resource type="PackedScene" uid="uid://cyg86p7wau0n7" path="res://src/Editor/VisualUtility/WaypointLocal.tscn" id="10_hg8pf"]
+[ext_resource type="PackedScene" uid="uid://crj4agnff8siv" path="res://src/Editor/VisualUtility/VUActor.tscn" id="11_ufe5f"]
+[ext_resource type="PackedScene" uid="uid://dovj8uq00xato" path="res://src/Editor/VanishingPoint.tscn" id="12_v8awg"]
+[ext_resource type="PackedScene" uid="uid://cpkdlvdxe3pdh" path="res://src/Editor/SpawnPoint.tscn" id="13_bedte"]
+[ext_resource type="PackedScene" uid="uid://dhjqke0pgo21f" path="res://src/Editor/TitlePreview.tscn" id="14_q4jmt"]
+
+[sub_resource type="Gradient" id="Gradient_iuj41"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.25, 0.5, 0.75, 1)
+colors = PackedColorArray(0.76862746, 0.42745098, 1, 1, 0, 0.79607844, 0.93333334, 1, 0, 0.5294886, 0.89988226, 1, 0, 0.79607844, 0.93333334, 1, 0.76862746, 0.42745098, 1, 1)
+metadata/_snap_enabled = true
+metadata/_snap_count = 12
+
+[node name="Tutorial" type="Node2D" unique_id=1165197377]
+script = ExtResource("1_pyc7k")
+level_name = "Tutorial"
+controller_color_gradient = SubResource("Gradient_iuj41")
+
+[node name="LevelLimiter" parent="." unique_id=10937438 instance=ExtResource("2_8rflm")]
+offset_left = 2000.0
+offset_top = 1872.0
+offset_right = 3776.0
+offset_bottom = 2544.0
+background_resource = ExtResource("3_4mu70")
+texture = ExtResource("4_3hybf")
+layers = 5
+layer_scales = {
+0: Vector2(0, 0),
+1: Vector2(0.4, 0.4),
+2: Vector2(0.5, 0.6),
+3: Vector2(0.7, 0.7),
+4: Vector2(0.9, 0.9)
+}
+layer_height_offsets = {
+0: 0.0,
+1: -100.0,
+2: -50.0,
+3: 0.0,
+4: 0.0
+}
+tile_mode = 1
+
+[node name="TileMap" type="Node2D" parent="." unique_id=1148391406]
+z_index = 1
+
+[node name="FarBack" type="TileMapLayer" parent="TileMap" unique_id=1394156717]
+z_index = -2
+use_parent_material = true
+tile_map_data = PackedByteArray("AACGAIQAAAAAAAAAAACFAIMAAAAAAAAAAACEAIIAAAAAAAAAAACHAIMAAAAAAAAAAACIAIIAAAAAAAAAAACGAIMAAAAAAAAAAACGAIIAAAAAAAAAAACGAIEAAAAAAAAAAACGAIAAAAAAAAAAAACGAH8AAAAAAAAAAADlAIsAAAAAAAAAAADmAIsAAAAAAAAAAADnAIsAAAAAAAAAAADoAIsAAAAAAAAAAADpAIsAAAAAAAAAAADqAIsAAAAAAAAAAADlAIwAAAAAAAAAAADmAIwAAAAAAAAAAADnAIwAAAAAAAAAAADoAIwAAAAAAAAAAADpAIwAAAAAAAAAAADqAIwAAAAAAAAAAADlAI0AAAAAAAAAAADmAI0AAAAAAAAAAADnAI0AAAAAAAAAAADoAI0AAAAAAAAAAADpAI0AAAAAAAAAAADqAI0AAAAAAAAAAADlAI4AAAAAAAAAAADmAI4AAAAAAAAAAADnAI4AAAAAAAAAAADoAI4AAAAAAAAAAADpAI4AAAAAAAAAAADqAI4AAAAAAAAAAADlAI8AAAAAAAAAAADmAI8AAAAAAAAAAADnAI8AAAAAAAAAAADoAI8AAAAAAAAAAADpAI8AAAAAAAAAAADqAI8AAAAAAAAAAADlAJAAAAAAAAAAAADmAJAAAAAAAAAAAADnAJAAAAAAAAAAAADoAJAAAAAAAAAAAADpAJAAAAAAAAAAAADqAJAAAAAAAAAAAADlAJEAAAAAAAAAAADmAJEAAAAAAAAAAADnAJEAAAAAAAAAAADoAJEAAAAAAAAAAADpAJEAAAAAAAAAAADqAJEAAAAAAAAAAADlAJIAAAAAAAAAAADmAJIAAAAAAAAAAADnAJIAAAAAAAAAAADoAJIAAAAAAAAAAADpAJIAAAAAAAAAAADqAJIAAAAAAAAAAADlAJMAAAAAAAAAAADmAJMAAAAAAAAAAADnAJMAAAAAAAAAAADoAJMAAAAAAAAAAADpAJMAAAAAAAAAAADqAJMAAAAAAAAAAADlAJQAAAAAAAAAAADmAJQAAAAAAAAAAADnAJQAAAAAAAAAAADoAJQAAAAAAAAAAADpAJQAAAAAAAAAAADqAJQAAAAAAAAAAADlAJUAAAAAAAAAAADmAJUAAAAAAAAAAADnAJUAAAAAAAAAAADoAJUAAAAAAAAAAADpAJUAAAAAAAAAAADqAJUAAAAAAAAAAADlAJYAAAAAAAAAAADmAJYAAAAAAAAAAADnAJYAAAAAAAAAAADoAJYAAAAAAAAAAADpAJYAAAAAAAAAAADqAJYAAAAAAAAAAADlAJcAAAAAAAAAAADmAJcAAAAAAAAAAADnAJcAAAAAAAAAAADoAJcAAAAAAAAAAADpAJcAAAAAAAAAAADqAJcAAAAAAAAAAADlAJgAAAAAAAAAAADmAJgAAAAAAAAAAADnAJgAAAAAAAAAAADoAJgAAAAAAAAAAADpAJgAAAAAAAAAAADqAJgAAAAAAAAAAADlAJkAAAAAAAAAAADmAJkAAAAAAAAAAADnAJkAAAAAAAAAAADoAJkAAAAAAAAAAADpAJkAAAAAAAAAAADqAJkAAAAAAAAAAADlAJoAAAAAAAAAAADmAJoAAAAAAAAAAADnAJoAAAAAAAAAAADoAJoAAAAAAAAAAADpAJoAAAAAAAAAAADqAJoAAAAAAAAAAADlAJsAAAAAAAAAAADmAJsAAAAAAAAAAADnAJsAAAAAAAAAAADoAJsAAAAAAAAAAADpAJsAAAAAAAAAAADqAJsAAAAAAAAAAADlAJwAAAAAAAAAAADmAJwAAAAAAAAAAADnAJwAAAAAAAAAAADoAJwAAAAAAAAAAADpAJwAAAAAAAAAAADqAJwAAAAAAAAAAADlAJ0AAAAAAAAAAADmAJ0AAAAAAAAAAADnAJ0AAAAAAAAAAADoAJ0AAAAAAAAAAADpAJ0AAAAAAAAAAADqAJ0AAAAAAAAAAADlAJ4AAAAAAAAAAADmAJ4AAAAAAAAAAADnAJ4AAAAAAAAAAADoAJ4AAAAAAAAAAADpAJ4AAAAAAAAAAADqAJ4AAAAAAAAAAADlAIEAAAAAAAAAAADqAIEAAAAAAAAAAADlAIIAAAAAAAAAAADmAIIAAAAAAAAAAADpAIIAAAAAAAAAAADqAIIAAAAAAAAAAADlAIMAAAAAAAAAAADmAIMAAAAAAAAAAADnAIMAAAAAAAAAAADoAIMAAAAAAAAAAADpAIMAAAAAAAAAAADqAIMAAAAAAAAAAADlAIQAAAAAAAAAAADmAIQAAAAAAAAAAADnAIQAAAAAAAAAAADoAIQAAAAAAAAAAADpAIQAAAAAAAAAAADqAIQAAAAAAAAAAADlAIUAAAAAAAAAAADmAIUAAAAAAAAAAADnAIUAAAAAAAAAAADoAIUAAAAAAAAAAADpAIUAAAAAAAAAAADqAIUAAAAAAAAAAADlAIYAAAAAAAAAAADmAIYAAAAAAAAAAADnAIYAAAAAAAAAAADoAIYAAAAAAAAAAADpAIYAAAAAAAAAAADqAIYAAAAAAAAAAADlAIcAAAAAAAAAAADmAIcAAAAAAAAAAADnAIcAAAAAAAAAAADoAIcAAAAAAAAAAADpAIcAAAAAAAAAAADqAIcAAAAAAAAAAADlAIgAAAAAAAAAAADmAIgAAAAAAAAAAADnAIgAAAAAAAAAAADoAIgAAAAAAAAAAADpAIgAAAAAAAAAAADqAIgAAAAAAAAAAADlAIkAAAAAAAAAAADmAIkAAAAAAAAAAADnAIkAAAAAAAAAAADoAIkAAAAAAAAAAADpAIkAAAAAAAAAAADqAIkAAAAAAAAAAADlAIoAAAAAAAAAAADmAIoAAAAAAAAAAADnAIoAAAAAAAAAAADoAIoAAAAAAAAAAADpAIoAAAAAAAAAAADqAIoAAAAAAAAAAACfAIEAAAAAAAAAAACgAIEAAAAAAAAAAAA=")
+tile_set = ExtResource("5_ts4l4")
+
+[node name="Back" type="TileMapLayer" parent="TileMap" unique_id=387206527]
+z_index = -1
+use_parent_material = true
+tile_map_data = PackedByteArray("AACGAIYAAAADAAQAAACGAIkAAAAEAAQAAACaAIoAAAADAAQAAACmAJMAAAABAAQAAACmAJQAAAABAAQAAACmAJUAAAABAAQAAACmAJYAAAABAAQAAACmAJIAAAABAAQAAACmAJEAAAABAAQAAACmAJAAAAABAAQAAACmAI8AAAABAAQAAACmAI4AAAABAAQAAACmAI0AAAABAAQAAACmAJcAAAABAAQAAACmAJgAAAABAAQAAACmAJkAAAABAAQAAACmAJoAAAABAAQAAACvAJgAAAADAAQAAACoAIwAAAADAAQAAACaAIYAAAADAAQAAACmAJsAAAABAAQAAACsAIUAAAAEAAQAAACzAIkAAAADAAQAAADfAH8AAAADAAQAAADjAH8AAAADAAQAAAA=")
+tile_set = ExtResource("5_ts4l4")
+
+[node name="Front" type="TileMapLayer" parent="TileMap" unique_id=2126912126]
+z_index = 1
+use_parent_material = true
+tile_map_data = PackedByteArray("AAB9AIoAAAAAAAgAAAB+AIoAAAAAAAgAAAB/AIoAAAAAAAgAAACAAIoAAAAAAAgAAACBAIoAAAAAAAgAAACCAIoAAAAAAAgAAACDAIoAAAAAAAgAAACEAIoAAAAAAAgAAACFAIoAAAAAAAgAAACGAIoAAAAAAAgAAACHAIoAAAAAAAgAAACIAIoAAAAAAAgAAACSAIoAAAAAAAgAAACTAIoAAAAAAAgAAACQAIoAAAAAAAgAAACMAIoAAAAAAAgAAACLAIoAAAAAAAgAAACKAIoAAAAAAAgAAACJAIoAAAAAAAgAAACNAIoAAAAAAAgAAACOAIoAAAAAAAgAAACPAIoAAAAAAAgAAACRAIoAAAAAAAgAAACEAIkAAAAAAAgAAACEAIgAAAAAAAgAAACEAIcAAAAAAAgAAACFAIcAAAAAAAgAAACGAIcAAAAAAAgAAACHAIcAAAAAAAgAAACIAIcAAAAAAAgAAACIAIgAAAAAAAgAAACLAIgAAAAAAAgAAACLAIcAAAAAAAgAAACMAIgAAAAAAAgAAACNAIgAAAAAAAgAAACOAIgAAAAAAAgAAACPAIgAAAAAAAgAAACPAIcAAAAAAAgAAACOAIcAAAAAAAgAAACNAIcAAAAAAAgAAACMAIcAAAAAAAgAAACNAIYAAAAAAAgAAACNAIUAAAAAAAgAAACNAIQAAAAAAAgAAACUAIoAAAAAAAgAAACUAIsAAAAAAAgAAACVAIsAAAAAAAgAAACWAIsAAAAAAAgAAACXAIsAAAAAAAgAAACYAIsAAAAAAAgAAACZAIsAAAAAAAgAAACaAIsAAAAAAAgAAACbAIsAAAAAAAgAAACcAIsAAAAAAAgAAACdAIsAAAAAAAgAAACeAIsAAAAAAAgAAACVAIoAAAAFAAgAAACeAIoAAAAEAAgAAACfAIsAAAAAAAgAAACfAIoAAAAAAAgAAACgAIoAAAAAAAgAAAChAIoAAAAAAAgAAACiAIoAAAAAAAgAAACjAIoAAAAAAAgAAACkAIoAAAAAAAgAAACkAIsAAAAAAAgAAACkAIwAAAAAAAgAAACkAI0AAAAAAAgAAACkAI4AAAAAAAgAAACkAI8AAAAAAAgAAACkAJAAAAAAAAgAAACkAJIAAAAAAAgAAACkAJMAAAAAAAgAAACYAIEAAAAAAAgAAACZAIEAAAAAAAgAAACaAIEAAAAAAAgAAACbAIEAAAAAAAgAAACcAIEAAAAAAAgAAACYAJMAAAAAAAgAAACZAJMAAAAAAAgAAACaAJMAAAAAAAgAAACXAJMAAAAAAAgAAACWAJMAAAAAAAgAAACVAJMAAAAAAAgAAACUAJMAAAAAAAgAAAClAI0AAAAAAAkAAACmAI0AAAAAAAkAAAClAJAAAAAAAAkAAACmAJAAAAAAAAkAAAClAJMAAAAAAAkAAACmAJMAAAAAAAkAAACUAJAAAAAAAAgAAACVAJAAAAAAAAgAAACWAJAAAAAAAAgAAACXAJAAAAAAAAgAAACYAJAAAAAAAAgAAACZAJAAAAAAAAgAAACaAJAAAAAAAAgAAACbAJAAAAAAAAgAAACcAJAAAAAAAAgAAACdAJAAAAAAAAgAAACeAJAAAAAAAAgAAACfAJAAAAAAAAgAAACgAJAAAAAAAAgAAAChAJAAAAAAAAgAAACiAJAAAAAAAAgAAACjAJAAAAAAAAgAAACUAJEAAAAAAAgAAACUAJIAAAAAAAgAAACaAJIAAAAAAAgAAACbAJIAAAAAAAgAAACcAJIAAAAAAAgAAACdAJIAAAAAAAgAAACeAJIAAAAAAAgAAACfAJIAAAAAAAgAAACgAJIAAAAAAAgAAAChAJIAAAAAAAgAAACiAJIAAAAAAAgAAACjAJIAAAAAAAgAAACRAIEAAAAAAAgAAACdAIEAAAAAAAgAAACeAIEAAAAAAAgAAACkAJQAAAAAAAgAAACkAJUAAAAAAAgAAACkAJYAAAAAAAgAAACkAJcAAAAAAAgAAACkAJgAAAAAAAgAAACkAJkAAAAAAAgAAACkAJoAAAAAAAgAAACkAJsAAAAAAAgAAACqAJsAAAAAAAgAAACrAJsAAAAAAAgAAACsAJsAAAAAAAgAAACyAJsAAAAAAAgAAACyAJoAAAAAAAgAAACyAJkAAAAAAAgAAACyAJgAAAAAAAgAAACyAJcAAAAAAAgAAACyAJYAAAAAAAgAAACyAJUAAAAAAAgAAACyAJQAAAAAAAgAAACyAJMAAAAAAAgAAACyAJIAAAAAAAgAAACyAJEAAAAAAAgAAACyAJAAAAAAAAgAAACyAI8AAAAAAAgAAACyAI4AAAAAAAgAAACyAI0AAAAAAAgAAACyAIwAAAAAAAgAAACyAIsAAAAAAAgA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AADkAIcAAAAAAAgAAADkAIgAAAAAAAgAAADrAIAAAAAAAAgAAADrAIEAAAAAAAgAAADrAIIAAAAAAAgAAADrAIMAAAAAAAgAAADrAIQAAAAAAAgAAADrAIUAAAAAAAgAAADrAIYAAAAAAAgAAADrAIcAAAAAAAgAAADrAIgAAAAAAAgAAADrAIkAAAAAAAgAAADrAIoAAAAAAAgAAADrAIsAAAAAAAgAAADrAIwAAAAAAAgAAADrAI0AAAAAAAgAAADrAI4AAAAAAAgAAADrAI8AAAAAAAgAAADrAJAAAAAAAAgAAADrAJEAAAAAAAgAAADkAIkAAAAAAAgAAADkAIoAAAAAAAgAAADkAIsAAAAAAAgAAADkAIwAAAAAAAgAAADkAI0AAAAAAAgAAADkAI4AAAAAAAgAAADkAI8AAAAAAAgAAADkAJAAAAAAAAgAAADkAJEAAAAAAAgAAADkAJIAAAAAAAgAAADkAJMAAAAAAAgAAADkAJQAAAAAAAgAAADkAJUAAAAAAAgAAADkAJYAAAAAAAgAAADkAJcAAAAAAAgAAADkAJgAAAAAAAgAAADkAJkAAAAAAAgAAADkAJoAAAAAAAgAAADkAJsAAAAAAAgAAADkAJwAAAAAAAgAAADkAJ0AAAAAAAgAAADkAJ4AAAAAAAgAAADrAJIAAAAAAAgAAADrAJMAAAAAAAgAAADrAJQAAAAAAAgAAADrAJUAAAAAAAgAAADrAJYAAAAAAAgAAADrAJcAAAAAAAgAAADrAJgAAAAAAAgAAADrAJkAAAAAAAgAAADrAJoAAAAAAAgAAADrAJsAAAAAAAgAAADrAJwAAAAAAAgAAADrAJ0AAAAAAAgAAADrAJ4AAAAAAAgAAACgAIEAAAAAAAgAAACfAIEAAAAAAAgAAAChAIEAAAAAAAgAAAA=")
+tile_set = ExtResource("5_ts4l4")
+
+[node name="FarFront" type="TileMapLayer" parent="TileMap" unique_id=1690667449]
+z_index = 2
+use_parent_material = true
+tile_map_data = PackedByteArray("AACaAJEAAAABAAwAAACbAJEAAAABAAwAAACcAJEAAAABAAwAAACdAJEAAAABAAwAAACeAJEAAAABAAwAAACfAJEAAAABAAwAAACgAJEAAAABAAwAAAChAJEAAAABAAwAAACiAJEAAAABAAwAAACjAJEAAAABAAwAAACkAJEAAAABAAwAAAA=")
+tile_set = ExtResource("5_ts4l4")
+
+[node name="Props" type="Node2D" parent="." unique_id=96715822]
+
+[node name="Actors" type="Node2D" parent="." unique_id=1174921448]
+
+[node name="Triggers" type="Node2D" parent="." unique_id=135787628]
+
+[node name="Spawns" type="Node2D" parent="." unique_id=993935856]
+
+[node name="Sign" parent="Spawns" unique_id=1800792368 instance=ExtResource("6_hi7oo")]
+offset_left = 2144.0
+offset_top = 2144.0
+offset_right = 2160.0
+offset_bottom = 2160.0
+trigger_path = "res://src/Trigger/Sign.tscn"
+properties = {
+"color": [Color(0.901961, 0.74902, 0, 1), 20, ""],
+"editor_hidden": [true, 1, ""],
+"id": [&"Sign", 4, ""],
+"text": ["Pressing Down lets Juniper inspect various things.", 4, ""]
+}
+size_is_default = false
+
+[node name="FlavorText" parent="Spawns" unique_id=157357353 instance=ExtResource("6_hi7oo")]
+offset_left = 2144.0
+offset_top = 2192.0
+offset_right = 2160.0
+offset_bottom = 2208.0
+trigger_path = "res://src/Trigger/FlavorText.tscn"
+properties = {
+"color": [Color(0.901961, 0.74902, 0, 1), 20, ""],
+"editor_hidden": [true, 1, ""],
+"id": [&"FlavorText", 4, ""],
+"text": ["Juniper can even inspect things like this flower. Whenever something catches your eye, give it a look!", 4, ""]
+}
+size_is_default = false
+
+[node name="PunchingBag" parent="Spawns" unique_id=1199277091 instance=ExtResource("7_71f6c")]
+position = Vector2(2232, 2160)
+actor_path = "res://src/Actor/Enemy/PunchingBag.tscn"
+properties = {
+"base_gravity": [300.0, 3, ""],
+"debug": [false, 1, ""],
+"do_bubbles": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": [&"PunchingBag", 4, ""],
+"speed": [Vector2(150, 350), 5, ""],
+"water_gravity": [150.0, 3, ""]
+}
+
+[node name="Sign1" parent="Spawns" unique_id=1617269307 instance=ExtResource("6_hi7oo")]
+offset_left = 2464.0
+offset_top = 2208.0
+offset_right = 2480.0
+offset_bottom = 2224.0
+trigger_path = "res://src/Trigger/Sign.tscn"
+properties = {
+"color": [Color(0.901961, 0.74902, 0, 1), 20, ""],
+"editor_hidden": [true, 1, ""],
+"id": [&"Sign1", 4, ""],
+"text": ["Look up and down for hidden secrets.", 4, ""]
+}
+size_is_default = false
+
+[node name="HealthUpgrade" parent="Spawns" unique_id=1449282698 instance=ExtResource("8_owj3b")]
+position = Vector2(2400, 2336)
+prop_path = "res://src/Prop/HealthUpgrade.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": [&"HealthUpgrade", 4, ""]
+}
+
+[node name="BreakBlockExperience" parent="Spawns" unique_id=1827515193 instance=ExtResource("8_owj3b")]
+position = Vector2(2496, 2048)
+prop_path = "res://src/Prop/BreakBlockExperience.tscn"
+properties = {
+"break_on_fall": [false, 1, ""],
+"crush_enemies": [true, 1, ""],
+"crush_players": [false, 1, ""],
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"has_gravity": [true, 1, ""],
+"id": [&"BreakBlockExperience", 4, ""],
+"reward": [3, 2, ""],
+"squish_enemies": [true, 1, ""],
+"squish_players": [true, 1, ""]
+}
+
+[node name="BreakBlockExperience1" parent="Spawns" unique_id=1683796223 instance=ExtResource("8_owj3b")]
+position = Vector2(2480, 2048)
+prop_path = "res://src/Prop/BreakBlockExperience.tscn"
+properties = {
+"break_on_fall": [false, 1, ""],
+"crush_enemies": [true, 1, ""],
+"crush_players": [false, 1, ""],
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"has_gravity": [true, 1, ""],
+"id": [&"BreakBlockExperience1", 4, ""],
+"reward": [3, 2, ""],
+"squish_enemies": [true, 1, ""],
+"squish_players": [true, 1, ""]
+}
+
+[node name="BreakBlockExperience2" parent="Spawns" unique_id=135749261 instance=ExtResource("8_owj3b")]
+position = Vector2(2464, 2048)
+prop_path = "res://src/Prop/BreakBlockExperience.tscn"
+properties = {
+"break_on_fall": [false, 1, ""],
+"crush_enemies": [true, 1, ""],
+"crush_players": [false, 1, ""],
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"has_gravity": [true, 1, ""],
+"id": [&"BreakBlockExperience2", 4, ""],
+"reward": [3, 2, ""],
+"squish_enemies": [true, 1, ""],
+"squish_players": [true, 1, ""]
+}
+
+[node name="BreakBlockExperience3" parent="Spawns" unique_id=44201591 instance=ExtResource("8_owj3b")]
+position = Vector2(2472, 2032)
+prop_path = "res://src/Prop/BreakBlockExperience.tscn"
+properties = {
+"break_on_fall": [false, 1, ""],
+"crush_enemies": [true, 1, ""],
+"crush_players": [false, 1, ""],
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"has_gravity": [true, 1, ""],
+"id": [&"BreakBlockExperience3", 4, ""],
+"reward": [3, 2, ""],
+"squish_enemies": [true, 1, ""],
+"squish_players": [true, 1, ""]
+}
+
+[node name="BreakBlockExperience4" parent="Spawns" unique_id=887939368 instance=ExtResource("8_owj3b")]
+position = Vector2(2488, 2032)
+prop_path = "res://src/Prop/BreakBlockExperience.tscn"
+properties = {
+"break_on_fall": [false, 1, ""],
+"crush_enemies": [true, 1, ""],
+"crush_players": [false, 1, ""],
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"has_gravity": [true, 1, ""],
+"id": [&"BreakBlockExperience4", 4, ""],
+"reward": [3, 2, ""],
+"squish_enemies": [true, 1, ""],
+"squish_players": [true, 1, ""]
+}
+
+[node name="Frog" parent="Spawns" unique_id=149753830 instance=ExtResource("7_71f6c")]
+position = Vector2(2424, 2224)
+actor_path = "res://src/Actor/Enemy/Frog.tscn"
+properties = {
+"base_gravity": [300.0, 3, ""],
+"croak_time": [1.0, 3, ""],
+"debug": [true, 1, ""],
+"difficulty": [1, 2, ""],
+"do_bubbles": [true, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": [&"Frog", 4, ""],
+"jump_delay": [3.0, 3, ""],
+"speed": [Vector2(50, 100), 5, ""],
+"tongue_damage": [2.0, 3, ""],
+"water_gravity": [150.0, 3, ""]
+}
+
+[node name="LookVector" parent="Spawns/Frog" unique_id=872564127 instance=ExtResource("9_vk421")]
+position = Vector2(0, -7)
+tag_name = "look"
+snap_degrees = 180.0
+movement_locked = true
+
+[node name="TongueRange" parent="Spawns/Frog" unique_id=1432238783 instance=ExtResource("10_hg8pf")]
+position = Vector2(-32, -8)
+tag_name = "tongue_range"
+lock_y = true
+
+[node name="Frog1" parent="Spawns" unique_id=1160945444 instance=ExtResource("7_71f6c")]
+position = Vector2(2504, 2224)
+actor_path = "res://src/Actor/Enemy/Frog.tscn"
+properties = {
+"base_gravity": [300.0, 3, ""],
+"croak_time": [1.0, 3, ""],
+"debug": [true, 1, ""],
+"difficulty": [1, 2, ""],
+"do_bubbles": [true, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": [&"Frog1", 4, ""],
+"jump_delay": [3.0, 3, ""],
+"speed": [Vector2(50, 100), 5, ""],
+"tongue_damage": [2.0, 3, ""],
+"water_gravity": [150.0, 3, ""]
+}
+
+[node name="LookVector" parent="Spawns/Frog1" unique_id=1042137664 instance=ExtResource("9_vk421")]
+position = Vector2(0, -7)
+tag_name = "look"
+snap_degrees = 180.0
+movement_locked = true
+
+[node name="TongueRange" parent="Spawns/Frog1" unique_id=85905227 instance=ExtResource("10_hg8pf")]
+position = Vector2(-32, -8)
+tag_name = "tongue_range"
+lock_y = true
+
+[node name="Sign2" parent="Spawns" unique_id=243552966 instance=ExtResource("6_hi7oo")]
+offset_left = 2688.0
+offset_top = 2240.0
+offset_right = 2704.0
+offset_bottom = 2256.0
+trigger_path = "res://src/Trigger/Sign.tscn"
+properties = {
+"color": [Color(0.901961, 0.74902, 0, 1), 20, ""],
+"editor_hidden": [true, 1, ""],
+"id": [&"Sign2", 4, ""],
+"text": ["Hop on ladders using Down or Up, you can jump off of them anytime.", 4, ""]
+}
+size_is_default = false
+
+[node name="Sign3" parent="Spawns" unique_id=1958626876 instance=ExtResource("6_hi7oo")]
+offset_left = 2800.0
+offset_top = 2432.0
+offset_right = 2816.0
+offset_bottom = 2448.0
+trigger_path = "res://src/Trigger/Sign.tscn"
+properties = {
+"color": [Color(0.901961, 0.74902, 0, 1), 20, ""],
+"editor_hidden": [true, 1, ""],
+"id": [&"Sign3", 4, ""],
+"text": ["Holding Down and jumping drops Juniper through some platforms.", 4, ""]
+}
+size_is_default = false
+
+[node name="Ladder" parent="Spawns" unique_id=1287475254 instance=ExtResource("6_hi7oo")]
+offset_left = 2656.0
+offset_top = 2256.0
+offset_right = 2672.0
+offset_bottom = 2496.0
+trigger_path = "res://src/Trigger/Ladder.tscn"
+properties = {
+"color": [Color(1, 0.494118, 0, 1), 20, ""],
+"editor_hidden": [true, 1, ""],
+"id": [&"Ladder", 4, ""]
+}
+size_is_default = false
+
+[node name="BreakBlockExperience5" parent="Spawns" unique_id=645396923 instance=ExtResource("8_owj3b")]
+position = Vector2(2816, 2480)
+prop_path = "res://src/Prop/BreakBlockExperience.tscn"
+properties = {
+"break_on_fall": [false, 1, ""],
+"crush_enemies": [true, 1, ""],
+"crush_players": [false, 1, ""],
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"has_gravity": [true, 1, ""],
+"id": [&"BreakBlockExperience5", 4, ""],
+"reward": [3, 2, ""],
+"squish_enemies": [true, 1, ""],
+"squish_players": [true, 1, ""]
+}
+
+[node name="BreakBlockExperience6" parent="Spawns" unique_id=1301760064 instance=ExtResource("8_owj3b")]
+position = Vector2(2800, 2480)
+prop_path = "res://src/Prop/BreakBlockExperience.tscn"
+properties = {
+"break_on_fall": [false, 1, ""],
+"crush_enemies": [true, 1, ""],
+"crush_players": [false, 1, ""],
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"has_gravity": [true, 1, ""],
+"id": [&"BreakBlockExperience6", 4, ""],
+"reward": [3, 2, ""],
+"squish_enemies": [true, 1, ""],
+"squish_players": [true, 1, ""]
+}
+
+[node name="BreakBlockExperience7" parent="Spawns" unique_id=1465238114 instance=ExtResource("8_owj3b")]
+position = Vector2(2784, 2480)
+prop_path = "res://src/Prop/BreakBlockExperience.tscn"
+properties = {
+"break_on_fall": [false, 1, ""],
+"crush_enemies": [true, 1, ""],
+"crush_players": [false, 1, ""],
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"has_gravity": [true, 1, ""],
+"id": [&"BreakBlockExperience7", 4, ""],
+"reward": [3, 2, ""],
+"squish_enemies": [true, 1, ""],
+"squish_players": [true, 1, ""]
+}
+
+[node name="BreakBlockExperience8" parent="Spawns" unique_id=2067708511 instance=ExtResource("8_owj3b")]
+position = Vector2(2768, 2480)
+prop_path = "res://src/Prop/BreakBlockExperience.tscn"
+properties = {
+"break_on_fall": [false, 1, ""],
+"crush_enemies": [true, 1, ""],
+"crush_players": [false, 1, ""],
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"has_gravity": [true, 1, ""],
+"id": [&"BreakBlockExperience8", 4, ""],
+"reward": [3, 2, ""],
+"squish_enemies": [true, 1, ""],
+"squish_players": [true, 1, ""]
+}
+
+[node name="BreakBlockExperience9" parent="Spawns" unique_id=1286556292 instance=ExtResource("8_owj3b")]
+position = Vector2(2832, 2480)
+prop_path = "res://src/Prop/BreakBlockExperience.tscn"
+properties = {
+"break_on_fall": [false, 1, ""],
+"crush_enemies": [true, 1, ""],
+"crush_players": [false, 1, ""],
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"has_gravity": [true, 1, ""],
+"id": [&"BreakBlockExperience9", 4, ""],
+"reward": [3, 2, ""],
+"squish_enemies": [true, 1, ""],
+"squish_players": [true, 1, ""]
+}
+
+[node name="Sign4" parent="Spawns" unique_id=1135768984 instance=ExtResource("6_hi7oo")]
+offset_left = 2464.0
+offset_top = 2144.0
+offset_right = 2480.0
+offset_bottom = 2160.0
+trigger_path = "res://src/Trigger/Sign.tscn"
+properties = {
+"color": [Color(0.901961, 0.74902, 0, 1), 20, ""],
+"editor_hidden": [true, 1, ""],
+"id": [&"Sign4", 4, ""],
+"text": ["Juniper can shoot through some platforms.", 4, ""]
+}
+size_is_default = false
+
+[node name="Frog2" parent="Spawns" unique_id=1136978418 instance=ExtResource("7_71f6c")]
+position = Vector2(2776, 2352)
+actor_path = "res://src/Actor/Enemy/Frog.tscn"
+properties = {
+"base_gravity": [300.0, 3, ""],
+"croak_time": [1.0, 3, ""],
+"debug": [true, 1, ""],
+"difficulty": [1, 2, ""],
+"do_bubbles": [true, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": [&"Frog2", 4, ""],
+"jump_delay": [3.0, 3, ""],
+"speed": [Vector2(50, 100), 5, ""],
+"tongue_damage": [2.0, 3, ""],
+"water_gravity": [150.0, 3, ""]
+}
+
+[node name="LookVector" parent="Spawns/Frog2" unique_id=1875382419 instance=ExtResource("9_vk421")]
+position = Vector2(0, -7)
+tag_name = "look"
+snap_degrees = 180.0
+movement_locked = true
+
+[node name="TongueRange" parent="Spawns/Frog2" unique_id=2120551252 instance=ExtResource("10_hg8pf")]
+position = Vector2(-32, -8)
+tag_name = "tongue_range"
+lock_y = true
+
+[node name="Frog3" parent="Spawns" unique_id=1261654592 instance=ExtResource("7_71f6c")]
+position = Vector2(2824, 2304)
+actor_path = "res://src/Actor/Enemy/Frog.tscn"
+properties = {
+"base_gravity": [300.0, 3, ""],
+"croak_time": [1.0, 3, ""],
+"debug": [true, 1, ""],
+"difficulty": [1, 2, ""],
+"do_bubbles": [true, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": [&"Frog3", 4, ""],
+"jump_delay": [3.0, 3, ""],
+"speed": [Vector2(50, 100), 5, ""],
+"tongue_damage": [2.0, 3, ""],
+"water_gravity": [150.0, 3, ""]
+}
+
+[node name="LookVector" parent="Spawns/Frog3" unique_id=1397911040 instance=ExtResource("9_vk421")]
+position = Vector2(0, -7)
+tag_name = "look"
+snap_degrees = 180.0
+movement_locked = true
+
+[node name="TongueRange" parent="Spawns/Frog3" unique_id=284159868 instance=ExtResource("10_hg8pf")]
+position = Vector2(-32, -8)
+tag_name = "tongue_range"
+lock_y = true
+
+[node name="Frog4" parent="Spawns" unique_id=1618902999 instance=ExtResource("7_71f6c")]
+position = Vector2(2776, 2256)
+actor_path = "res://src/Actor/Enemy/Frog.tscn"
+properties = {
+"base_gravity": [300.0, 3, ""],
+"croak_time": [1.0, 3, ""],
+"debug": [true, 1, ""],
+"difficulty": [1, 2, ""],
+"do_bubbles": [true, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": [&"Frog4", 4, ""],
+"jump_delay": [3.0, 3, ""],
+"speed": [Vector2(50, 100), 5, ""],
+"tongue_damage": [2.0, 3, ""],
+"water_gravity": [150.0, 3, ""]
+}
+
+[node name="LookVector" parent="Spawns/Frog4" unique_id=490911929 instance=ExtResource("9_vk421")]
+position = Vector2(0, -7)
+tag_name = "look"
+snap_degrees = 180.0
+movement_locked = true
+
+[node name="TongueRange" parent="Spawns/Frog4" unique_id=1135410912 instance=ExtResource("10_hg8pf")]
+position = Vector2(-32, -8)
+tag_name = "tongue_range"
+lock_y = true
+
+[node name="PunchingBag1" parent="Spawns" unique_id=1383435637 instance=ExtResource("7_71f6c")]
+position = Vector2(2520, 2160)
+actor_path = "res://src/Actor/Enemy/PunchingBag.tscn"
+properties = {
+"base_gravity": [300.0, 3, ""],
+"debug": [false, 1, ""],
+"do_bubbles": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": [&"PunchingBag1", 4, ""],
+"speed": [Vector2(150, 350), 5, ""],
+"water_gravity": [150.0, 3, ""]
+}
+
+[node name="Bat" parent="Spawns" unique_id=1120469504 instance=ExtResource("7_71f6c")]
+position = Vector2(3080, 2208)
+actor_path = "res://src/Actor/Enemy/Bat.tscn"
+properties = {
+"base_gravity": [300.0, 3, ""],
+"debug": [false, 1, ""],
+"do_bubbles": [true, 1, ""],
+"editor_hidden": [false, 1, ""],
+"flap_time": [0.1, 3, ""],
+"id": [&"Bat", 4, ""],
+"idle_time": [0.05, 3, ""],
+"move_dir": [Vector2(0, 0), 5, ""],
+"speed": [Vector2(150, 350), 5, ""],
+"start_waypoint": [0.0, 3, ""],
+"water_gravity": [150.0, 3, ""]
+}
+
+[node name="Sign5" parent="Spawns" unique_id=609251231 instance=ExtResource("6_hi7oo")]
+offset_left = 2864.0
+offset_top = 2192.0
+offset_right = 2880.0
+offset_bottom = 2208.0
+trigger_path = "res://src/Trigger/Sign.tscn"
+properties = {
+"color": [Color(0.901961, 0.74902, 0, 1), 20, ""],
+"editor_hidden": [true, 1, ""],
+"id": [&"Sign5", 4, ""],
+"text": ["Hold Z to strafe. This is useful in situations where you want to shoot at an enemy that is chasing you.", 4, ""]
+}
+size_is_default = false
+
+[node name="Bat1" parent="Spawns" unique_id=54753336 instance=ExtResource("7_71f6c")]
+position = Vector2(3416, 2136)
+actor_path = "res://src/Actor/Enemy/Bat.tscn"
+properties = {
+"base_gravity": [300.0, 3, ""],
+"debug": [false, 1, ""],
+"do_bubbles": [true, 1, ""],
+"editor_hidden": [false, 1, ""],
+"flap_time": [0.1, 3, ""],
+"id": [&"Bat1", 4, ""],
+"idle_time": [0.05, 3, ""],
+"move_dir": [Vector2(0, 0), 5, ""],
+"speed": [Vector2(150, 350), 5, ""],
+"start_waypoint": [0.0, 3, ""],
+"water_gravity": [150.0, 3, ""]
+}
+
+[node name="Bat2" parent="Spawns" unique_id=1318260863 instance=ExtResource("7_71f6c")]
+position = Vector2(3448, 2160)
+actor_path = "res://src/Actor/Enemy/Bat.tscn"
+properties = {
+"base_gravity": [300.0, 3, ""],
+"debug": [false, 1, ""],
+"do_bubbles": [true, 1, ""],
+"editor_hidden": [false, 1, ""],
+"flap_time": [0.1, 3, ""],
+"id": [&"Bat3", 4, ""],
+"idle_time": [0.05, 3, ""],
+"move_dir": [Vector2(0, 0), 5, ""],
+"speed": [Vector2(150, 350), 5, ""],
+"start_waypoint": [0.0, 3, ""],
+"water_gravity": [150.0, 3, ""]
+}
+
+[node name="SaveDisk" parent="Spawns" unique_id=1844847872 instance=ExtResource("8_owj3b")]
+position = Vector2(3600, 2032)
+prop_path = "res://src/Prop/SaveDisk.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": [&"SaveDisk", 4, ""]
+}
+
+[node name="Sign6" parent="Spawns" unique_id=683662596 instance=ExtResource("6_hi7oo")]
+offset_left = 3568.0
+offset_top = 2032.0
+offset_right = 3584.0
+offset_bottom = 2048.0
+trigger_path = "res://src/Trigger/Sign.tscn"
+properties = {
+"color": [Color(0.901961, 0.74902, 0, 1), 20, ""],
+"editor_hidden": [true, 1, ""],
+"id": [&"Sign6", 4, ""],
+"text": ["Juniper can save his progress at Save Discs", 4, ""]
+}
+size_is_default = false
+
+[node name="Bat3" parent="Spawns" unique_id=18148315 instance=ExtResource("7_71f6c")]
+position = Vector2(3384, 2160)
+actor_path = "res://src/Actor/Enemy/Bat.tscn"
+properties = {
+"base_gravity": [300.0, 3, ""],
+"debug": [false, 1, ""],
+"do_bubbles": [true, 1, ""],
+"editor_hidden": [false, 1, ""],
+"flap_time": [0.1, 3, ""],
+"id": [&"Bat4", 4, ""],
+"idle_time": [0.05, 3, ""],
+"move_dir": [Vector2(0, 0), 5, ""],
+"speed": [Vector2(150, 350), 5, ""],
+"start_waypoint": [0.0, 3, ""],
+"water_gravity": [150.0, 3, ""]
+}
+
+[node name="BreakBlockEnemy" parent="Spawns" unique_id=1645271367 instance=ExtResource("8_owj3b")]
+position = Vector2(2576, 2048)
+prop_path = "res://src/Prop/BreakBlockEnemy.tscn"
+properties = {
+"break_on_fall": [false, 1, ""],
+"crush_enemies": [true, 1, ""],
+"crush_players": [false, 1, ""],
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"has_gravity": [true, 1, ""],
+"id": [&"BreakBlockEnemy", 4, ""],
+"squish_enemies": [true, 1, ""],
+"squish_players": [true, 1, ""]
+}
+
+[node name="VUActor" parent="Spawns/BreakBlockEnemy" unique_id=1686345611 instance=ExtResource("11_ufe5f")]
+position = Vector2(8, 16)
+actor_path = "res://src/Actor/Enemy/Frog.tscn"
+filter_team = 1
+properties = {
+"base_gravity": [300.0, 3, ""],
+"croak_time": [1.0, 3, ""],
+"debug": [true, 1, ""],
+"difficulty": [1, 2, ""],
+"do_bubbles": [true, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["", 4, ""],
+"jump_delay": [3.0, 3, ""],
+"speed": [Vector2(50, 100), 5, ""],
+"tongue_damage": [2.0, 3, ""],
+"water_gravity": [150.0, 3, ""]
+}
+
+[node name="LookVector" parent="Spawns/BreakBlockEnemy/VUActor" unique_id=1228694091 instance=ExtResource("9_vk421")]
+position = Vector2(0, -7)
+tag_name = "look"
+snap_degrees = 180.0
+movement_locked = true
+
+[node name="TongueRange" parent="Spawns/BreakBlockEnemy/VUActor" unique_id=1579394779 instance=ExtResource("10_hg8pf")]
+position = Vector2(-32, -8)
+tag_name = "tongue_range"
+lock_y = true
+
+[node name="BreakBlockEnemy1" parent="Spawns" unique_id=1313825857 instance=ExtResource("8_owj3b")]
+position = Vector2(2576, 2032)
+prop_path = "res://src/Prop/BreakBlockEnemy.tscn"
+properties = {
+"break_on_fall": [false, 1, ""],
+"crush_enemies": [true, 1, ""],
+"crush_players": [false, 1, ""],
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"has_gravity": [true, 1, ""],
+"id": [&"BreakBlockEnemy1", 4, ""],
+"squish_enemies": [true, 1, ""],
+"squish_players": [true, 1, ""]
+}
+
+[node name="VUActor" parent="Spawns/BreakBlockEnemy1" unique_id=1352815468 instance=ExtResource("11_ufe5f")]
+position = Vector2(8, 16)
+actor_path = "res://src/Actor/Enemy/Frog.tscn"
+filter_team = 1
+properties = {
+"base_gravity": [300.0, 3, ""],
+"croak_time": [1.0, 3, ""],
+"debug": [true, 1, ""],
+"difficulty": [1, 2, ""],
+"do_bubbles": [true, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["", 4, ""],
+"jump_delay": [3.0, 3, ""],
+"speed": [Vector2(50, 100), 5, ""],
+"tongue_damage": [2.0, 3, ""],
+"water_gravity": [150.0, 3, ""]
+}
+
+[node name="FlavorText1" parent="Spawns" unique_id=266792349 instance=ExtResource("6_hi7oo")]
+offset_left = 2752.0
+offset_top = 2128.0
+offset_right = 2768.0
+offset_bottom = 2144.0
+trigger_path = "res://src/Trigger/FlavorText.tscn"
+properties = {
+"color": [Color(0.901961, 0.74902, 0, 1), 20, ""],
+"editor_hidden": [true, 1, ""],
+"id": [&"FlavorText1", 4, ""],
+"text": ["You found the secret!!!", 4, ""]
+}
+size_is_default = false
+
+[node name="Sign7" parent="Spawns" unique_id=866116796 instance=ExtResource("6_hi7oo")]
+offset_left = 3632.0
+offset_top = 2032.0
+offset_right = 3648.0
+offset_bottom = 2048.0
+trigger_path = "res://src/Trigger/Sign.tscn"
+properties = {
+"color": [Color(0.901961, 0.74902, 0, 1), 20, ""],
+"editor_hidden": [true, 1, ""],
+"id": [&"Sign7", 4, ""],
+"text": ["Hop in to start Laputa's Demo!", 4, ""]
+}
+size_is_default = false
+
+[node name="Waypoints" type="Node2D" parent="." unique_id=1140943479]
+
+[node name="Notes" type="Node2D" parent="." unique_id=577013387]
+
+[node name="VanishingPoint" parent="." unique_id=852042071 instance=ExtResource("12_v8awg")]
+position = Vector2(2192, 2112)
+
+[node name="SpawnPoint" parent="." unique_id=1505342073 instance=ExtResource("13_bedte")]
+position = Vector2(2048, 2208)
+
+[node name="TitlePreview" parent="." unique_id=2052223351 instance=ExtResource("14_q4jmt")]
+position = Vector2(2136, 2112)
+zoom = 2.0
