@@ -140,7 +140,7 @@ func parse_command(string, command_is_first):
 			ms.progress_side_mission(argument)
 		"seek_side_mission": #/seek_side_mission, (string: mission_name(filename)), (string: seek_value)
 			var a = string.split(",")
-			ms.seek_side_misssion(a[0], a[1])
+			ms.seek_side_mission(a[0], a[1])
 		"end_side_mission":#/end_side_mission, (string: mission_name(filename))
 			for n in get_tree().get_nodes_in_group("NPCs"):
 				if n.dialog_box == db:
