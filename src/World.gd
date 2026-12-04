@@ -270,8 +270,7 @@ func change_level_via_trigger(level_path, door_index):
 	print("changing level via trigger")
 	inp.can_act = true
 	SaveSystem.write_level_data_to_temp(current_level)
-	for n in get_tree().get_nodes_in_group("NPCs"):
-		SaveSystem.write_dialog_data_to_temp(current_level, n)
+	SaveSystem.write_all_dialog_data_to_temp(current_level)
 	if f.db(): await f.db().exit()
 	$HUDLayer/HUDAnimator.play("RESET")
 	clear_spawn_layers()

@@ -60,6 +60,7 @@ func activate():
 	ms.mission_progress_check()
 	SaveSystem.write_mission_data_to_save()
 	SaveSystem.write_level_data_to_temp(w.current_level)
+	SaveSystem.write_all_dialog_data_to_temp(w.current_level)
 	SaveSystem.write_player_data_to_save(w.current_level)
 	SaveSystem.copy_level_and_dialog_data_from_temp_to_save()
 	SaveSystem.write_other_data_to_save()
