@@ -149,7 +149,7 @@ func setup_level_from_mission_progress_history():
 	for i in mission_progress_history:
 		var mission_name = i[0]
 		var mission_stage = i[1]
-		update_level_via_mission(mission_name, mission_stage, true, true)  #don't update conversations, instead we load them from save
+		update_level_via_mission(mission_name, mission_stage, false, true)  #replaying conversations and re-marking would set conversations as unread)
 
 
 func update_level_via_mission(mission_name = "Main", mission_stage = "current", update_conversations = true, is_entering = false):

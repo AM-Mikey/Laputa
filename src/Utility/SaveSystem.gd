@@ -28,6 +28,7 @@ func write_player_data_to_save(current_level):
 	var guns = pc.guns
 	var gun_data = {}
 	var item_data = []
+	var topic_data = []
 
 	for g in guns.get_children():
 		gun_data[g.name] = {
@@ -40,6 +41,9 @@ func write_player_data_to_save(current_level):
 	for i in pc.item_array:
 		item_data.append(i.resource_path)
 
+	for t in pc.topic_array:
+		topic_data.append(t.resource_path)
+
 	data["player_data"] = {
 		"current_level" : current_level.scene_file_path,
 		"position" : pc.position,
@@ -48,6 +52,7 @@ func write_player_data_to_save(current_level):
 		"money" : pc.money,
 		"gun_data" : gun_data,
 		"item_data" : item_data,
+		"topic_data" : topic_data,
 	}
 
 	write_to_file(save_path, data)
@@ -101,6 +106,11 @@ func write_dialog_data_to_temp(current_level, npc):
 	data["dialog_data"][current_level.level_name][npc.id] = [npc.conversation_queue, npc.side_conversation_queue]
 	write_to_file(temp_path, data)
 	print("dialog data saved to temp")
+
+
+func write_all_dialog_data_to_temp(current_level): #every npc in the level, so npcs whose queues were set by missions but never talked to are saved too
+	for npc in get_tree().get_nodes_in_group("NPCs"):
+		write_dialog_data_to_temp(current_level, npc)
 
 
 
@@ -180,6 +190,13 @@ func read_player_data_from_save():
 	for i in player_data["item_data"]:
 		var item_resource = load(i)
 		pc.item_array.append(item_resource)
+
+	pc.topic_array.clear()
+	if player_data.has("topic_data"):
+		for t in player_data["topic_data"]:
+			pc.topic_array.append(load(t))
+	else: #saves made before topics were saved: fall back to the starting topics
+		pc.setup_topics(w.default_topic_array)
 
 
 	for g in guns.get_children():
