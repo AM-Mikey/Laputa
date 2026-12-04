@@ -31,8 +31,14 @@ const MAIN_MISSION = [ #[name, trigger_type, trigger_value, description]
 	"camera related dialog commands demo"],
 	["shop_test", "", "",
 	"test of shopping features"],
-	["init", "", "",
-	"dungeon mission start"],
+	["findkids_a", "", "",
+	"PLACEHOLDER: Find Kid A"],
+	["findkids_b", "", "",
+	"PLACEHOLDER: Find Kid B"],
+	["findkids_c", "", "",
+	"PLACEHOLDER: Find Kid C"],
+	["findkids_done", "", "",
+	"PLACEHOLDER: All kids found"],
 ]
 
 var main_mission_stage: Array = MAIN_MISSION[0]
