@@ -108,7 +108,7 @@ func write_dialog_data_to_temp(current_level, npc):
 	print("dialog data saved to temp")
 
 
-func write_all_dialog_data_to_temp(current_level): #every npc in the level, so npcs whose queues were set by missions but never talked to are saved too
+func write_all_dialog_data_to_temp(current_level):
 	for npc in get_tree().get_nodes_in_group("NPCs"):
 		write_dialog_data_to_temp(current_level, npc)
 
@@ -195,7 +195,7 @@ func read_player_data_from_save():
 	if player_data.has("topic_data"):
 		for t in player_data["topic_data"]:
 			pc.topic_array.append(load(t))
-	else: #saves made before topics were saved: fall back to the starting topics
+	else:
 		pc.setup_topics(w.default_topic_array)
 
 
