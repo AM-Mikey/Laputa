@@ -2,12 +2,22 @@
 	"npc_set_main_conversation_queue": {
 		"Main": {
 			"kida": {
-				"init": "blab1",
-				"end": "blab3",
+				"findkids_a": "kida_found",
+				"findkids_b": "kida_waiting",
+				"findkids_c": "kida_waiting",
+				"findkids_done": "kids_done",
 			},
 			"kidb": {
-				"init": "blab2",
-				"end": "blab3",
+				"findkids_a": "kidb_not_yet",
+				"findkids_b": "kidb_found",
+				"findkids_c": "kidb_waiting",
+				"findkids_done": "kids_done",
+			},
+			"kidc": {
+				"findkids_a": "kidc_not_yet",
+				"findkids_b": "kidc_not_yet",
+				"findkids_c": "kidc_found",
+				"findkids_done": "kids_done",
 			},
 		},
 	},
