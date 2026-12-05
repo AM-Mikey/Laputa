@@ -1,19 +1,28 @@
-[gd_scene format=4 uid="uid://bvl5nbdp5q8m4"]
+[gd_scene format=4]
 
-[ext_resource type="Script" uid="uid://ucr1waa8u8j1" path="res://src/Level/Level.gd" id="1_pyc7k"]
-[ext_resource type="PackedScene" uid="uid://deyh6xyl8c6tr" path="res://src/Background/LevelLimiter.tscn" id="2_8rflm"]
-[ext_resource type="Resource" uid="uid://551crugmnes0" path="res://src/Background/TiledPlains.tres" id="3_4mu70"]
-[ext_resource type="Texture2D" uid="uid://bogxmmxvagqmt" path="res://assets/Background/TiledPlainsColor.png" id="4_3hybf"]
-[ext_resource type="TileSet" uid="uid://dct5q86qhnom8" path="res://src/Tile/Debug.tres" id="5_ts4l4"]
-[ext_resource type="PackedScene" uid="uid://ciahlvrcyq5yt" path="res://src/Editor/Spawn/TriggerSpawn.tscn" id="6_hi7oo"]
-[ext_resource type="PackedScene" uid="uid://cs5m8mi2rih5f" path="res://src/Editor/Spawn/ActorSpawn.tscn" id="7_71f6c"]
-[ext_resource type="PackedScene" uid="uid://beorrh1dm573t" path="res://src/Editor/Spawn/PropSpawn.tscn" id="8_owj3b"]
-[ext_resource type="PackedScene" uid="uid://bwp6sqdlvfo84" path="res://src/Editor/VisualUtility/VUVector.tscn" id="9_vk421"]
-[ext_resource type="PackedScene" uid="uid://cyg86p7wau0n7" path="res://src/Editor/VisualUtility/WaypointLocal.tscn" id="10_hg8pf"]
-[ext_resource type="PackedScene" uid="uid://crj4agnff8siv" path="res://src/Editor/VisualUtility/VUActor.tscn" id="11_ufe5f"]
-[ext_resource type="PackedScene" uid="uid://dovj8uq00xato" path="res://src/Editor/VanishingPoint.tscn" id="12_v8awg"]
-[ext_resource type="PackedScene" uid="uid://cpkdlvdxe3pdh" path="res://src/Editor/SpawnPoint.tscn" id="13_bedte"]
-[ext_resource type="PackedScene" uid="uid://dhjqke0pgo21f" path="res://src/Editor/TitlePreview.tscn" id="14_q4jmt"]
+[ext_resource type="Script" path="res://src/Level/Level.gd" id="1_pyc7k"]
+[ext_resource type="PackedScene" path="res://src/Background/LevelLimiter.tscn" id="2_8rflm"]
+[ext_resource type="Resource" path="res://src/Background/TiledPlains.tres" id="3_4mu70"]
+[ext_resource type="Script" path="res://src/Background/LevelLimiter.gd" id="3_hg8pf"]
+[ext_resource type="Texture2D" path="res://assets/Background/TiledPlainsColor.png" id="4_3hybf"]
+[ext_resource type="TileSet" path="res://src/Tile/Debug.tres" id="5_ts4l4"]
+[ext_resource type="PackedScene" path="res://src/Editor/Spawn/TriggerSpawn.tscn" id="6_hi7oo"]
+[ext_resource type="PackedScene" path="res://src/Editor/Spawn/ActorSpawn.tscn" id="7_71f6c"]
+[ext_resource type="PackedScene" path="res://src/Editor/Spawn/PropSpawn.tscn" id="8_owj3b"]
+[ext_resource type="Script" path="res://src/Editor/Spawn/TriggerSpawn.gd" id="8_ufe5f"]
+[ext_resource type="PackedScene" path="res://src/Editor/VisualUtility/VUVector.tscn" id="9_vk421"]
+[ext_resource type="PackedScene" path="res://src/Editor/VisualUtility/WaypointLocal.tscn" id="10_hg8pf"]
+[ext_resource type="Script" path="res://src/Editor/Spawn/ActorSpawn.gd" id="10_v8awg"]
+[ext_resource type="PackedScene" path="res://src/Editor/VisualUtility/VUActor.tscn" id="11_ufe5f"]
+[ext_resource type="Script" path="res://src/Editor/Spawn/PropSpawn.gd" id="12_bedte"]
+[ext_resource type="PackedScene" path="res://src/Editor/VanishingPoint.tscn" id="12_v8awg"]
+[ext_resource type="PackedScene" path="res://src/Editor/SpawnPoint.tscn" id="13_bedte"]
+[ext_resource type="Script" path="res://src/Editor/VisualUtility/VUVector.gd" id="14_ax8rs"]
+[ext_resource type="PackedScene" path="res://src/Editor/TitlePreview.tscn" id="14_q4jmt"]
+[ext_resource type="Script" path="res://src/Editor/VisualUtility/WaypointLocal.gd" id="16_vao1l"]
+[ext_resource type="Script" path="res://src/Editor/VisualUtility/VUActor.gd" id="18_yb2ey"]
+[ext_resource type="Script" path="res://src/Editor/VanishingPoint.gd" id="20_fylnj"]
+[ext_resource type="Script" path="res://src/Editor/SpawnPoint.gd" id="22_2qfs4"]
 
 [sub_resource type="Gradient" id="Gradient_iuj41"]
 interpolation_mode = 2
@@ -27,11 +36,13 @@ script = ExtResource("1_pyc7k")
 level_name = "Tutorial"
 controller_color_gradient = SubResource("Gradient_iuj41")
 
-[node name="LevelLimiter" parent="." unique_id=10937438 instance=ExtResource("2_8rflm")]
+[node name="LevelLimiter" type="MarginContainer" parent="." unique_id=10937438 instance=ExtResource("2_8rflm")]
 offset_left = 2000.0
 offset_top = 1872.0
 offset_right = 3776.0
 offset_bottom = 2544.0
+mouse_filter = 2
+script = ExtResource("3_hg8pf")
 background_resource = ExtResource("3_4mu70")
 texture = ExtResource("4_3hybf")
 layers = 5
@@ -63,7 +74,7 @@ tile_set = ExtResource("5_ts4l4")
 [node name="Back" type="TileMapLayer" parent="TileMap" unique_id=387206527]
 z_index = -1
 use_parent_material = true
-tile_map_data = PackedByteArray("AACGAIYAAAADAAQAAACGAIkAAAAEAAQAAACaAIoAAAADAAQAAACmAJMAAAABAAQAAACmAJQAAAABAAQAAACmAJUAAAABAAQAAACmAJYAAAABAAQAAACmAJIAAAABAAQAAACmAJEAAAABAAQAAACmAJAAAAABAAQAAACmAI8AAAABAAQAAACmAI4AAAABAAQAAACmAI0AAAABAAQAAACmAJcAAAABAAQAAACmAJgAAAABAAQAAACmAJkAAAABAAQAAACmAJoAAAABAAQAAACvAJgAAAADAAQAAACoAIwAAAADAAQAAACaAIYAAAADAAQAAACmAJsAAAABAAQAAACsAIUAAAAEAAQAAACzAIkAAAADAAQAAADfAH8AAAADAAQAAADjAH8AAAADAAQAAAA=")
+tile_map_data = PackedByteArray("AACGAIYAAAADAAQAAACGAIkAAAAEAAQAAACaAIoAAAADAAQAAACmAJMAAAABAAQAAACmAJQAAAABAAQAAACmAJUAAAABAAQAAACmAJYAAAABAAQAAACmAJIAAAABAAQAAACmAJEAAAABAAQAAACmAJAAAAABAAQAAACmAI8AAAABAAQAAACmAI4AAAABAAQAAACmAI0AAAABAAQAAACmAJcAAAABAAQAAACmAJgAAAABAAQAAACmAJkAAAABAAQAAACmAJoAAAABAAQAAACvAJgAAAADAAQAAACoAIwAAAADAAQAAACaAIYAAAADAAQAAACmAJsAAAABAAQAAACsAIUAAAAEAAQAAACzAIkAAAADAAQAAADfAH8AAAADAAQAAADjAH8AAAADAAQAAAB9AIkAAAAAAAUAAAB9AIgAAAAAAAQAAACjAIgAAAAAAAQAAACjAIkAAAAAAAUAAAA=")
 tile_set = ExtResource("5_ts4l4")
 
 [node name="Front" type="TileMapLayer" parent="TileMap" unique_id=2126912126]
@@ -86,11 +97,15 @@ tile_set = ExtResource("5_ts4l4")
 
 [node name="Spawns" type="Node2D" parent="." unique_id=993935856]
 
-[node name="Sign" parent="Spawns" unique_id=1800792368 instance=ExtResource("6_hi7oo")]
+[node name="Sign" type="MarginContainer" parent="Spawns" unique_id=1800792368 groups=["TriggerSpawns"] instance=ExtResource("6_hi7oo")]
+z_index = 999
+custom_minimum_size = Vector2(8, 8)
 offset_left = 2144.0
 offset_top = 2144.0
 offset_right = 2160.0
 offset_bottom = 2160.0
+mouse_filter = 2
+script = ExtResource("8_ufe5f")
 trigger_path = "res://src/Trigger/Sign.tscn"
 properties = {
 "color": [Color(0.901961, 0.74902, 0, 1), 20, ""],
@@ -100,11 +115,15 @@ properties = {
 }
 size_is_default = false
 
-[node name="FlavorText" parent="Spawns" unique_id=157357353 instance=ExtResource("6_hi7oo")]
+[node name="FlavorText" type="MarginContainer" parent="Spawns" unique_id=157357353 groups=["TriggerSpawns"] instance=ExtResource("6_hi7oo")]
+z_index = 999
+custom_minimum_size = Vector2(8, 8)
 offset_left = 2144.0
 offset_top = 2192.0
 offset_right = 2160.0
 offset_bottom = 2208.0
+mouse_filter = 2
+script = ExtResource("8_ufe5f")
 trigger_path = "res://src/Trigger/FlavorText.tscn"
 properties = {
 "color": [Color(0.901961, 0.74902, 0, 1), 20, ""],
@@ -114,8 +133,13 @@ properties = {
 }
 size_is_default = false
 
-[node name="PunchingBag" parent="Spawns" unique_id=1199277091 instance=ExtResource("7_71f6c")]
+[node name="PunchingBag" type="Area2D" parent="Spawns" unique_id=1199277091 groups=["ActorSpawns", "Entities"] instance=ExtResource("7_71f6c")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(2232, 2160)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_v8awg")
 actor_path = "res://src/Actor/Enemy/PunchingBag.tscn"
 properties = {
 "base_gravity": [300.0, 3, ""],
@@ -127,11 +151,15 @@ properties = {
 "water_gravity": [150.0, 3, ""]
 }
 
-[node name="Sign1" parent="Spawns" unique_id=1617269307 instance=ExtResource("6_hi7oo")]
+[node name="Sign1" type="MarginContainer" parent="Spawns" unique_id=1617269307 groups=["TriggerSpawns"] instance=ExtResource("6_hi7oo")]
+z_index = 999
+custom_minimum_size = Vector2(8, 8)
 offset_left = 2464.0
 offset_top = 2208.0
 offset_right = 2480.0
 offset_bottom = 2224.0
+mouse_filter = 2
+script = ExtResource("8_ufe5f")
 trigger_path = "res://src/Trigger/Sign.tscn"
 properties = {
 "color": [Color(0.901961, 0.74902, 0, 1), 20, ""],
@@ -141,8 +169,13 @@ properties = {
 }
 size_is_default = false
 
-[node name="HealthUpgrade" parent="Spawns" unique_id=1449282698 instance=ExtResource("8_owj3b")]
+[node name="HealthUpgrade" type="Area2D" parent="Spawns" unique_id=1449282698 groups=["Entities", "PropSpawns"] instance=ExtResource("8_owj3b")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(2400, 2336)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_bedte")
 prop_path = "res://src/Prop/HealthUpgrade.tscn"
 properties = {
 "do_bubble": [false, 1, ""],
@@ -150,8 +183,13 @@ properties = {
 "id": [&"HealthUpgrade", 4, ""]
 }
 
-[node name="BreakBlockExperience" parent="Spawns" unique_id=1827515193 instance=ExtResource("8_owj3b")]
+[node name="BreakBlockExperience" type="Area2D" parent="Spawns" unique_id=1827515193 groups=["Entities", "PropSpawns"] instance=ExtResource("8_owj3b")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(2496, 2048)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_bedte")
 prop_path = "res://src/Prop/BreakBlockExperience.tscn"
 properties = {
 "break_on_fall": [false, 1, ""],
@@ -166,8 +204,13 @@ properties = {
 "squish_players": [true, 1, ""]
 }
 
-[node name="BreakBlockExperience1" parent="Spawns" unique_id=1683796223 instance=ExtResource("8_owj3b")]
+[node name="BreakBlockExperience1" type="Area2D" parent="Spawns" unique_id=1683796223 groups=["Entities", "PropSpawns"] instance=ExtResource("8_owj3b")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(2480, 2048)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_bedte")
 prop_path = "res://src/Prop/BreakBlockExperience.tscn"
 properties = {
 "break_on_fall": [false, 1, ""],
@@ -182,8 +225,13 @@ properties = {
 "squish_players": [true, 1, ""]
 }
 
-[node name="BreakBlockExperience2" parent="Spawns" unique_id=135749261 instance=ExtResource("8_owj3b")]
+[node name="BreakBlockExperience2" type="Area2D" parent="Spawns" unique_id=135749261 groups=["Entities", "PropSpawns"] instance=ExtResource("8_owj3b")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(2464, 2048)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_bedte")
 prop_path = "res://src/Prop/BreakBlockExperience.tscn"
 properties = {
 "break_on_fall": [false, 1, ""],
@@ -198,8 +246,13 @@ properties = {
 "squish_players": [true, 1, ""]
 }
 
-[node name="BreakBlockExperience3" parent="Spawns" unique_id=44201591 instance=ExtResource("8_owj3b")]
+[node name="BreakBlockExperience3" type="Area2D" parent="Spawns" unique_id=44201591 groups=["Entities", "PropSpawns"] instance=ExtResource("8_owj3b")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(2472, 2032)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_bedte")
 prop_path = "res://src/Prop/BreakBlockExperience.tscn"
 properties = {
 "break_on_fall": [false, 1, ""],
@@ -214,8 +267,13 @@ properties = {
 "squish_players": [true, 1, ""]
 }
 
-[node name="BreakBlockExperience4" parent="Spawns" unique_id=887939368 instance=ExtResource("8_owj3b")]
+[node name="BreakBlockExperience4" type="Area2D" parent="Spawns" unique_id=887939368 groups=["Entities", "PropSpawns"] instance=ExtResource("8_owj3b")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(2488, 2032)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_bedte")
 prop_path = "res://src/Prop/BreakBlockExperience.tscn"
 properties = {
 "break_on_fall": [false, 1, ""],
@@ -230,8 +288,13 @@ properties = {
 "squish_players": [true, 1, ""]
 }
 
-[node name="Frog" parent="Spawns" unique_id=149753830 instance=ExtResource("7_71f6c")]
+[node name="Frog" type="Area2D" parent="Spawns" unique_id=149753830 groups=["ActorSpawns", "Entities"] instance=ExtResource("7_71f6c")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(2424, 2224)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_v8awg")
 actor_path = "res://src/Actor/Enemy/Frog.tscn"
 properties = {
 "base_gravity": [300.0, 3, ""],
@@ -247,19 +310,32 @@ properties = {
 "water_gravity": [150.0, 3, ""]
 }
 
-[node name="LookVector" parent="Spawns/Frog" unique_id=872564127 instance=ExtResource("9_vk421")]
+[node name="LookVector" type="Area2D" parent="Spawns/Frog" unique_id=872564127 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_vk421")]
+physics_interpolation_mode = 2
 position = Vector2(0, -7)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("14_ax8rs")
 tag_name = "look"
 snap_degrees = 180.0
 movement_locked = true
 
-[node name="TongueRange" parent="Spawns/Frog" unique_id=1432238783 instance=ExtResource("10_hg8pf")]
+[node name="TongueRange" type="Area2D" parent="Spawns/Frog" unique_id=1432238783 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("10_hg8pf")]
+physics_interpolation_mode = 2
 position = Vector2(-32, -8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("16_vao1l")
 tag_name = "tongue_range"
 lock_y = true
 
-[node name="Frog1" parent="Spawns" unique_id=1160945444 instance=ExtResource("7_71f6c")]
+[node name="Frog1" type="Area2D" parent="Spawns" unique_id=1160945444 groups=["ActorSpawns", "Entities"] instance=ExtResource("7_71f6c")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(2504, 2224)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_v8awg")
 actor_path = "res://src/Actor/Enemy/Frog.tscn"
 properties = {
 "base_gravity": [300.0, 3, ""],
@@ -275,22 +351,34 @@ properties = {
 "water_gravity": [150.0, 3, ""]
 }
 
-[node name="LookVector" parent="Spawns/Frog1" unique_id=1042137664 instance=ExtResource("9_vk421")]
+[node name="LookVector" type="Area2D" parent="Spawns/Frog1" unique_id=1042137664 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_vk421")]
+physics_interpolation_mode = 2
 position = Vector2(0, -7)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("14_ax8rs")
 tag_name = "look"
 snap_degrees = 180.0
 movement_locked = true
 
-[node name="TongueRange" parent="Spawns/Frog1" unique_id=85905227 instance=ExtResource("10_hg8pf")]
+[node name="TongueRange" type="Area2D" parent="Spawns/Frog1" unique_id=85905227 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("10_hg8pf")]
+physics_interpolation_mode = 2
 position = Vector2(-32, -8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("16_vao1l")
 tag_name = "tongue_range"
 lock_y = true
 
-[node name="Sign2" parent="Spawns" unique_id=243552966 instance=ExtResource("6_hi7oo")]
+[node name="Sign2" type="MarginContainer" parent="Spawns" unique_id=243552966 groups=["TriggerSpawns"] instance=ExtResource("6_hi7oo")]
+z_index = 999
+custom_minimum_size = Vector2(8, 8)
 offset_left = 2688.0
 offset_top = 2240.0
 offset_right = 2704.0
 offset_bottom = 2256.0
+mouse_filter = 2
+script = ExtResource("8_ufe5f")
 trigger_path = "res://src/Trigger/Sign.tscn"
 properties = {
 "color": [Color(0.901961, 0.74902, 0, 1), 20, ""],
@@ -300,11 +388,15 @@ properties = {
 }
 size_is_default = false
 
-[node name="Sign3" parent="Spawns" unique_id=1958626876 instance=ExtResource("6_hi7oo")]
+[node name="Sign3" type="MarginContainer" parent="Spawns" unique_id=1958626876 groups=["TriggerSpawns"] instance=ExtResource("6_hi7oo")]
+z_index = 999
+custom_minimum_size = Vector2(8, 8)
 offset_left = 2800.0
 offset_top = 2432.0
 offset_right = 2816.0
 offset_bottom = 2448.0
+mouse_filter = 2
+script = ExtResource("8_ufe5f")
 trigger_path = "res://src/Trigger/Sign.tscn"
 properties = {
 "color": [Color(0.901961, 0.74902, 0, 1), 20, ""],
@@ -314,11 +406,15 @@ properties = {
 }
 size_is_default = false
 
-[node name="Ladder" parent="Spawns" unique_id=1287475254 instance=ExtResource("6_hi7oo")]
+[node name="Ladder" type="MarginContainer" parent="Spawns" unique_id=1287475254 groups=["TriggerSpawns"] instance=ExtResource("6_hi7oo")]
+z_index = 999
+custom_minimum_size = Vector2(8, 8)
 offset_left = 2656.0
 offset_top = 2256.0
 offset_right = 2672.0
 offset_bottom = 2496.0
+mouse_filter = 2
+script = ExtResource("8_ufe5f")
 trigger_path = "res://src/Trigger/Ladder.tscn"
 properties = {
 "color": [Color(1, 0.494118, 0, 1), 20, ""],
@@ -327,8 +423,13 @@ properties = {
 }
 size_is_default = false
 
-[node name="BreakBlockExperience5" parent="Spawns" unique_id=645396923 instance=ExtResource("8_owj3b")]
+[node name="BreakBlockExperience5" type="Area2D" parent="Spawns" unique_id=645396923 groups=["Entities", "PropSpawns"] instance=ExtResource("8_owj3b")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(2816, 2480)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_bedte")
 prop_path = "res://src/Prop/BreakBlockExperience.tscn"
 properties = {
 "break_on_fall": [false, 1, ""],
@@ -343,8 +444,13 @@ properties = {
 "squish_players": [true, 1, ""]
 }
 
-[node name="BreakBlockExperience6" parent="Spawns" unique_id=1301760064 instance=ExtResource("8_owj3b")]
+[node name="BreakBlockExperience6" type="Area2D" parent="Spawns" unique_id=1301760064 groups=["Entities", "PropSpawns"] instance=ExtResource("8_owj3b")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(2800, 2480)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_bedte")
 prop_path = "res://src/Prop/BreakBlockExperience.tscn"
 properties = {
 "break_on_fall": [false, 1, ""],
@@ -359,8 +465,13 @@ properties = {
 "squish_players": [true, 1, ""]
 }
 
-[node name="BreakBlockExperience7" parent="Spawns" unique_id=1465238114 instance=ExtResource("8_owj3b")]
+[node name="BreakBlockExperience7" type="Area2D" parent="Spawns" unique_id=1465238114 groups=["Entities", "PropSpawns"] instance=ExtResource("8_owj3b")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(2784, 2480)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_bedte")
 prop_path = "res://src/Prop/BreakBlockExperience.tscn"
 properties = {
 "break_on_fall": [false, 1, ""],
@@ -375,8 +486,13 @@ properties = {
 "squish_players": [true, 1, ""]
 }
 
-[node name="BreakBlockExperience8" parent="Spawns" unique_id=2067708511 instance=ExtResource("8_owj3b")]
+[node name="BreakBlockExperience8" type="Area2D" parent="Spawns" unique_id=2067708511 groups=["Entities", "PropSpawns"] instance=ExtResource("8_owj3b")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(2768, 2480)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_bedte")
 prop_path = "res://src/Prop/BreakBlockExperience.tscn"
 properties = {
 "break_on_fall": [false, 1, ""],
@@ -391,8 +507,13 @@ properties = {
 "squish_players": [true, 1, ""]
 }
 
-[node name="BreakBlockExperience9" parent="Spawns" unique_id=1286556292 instance=ExtResource("8_owj3b")]
+[node name="BreakBlockExperience9" type="Area2D" parent="Spawns" unique_id=1286556292 groups=["Entities", "PropSpawns"] instance=ExtResource("8_owj3b")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(2832, 2480)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_bedte")
 prop_path = "res://src/Prop/BreakBlockExperience.tscn"
 properties = {
 "break_on_fall": [false, 1, ""],
@@ -407,11 +528,15 @@ properties = {
 "squish_players": [true, 1, ""]
 }
 
-[node name="Sign4" parent="Spawns" unique_id=1135768984 instance=ExtResource("6_hi7oo")]
+[node name="Sign4" type="MarginContainer" parent="Spawns" unique_id=1135768984 groups=["TriggerSpawns"] instance=ExtResource("6_hi7oo")]
+z_index = 999
+custom_minimum_size = Vector2(8, 8)
 offset_left = 2464.0
 offset_top = 2144.0
 offset_right = 2480.0
 offset_bottom = 2160.0
+mouse_filter = 2
+script = ExtResource("8_ufe5f")
 trigger_path = "res://src/Trigger/Sign.tscn"
 properties = {
 "color": [Color(0.901961, 0.74902, 0, 1), 20, ""],
@@ -421,8 +546,13 @@ properties = {
 }
 size_is_default = false
 
-[node name="Frog2" parent="Spawns" unique_id=1136978418 instance=ExtResource("7_71f6c")]
+[node name="Frog2" type="Area2D" parent="Spawns" unique_id=1136978418 groups=["ActorSpawns", "Entities"] instance=ExtResource("7_71f6c")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(2776, 2352)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_v8awg")
 actor_path = "res://src/Actor/Enemy/Frog.tscn"
 properties = {
 "base_gravity": [300.0, 3, ""],
@@ -438,19 +568,32 @@ properties = {
 "water_gravity": [150.0, 3, ""]
 }
 
-[node name="LookVector" parent="Spawns/Frog2" unique_id=1875382419 instance=ExtResource("9_vk421")]
+[node name="LookVector" type="Area2D" parent="Spawns/Frog2" unique_id=1875382419 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_vk421")]
+physics_interpolation_mode = 2
 position = Vector2(0, -7)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("14_ax8rs")
 tag_name = "look"
 snap_degrees = 180.0
 movement_locked = true
 
-[node name="TongueRange" parent="Spawns/Frog2" unique_id=2120551252 instance=ExtResource("10_hg8pf")]
+[node name="TongueRange" type="Area2D" parent="Spawns/Frog2" unique_id=2120551252 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("10_hg8pf")]
+physics_interpolation_mode = 2
 position = Vector2(-32, -8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("16_vao1l")
 tag_name = "tongue_range"
 lock_y = true
 
-[node name="Frog3" parent="Spawns" unique_id=1261654592 instance=ExtResource("7_71f6c")]
+[node name="Frog3" type="Area2D" parent="Spawns" unique_id=1261654592 groups=["ActorSpawns", "Entities"] instance=ExtResource("7_71f6c")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(2824, 2304)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_v8awg")
 actor_path = "res://src/Actor/Enemy/Frog.tscn"
 properties = {
 "base_gravity": [300.0, 3, ""],
@@ -466,19 +609,32 @@ properties = {
 "water_gravity": [150.0, 3, ""]
 }
 
-[node name="LookVector" parent="Spawns/Frog3" unique_id=1397911040 instance=ExtResource("9_vk421")]
+[node name="LookVector" type="Area2D" parent="Spawns/Frog3" unique_id=1397911040 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_vk421")]
+physics_interpolation_mode = 2
 position = Vector2(0, -7)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("14_ax8rs")
 tag_name = "look"
 snap_degrees = 180.0
 movement_locked = true
 
-[node name="TongueRange" parent="Spawns/Frog3" unique_id=284159868 instance=ExtResource("10_hg8pf")]
+[node name="TongueRange" type="Area2D" parent="Spawns/Frog3" unique_id=284159868 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("10_hg8pf")]
+physics_interpolation_mode = 2
 position = Vector2(-32, -8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("16_vao1l")
 tag_name = "tongue_range"
 lock_y = true
 
-[node name="Frog4" parent="Spawns" unique_id=1618902999 instance=ExtResource("7_71f6c")]
+[node name="Frog4" type="Area2D" parent="Spawns" unique_id=1618902999 groups=["ActorSpawns", "Entities"] instance=ExtResource("7_71f6c")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(2776, 2256)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_v8awg")
 actor_path = "res://src/Actor/Enemy/Frog.tscn"
 properties = {
 "base_gravity": [300.0, 3, ""],
@@ -494,19 +650,32 @@ properties = {
 "water_gravity": [150.0, 3, ""]
 }
 
-[node name="LookVector" parent="Spawns/Frog4" unique_id=490911929 instance=ExtResource("9_vk421")]
+[node name="LookVector" type="Area2D" parent="Spawns/Frog4" unique_id=490911929 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_vk421")]
+physics_interpolation_mode = 2
 position = Vector2(0, -7)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("14_ax8rs")
 tag_name = "look"
 snap_degrees = 180.0
 movement_locked = true
 
-[node name="TongueRange" parent="Spawns/Frog4" unique_id=1135410912 instance=ExtResource("10_hg8pf")]
+[node name="TongueRange" type="Area2D" parent="Spawns/Frog4" unique_id=1135410912 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("10_hg8pf")]
+physics_interpolation_mode = 2
 position = Vector2(-32, -8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("16_vao1l")
 tag_name = "tongue_range"
 lock_y = true
 
-[node name="PunchingBag1" parent="Spawns" unique_id=1383435637 instance=ExtResource("7_71f6c")]
+[node name="PunchingBag1" type="Area2D" parent="Spawns" unique_id=1383435637 groups=["ActorSpawns", "Entities"] instance=ExtResource("7_71f6c")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(2520, 2160)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_v8awg")
 actor_path = "res://src/Actor/Enemy/PunchingBag.tscn"
 properties = {
 "base_gravity": [300.0, 3, ""],
@@ -518,8 +687,13 @@ properties = {
 "water_gravity": [150.0, 3, ""]
 }
 
-[node name="Bat" parent="Spawns" unique_id=1120469504 instance=ExtResource("7_71f6c")]
+[node name="Bat" type="Area2D" parent="Spawns" unique_id=1120469504 groups=["ActorSpawns", "Entities"] instance=ExtResource("7_71f6c")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(3080, 2208)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_v8awg")
 actor_path = "res://src/Actor/Enemy/Bat.tscn"
 properties = {
 "base_gravity": [300.0, 3, ""],
@@ -535,11 +709,15 @@ properties = {
 "water_gravity": [150.0, 3, ""]
 }
 
-[node name="Sign5" parent="Spawns" unique_id=609251231 instance=ExtResource("6_hi7oo")]
+[node name="Sign5" type="MarginContainer" parent="Spawns" unique_id=609251231 groups=["TriggerSpawns"] instance=ExtResource("6_hi7oo")]
+z_index = 999
+custom_minimum_size = Vector2(8, 8)
 offset_left = 2864.0
 offset_top = 2192.0
 offset_right = 2880.0
 offset_bottom = 2208.0
+mouse_filter = 2
+script = ExtResource("8_ufe5f")
 trigger_path = "res://src/Trigger/Sign.tscn"
 properties = {
 "color": [Color(0.901961, 0.74902, 0, 1), 20, ""],
@@ -549,8 +727,13 @@ properties = {
 }
 size_is_default = false
 
-[node name="Bat1" parent="Spawns" unique_id=54753336 instance=ExtResource("7_71f6c")]
+[node name="Bat1" type="Area2D" parent="Spawns" unique_id=54753336 groups=["ActorSpawns", "Entities"] instance=ExtResource("7_71f6c")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(3416, 2136)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_v8awg")
 actor_path = "res://src/Actor/Enemy/Bat.tscn"
 properties = {
 "base_gravity": [300.0, 3, ""],
@@ -566,8 +749,13 @@ properties = {
 "water_gravity": [150.0, 3, ""]
 }
 
-[node name="Bat2" parent="Spawns" unique_id=1318260863 instance=ExtResource("7_71f6c")]
+[node name="Bat2" type="Area2D" parent="Spawns" unique_id=1318260863 groups=["ActorSpawns", "Entities"] instance=ExtResource("7_71f6c")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(3448, 2160)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_v8awg")
 actor_path = "res://src/Actor/Enemy/Bat.tscn"
 properties = {
 "base_gravity": [300.0, 3, ""],
@@ -583,8 +771,13 @@ properties = {
 "water_gravity": [150.0, 3, ""]
 }
 
-[node name="SaveDisk" parent="Spawns" unique_id=1844847872 instance=ExtResource("8_owj3b")]
+[node name="SaveDisk" type="Area2D" parent="Spawns" unique_id=1844847872 groups=["Entities", "PropSpawns"] instance=ExtResource("8_owj3b")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(3600, 2032)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_bedte")
 prop_path = "res://src/Prop/SaveDisk.tscn"
 properties = {
 "do_bubble": [false, 1, ""],
@@ -592,11 +785,15 @@ properties = {
 "id": [&"SaveDisk", 4, ""]
 }
 
-[node name="Sign6" parent="Spawns" unique_id=683662596 instance=ExtResource("6_hi7oo")]
+[node name="Sign6" type="MarginContainer" parent="Spawns" unique_id=683662596 groups=["TriggerSpawns"] instance=ExtResource("6_hi7oo")]
+z_index = 999
+custom_minimum_size = Vector2(8, 8)
 offset_left = 3568.0
 offset_top = 2032.0
 offset_right = 3584.0
 offset_bottom = 2048.0
+mouse_filter = 2
+script = ExtResource("8_ufe5f")
 trigger_path = "res://src/Trigger/Sign.tscn"
 properties = {
 "color": [Color(0.901961, 0.74902, 0, 1), 20, ""],
@@ -606,8 +803,13 @@ properties = {
 }
 size_is_default = false
 
-[node name="Bat3" parent="Spawns" unique_id=18148315 instance=ExtResource("7_71f6c")]
+[node name="Bat3" type="Area2D" parent="Spawns" unique_id=18148315 groups=["ActorSpawns", "Entities"] instance=ExtResource("7_71f6c")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(3384, 2160)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_v8awg")
 actor_path = "res://src/Actor/Enemy/Bat.tscn"
 properties = {
 "base_gravity": [300.0, 3, ""],
@@ -623,8 +825,13 @@ properties = {
 "water_gravity": [150.0, 3, ""]
 }
 
-[node name="BreakBlockEnemy" parent="Spawns" unique_id=1645271367 instance=ExtResource("8_owj3b")]
+[node name="BreakBlockEnemy" type="Area2D" parent="Spawns" unique_id=1645271367 groups=["Entities", "PropSpawns"] instance=ExtResource("8_owj3b")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(2576, 2048)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_bedte")
 prop_path = "res://src/Prop/BreakBlockEnemy.tscn"
 properties = {
 "break_on_fall": [false, 1, ""],
@@ -638,8 +845,13 @@ properties = {
 "squish_players": [true, 1, ""]
 }
 
-[node name="VUActor" parent="Spawns/BreakBlockEnemy" unique_id=1686345611 instance=ExtResource("11_ufe5f")]
+[node name="VUActor" type="Area2D" parent="Spawns/BreakBlockEnemy" unique_id=1686345611 groups=["Entities", "VUActors", "VisualUtilities"] instance=ExtResource("11_ufe5f")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(8, 16)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("18_yb2ey")
 actor_path = "res://src/Actor/Enemy/Frog.tscn"
 filter_team = 1
 properties = {
@@ -656,19 +868,32 @@ properties = {
 "water_gravity": [150.0, 3, ""]
 }
 
-[node name="LookVector" parent="Spawns/BreakBlockEnemy/VUActor" unique_id=1228694091 instance=ExtResource("9_vk421")]
+[node name="LookVector" type="Area2D" parent="Spawns/BreakBlockEnemy/VUActor" unique_id=1228694091 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_vk421")]
+physics_interpolation_mode = 2
 position = Vector2(0, -7)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("14_ax8rs")
 tag_name = "look"
 snap_degrees = 180.0
 movement_locked = true
 
-[node name="TongueRange" parent="Spawns/BreakBlockEnemy/VUActor" unique_id=1579394779 instance=ExtResource("10_hg8pf")]
+[node name="TongueRange" type="Area2D" parent="Spawns/BreakBlockEnemy/VUActor" unique_id=1579394779 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("10_hg8pf")]
+physics_interpolation_mode = 2
 position = Vector2(-32, -8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("16_vao1l")
 tag_name = "tongue_range"
 lock_y = true
 
-[node name="BreakBlockEnemy1" parent="Spawns" unique_id=1313825857 instance=ExtResource("8_owj3b")]
+[node name="BreakBlockEnemy1" type="Area2D" parent="Spawns" unique_id=1313825857 groups=["Entities", "PropSpawns"] instance=ExtResource("8_owj3b")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(2576, 2032)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_bedte")
 prop_path = "res://src/Prop/BreakBlockEnemy.tscn"
 properties = {
 "break_on_fall": [false, 1, ""],
@@ -682,8 +907,13 @@ properties = {
 "squish_players": [true, 1, ""]
 }
 
-[node name="VUActor" parent="Spawns/BreakBlockEnemy1" unique_id=1352815468 instance=ExtResource("11_ufe5f")]
+[node name="VUActor" type="Area2D" parent="Spawns/BreakBlockEnemy1" unique_id=1352815468 groups=["Entities", "VUActors", "VisualUtilities"] instance=ExtResource("11_ufe5f")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(8, 16)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("18_yb2ey")
 actor_path = "res://src/Actor/Enemy/Frog.tscn"
 filter_team = 1
 properties = {
@@ -700,11 +930,34 @@ properties = {
 "water_gravity": [150.0, 3, ""]
 }
 
-[node name="FlavorText1" parent="Spawns" unique_id=266792349 instance=ExtResource("6_hi7oo")]
+[node name="LookVector" type="Area2D" parent="Spawns/BreakBlockEnemy1/VUActor" unique_id=1949628036 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_vk421")]
+physics_interpolation_mode = 2
+position = Vector2(0, -7)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("14_ax8rs")
+tag_name = "look"
+snap_degrees = 180.0
+movement_locked = true
+
+[node name="TongueRange" type="Area2D" parent="Spawns/BreakBlockEnemy1/VUActor" unique_id=217396418 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("10_hg8pf")]
+physics_interpolation_mode = 2
+position = Vector2(-32, -8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("16_vao1l")
+tag_name = "tongue_range"
+lock_y = true
+
+[node name="FlavorText1" type="MarginContainer" parent="Spawns" unique_id=266792349 groups=["TriggerSpawns"] instance=ExtResource("6_hi7oo")]
+z_index = 999
+custom_minimum_size = Vector2(8, 8)
 offset_left = 2752.0
 offset_top = 2128.0
 offset_right = 2768.0
 offset_bottom = 2144.0
+mouse_filter = 2
+script = ExtResource("8_ufe5f")
 trigger_path = "res://src/Trigger/FlavorText.tscn"
 properties = {
 "color": [Color(0.901961, 0.74902, 0, 1), 20, ""],
@@ -714,11 +967,15 @@ properties = {
 }
 size_is_default = false
 
-[node name="Sign7" parent="Spawns" unique_id=866116796 instance=ExtResource("6_hi7oo")]
+[node name="Sign7" type="MarginContainer" parent="Spawns" unique_id=866116796 groups=["TriggerSpawns"] instance=ExtResource("6_hi7oo")]
+z_index = 999
+custom_minimum_size = Vector2(8, 8)
 offset_left = 3632.0
 offset_top = 2032.0
 offset_right = 3648.0
 offset_bottom = 2048.0
+mouse_filter = 2
+script = ExtResource("8_ufe5f")
 trigger_path = "res://src/Trigger/Sign.tscn"
 properties = {
 "color": [Color(0.901961, 0.74902, 0, 1), 20, ""],
@@ -728,16 +985,122 @@ properties = {
 }
 size_is_default = false
 
+[node name="Door" type="MarginContainer" parent="Spawns" unique_id=1287826894 groups=["TriggerSpawns"] instance=ExtResource("6_hi7oo")]
+z_index = 999
+custom_minimum_size = Vector2(8, 8)
+offset_left = 2608.0
+offset_top = 2176.0
+offset_right = 2624.0
+offset_bottom = 2208.0
+mouse_filter = 2
+script = ExtResource("8_ufe5f")
+trigger_path = "res://src/Trigger/Door.tscn"
+properties = {
+"color": [Color(0, 0.4, 0, 1), 20, ""],
+"door_index": [45, 2, ""],
+"eat_key": [true, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": [&"Door", 4, ""],
+"key_id": ["", 4, ""],
+"level": ["", 4, ""],
+"locked": [false, 1, ""],
+"same_level": [true, 1, ""],
+"same_level_dont_reload": [true, 1, ""],
+"same_level_next_index": [44, 2, ""]
+}
+size_is_default = false
+
+[node name="Door1" type="MarginContainer" parent="Spawns" unique_id=1298268218 groups=["TriggerSpawns"] instance=ExtResource("6_hi7oo")]
+z_index = 999
+custom_minimum_size = Vector2(8, 8)
+offset_left = 2000.0
+offset_top = 2176.0
+offset_right = 2016.0
+offset_bottom = 2208.0
+mouse_filter = 2
+script = ExtResource("8_ufe5f")
+trigger_path = "res://src/Trigger/Door.tscn"
+properties = {
+"color": [Color(0, 0.4, 0, 1), 20, ""],
+"door_index": [44, 2, ""],
+"eat_key": [true, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": [&"Door2", 4, ""],
+"key_id": ["", 4, ""],
+"level": ["", 4, ""],
+"locked": [false, 1, ""],
+"same_level": [true, 1, ""],
+"same_level_dont_reload": [true, 1, ""],
+"same_level_next_index": [45, 2, ""]
+}
+size_is_default = false
+
 [node name="Waypoints" type="Node2D" parent="." unique_id=1140943479]
 
 [node name="Notes" type="Node2D" parent="." unique_id=577013387]
 
-[node name="VanishingPoint" parent="." unique_id=852042071 instance=ExtResource("12_v8awg")]
+[node name="VanishingPoint" type="Area2D" parent="." unique_id=852042071 groups=["VanishingPoints"] instance=ExtResource("12_v8awg")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(2192, 2112)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("20_fylnj")
 
-[node name="SpawnPoint" parent="." unique_id=1505342073 instance=ExtResource("13_bedte")]
+[node name="SpawnPoint" type="Area2D" parent="." unique_id=1505342073 groups=["SpawnPoints"] instance=ExtResource("13_bedte")]
+physics_interpolation_mode = 2
 position = Vector2(2048, 2208)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("22_2qfs4")
 
-[node name="TitlePreview" parent="." unique_id=2052223351 instance=ExtResource("14_q4jmt")]
+[node name="TitlePreview" type="Area2D" parent="." unique_id=2052223351 groups=["TitlePreviews"] instance=ExtResource("14_q4jmt")]
+z_index = 999
 position = Vector2(2136, 2112)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("20_fylnj")
 zoom = 2.0
+
+[connection signal="body_entered" from="Triggers/KillBoundaryU" to="Triggers/KillBoundaryU" method="_on_body_entered"]
+[connection signal="body_entered" from="Triggers/KillBoundaryD" to="Triggers/KillBoundaryD" method="_on_body_entered"]
+[connection signal="body_entered" from="Triggers/KillBoundaryL" to="Triggers/KillBoundaryL" method="_on_body_entered"]
+[connection signal="body_entered" from="Triggers/KillBoundaryR" to="Triggers/KillBoundaryR" method="_on_body_entered"]
+[connection signal="gui_input" from="Spawns/Sign" to="Spawns/Sign" method="_on_gui_input"]
+[connection signal="gui_input" from="Spawns/FlavorText" to="Spawns/FlavorText" method="_on_gui_input"]
+[connection signal="input_event" from="Spawns/PunchingBag" to="Spawns/PunchingBag" method="_on_input_event"]
+[connection signal="gui_input" from="Spawns/Sign1" to="Spawns/Sign1" method="_on_gui_input"]
+[connection signal="input_event" from="Spawns/HealthUpgrade" to="Spawns/HealthUpgrade" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/BreakBlockExperience" to="Spawns/BreakBlockExperience" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/BreakBlockExperience1" to="Spawns/BreakBlockExperience1" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/BreakBlockExperience2" to="Spawns/BreakBlockExperience2" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/BreakBlockExperience3" to="Spawns/BreakBlockExperience3" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/BreakBlockExperience4" to="Spawns/BreakBlockExperience4" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/Frog" to="Spawns/Frog" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/Frog1" to="Spawns/Frog1" method="_on_input_event"]
+[connection signal="gui_input" from="Spawns/Sign2" to="Spawns/Sign2" method="_on_gui_input"]
+[connection signal="gui_input" from="Spawns/Sign3" to="Spawns/Sign3" method="_on_gui_input"]
+[connection signal="gui_input" from="Spawns/Ladder" to="Spawns/Ladder" method="_on_gui_input"]
+[connection signal="input_event" from="Spawns/BreakBlockExperience5" to="Spawns/BreakBlockExperience5" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/BreakBlockExperience6" to="Spawns/BreakBlockExperience6" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/BreakBlockExperience7" to="Spawns/BreakBlockExperience7" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/BreakBlockExperience8" to="Spawns/BreakBlockExperience8" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/BreakBlockExperience9" to="Spawns/BreakBlockExperience9" method="_on_input_event"]
+[connection signal="gui_input" from="Spawns/Sign4" to="Spawns/Sign4" method="_on_gui_input"]
+[connection signal="input_event" from="Spawns/Frog2" to="Spawns/Frog2" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/Frog3" to="Spawns/Frog3" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/Frog4" to="Spawns/Frog4" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/PunchingBag1" to="Spawns/PunchingBag1" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/Bat" to="Spawns/Bat" method="_on_input_event"]
+[connection signal="gui_input" from="Spawns/Sign5" to="Spawns/Sign5" method="_on_gui_input"]
+[connection signal="input_event" from="Spawns/Bat1" to="Spawns/Bat1" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/Bat2" to="Spawns/Bat2" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/SaveDisk" to="Spawns/SaveDisk" method="_on_input_event"]
+[connection signal="gui_input" from="Spawns/Sign6" to="Spawns/Sign6" method="_on_gui_input"]
+[connection signal="input_event" from="Spawns/Bat3" to="Spawns/Bat3" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/BreakBlockEnemy" to="Spawns/BreakBlockEnemy" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/BreakBlockEnemy1" to="Spawns/BreakBlockEnemy1" method="_on_input_event"]
+[connection signal="gui_input" from="Spawns/FlavorText1" to="Spawns/FlavorText1" method="_on_gui_input"]
+[connection signal="gui_input" from="Spawns/Sign7" to="Spawns/Sign7" method="_on_gui_input"]
+[connection signal="gui_input" from="Spawns/Door" to="Spawns/Door" method="_on_gui_input"]
+[connection signal="gui_input" from="Spawns/Door1" to="Spawns/Door1" method="_on_gui_input"]
