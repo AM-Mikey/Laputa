@@ -47,7 +47,9 @@ var do_bubbles: bool = true
 
 
 var item_array: Array[Item]
-var topic_array: Array[Topic] #[load("res://src/Dialog/Topic/Dinero.tres")]
+var topic_array: Array[Topic] #known topics in the order they were learned; follows known_topics, change it with learn_topic()
+var known_topics: Dictionary = {} #{topic_id: [paragraph_id, ...]} what the book knows about each topic, saved with player data
+var read_conversations: Dictionary = {} #{level_name: {conversation_name: true}} conversations the player has finished, saved with player data
 var inspect_target: Node = null
 var experience_number: Node = null
 var damage_number: Node = null
@@ -342,10 +344,62 @@ func setup_hud():
 	emit_signal("guns_updated", guns.get_children(), "set_up")
 	emit_signal("money_updated", money)
 
+#Entries are topic ids ("topic", "Topic" works too), optionally with a paragraph: "topic:paragraph"
 func setup_topics(topic_string_array):
 	for t in topic_string_array:
-		var topic = load("res://src/Dialog/Topic/%s.tres" % t)
+		var parts = t.split(":")
+		learn_topic(parts[0], parts[1] if parts.size() > 1 else "basic")
+
+
+func learn_topic(topic_id: String, paragraph := "basic") -> bool:
+	topic_id = topic_id.strip_edges().to_snake_case()
+	var topic = Topic.load_by_id(topic_id)
+	if topic == null:
+		return false
+	if paragraph != "basic" and !topic.has_paragraph(paragraph):
+		printerr("ERROR: topic %s has no paragraph %s, teaching only basic" % [topic_id, paragraph])
+		paragraph = "basic"
+	var is_new = false
+	if !known_topics.has(topic_id):
+		known_topics[topic_id] = []
 		topic_array.append(topic)
+		is_new = true
+	for p in ["basic", paragraph]:
+		if !known_topics[topic_id].has(p):
+			known_topics[topic_id].append(p)
+			is_new = true
+	return is_new
+
+func knows_topic(topic_id: String) -> bool:
+	return known_topics.has(topic_id.to_snake_case())
+
+func get_known_topic(topic_id: String) -> Topic:
+	topic_id = topic_id.to_snake_case()
+	for t in topic_array:
+		if t.get_id() == topic_id:
+			return t
+	return null
+
+func get_known_paragraphs(topic_id: String) -> Array:
+	return known_topics.get(topic_id.to_snake_case(), [])
+
+func set_known_topics(saved: Dictionary):
+	known_topics = {}
+	topic_array.clear()
+	for topic_id in saved:
+		var topic = Topic.load_by_id(topic_id)
+		if topic == null:
+			continue
+		known_topics[topic_id] = Array(saved[topic_id]).duplicate()
+		topic_array.append(topic)
+
+func mark_conversation_read(level_name: String, conversation_name: String):
+	if !read_conversations.has(level_name):
+		read_conversations[level_name] = {}
+	read_conversations[level_name][conversation_name] = true
+
+func has_read_conversation(level_name: String, conversation_name: String) -> bool:
+	return read_conversations.has(level_name) and read_conversations[level_name].has(conversation_name)
 
 func setup_items(item_string_array):
 	for i in item_string_array:

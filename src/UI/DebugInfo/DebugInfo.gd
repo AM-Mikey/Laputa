@@ -25,6 +25,7 @@ func _physics_process(_delta):
 	$VBox/General/Screen.text = str(get_window().get_size().x) + "x" + str(get_window().get_size().y)
 
 	update_audio_players()
+	update_side_missions()
 
 	if (f.pc()):
 		var pc = f.pc()
@@ -99,6 +100,16 @@ func update_audio_players():
 		var label = Label.new()
 		label.text = p[1] #music name
 		music_array.add_child(label)
+
+
+
+func update_side_missions():
+	var side_mission_array = $VBox/General/Arrays/SideMissions
+	_clear_array(side_mission_array)
+	for m in ms.side_missions:
+		var label = Label.new()
+		label.text = m.resource_path.get_file().trim_suffix(".tres") + ": " + m.current_stage #mission name as used in mission json: current stage
+		side_mission_array.add_child(label)
 
 
 

@@ -8,5 +8,5 @@ func start_tracking_uptime(loaded_time: int = 0):
 	session_start_tick = Time.get_ticks_msec()
 
 func get_total_uptime() -> int:
-	var session_elapsed = Time.get_ticks_msec()
+	var session_elapsed = Time.get_ticks_msec() - session_start_tick #time since tracking (re)started, not since the game launched
 	return total_uptime + session_elapsed

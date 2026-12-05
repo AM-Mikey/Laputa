@@ -85,6 +85,8 @@ tile_set = ExtResource("5_6aw22")
 [node name="Spawns" type="Node2D" parent="." unique_id=751148410]
 
 [node name="Water" parent="Spawns" unique_id=1800792368 instance=ExtResource("13_l0h4m")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 offset_left = 2704.0
 offset_top = 2000.0
@@ -103,6 +105,8 @@ size_is_default = false
 position = Vector2(3008, 1856)
 
 [node name="Billy" parent="Spawns" unique_id=1199277091 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(3176, 1984)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -129,6 +133,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy1" parent="Spawns" unique_id=1984945580 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(3176, 2160)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -155,6 +161,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy2" parent="Spawns" unique_id=930545101 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(2919, 1984)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -181,6 +189,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy3" parent="Spawns" unique_id=1901015921 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2455, 1984)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -207,6 +217,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy4" parent="Spawns" unique_id=996645201 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(2535, 1984)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -233,6 +245,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy5" parent="Spawns" unique_id=2132866644 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(2487, 1984)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -259,6 +273,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy6" parent="Spawns" unique_id=153978613 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(2007, 1904)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -285,6 +301,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy7" parent="Spawns" unique_id=1373189236 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(1991, 1984)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -311,6 +329,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy8" parent="Spawns" unique_id=526005885 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(1975, 1984)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -337,6 +357,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy9" parent="Spawns" unique_id=314367098 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(1959, 1984)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -363,6 +385,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy10" parent="Spawns" unique_id=265269619 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(2007, 1984)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -389,6 +413,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy11" parent="Spawns" unique_id=1210439660 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(2071, 1984)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -415,6 +441,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy12" parent="Spawns" unique_id=1769002117 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(2023, 1904)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -441,6 +469,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy13" parent="Spawns" unique_id=1039346574 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2503, 1984)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -467,6 +497,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy14" parent="Spawns" unique_id=973427187 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2663, 1984)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -493,6 +525,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy15" parent="Spawns" unique_id=1692567228 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2663, 1984)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -519,6 +553,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy16" parent="Spawns" unique_id=1162682772 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(2519, 1984)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -545,6 +581,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy17" parent="Spawns" unique_id=1582272538 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(2455, 2128)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -571,6 +609,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy18" parent="Spawns" unique_id=1904943286 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(2535, 2128)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -597,6 +637,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy19" parent="Spawns" unique_id=1832486936 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(2487, 2128)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -623,6 +665,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy20" parent="Spawns" unique_id=2083897735 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(2503, 2128)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -649,6 +693,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy21" parent="Spawns" unique_id=546717449 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(2519, 2128)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -675,6 +721,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy22" parent="Spawns" unique_id=752417822 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(2615, 1856)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -701,6 +749,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy23" parent="Spawns" unique_id=918963500 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2647, 1856)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -727,6 +777,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy24" parent="Spawns" unique_id=1090259047 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(2631, 1856)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -753,6 +805,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy25" parent="Spawns" unique_id=1403510373 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(2215, 1856)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -779,6 +833,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy26" parent="Spawns" unique_id=805196409 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2199, 1856)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -805,6 +861,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy27" parent="Spawns" unique_id=15507948 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(2183, 1856)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -831,6 +889,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy28" parent="Spawns" unique_id=1914940294 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(2615, 2024)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -857,6 +917,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy29" parent="Spawns" unique_id=689863006 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2647, 2024)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -883,6 +945,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy30" parent="Spawns" unique_id=1203087619 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(2631, 2024)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -909,6 +973,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy31" parent="Spawns" unique_id=1675149439 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(2215, 2024)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -935,6 +1001,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy32" parent="Spawns" unique_id=35550593 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2199, 2024)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -961,6 +1029,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy33" parent="Spawns" unique_id=977941937 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(2183, 2024)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -987,6 +1057,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy34" parent="Spawns" unique_id=1368712194 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(2920, 2160)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -1013,6 +1085,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy35" parent="Spawns" unique_id=1859222939 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(3704, 1984)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -1039,6 +1113,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy36" parent="Spawns" unique_id=1916492263 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3688, 1984)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -1065,6 +1141,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy37" parent="Spawns" unique_id=1706834576 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3376, 1912)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -1091,6 +1169,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy38" parent="Spawns" unique_id=143919362 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(3448, 2160)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -1117,6 +1197,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy39" parent="Spawns" unique_id=952797665 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3432, 2160)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -1143,6 +1225,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy40" parent="Spawns" unique_id=362673771 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(4216, 2160)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -1169,6 +1253,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy41" parent="Spawns" unique_id=381324728 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(4200, 2160)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -1195,6 +1281,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy42" parent="Spawns" unique_id=1491991131 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(3704, 2160)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -1221,6 +1309,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy43" parent="Spawns" unique_id=811705184 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3688, 2160)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -1247,6 +1337,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy44" parent="Spawns" unique_id=1964371095 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(3704, 1872)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -1273,6 +1365,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy45" parent="Spawns" unique_id=808682814 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3688, 1872)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -1299,6 +1393,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy46" parent="Spawns" unique_id=1915757733 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(3704, 2048)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -1325,6 +1421,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy47" parent="Spawns" unique_id=6268043 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3688, 2048)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -1351,6 +1449,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy48" parent="Spawns" unique_id=1844965496 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(3960, 1984)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -1377,6 +1477,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy49" parent="Spawns" unique_id=1263350495 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3944, 1984)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -1403,6 +1505,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy50" parent="Spawns" unique_id=1405264603 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(3960, 1776)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -1429,6 +1533,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy51" parent="Spawns" unique_id=365107748 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3944, 1776)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -1455,6 +1561,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy52" parent="Spawns" unique_id=1027884295 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(3960, 2048)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -1481,6 +1589,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy53" parent="Spawns" unique_id=902411160 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3944, 2048)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -1507,6 +1617,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy54" parent="Spawns" unique_id=785647807 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(4216, 1984)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -1533,6 +1645,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy55" parent="Spawns" unique_id=1050618566 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(4200, 1984)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -1559,6 +1673,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy56" parent="Spawns" unique_id=408057904 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(4216, 1776)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -1585,6 +1701,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy57" parent="Spawns" unique_id=1611409990 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(4200, 1776)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -1611,6 +1729,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy58" parent="Spawns" unique_id=94255033 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(4216, 2048)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -1637,6 +1757,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy59" parent="Spawns" unique_id=682159196 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(4200, 2048)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -1663,6 +1785,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy60" parent="Spawns" unique_id=1097082109 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(3960, 2160)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -1689,6 +1813,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy61" parent="Spawns" unique_id=1638316154 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3944, 2160)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -1715,6 +1841,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy62" parent="Spawns" unique_id=1553674648 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(3032, 2208)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -1741,6 +1869,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy63" parent="Spawns" unique_id=1505328772 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(3096, 2208)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -1767,6 +1897,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy64" parent="Spawns" unique_id=2010360427 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(3288, 2432)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -1793,6 +1925,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy65" parent="Spawns" unique_id=1949908101 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(3504, 1912)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -1818,6 +1952,8 @@ tag_name = "move_dir"
 snap_degrees = 180.0
 
 [node name="Billy66" parent="Spawns" unique_id=773325928 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3384, 1984)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -1843,6 +1979,8 @@ tag_name = "move_dir"
 snap_degrees = 180.0
 
 [node name="Billy67" parent="Spawns" unique_id=494323841 instance=ExtResource("11_uo8bs")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3496, 1984)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {

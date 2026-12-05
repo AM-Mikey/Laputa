@@ -2,6 +2,8 @@ extends Area2D
 
 @export_file var actor_path := ""
 @export var properties = {}
+@export var overridden: Array[String] = [] #names in properties set on the actor, see SpawnProperties
+@export var properties_version := 0
 @export var tag_name: String = ""
 
 var allow_spawn := true
@@ -151,17 +153,13 @@ func _ready():
 		input_pickable = false
 
 func initialize(): #first time set up properties
-	#print("init")
 	if (actor_path != ""):
 		var actor = load(actor_path).instantiate()
-		for p in actor.get_property_list():
-			if p["usage"] & 4102 == 4102: #exported properties
-				if p["name"] == "difficulty":
-					print("set difficulty via initialize")
-					properties[p["name"]] = [actor.get(p["name"]), TYPE_INT, ""]
-				else:
-					properties[p["name"]] = [actor.get(p["name"]), p["type"], p["hint_string"] if p["hint"] == PROPERTY_HINT_ENUM else ""]
+		overridden = []
+		properties_version = SpawnProperties.VERSION
+		properties = SpawnProperties.rebuild({}, [], actor, SpawnProperties.is_exported)
 		properties["id"] = [name, TYPE_STRING, ""]
+		SpawnProperties.mark_overridden(self, "id")
 
 		setup_vus(actor)
 		actor.free()
@@ -169,23 +167,10 @@ func initialize(): #first time set up properties
 		for prop in properties: # init all special interaction when changing property
 			on_property_changed(prop, properties[prop][0])
 
-func reinitialize(): #makes sure properties are up to date and in the right order without deleting old values
-	#print("re initialize")
+func reinitialize(): #makes sure properties are up to date and in the right order: overridden values are kept, the rest come from the actor scene
 	if (actor_path != ""):
-		var old_properties = properties
-		properties = {}
 		var actor = load(actor_path).instantiate()
-		for p in actor.get_property_list():
-			if p["usage"] & 4102 == 4102: #exported properties
-				if old_properties.has(p["name"]):
-					if (old_properties[p["name"]].size() == 2): #Backward compability
-						old_properties[p["name"]].append("")
-					if p["hint"] == PROPERTY_HINT_ENUM && old_properties[p["name"]][2] != "":
-						properties[p["name"]] = [old_properties[p["name"]][0], old_properties[p["name"]][1], p["hint_string"]]
-					else:
-						properties[p["name"]] = old_properties[p["name"]]
-				else:
-					properties[p["name"]] = [actor.get(p["name"]), p["type"], p["hint_string"] if p["hint"] == PROPERTY_HINT_ENUM else ""]
+		SpawnProperties.refresh(self, actor, SpawnProperties.is_exported)
 
 		setup_vus(actor)
 		actor.free()
@@ -203,7 +188,7 @@ func spawn():
 		return
 
 	var actor = load(actor_path).instantiate()
-	for p in properties:
+	for p in SpawnProperties.get_applied(properties, overridden, properties_version, actor):
 		actor.set(p, properties[p][0])
 	actor.name = name
 	if properties["id"][0] == "": #no given id

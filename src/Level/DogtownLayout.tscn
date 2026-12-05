@@ -82,6 +82,8 @@ tile_set = ExtResource("5_0ewrk")
 [node name="Spawns" type="Node2D" parent="." unique_id=1093703971]
 
 [node name="Water" parent="Spawns" unique_id=463017897 instance=ExtResource("7_4qvu0")]
+overridden = Array[String]([])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 offset_left = 1952.0
 offset_top = 2368.0
@@ -97,6 +99,8 @@ properties = {
 size_is_default = false
 
 [node name="Door" parent="Spawns" unique_id=1622302726 instance=ExtResource("7_4qvu0")]
+overridden = Array[String](["level"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 offset_left = 2576.0
 offset_top = 1904.0

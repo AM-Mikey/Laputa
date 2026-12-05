@@ -101,6 +101,8 @@ tile_set = ExtResource("6_uue3x")
 [node name="Spawns" type="Node2D" parent="." unique_id=751148410]
 
 [node name="Stalagtite" type="Area2D" parent="Spawns" unique_id=307859341 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["difficulty"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(4000, 2072)
@@ -121,6 +123,8 @@ properties = {
 }
 
 [node name="Stalagtite1" type="Area2D" parent="Spawns" unique_id=2129104426 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["difficulty"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(3832, 2096)
@@ -141,6 +145,8 @@ properties = {
 }
 
 [node name="Stalagtite2" type="Area2D" parent="Spawns" unique_id=947785320 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["difficulty"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(3880, 2096)
@@ -161,6 +167,8 @@ properties = {
 }
 
 [node name="Sphagnum" type="Area2D" parent="Spawns" unique_id=694789718 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String]([])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(3656, 2240)
@@ -179,6 +187,8 @@ properties = {
 }
 
 [node name="Sphagnum1" type="Area2D" parent="Spawns" unique_id=1387621619 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String]([])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(3544, 2272)
@@ -197,6 +207,8 @@ properties = {
 }
 
 [node name="Stalagtite3" type="Area2D" parent="Spawns" unique_id=2123899854 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["difficulty"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(3192, 2160)
@@ -217,6 +229,8 @@ properties = {
 }
 
 [node name="Sphagnum2" type="Area2D" parent="Spawns" unique_id=1872939184 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String]([])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2808, 2416)
@@ -235,6 +249,8 @@ properties = {
 }
 
 [node name="Sphagnum3" type="Area2D" parent="Spawns" unique_id=120443708 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String]([])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2936, 2416)
@@ -253,6 +269,8 @@ properties = {
 }
 
 [node name="Sphagnum4" type="Area2D" parent="Spawns" unique_id=1432010565 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String]([])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(3224, 1936)
@@ -271,6 +289,8 @@ properties = {
 }
 
 [node name="Sphagnum5" type="Area2D" parent="Spawns" unique_id=897021115 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String]([])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(3208, 1936)
@@ -289,6 +309,8 @@ properties = {
 }
 
 [node name="Sphagnum6" type="Area2D" parent="Spawns" unique_id=186598144 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String]([])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(3192, 1936)
@@ -307,6 +329,8 @@ properties = {
 }
 
 [node name="Sphagnum7" type="Area2D" parent="Spawns" unique_id=1098526648 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String]([])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(3176, 1936)
@@ -325,6 +349,8 @@ properties = {
 }
 
 [node name="Sphagnum8" type="Area2D" parent="Spawns" unique_id=749104960 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String]([])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(3160, 1936)
@@ -343,6 +369,8 @@ properties = {
 }
 
 [node name="Stalagtite4" type="Area2D" parent="Spawns" unique_id=56492856 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["difficulty"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2888, 2288)
@@ -363,6 +391,8 @@ properties = {
 }
 
 [node name="Stalagtite5" type="Area2D" parent="Spawns" unique_id=549273483 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["difficulty"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2872, 2256)
@@ -383,6 +413,8 @@ properties = {
 }
 
 [node name="Sphagnum9" type="Area2D" parent="Spawns" unique_id=1634027501 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String]([])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2712, 2352)
@@ -401,6 +433,8 @@ properties = {
 }
 
 [node name="Sphagnum10" type="Area2D" parent="Spawns" unique_id=1492200205 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String]([])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2696, 2304)
@@ -419,6 +453,8 @@ properties = {
 }
 
 [node name="Stalagtite6" type="Area2D" parent="Spawns" unique_id=395708593 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["difficulty"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(3064, 2128)
@@ -439,6 +475,8 @@ properties = {
 }
 
 [node name="Stalagtite7" type="Area2D" parent="Spawns" unique_id=525626648 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["difficulty"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(3208, 2160)
@@ -459,6 +497,8 @@ properties = {
 }
 
 [node name="Stalagtite8" type="Area2D" parent="Spawns" unique_id=81146457 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["difficulty"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(3224, 2160)
@@ -479,6 +519,8 @@ properties = {
 }
 
 [node name="Stalagtite9" type="Area2D" parent="Spawns" unique_id=1522671767 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["difficulty"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(3176, 2160)
@@ -499,6 +541,8 @@ properties = {
 }
 
 [node name="Stalagtite10" type="Area2D" parent="Spawns" unique_id=823103488 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["difficulty"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(3160, 2160)
@@ -519,6 +563,8 @@ properties = {
 }
 
 [node name="Stalagtite11" type="Area2D" parent="Spawns" unique_id=1655388514 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["difficulty"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(3144, 2160)
@@ -539,6 +585,8 @@ properties = {
 }
 
 [node name="Stalagtite12" type="Area2D" parent="Spawns" unique_id=1014137383 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["difficulty"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2968, 2320)
@@ -559,6 +607,8 @@ properties = {
 }
 
 [node name="Stalagtite13" type="Area2D" parent="Spawns" unique_id=763422086 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["difficulty"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2984, 2288)
@@ -579,6 +629,8 @@ properties = {
 }
 
 [node name="Stalagtite14" type="Area2D" parent="Spawns" unique_id=1633820769 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["difficulty"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(3000, 2272)
@@ -599,6 +651,8 @@ properties = {
 }
 
 [node name="Stalagtite15" type="Area2D" parent="Spawns" unique_id=1061497025 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["difficulty"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(3000, 2128)
@@ -619,6 +673,8 @@ properties = {
 }
 
 [node name="Stalagtite16" type="Area2D" parent="Spawns" unique_id=418126191 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["difficulty"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2984, 2160)
@@ -639,6 +695,8 @@ properties = {
 }
 
 [node name="Stalagtite17" type="Area2D" parent="Spawns" unique_id=400075482 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["difficulty"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2808, 2016)
@@ -659,6 +717,8 @@ properties = {
 }
 
 [node name="Stalagtite18" type="Area2D" parent="Spawns" unique_id=1034006354 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["difficulty"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2936, 2032)
@@ -679,6 +739,8 @@ properties = {
 }
 
 [node name="Stalagtite19" type="Area2D" parent="Spawns" unique_id=423975962 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["difficulty"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(3240, 2176)
@@ -699,6 +761,8 @@ properties = {
 }
 
 [node name="Stalagtite20" type="Area2D" parent="Spawns" unique_id=870138368 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["difficulty"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(3256, 2192)
@@ -719,6 +783,8 @@ properties = {
 }
 
 [node name="Stalagtite21" type="Area2D" parent="Spawns" unique_id=1873900846 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["difficulty"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(3272, 2176)
@@ -739,6 +805,8 @@ properties = {
 }
 
 [node name="Sphagnum11" type="Area2D" parent="Spawns" unique_id=1137607306 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String]([])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(3944, 1920)
@@ -757,6 +825,8 @@ properties = {
 }
 
 [node name="Sphagnum12" type="Area2D" parent="Spawns" unique_id=1074385772 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String]([])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(3784, 2208)
@@ -775,6 +845,8 @@ properties = {
 }
 
 [node name="Sphagnum13" type="Area2D" parent="Spawns" unique_id=275583853 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String]([])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(3320, 2224)
@@ -793,6 +865,8 @@ properties = {
 }
 
 [node name="Sphagnum14" type="Area2D" parent="Spawns" unique_id=1504398871 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String]([])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2888, 2176)
@@ -811,6 +885,8 @@ properties = {
 }
 
 [node name="Stalagtite22" type="Area2D" parent="Spawns" unique_id=1967510394 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["difficulty"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2968, 2160)
@@ -831,6 +907,8 @@ properties = {
 }
 
 [node name="Stalagtite23" type="Area2D" parent="Spawns" unique_id=800988150 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["difficulty"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(3048, 2104)
@@ -851,6 +929,8 @@ properties = {
 }
 
 [node name="Sphagnum15" type="Area2D" parent="Spawns" unique_id=361421077 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String]([])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2952, 1984)
@@ -869,6 +949,8 @@ properties = {
 }
 
 [node name="Stalagtite24" type="Area2D" parent="Spawns" unique_id=1229551528 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["difficulty"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2536, 1824)
@@ -889,6 +971,8 @@ properties = {
 }
 
 [node name="Stalagtite25" type="Area2D" parent="Spawns" unique_id=1787925207 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["difficulty"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2376, 1824)
@@ -909,6 +993,8 @@ properties = {
 }
 
 [node name="Sphagnum16" type="Area2D" parent="Spawns" unique_id=416720653 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String]([])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(4024, 1856)
@@ -927,6 +1013,8 @@ properties = {
 }
 
 [node name="Sphagnum17" type="Area2D" parent="Spawns" unique_id=420436490 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String]([])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(4104, 1824)
@@ -945,6 +1033,8 @@ properties = {
 }
 
 [node name="Sphagnum18" type="Area2D" parent="Spawns" unique_id=698683677 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String]([])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(4184, 1808)
@@ -963,6 +1053,8 @@ properties = {
 }
 
 [node name="Ladder" type="MarginContainer" parent="Spawns" unique_id=2055877538 groups=["TriggerSpawns"] instance=ExtResource("15_gjgdo")]
+overridden = Array[String]([])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 custom_minimum_size = Vector2(8, 8)
@@ -981,6 +1073,8 @@ properties = {
 size_is_default = false
 
 [node name="Ladder1" type="MarginContainer" parent="Spawns" unique_id=928666576 groups=["TriggerSpawns"] instance=ExtResource("15_gjgdo")]
+overridden = Array[String]([])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 custom_minimum_size = Vector2(8, 8)
@@ -999,6 +1093,8 @@ properties = {
 size_is_default = false
 
 [node name="Ladder2" type="MarginContainer" parent="Spawns" unique_id=418925368 groups=["TriggerSpawns"] instance=ExtResource("15_gjgdo")]
+overridden = Array[String]([])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 custom_minimum_size = Vector2(8, 8)
@@ -1017,6 +1113,8 @@ properties = {
 size_is_default = false
 
 [node name="Ladder3" type="MarginContainer" parent="Spawns" unique_id=1796815527 groups=["TriggerSpawns"] instance=ExtResource("15_gjgdo")]
+overridden = Array[String]([])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 custom_minimum_size = Vector2(8, 8)
@@ -1035,6 +1133,8 @@ properties = {
 size_is_default = false
 
 [node name="Ladder4" type="MarginContainer" parent="Spawns" unique_id=706804780 groups=["TriggerSpawns"] instance=ExtResource("15_gjgdo")]
+overridden = Array[String]([])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 custom_minimum_size = Vector2(8, 8)
@@ -1053,6 +1153,8 @@ properties = {
 size_is_default = false
 
 [node name="AmmoRefill" type="Area2D" parent="Spawns" unique_id=1663284261 groups=["Entities", "PropSpawns"] instance=ExtResource("17_8ue5j")]
+overridden = Array[String]([])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(4096, 2144)
@@ -1067,6 +1169,8 @@ properties = {
 }
 
 [node name="BreakBlock" type="Area2D" parent="Spawns" unique_id=769698883 groups=["Entities", "PropSpawns"] instance=ExtResource("17_8ue5j")]
+overridden = Array[String]([])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(4128, 2112)
@@ -1085,6 +1189,8 @@ properties = {
 }
 
 [node name="BreakBlock1" type="Area2D" parent="Spawns" unique_id=1347021268 groups=["Entities", "PropSpawns"] instance=ExtResource("17_8ue5j")]
+overridden = Array[String]([])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(4144, 2096)
@@ -1103,6 +1209,8 @@ properties = {
 }
 
 [node name="BreakBlock2" type="Area2D" parent="Spawns" unique_id=233986155 groups=["Entities", "PropSpawns"] instance=ExtResource("17_8ue5j")]
+overridden = Array[String]([])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(4160, 2112)
@@ -1121,6 +1229,8 @@ properties = {
 }
 
 [node name="BreakBlock3" type="Area2D" parent="Spawns" unique_id=1243718001 groups=["Entities", "PropSpawns"] instance=ExtResource("17_8ue5j")]
+overridden = Array[String]([])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(4160, 2096)
@@ -1139,6 +1249,8 @@ properties = {
 }
 
 [node name="BreakBlock4" type="Area2D" parent="Spawns" unique_id=544780902 groups=["Entities", "PropSpawns"] instance=ExtResource("17_8ue5j")]
+overridden = Array[String]([])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(4144, 2112)
@@ -1157,6 +1269,8 @@ properties = {
 }
 
 [node name="BreakBlock5" type="Area2D" parent="Spawns" unique_id=686232511 groups=["Entities", "PropSpawns"] instance=ExtResource("17_8ue5j")]
+overridden = Array[String]([])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(4152, 2080)
@@ -1175,6 +1289,8 @@ properties = {
 }
 
 [node name="HealthRefill" type="Area2D" parent="Spawns" unique_id=1626084803 groups=["Entities", "PropSpawns"] instance=ExtResource("17_8ue5j")]
+overridden = Array[String]([])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(4056, 2112)
@@ -1189,6 +1305,8 @@ properties = {
 }
 
 [node name="Water" type="MarginContainer" parent="Spawns" unique_id=221169776 groups=["TriggerSpawns"] instance=ExtResource("15_gjgdo")]
+overridden = Array[String]([])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 custom_minimum_size = Vector2(8, 8)
@@ -1208,6 +1326,8 @@ properties = {
 size_is_default = false
 
 [node name="Water1" type="MarginContainer" parent="Spawns" unique_id=1319993853 groups=["TriggerSpawns"] instance=ExtResource("15_gjgdo")]
+overridden = Array[String]([])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 custom_minimum_size = Vector2(8, 8)
@@ -1227,6 +1347,8 @@ properties = {
 size_is_default = false
 
 [node name="Door" type="MarginContainer" parent="Spawns" unique_id=1532429292 groups=["TriggerSpawns"] instance=ExtResource("15_gjgdo")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 custom_minimum_size = Vector2(8, 8)
@@ -1252,6 +1374,8 @@ properties = {
 size_is_default = false
 
 [node name="Fish" type="Area2D" parent="Spawns" unique_id=510818953 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["id"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(3448, 2048)
@@ -1299,6 +1423,8 @@ script = ExtResource("16_nvccq")
 tag_name = "right"
 
 [node name="Beetle" type="Area2D" parent="Spawns" unique_id=1199277091 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["debug", "id"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(3624, 1920)
@@ -1327,6 +1453,8 @@ script = ExtResource("18_jsyjw")
 movement_locked = true
 
 [node name="Beetle1" type="Area2D" parent="Spawns" unique_id=259012380 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["debug", "id"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(3720, 2000)
@@ -1356,6 +1484,8 @@ direction = Vector2(-4.371139e-08, -1)
 movement_locked = true
 
 [node name="Beetle2" type="Area2D" parent="Spawns" unique_id=1434006208 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["debug", "id"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(3560, 1968)
@@ -1384,6 +1514,8 @@ script = ExtResource("18_jsyjw")
 movement_locked = true
 
 [node name="Beetle3" type="Area2D" parent="Spawns" unique_id=451422737 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(3624, 2160)
@@ -1412,6 +1544,8 @@ script = ExtResource("18_jsyjw")
 movement_locked = true
 
 [node name="Beetle4" type="Area2D" parent="Spawns" unique_id=761750539 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(3768, 2112)
@@ -1441,6 +1575,8 @@ direction = Vector2(-4.371139e-08, 1)
 movement_locked = true
 
 [node name="Beetle5" type="Area2D" parent="Spawns" unique_id=659962915 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(3736, 2128)
@@ -1470,6 +1606,8 @@ direction = Vector2(-4.371139e-08, 1)
 movement_locked = true
 
 [node name="Stalagtite26" type="Area2D" parent="Spawns" unique_id=1630942312 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(3304, 1744)
@@ -1490,6 +1628,8 @@ properties = {
 }
 
 [node name="Stalagtite27" type="Area2D" parent="Spawns" unique_id=2057542107 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(3288, 1792)
@@ -1510,6 +1650,8 @@ properties = {
 }
 
 [node name="Stalagtite28" type="Area2D" parent="Spawns" unique_id=800753990 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(3400, 1760)
@@ -1530,6 +1672,8 @@ properties = {
 }
 
 [node name="Stalagtite29" type="Area2D" parent="Spawns" unique_id=515615456 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(3512, 1760)
@@ -1550,6 +1694,8 @@ properties = {
 }
 
 [node name="Stalagtite30" type="Area2D" parent="Spawns" unique_id=974903986 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(3480, 1760)
@@ -1570,6 +1716,8 @@ properties = {
 }
 
 [node name="BeetleCrawler" type="Area2D" parent="Spawns" unique_id=939081815 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["debug", "difficulty", "id"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(4160, 2432)
@@ -1612,6 +1760,8 @@ movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
 [node name="BeetleCrawler1" type="Area2D" parent="Spawns" unique_id=2070251696 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["id"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(4120, 2352)
@@ -1654,6 +1804,8 @@ movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
 [node name="BreakBlock6" type="Area2D" parent="Spawns" unique_id=1449282698 groups=["Entities", "PropSpawns"] instance=ExtResource("17_8ue5j")]
+overridden = Array[String](["id"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(3456, 2336)
@@ -1672,6 +1824,8 @@ properties = {
 }
 
 [node name="AmmoRefill1" type="Area2D" parent="Spawns" unique_id=96899138 groups=["Entities", "PropSpawns"] instance=ExtResource("17_8ue5j")]
+overridden = Array[String](["editor_hidden", "id"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(3920, 2272)
@@ -1686,6 +1840,8 @@ properties = {
 }
 
 [node name="BreakBlock7" type="Area2D" parent="Spawns" unique_id=756014509 groups=["Entities", "PropSpawns"] instance=ExtResource("17_8ue5j")]
+overridden = Array[String](["id"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(3440, 2336)
@@ -1704,6 +1860,8 @@ properties = {
 }
 
 [node name="BreakBlock8" type="Area2D" parent="Spawns" unique_id=2023441295 groups=["Entities", "PropSpawns"] instance=ExtResource("17_8ue5j")]
+overridden = Array[String](["id"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(3472, 2336)
@@ -1722,6 +1880,8 @@ properties = {
 }
 
 [node name="HealthUpgrade" type="Area2D" parent="Spawns" unique_id=1663366192 groups=["Entities", "PropSpawns"] instance=ExtResource("17_8ue5j")]
+overridden = Array[String](["id"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2608, 1904)
@@ -1736,6 +1896,8 @@ properties = {
 }
 
 [node name="Stalagtite31" type="Area2D" parent="Spawns" unique_id=1917709400 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["id"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(4216, 2256)
@@ -1756,6 +1918,8 @@ properties = {
 }
 
 [node name="Stalagtite32" type="Area2D" parent="Spawns" unique_id=1242960178 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(4312, 2256)
@@ -1776,6 +1940,8 @@ properties = {
 }
 
 [node name="Bat" type="Area2D" parent="Spawns" unique_id=1101564188 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["debug", "id"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(4032, 2400)
@@ -1798,6 +1964,8 @@ properties = {
 }
 
 [node name="Frog" type="Area2D" parent="Spawns" unique_id=896678959 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["id"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2056, 1920)
@@ -1839,6 +2007,8 @@ tag_name = "tongue_range"
 lock_y = true
 
 [node name="PunchingBag" type="Area2D" parent="Spawns" unique_id=1780993710 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["id"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(1736, 2064)
@@ -1857,6 +2027,8 @@ properties = {
 }
 
 [node name="PunchingBag1" type="Area2D" parent="Spawns" unique_id=1736384788 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["id"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(1800, 2064)
@@ -1875,6 +2047,8 @@ properties = {
 }
 
 [node name="PunchingBag2" type="Area2D" parent="Spawns" unique_id=408782204 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["id"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(1832, 2064)
@@ -1893,6 +2067,8 @@ properties = {
 }
 
 [node name="Ladder5" type="MarginContainer" parent="Spawns" unique_id=1800792368 groups=["TriggerSpawns"] instance=ExtResource("15_gjgdo")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 custom_minimum_size = Vector2(8, 8)
@@ -1911,6 +2087,8 @@ properties = {
 size_is_default = false
 
 [node name="Shield" type="Area2D" parent="Spawns" unique_id=923990910 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_nycf8")]
+overridden = Array[String](["id"])
+properties_version = 1
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(3176, 2016)

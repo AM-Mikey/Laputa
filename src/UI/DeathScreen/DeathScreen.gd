@@ -33,8 +33,7 @@ func _on_Continue_pressed():
 	w.get_node("DeathTransition").queue_free()
 	SaveSystem.read_player_data_from_save()
 	SaveSystem.read_level_data_from_save(w.current_level)
-	SaveSystem.read_dialog_data_from_save(w.current_level)
-	SaveSystem.copy_level_and_dialog_data_from_save_to_temp()
+	SaveSystem.copy_level_data_from_save_to_temp()
 	SaveSystem.read_mission_data_from_save()
 	queue_free()
 

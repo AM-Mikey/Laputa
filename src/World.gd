@@ -193,10 +193,10 @@ func first_time_level_setup():
 
 	#wipe would go here if we want one
 	display_level_text(current_level)
-	run_conversation_on_enter(current_level)
 	await get_tree().physics_frame
 	await get_tree().physics_frame #wait for npcs to spawn #caused by camera reset time
 	setup_missions(false, "first_time")
+	run_conversation_on_enter(current_level) #after setup_missions, which sets the mission state it depends on
 
 
 func change_level_via_code(level_path, use_save_data):
@@ -255,14 +255,13 @@ func change_level_via_code(level_path, use_save_data):
 
 	#wipe would go here if we want one
 	display_level_text(current_level)
-	run_conversation_on_enter(current_level)
 	if use_save_data:
 		SaveSystem.read_level_data_from_temp(current_level)
 	await get_tree().physics_frame
 	await get_tree().physics_frame #wait for npcs to spawn, takes 2 frames for some reason ##is it read_player_data from save related?
-	if use_save_data:
-		SaveSystem.read_dialog_data_from_temp(current_level)
 	setup_missions(use_save_data, "code")
+	if !use_save_data: #new game, level select, debug reload; never when loading a save
+		run_conversation_on_enter(current_level) #after setup_missions, which sets the mission state it depends on
 
 
 
@@ -270,8 +269,6 @@ func change_level_via_trigger(level_path, door_index):
 	print("changing level via trigger")
 	inp.can_act = true
 	SaveSystem.write_level_data_to_temp(current_level)
-	for n in get_tree().get_nodes_in_group("NPCs"):
-		SaveSystem.write_dialog_data_to_temp(current_level, n)
 	if f.db(): await f.db().exit()
 	$HUDLayer/HUDAnimator.play("RESET")
 	clear_spawn_layers()
@@ -294,7 +291,6 @@ func change_level_via_trigger(level_path, door_index):
 	SaveSystem.read_level_data_from_temp(current_level)
 	await get_tree().process_frame
 	await get_tree().process_frame #wait for npcs to spawn, takes 2 frames for some reason
-	SaveSystem.read_dialog_data_from_temp(current_level)
 	setup_missions(false, "trigger")
 	setup_door(door_index, old_level_path)
 
@@ -327,13 +323,14 @@ func do_transition(old_level_path, level_path):
 
 
 func setup_missions(use_save_data: bool, type = "first_time"):
+	if !use_save_data and type != "trigger": #new game, level select, debug reload: start from the level's default or debug mission state
+		ms.reset_missions()
 	if !current_level.mission_level_update: return
 	print("setting up missions")
 	#main mission
 	if use_save_data: #setup all main and side stages
 		ms.setup_level_from_mission_progress_history()
 	else:
-		var update_conversations = true if type in ["first_time", "code"] else false
 		var is_entering = true
 
 		if type != "trigger": #Don't if we're moving thru a door or loadzone
@@ -346,10 +343,11 @@ func setup_missions(use_save_data: bool, type = "first_time"):
 						if s[0] == current_level.debug_main_mission_stage_name:
 							ms.main_mission_stage = s
 							main_array_completed = true
-				ms.setup_level_from_array(main_array, update_conversations, is_entering)
+				ms.mission_progress_history = main_array.duplicate(true) #so saving and loading replays up to the debug stage
+				ms.setup_level_from_array(main_array, is_entering)
 			else: #start with the very first main mission stage
 				ms.main_mission_stage = ms.MAIN_MISSION[0]
-				ms.update_level_via_mission("Main", "current", update_conversations, is_entering)
+				ms.update_level_via_mission("Main", "current", is_entering)
 		else: #trigger
 			var main_array = []
 			var main_array_completed = false
@@ -359,7 +357,7 @@ func setup_missions(use_save_data: bool, type = "first_time"):
 					if s[0] == ms.main_mission_stage[0]:
 						ms.main_mission_stage = s
 						main_array_completed = true
-			ms.setup_level_from_array(main_array, update_conversations, is_entering)
+			ms.setup_level_from_array(main_array, is_entering)
 
 
 		#side missions
@@ -375,8 +373,11 @@ func setup_missions(use_save_data: bool, type = "first_time"):
 						side_array.append([m.resource_path.get_file().trim_suffix(".tres"), s[0]])
 						if s[0] == m.current_stage:
 							side_array_completed = true
-		ms.setup_level_from_array(side_array, update_conversations, is_entering)
+		ms.setup_level_from_array(side_array, is_entering)
 		ms.mission_progress_check()
+
+	#conversations come from the current stages only, never from the replay above
+	ms.rebuild_npc_conversations()
 
 
 
@@ -422,11 +423,10 @@ func display_level_text(level):
 	ui.add_child(level_text)
 
 func run_conversation_on_enter(level):
-	if level.conversation_on_enter:
-		if level.level_type == level.LevelType.PLAYERLESS_CUTSCENE:
-			level.do_conversation_on_enter(true)
-		else:
-			level.do_conversation_on_enter(false)
+	var conversation = ms.get_level_enter_conversation()
+	if conversation == "":
+		return
+	level.do_conversation_on_enter(conversation, level.level_type == level.LevelType.PLAYERLESS_CUTSCENE)
 
 func clear_spawn_layers():
 	for sl in [farthest_back, middle_back, player_back, player_front, middle_front, farthest_front]:

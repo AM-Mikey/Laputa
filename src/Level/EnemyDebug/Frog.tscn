@@ -88,6 +88,8 @@ tile_set = ExtResource("5_pwpvv")
 [node name="Spawns" type="Node2D" parent="." unique_id=751148410]
 
 [node name="Frog" parent="Spawns" unique_id=1199277091 instance=ExtResource("9_arimv")]
+overridden = Array[String](["debug", "id", "speed"])
+properties_version = 1
 position = Vector2(3352, 1840)
 actor_path = "res://src/Actor/Enemy/Frog.tscn"
 properties = {
@@ -115,6 +117,8 @@ position = Vector2(-32, -12)
 tag_name = "tongue_range"
 
 [node name="Frog1" parent="Spawns" unique_id=522984204 instance=ExtResource("9_arimv")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(3808, 1792)
 actor_path = "res://src/Actor/Enemy/Frog.tscn"
 properties = {
@@ -142,6 +146,8 @@ position = Vector2(-32, -12)
 tag_name = "tongue_range"
 
 [node name="Water" parent="Spawns" unique_id=983019349 instance=ExtResource("7_frgma")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 offset_left = 3600.0
 offset_top = 1792.0
@@ -157,6 +163,8 @@ properties = {
 size_is_default = false
 
 [node name="BreakBlock" parent="Spawns" unique_id=1449282698 instance=ExtResource("15_36t42")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3632, 1768)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -168,6 +176,8 @@ properties = {
 }
 
 [node name="Water1" parent="Spawns" unique_id=204596036 instance=ExtResource("7_frgma")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 offset_left = 3280.0
 offset_top = 1856.0
@@ -183,6 +193,8 @@ properties = {
 size_is_default = false
 
 [node name="Door" parent="Spawns" unique_id=1800792368 instance=ExtResource("7_frgma")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 offset_left = 3760.0
 offset_top = 1808.0

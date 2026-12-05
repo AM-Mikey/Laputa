@@ -2,6 +2,8 @@ extends MarginContainer
 
 @export_file var trigger_path
 @export var properties = {}
+@export var overridden: Array[String] = [] #names in properties set on the trigger, see SpawnProperties
+@export var properties_version := 0
 @export var size_is_default = true
 
 var allow_spawn := true
@@ -51,37 +53,26 @@ func _ready():
 
 func initialize(): #first time set up properties
 	var trigger = load(trigger_path).instantiate()
-	for p in trigger.get_property_list():
-		if p["usage"] & 4102 == 4102: #exported properties
-			properties[p["name"]] = [trigger.get(p["name"]), p["type"], p["hint_string"] if p["hint"] == PROPERTY_HINT_ENUM else ""]
+	overridden = []
+	properties_version = SpawnProperties.VERSION
+	properties = SpawnProperties.rebuild({}, [], trigger, SpawnProperties.is_exported)
 	properties["id"] = [name, TYPE_STRING, ""]
+	SpawnProperties.mark_overridden(self, "id")
 
 	setup_vus(trigger)
 	trigger.free()
-	for prop in properties: # init all special interaction when changing property
-		on_property_changed(prop, properties[prop][0])
+	for p in properties: # init all special interaction when changing property
+		on_property_changed(p, properties[p][0])
 
 
-func reinitialize(): #makes sure properties are up to date and in the right order without deleting old values
-	var old_properties = properties
-	properties = {}
+func reinitialize():
 	var trigger = load(trigger_path).instantiate()
-	for p in trigger.get_property_list():
-		if p["usage"] & 4102 == 4102: #exported properties
-			if old_properties.has(p["name"]):
-				if (old_properties[p["name"]].size() == 2): #Backward compability
-					old_properties[p["name"]].append("")
-				if p["hint"] == PROPERTY_HINT_ENUM && old_properties[p["name"]][2] != "":
-					properties[p["name"]] = [old_properties[p["name"]][0], old_properties[p["name"]][1], p["hint_string"]]
-				else:
-					properties[p["name"]] = old_properties[p["name"]]
-			else:
-				properties[p["name"]] = [trigger.get(p["name"]), p["type"], p["hint_string"] if p["hint"] == PROPERTY_HINT_ENUM else ""]
+	SpawnProperties.refresh(self, trigger, SpawnProperties.is_exported)
 
 	setup_vus(trigger)
 	trigger.free()
-	for prop in properties: # init all special interaction when changing property
-		on_property_changed(prop, properties[prop][0])
+	for p in properties: # init all special interaction when changing property
+		on_property_changed(p, properties[p][0])
 
 
 func spawn():
@@ -91,7 +82,7 @@ func spawn():
 		return
 
 	var trigger = load(trigger_path).instantiate()
-	for p in properties:
+	for p in SpawnProperties.get_applied(properties, overridden, properties_version, trigger):
 		trigger.set(p, properties[p][0])
 	trigger.name = name
 	trigger.global_position = global_position

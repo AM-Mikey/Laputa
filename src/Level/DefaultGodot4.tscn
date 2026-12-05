@@ -116,7 +116,7 @@ actor_path = "res://src/Actor/Enemy/Stalagtite.tscn"
 properties = {
 "base_gravity": [300.0, 3, ""],
 "debug": [true, 1, ""],
-"difficulty": ["1", 2, ""],
+"difficulty": [0, 2, ""],
 "do_bubbles": [true, 1, ""],
 "editor_hidden": [false, 1, ""],
 "id": ["", 4, ""],
@@ -124,6 +124,7 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
+properties_version = 1
 
 [node name="Stalagtite1" type="Area2D" parent="Spawns" unique_id=135404477 groups=["ActorSpawns", "Entities"] instance=ExtResource("6_dcw0l")]
 physics_interpolation_mode = 2
@@ -136,7 +137,7 @@ actor_path = "res://src/Actor/Enemy/Stalagtite.tscn"
 properties = {
 "base_gravity": [300.0, 3, ""],
 "debug": [true, 1, ""],
-"difficulty": ["2", 2, ""],
+"difficulty": [0, 2, ""],
 "do_bubbles": [true, 1, ""],
 "editor_hidden": [false, 1, ""],
 "id": ["", 4, ""],
@@ -144,6 +145,7 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
+properties_version = 1
 
 [node name="Stalagtite2" type="Area2D" parent="Spawns" unique_id=435739753 groups=["ActorSpawns", "Entities"] instance=ExtResource("6_dcw0l")]
 physics_interpolation_mode = 2
@@ -156,7 +158,7 @@ actor_path = "res://src/Actor/Enemy/Stalagtite.tscn"
 properties = {
 "base_gravity": [300.0, 3, ""],
 "debug": [true, 1, ""],
-"difficulty": ["0", 2, ""],
+"difficulty": [0, 2, ""],
 "do_bubbles": [true, 1, ""],
 "editor_hidden": [false, 1, ""],
 "id": ["", 4, ""],
@@ -164,6 +166,7 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
+properties_version = 1
 
 [node name="Sphagnum" type="Area2D" parent="Spawns" unique_id=2134574927 groups=["ActorSpawns", "Entities"] instance=ExtResource("6_dcw0l")]
 physics_interpolation_mode = 2
@@ -182,6 +185,7 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
+properties_version = 1
 
 [node name="Stalagtite3" type="Area2D" parent="Spawns" unique_id=2139553996 groups=["ActorSpawns", "Entities"] instance=ExtResource("6_dcw0l")]
 physics_interpolation_mode = 2
@@ -202,6 +206,8 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["difficulty"])
+properties_version = 1
 
 [node name="Climber" type="Area2D" parent="Spawns" unique_id=444396003 groups=["ActorSpawns", "Entities"] instance=ExtResource("6_dcw0l")]
 physics_interpolation_mode = 2
@@ -226,6 +232,8 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["arm_count", "arm_radius", "climb_dir"])
+properties_version = 1
 
 [node name="LoadZone" type="MarginContainer" parent="Spawns" unique_id=782260727 groups=["TriggerSpawns"] instance=ExtResource("7_v7nqo")]
 modulate = Color(1, 1, 1, 0.75)
@@ -240,12 +248,14 @@ script = ExtResource("10_tk244")
 trigger_path = "res://src/Trigger/LoadZone.tscn"
 properties = {
 "color": [Color(0, 0.4, 0, 1), 20, ""],
-"direction": [3, 2, ""],
+"direction": [3, 2, "Left:0,Right:1,Up:2,Down:3"],
 "door_index": [0, 2, ""],
 "editor_hidden": [false, 1, ""],
 "id": ["", 4, ""],
 "level": ["res://src/Level/WastesTesting.tscn", 4, ""]
 }
+overridden = Array[String](["direction", "level"])
+properties_version = 1
 size_is_default = false
 
 [node name="LoadZone1" type="MarginContainer" parent="Spawns" unique_id=2018169658 groups=["TriggerSpawns"] instance=ExtResource("7_v7nqo")]
@@ -261,12 +271,14 @@ script = ExtResource("10_tk244")
 trigger_path = "res://src/Trigger/LoadZone.tscn"
 properties = {
 "color": [Color(0, 0.4, 0, 1), 20, ""],
-"direction": [0, 2, ""],
-"door_index": [1.0, 2, ""],
+"direction": [0, 2, "Left:0,Right:1,Up:2,Down:3"],
+"door_index": [1, 2, ""],
 "editor_hidden": [false, 1, ""],
 "id": ["", 4, ""],
 "level": ["res://src/Level/WastesTesting.tscn", 4, ""]
 }
+overridden = Array[String](["direction", "door_index", "level"])
+properties_version = 1
 size_is_default = false
 
 [node name="Spikes" type="MarginContainer" parent="Spawns" unique_id=206481548 groups=["TriggerSpawns"] instance=ExtResource("7_v7nqo")]
@@ -286,6 +298,7 @@ properties = {
 "editor_hidden": [false, 1, ""],
 "id": ["", 4, ""]
 }
+properties_version = 1
 size_is_default = false
 
 [node name="Water" type="MarginContainer" parent="Spawns" unique_id=2131724566 groups=["TriggerSpawns"] instance=ExtResource("7_v7nqo")]
@@ -305,6 +318,7 @@ properties = {
 "id": ["", 4, ""],
 "velocity_dropoff": [0.75, 3, ""]
 }
+properties_version = 1
 size_is_default = false
 
 [node name="Ladder" type="MarginContainer" parent="Spawns" unique_id=144011345 groups=["TriggerSpawns"] instance=ExtResource("7_v7nqo")]
@@ -323,6 +337,7 @@ properties = {
 "editor_hidden": [true, 1, ""],
 "id": ["", 4, ""]
 }
+properties_version = 1
 size_is_default = false
 
 [node name="Spikes1" type="MarginContainer" parent="Spawns" unique_id=118112934 groups=["TriggerSpawns"] instance=ExtResource("7_v7nqo")]
@@ -342,6 +357,7 @@ properties = {
 "editor_hidden": [false, 1, ""],
 "id": ["", 4, ""]
 }
+properties_version = 1
 size_is_default = false
 
 [node name="Sign" type="MarginContainer" parent="Spawns" unique_id=41417858 groups=["TriggerSpawns"] instance=ExtResource("7_v7nqo")]
@@ -363,6 +379,8 @@ properties = {
 batsdsfdsdfsdsd
 ", 4, ""]
 }
+overridden = Array[String](["text"])
+properties_version = 1
 size_is_default = false
 
 [node name="Door" type="MarginContainer" parent="Spawns" unique_id=1297641519 groups=["TriggerSpawns"] instance=ExtResource("7_v7nqo")]
@@ -388,6 +406,8 @@ properties = {
 "same_level": [true, 1, ""],
 "same_level_next_index": [11, 2, ""]
 }
+overridden = Array[String](["door_index", "same_level", "same_level_next_index"])
+properties_version = 1
 size_is_default = false
 
 [node name="Door1" type="MarginContainer" parent="Spawns" unique_id=1921410849 groups=["TriggerSpawns"] instance=ExtResource("7_v7nqo")]
@@ -413,6 +433,8 @@ properties = {
 "same_level": [true, 1, ""],
 "same_level_next_index": [12, 2, ""]
 }
+overridden = Array[String](["door_index", "same_level", "same_level_next_index"])
+properties_version = 1
 size_is_default = false
 
 [node name="Door2" type="MarginContainer" parent="Spawns" unique_id=1929487394 groups=["TriggerSpawns"] instance=ExtResource("7_v7nqo")]
@@ -438,6 +460,8 @@ properties = {
 "same_level": [true, 1, ""],
 "same_level_next_index": [10, 2, ""]
 }
+overridden = Array[String](["door_index", "same_level", "same_level_next_index"])
+properties_version = 1
 size_is_default = false
 
 [node name="FlavorText" type="MarginContainer" parent="Spawns" unique_id=1567764415 groups=["TriggerSpawns"] instance=ExtResource("7_v7nqo")]
@@ -457,6 +481,8 @@ properties = {
 "id": ["", 4, ""],
 "text": ["It's a small sunflower...", 4, ""]
 }
+overridden = Array[String](["text"])
+properties_version = 1
 size_is_default = false
 
 [node name="Basil" type="Area2D" parent="Spawns" unique_id=846815944 groups=["ActorSpawns", "Entities"] instance=ExtResource("6_dcw0l")]
@@ -471,15 +497,14 @@ properties = {
 "base_gravity": [300.0, 3, ""],
 "do_bubbles": [true, 1, ""],
 "editor_hidden": [false, 1, ""],
-"id": [&"Basil", 4, ""],
+"id": ["Basil", 4, ""],
 "speed": [Vector2(150, 350), 5, ""],
 "starting_state": ["idle", 4, ""],
-"voice_delay": [0.03, 3, ""],
-"voice_sfx": ["npc_voice_normal", 4, ""],
-"voiced": [true, 1, ""],
 "walk_speed": [Vector2(50, 50), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 
 [node name="AmmoRefill" type="Area2D" parent="Spawns" unique_id=208725417 groups=["Entities", "PropSpawns"] instance=ExtResource("15_tk244")]
 physics_interpolation_mode = 2
@@ -491,9 +516,11 @@ script = ExtResource("12_k26mr")
 prop_path = "res://src/Prop/AmmoRefill.tscn"
 properties = {
 "do_bubble": [false, 1, ""],
-"editor_hidden": [null, 1, ""],
-"id": [&"AmmoRefill", 4]
+"editor_hidden": [false, 1, ""],
+"id": ["AmmoRefill", 4, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 
 [node name="HealthRefill" type="Area2D" parent="Spawns" unique_id=932539730 groups=["Entities", "PropSpawns"] instance=ExtResource("15_tk244")]
 physics_interpolation_mode = 2
@@ -506,8 +533,10 @@ prop_path = "res://src/Prop/HealthRefill.tscn"
 properties = {
 "do_bubble": [false, 1, ""],
 "editor_hidden": [false, 1, ""],
-"id": [&"RefillTerminal", 4]
+"id": ["RefillTerminal", 4, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 
 [node name="Door3" type="MarginContainer" parent="Spawns" unique_id=1800792368 groups=["TriggerSpawns"] instance=ExtResource("7_v7nqo")]
 modulate = Color(1, 1, 1, 0.75)
@@ -525,13 +554,15 @@ properties = {
 "door_index": [0, 2, ""],
 "eat_key": [true, 1, ""],
 "editor_hidden": [false, 1, ""],
-"id": [&"Door3", 4, ""],
+"id": ["Door3", 4, ""],
 "key_id": ["", 4, ""],
 "level": ["res://src/Level/CloudFactoryExterior.tscn", 4, ""],
 "locked": [false, 1, ""],
 "same_level": [false, 1, ""],
 "same_level_next_index": [0, 2, ""]
 }
+overridden = Array[String](["id", "level"])
+properties_version = 1
 size_is_default = false
 
 [node name="Sentry" type="Area2D" parent="Spawns" unique_id=1199277091 groups=["ActorSpawns", "Entities"] instance=ExtResource("6_dcw0l")]
@@ -545,20 +576,17 @@ actor_path = "res://src/Actor/Enemy/Sentry.tscn"
 properties = {
 "base_gravity": [300.0, 3, ""],
 "debug": [false, 1, ""],
-"diff_3_cooldown": [5.0, 3, ""],
-"diff_3_rapid_fire_time": [0.1, 3, ""],
 "difficulty": [1, 2, ""],
 "do_bubbles": [true, 1, ""],
 "editor_hidden": [false, 1, ""],
-"fountain_bullet_in_spread": [8, 2, ""],
-"fountain_force": [200.0, 3, ""],
 "fountain_spread": [0.2617993877991494, 3, ""],
-"id": [&"Sentry", 4, ""],
-"normal_cooldown": [3.5, 3, ""],
+"id": ["Sentry", 4, ""],
 "projectile_damage": [2, 2, ""],
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 
 [node name="VURect" type="Node2D" parent="Spawns/Sentry" unique_id=688682803 groups=["Entities", "VURects", "VisualUtilities"] instance=ExtResource("15_7v6gq")]
 physics_interpolation_mode = 2
@@ -596,20 +624,17 @@ actor_path = "res://src/Actor/Enemy/Sentry.tscn"
 properties = {
 "base_gravity": [300.0, 3, ""],
 "debug": [false, 1, ""],
-"diff_3_cooldown": [5.0, 3, ""],
-"diff_3_rapid_fire_time": [0.1, 3, ""],
 "difficulty": [0, 2, ""],
 "do_bubbles": [true, 1, ""],
 "editor_hidden": [false, 1, ""],
-"fountain_bullet_in_spread": [8, 2, ""],
-"fountain_force": [200.0, 3, ""],
 "fountain_spread": [0.2617993877991494, 3, ""],
-"id": [&"Sentry1", 4, ""],
-"normal_cooldown": [3.5, 3, ""],
+"id": ["Sentry1", 4, ""],
 "projectile_damage": [2, 2, ""],
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 
 [node name="VURect" type="Node2D" parent="Spawns/Sentry1" unique_id=1682983982 groups=["Entities", "VURects", "VisualUtilities"] instance=ExtResource("15_7v6gq")]
 physics_interpolation_mode = 2
@@ -647,20 +672,17 @@ actor_path = "res://src/Actor/Enemy/Sentry.tscn"
 properties = {
 "base_gravity": [300.0, 3, ""],
 "debug": [false, 1, ""],
-"diff_3_cooldown": [5.0, 3, ""],
-"diff_3_rapid_fire_time": [0.1, 3, ""],
 "difficulty": [1, 2, ""],
 "do_bubbles": [true, 1, ""],
 "editor_hidden": [false, 1, ""],
-"fountain_bullet_in_spread": [8, 2, ""],
-"fountain_force": [200.0, 3, ""],
 "fountain_spread": [0.2617993877991494, 3, ""],
-"id": [&"Sentry2", 4, ""],
-"normal_cooldown": [3.5, 3, ""],
+"id": ["Sentry2", 4, ""],
 "projectile_damage": [2, 2, ""],
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 
 [node name="VURect" type="Node2D" parent="Spawns/Sentry2" unique_id=1881021360 groups=["Entities", "VURects", "VisualUtilities"] instance=ExtResource("15_7v6gq")]
 physics_interpolation_mode = 2
@@ -698,20 +720,17 @@ actor_path = "res://src/Actor/Enemy/Sentry.tscn"
 properties = {
 "base_gravity": [300.0, 3, ""],
 "debug": [false, 1, ""],
-"diff_3_cooldown": [5.0, 3, ""],
-"diff_3_rapid_fire_time": [0.1, 3, ""],
 "difficulty": [2, 2, ""],
 "do_bubbles": [true, 1, ""],
 "editor_hidden": [false, 1, ""],
-"fountain_bullet_in_spread": [8, 2, ""],
-"fountain_force": [200.0, 3, ""],
 "fountain_spread": [0.2617993877991494, 3, ""],
-"id": [&"Sentry3", 4, ""],
-"normal_cooldown": [3.5, 3, ""],
+"id": ["Sentry3", 4, ""],
 "projectile_damage": [2, 2, ""],
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 
 [node name="VURect" type="Node2D" parent="Spawns/Sentry3" unique_id=1647130205 groups=["Entities", "VURects", "VisualUtilities"] instance=ExtResource("15_7v6gq")]
 physics_interpolation_mode = 2
@@ -750,20 +769,17 @@ actor_path = "res://src/Actor/Enemy/Sentry.tscn"
 properties = {
 "base_gravity": [300.0, 3, ""],
 "debug": [false, 1, ""],
-"diff_3_cooldown": [5.0, 3, ""],
-"diff_3_rapid_fire_time": [0.1, 3, ""],
 "difficulty": [3, 2, ""],
 "do_bubbles": [true, 1, ""],
 "editor_hidden": [false, 1, ""],
-"fountain_bullet_in_spread": [8, 2, ""],
-"fountain_force": [200.0, 3, ""],
 "fountain_spread": [0.2617993877991494, 3, ""],
-"id": [&"Sentry4", 4, ""],
-"normal_cooldown": [3.5, 3, ""],
+"id": ["Sentry4", 4, ""],
 "projectile_damage": [2, 2, ""],
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 
 [node name="VURect" type="Node2D" parent="Spawns/Sentry4" unique_id=1981119342 groups=["Entities", "VURects", "VisualUtilities"] instance=ExtResource("15_7v6gq")]
 physics_interpolation_mode = 2
@@ -803,20 +819,17 @@ actor_path = "res://src/Actor/Enemy/Sentry.tscn"
 properties = {
 "base_gravity": [300.0, 3, ""],
 "debug": [false, 1, ""],
-"diff_3_cooldown": [5.0, 3, ""],
-"diff_3_rapid_fire_time": [0.1, 3, ""],
 "difficulty": [4, 2, ""],
 "do_bubbles": [true, 1, ""],
 "editor_hidden": [false, 1, ""],
-"fountain_bullet_in_spread": [8, 2, ""],
-"fountain_force": [200.0, 3, ""],
 "fountain_spread": [0.2617993877991494, 3, ""],
-"id": [&"Sentry5", 4, ""],
-"normal_cooldown": [3.5, 3, ""],
+"id": ["Sentry5", 4, ""],
 "projectile_damage": [2, 2, ""],
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 
 [node name="VURect" type="Node2D" parent="Spawns/Sentry5" unique_id=278657433 groups=["Entities", "VURects", "VisualUtilities"] instance=ExtResource("15_7v6gq")]
 physics_interpolation_mode = 2
@@ -860,11 +873,12 @@ properties = {
 "difficulty": [0, 2, ""],
 "do_bubbles": [false, 1, ""],
 "editor_hidden": [false, 1, ""],
-"id": [&"Golem", 4, ""],
+"id": ["Golem", 4, ""],
 "speed": [Vector2(150, 350), 5, ""],
-"wallslam_time": [1.2, 3, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 
 [node name="VUVector" type="Area2D" parent="Spawns/Golem" unique_id=872564127 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("17_r87vw")]
 physics_interpolation_mode = 2
@@ -886,8 +900,10 @@ prop_path = "res://src/Prop/SaveDisk.tscn"
 properties = {
 "do_bubble": [false, 1, ""],
 "editor_hidden": [false, 1, ""],
-"id": [&"SaveDisk", 4, ""]
+"id": ["SaveDisk", 4, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 
 [node name="Larry" type="Area2D" parent="Spawns" unique_id=1296800188 groups=["ActorSpawns", "Entities"] instance=ExtResource("6_dcw0l")]
 physics_interpolation_mode = 2
@@ -902,10 +918,12 @@ properties = {
 "debug": [false, 1, ""],
 "do_bubbles": [true, 1, ""],
 "editor_hidden": [false, 1, ""],
-"id": [&"Larry", 4, ""],
+"id": ["Larry", 4, ""],
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 
 [node name="Larry1" type="Area2D" parent="Spawns" unique_id=439458495 groups=["ActorSpawns", "Entities"] instance=ExtResource("6_dcw0l")]
 physics_interpolation_mode = 2
@@ -920,10 +938,12 @@ properties = {
 "debug": [false, 1, ""],
 "do_bubbles": [true, 1, ""],
 "editor_hidden": [false, 1, ""],
-"id": [&"Larry1", 4, ""],
+"id": ["Larry1", 4, ""],
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 
 [node name="Larry2" type="Area2D" parent="Spawns" unique_id=1576437438 groups=["ActorSpawns", "Entities"] instance=ExtResource("6_dcw0l")]
 physics_interpolation_mode = 2
@@ -938,10 +958,12 @@ properties = {
 "debug": [false, 1, ""],
 "do_bubbles": [true, 1, ""],
 "editor_hidden": [false, 1, ""],
-"id": [&"Larry2", 4, ""],
+"id": ["Larry2", 4, ""],
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 
 [node name="Larry3" type="Area2D" parent="Spawns" unique_id=165291216 groups=["ActorSpawns", "Entities"] instance=ExtResource("6_dcw0l")]
 physics_interpolation_mode = 2
@@ -956,10 +978,12 @@ properties = {
 "debug": [false, 1, ""],
 "do_bubbles": [true, 1, ""],
 "editor_hidden": [false, 1, ""],
-"id": [&"Larry3", 4, ""],
+"id": ["Larry3", 4, ""],
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 
 [node name="Larry4" type="Area2D" parent="Spawns" unique_id=27843849 groups=["ActorSpawns", "Entities"] instance=ExtResource("6_dcw0l")]
 physics_interpolation_mode = 2
@@ -974,10 +998,12 @@ properties = {
 "debug": [false, 1, ""],
 "do_bubbles": [true, 1, ""],
 "editor_hidden": [false, 1, ""],
-"id": [&"Larry4", 4, ""],
+"id": ["Larry4", 4, ""],
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 
 [node name="SwitchPlate" type="Area2D" parent="Spawns" unique_id=338063572 groups=["Entities", "PropSpawns"] instance=ExtResource("15_tk244")]
 physics_interpolation_mode = 2
@@ -991,7 +1017,7 @@ properties = {
 "connected_entity_id": ["", 4, ""],
 "do_bubble": [false, 1, ""],
 "editor_hidden": [false, 1, ""],
-"id": [&"SwitchPlate", 4, ""],
+"id": ["SwitchPlate", 4, ""],
 "switch_type": [0, 2, "Toggle:0,Impulse:1,Timer:2"],
 "timer_duration": [1.0, 3, ""],
 "toggle_on_enemies": [false, 1, ""],
@@ -999,6 +1025,8 @@ properties = {
 "toggle_on_npcs": [false, 1, ""],
 "toggle_on_player": [true, 1, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 
 [node name="ConveyorSegment" type="MarginContainer" parent="Spawns" unique_id=346932642 groups=["TriggerSpawns"] instance=ExtResource("7_v7nqo")]
 z_index = 999
@@ -1013,12 +1041,14 @@ trigger_path = "res://src/Trigger/Conveyor.tscn"
 properties = {
 "color": [Color(0.64969945, 0.0016938174, 0.82506573, 1), 20, ""],
 "editor_hidden": [false, 1, ""],
-"id": [&"ConveyorSegment", 4, ""],
+"id": ["ConveyorSegment", 4, ""],
 "move_dir": [Vector2(-1, 0), 5, ""],
 "speed": [10.0, 3, ""],
 "switch_reverses": [false, 1, ""],
 "toggled": [true, 1, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 size_is_default = false
 
 [node name="Minecart" type="Area2D" parent="Spawns" unique_id=261546462 groups=["Entities", "PropSpawns"] instance=ExtResource("15_tk244")]
@@ -1034,9 +1064,11 @@ properties = {
 "do_bubble": [false, 1, ""],
 "editor_hidden": [false, 1, ""],
 "fast": [true, 1, ""],
-"id": [&"Minecart", 4, ""],
+"id": ["Minecart", 4, ""],
 "rideable": [true, 1, ""]
 }
+overridden = Array[String](["fast", "id", "rideable"])
+properties_version = 1
 
 [node name="Minecart1" type="Area2D" parent="Spawns" unique_id=1187169791 groups=["Entities", "PropSpawns"] instance=ExtResource("15_tk244")]
 physics_interpolation_mode = 2
@@ -1051,9 +1083,11 @@ properties = {
 "do_bubble": [false, 1, ""],
 "editor_hidden": [false, 1, ""],
 "fast": [false, 1, ""],
-"id": [&"Minecart1", 4, ""],
+"id": ["Minecart1", 4, ""],
 "rideable": [true, 1, ""]
 }
+overridden = Array[String](["id", "rideable"])
+properties_version = 1
 
 [node name="MinecartSpikes" type="Area2D" parent="Spawns" unique_id=1647674962 groups=["Entities", "PropSpawns"] instance=ExtResource("15_tk244")]
 physics_interpolation_mode = 2
@@ -1068,10 +1102,12 @@ properties = {
 "do_bubble": [false, 1, ""],
 "editor_hidden": [false, 1, ""],
 "fast": [false, 1, ""],
-"flip": [0, 2, "Left:-1,Right:1"],
-"id": [&"MinecartSpikes", 4, ""],
+"flip": [0, 2, "Left:0,Right:1"],
+"id": ["MinecartSpikes", 4, ""],
 "rideable": [true, 1, ""]
 }
+overridden = Array[String](["flip", "id", "rideable"])
+properties_version = 1
 
 [node name="Minecart2" type="Area2D" parent="Spawns" unique_id=440683521 groups=["Entities", "PropSpawns"] instance=ExtResource("15_tk244")]
 physics_interpolation_mode = 2
@@ -1086,9 +1122,11 @@ properties = {
 "do_bubble": [false, 1, ""],
 "editor_hidden": [false, 1, ""],
 "fast": [false, 1, ""],
-"id": [&"Minecart2", 4, ""],
+"id": ["Minecart2", 4, ""],
 "rideable": [true, 1, ""]
 }
+overridden = Array[String](["id", "rideable"])
+properties_version = 1
 
 [node name="Minecart3" type="Area2D" parent="Spawns" unique_id=1871912730 groups=["Entities", "PropSpawns"] instance=ExtResource("15_tk244")]
 physics_interpolation_mode = 2
@@ -1103,9 +1141,11 @@ properties = {
 "do_bubble": [false, 1, ""],
 "editor_hidden": [false, 1, ""],
 "fast": [false, 1, ""],
-"id": [&"Minecart3", 4, ""],
+"id": ["Minecart3", 4, ""],
 "rideable": [true, 1, ""]
 }
+overridden = Array[String](["id", "rideable"])
+properties_version = 1
 
 [node name="BreakBlock" type="Area2D" parent="Spawns" unique_id=1466782374 groups=["Entities", "PropSpawns"] instance=ExtResource("15_tk244")]
 physics_interpolation_mode = 2
@@ -1122,10 +1162,12 @@ properties = {
 "do_bubble": [false, 1, ""],
 "editor_hidden": [false, 1, ""],
 "has_gravity": [true, 1, ""],
-"id": [&"BreakBlock1", 4, ""],
+"id": ["BreakBlock1", 4, ""],
 "squish_enemies": [true, 1, ""],
 "squish_players": [true, 1, ""]
 }
+overridden = Array[String](["id", "squish_players"])
+properties_version = 1
 
 [node name="BreakBlock1" type="Area2D" parent="Spawns" unique_id=195619116 groups=["Entities", "PropSpawns"] instance=ExtResource("15_tk244")]
 physics_interpolation_mode = 2
@@ -1142,10 +1184,12 @@ properties = {
 "do_bubble": [false, 1, ""],
 "editor_hidden": [false, 1, ""],
 "has_gravity": [true, 1, ""],
-"id": [&"BreakBlock3", 4, ""],
+"id": ["BreakBlock3", 4, ""],
 "squish_enemies": [true, 1, ""],
 "squish_players": [true, 1, ""]
 }
+overridden = Array[String](["id", "squish_players"])
+properties_version = 1
 
 [node name="BreakBlock2" type="Area2D" parent="Spawns" unique_id=432873144 groups=["Entities", "PropSpawns"] instance=ExtResource("15_tk244")]
 physics_interpolation_mode = 2
@@ -1162,10 +1206,12 @@ properties = {
 "do_bubble": [false, 1, ""],
 "editor_hidden": [false, 1, ""],
 "has_gravity": [true, 1, ""],
-"id": [&"BreakBlock4", 4, ""],
+"id": ["BreakBlock4", 4, ""],
 "squish_enemies": [true, 1, ""],
 "squish_players": [true, 1, ""]
 }
+overridden = Array[String](["id", "squish_players"])
+properties_version = 1
 
 [node name="Stalagtite4" type="Area2D" parent="Spawns" unique_id=566807245 groups=["ActorSpawns", "Entities"] instance=ExtResource("6_dcw0l")]
 physics_interpolation_mode = 2
@@ -1181,11 +1227,13 @@ properties = {
 "difficulty": [0, 2, ""],
 "do_bubbles": [true, 1, ""],
 "editor_hidden": [false, 1, ""],
-"id": [&"Stalagtite4", 4, ""],
+"id": ["Stalagtite4", 4, ""],
 "land_impulse_curve": [null, 24, ""],
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 
 [node name="Minecart4" type="Area2D" parent="Spawns" unique_id=298248211 groups=["Entities", "PropSpawns"] instance=ExtResource("15_tk244")]
 physics_interpolation_mode = 2
@@ -1200,9 +1248,11 @@ properties = {
 "do_bubble": [false, 1, ""],
 "editor_hidden": [false, 1, ""],
 "fast": [true, 1, ""],
-"id": [&"Minecart4", 4, ""],
+"id": ["Minecart4", 4, ""],
 "rideable": [true, 1, ""]
 }
+overridden = Array[String](["fast", "id", "rideable"])
+properties_version = 1
 
 [node name="Waypoints" type="Node2D" parent="." unique_id=1140943479]
 

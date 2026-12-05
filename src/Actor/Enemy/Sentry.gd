@@ -23,13 +23,13 @@ var max_difficulty := 4
 
 @export var projectile_damage: int = 2
 
-@export var fountain_bullet_in_spread: int = 8
+var fountain_bullet_in_spread: int = 8
 @export var fountain_spread: float = PI / 12.0 # From [-diff_3_spread / 2.0, diff_3_spread / 2.0]
-@export var fountain_force: float = 200.0
-@export var diff_3_rapid_fire_time: float = 0.1
+var fountain_force: float = 200.0
+var diff_3_rapid_fire_time: float = 0.1
 
-@export var diff_3_cooldown := 5.0
-@export var normal_cooldown := 3.5
+var diff_3_cooldown := 5.0
+var normal_cooldown := 3.5
 var cooldown_time: float
 
 
