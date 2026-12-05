@@ -94,6 +94,8 @@ tile_set = ExtResource("5_kiuv2")
 [node name="Spawns" type="Node2D" parent="." unique_id=1116492951]
 
 [node name="Door" type="MarginContainer" parent="Spawns" unique_id=1800792368 groups=["TriggerSpawns"] instance=ExtResource("7_xy46o")]
+overridden = Array[String](["door_index", "id", "level"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 custom_minimum_size = Vector2(8, 8)
@@ -117,6 +119,8 @@ properties = {
 size_is_default = false
 
 [node name="Door1" type="MarginContainer" parent="Spawns" unique_id=1418959175 groups=["TriggerSpawns"] instance=ExtResource("7_xy46o")]
+overridden = Array[String](["door_index", "id", "level"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 custom_minimum_size = Vector2(8, 8)
@@ -140,6 +144,8 @@ properties = {
 size_is_default = false
 
 [node name="Door2" type="MarginContainer" parent="Spawns" unique_id=563800730 groups=["TriggerSpawns"] instance=ExtResource("7_xy46o")]
+overridden = Array[String](["door_index", "id", "level"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 custom_minimum_size = Vector2(8, 8)
@@ -163,6 +169,8 @@ properties = {
 size_is_default = false
 
 [node name="Water" type="MarginContainer" parent="Spawns" unique_id=1239600405 groups=["TriggerSpawns"] instance=ExtResource("7_xy46o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 custom_minimum_size = Vector2(8, 8)
@@ -182,6 +190,8 @@ properties = {
 size_is_default = false
 
 [node name="Water1" type="MarginContainer" parent="Spawns" unique_id=1782994566 groups=["TriggerSpawns"] instance=ExtResource("7_xy46o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 custom_minimum_size = Vector2(8, 8)
@@ -201,6 +211,8 @@ properties = {
 size_is_default = false
 
 [node name="SaveDisk" type="Area2D" parent="Spawns" unique_id=1449282698 groups=["Entities", "PropSpawns"] instance=ExtResource("9_kiuv2")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(1648, 1696)
@@ -215,6 +227,8 @@ properties = {
 }
 
 [node name="AmmoRefill" type="Area2D" parent="Spawns" unique_id=1871256366 groups=["Entities", "PropSpawns"] instance=ExtResource("9_kiuv2")]
+overridden = Array[String](["editor_hidden", "id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(1680, 1712)
@@ -229,6 +243,8 @@ properties = {
 }
 
 [node name="HealthRefill" type="Area2D" parent="Spawns" unique_id=198121001 groups=["Entities", "PropSpawns"] instance=ExtResource("9_kiuv2")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2712, 2272)
@@ -243,6 +259,8 @@ properties = {
 }
 
 [node name="Lantern" type="Area2D" parent="Spawns" unique_id=677844022 groups=["Entities", "PropSpawns"] instance=ExtResource("9_kiuv2")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2736, 2272)
@@ -258,6 +276,8 @@ properties = {
 }
 
 [node name="Sign" type="MarginContainer" parent="Spawns" unique_id=232735284 groups=["TriggerSpawns"] instance=ExtResource("7_xy46o")]
+overridden = Array[String](["id", "text"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 custom_minimum_size = Vector2(8, 8)
@@ -278,6 +298,8 @@ properties = {
 size_is_default = false
 
 [node name="BeetleCrawler" type="Area2D" parent="Spawns" unique_id=66542737 groups=["ActorSpawns", "Entities"] instance=ExtResource("11_hehk1")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2056, 1712)
@@ -317,6 +339,8 @@ movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
 [node name="Lilypad" type="Area2D" parent="Spawns" unique_id=1334580313 groups=["Entities", "PropSpawns"] instance=ExtResource("9_kiuv2")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(1744, 1720)
@@ -333,6 +357,8 @@ properties = {
 }
 
 [node name="Lilypad1" type="Area2D" parent="Spawns" unique_id=2065592304 groups=["Entities", "PropSpawns"] instance=ExtResource("9_kiuv2")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(1728, 1720)
@@ -349,6 +375,8 @@ properties = {
 }
 
 [node name="Fish" type="Area2D" parent="Spawns" unique_id=90867393 groups=["ActorSpawns", "Entities"] instance=ExtResource("11_hehk1")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2304, 2536)
@@ -394,6 +422,8 @@ tag_name = "jump"
 lock_x = true
 
 [node name="Fish1" type="Area2D" parent="Spawns" unique_id=552088565 groups=["ActorSpawns", "Entities"] instance=ExtResource("11_hehk1")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2552, 2464)
@@ -439,6 +469,8 @@ tag_name = "jump"
 lock_x = true
 
 [node name="LoadZone" type="MarginContainer" parent="Spawns" unique_id=925443426 groups=["TriggerSpawns"] instance=ExtResource("7_xy46o")]
+overridden = Array[String](["direction", "id", "level"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 custom_minimum_size = Vector2(8, 8)
@@ -460,6 +492,8 @@ properties = {
 size_is_default = false
 
 [node name="ChestItem" type="Area2D" parent="Spawns" unique_id=289099688 groups=["Entities", "PropSpawns"] instance=ExtResource("9_kiuv2")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2256, 2528)
@@ -475,6 +509,8 @@ properties = {
 }
 
 [node name="Lantern1" type="Area2D" parent="Spawns" unique_id=1632550616 groups=["Entities", "PropSpawns"] instance=ExtResource("9_kiuv2")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2384, 1856)
@@ -490,6 +526,8 @@ properties = {
 }
 
 [node name="ChestItem1" type="Area2D" parent="Spawns" unique_id=73414813 groups=["Entities", "PropSpawns"] instance=ExtResource("9_kiuv2")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2512, 1712)
@@ -505,6 +543,8 @@ properties = {
 }
 
 [node name="BreakBlock" type="Area2D" parent="Spawns" unique_id=991997650 groups=["Entities", "PropSpawns"] instance=ExtResource("9_kiuv2")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2304, 2368)
@@ -521,6 +561,8 @@ properties = {
 }
 
 [node name="BreakBlock1" type="Area2D" parent="Spawns" unique_id=455890780 groups=["Entities", "PropSpawns"] instance=ExtResource("9_kiuv2")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2320, 2352)
@@ -537,6 +579,8 @@ properties = {
 }
 
 [node name="BreakBlock2" type="Area2D" parent="Spawns" unique_id=442104043 groups=["Entities", "PropSpawns"] instance=ExtResource("9_kiuv2")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2320, 2368)
@@ -553,6 +597,8 @@ properties = {
 }
 
 [node name="BreakBlock3" type="Area2D" parent="Spawns" unique_id=201472214 groups=["Entities", "PropSpawns"] instance=ExtResource("9_kiuv2")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2336, 2368)
@@ -569,6 +615,8 @@ properties = {
 }
 
 [node name="BreakBlock4" type="Area2D" parent="Spawns" unique_id=1186289878 groups=["Entities", "PropSpawns"] instance=ExtResource("9_kiuv2")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2320, 2336)
@@ -585,6 +633,8 @@ properties = {
 }
 
 [node name="BreakBlock5" type="Area2D" parent="Spawns" unique_id=1336424330 groups=["Entities", "PropSpawns"] instance=ExtResource("9_kiuv2")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2336, 2352)
@@ -601,6 +651,8 @@ properties = {
 }
 
 [node name="BreakBlock6" type="Area2D" parent="Spawns" unique_id=2065129163 groups=["Entities", "PropSpawns"] instance=ExtResource("9_kiuv2")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2432, 2368)
@@ -617,6 +669,8 @@ properties = {
 }
 
 [node name="BreakBlock7" type="Area2D" parent="Spawns" unique_id=1843282738 groups=["Entities", "PropSpawns"] instance=ExtResource("9_kiuv2")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2432, 2352)
@@ -633,6 +687,8 @@ properties = {
 }
 
 [node name="BreakBlock8" type="Area2D" parent="Spawns" unique_id=1967367226 groups=["Entities", "PropSpawns"] instance=ExtResource("9_kiuv2")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2448, 2368)
@@ -649,6 +705,8 @@ properties = {
 }
 
 [node name="BreakBlock9" type="Area2D" parent="Spawns" unique_id=1321173270 groups=["Entities", "PropSpawns"] instance=ExtResource("9_kiuv2")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2432, 1600)
@@ -665,6 +723,8 @@ properties = {
 }
 
 [node name="BreakBlock10" type="Area2D" parent="Spawns" unique_id=1051560438 groups=["Entities", "PropSpawns"] instance=ExtResource("9_kiuv2")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2432, 1632)
@@ -681,6 +741,8 @@ properties = {
 }
 
 [node name="BreakBlock11" type="Area2D" parent="Spawns" unique_id=386733758 groups=["Entities", "PropSpawns"] instance=ExtResource("9_kiuv2")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2432, 1616)
@@ -697,6 +759,8 @@ properties = {
 }
 
 [node name="BeetleCrawler1" type="Area2D" parent="Spawns" unique_id=942162292 groups=["ActorSpawns", "Entities"] instance=ExtResource("11_hehk1")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2624, 2144)
@@ -736,6 +800,8 @@ movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
 [node name="BeetleCrawler2" type="Area2D" parent="Spawns" unique_id=1112903057 groups=["ActorSpawns", "Entities"] instance=ExtResource("11_hehk1")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(1808, 2160)
@@ -775,6 +841,8 @@ movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
 [node name="BeetleCrawler3" type="Area2D" parent="Spawns" unique_id=1007344968 groups=["ActorSpawns", "Entities"] instance=ExtResource("11_hehk1")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(1832, 2208)
@@ -815,6 +883,8 @@ movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
 [node name="Frog" type="Area2D" parent="Spawns" unique_id=989051592 groups=["ActorSpawns", "Entities"] instance=ExtResource("11_hehk1")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(1800, 2272)
@@ -860,6 +930,8 @@ tag_name = "player_detector"
 value = Rect2(-104, -144, 112, 144)
 
 [node name="Frog1" type="Area2D" parent="Spawns" unique_id=1199277091 groups=["ActorSpawns", "Entities"] instance=ExtResource("11_hehk1")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2456, 1984)
@@ -906,6 +978,8 @@ tag_name = "player_detector"
 value = Rect2(-104, -72, 144, 112)
 
 [node name="Frog2" type="Area2D" parent="Spawns" unique_id=738402527 groups=["ActorSpawns", "Entities"] instance=ExtResource("11_hehk1")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2552, 1776)
@@ -952,6 +1026,8 @@ tag_name = "player_detector"
 value = Rect2(-104, -64, 144, 112)
 
 [node name="Frog3" type="Area2D" parent="Spawns" unique_id=1525160503 groups=["ActorSpawns", "Entities"] instance=ExtResource("11_hehk1")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2520, 1920)
@@ -996,6 +1072,8 @@ tag_name = "player_detector"
 value = Rect2(-72, -64, 144, 112)
 
 [node name="BeetleCrawler4" type="Area2D" parent="Spawns" unique_id=1657586674 groups=["ActorSpawns", "Entities"] instance=ExtResource("11_hehk1")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2472, 1776)
@@ -1036,6 +1114,8 @@ movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
 [node name="BeetleCrawler5" type="Area2D" parent="Spawns" unique_id=1453780468 groups=["ActorSpawns", "Entities"] instance=ExtResource("11_hehk1")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(1976, 1632)
@@ -1075,6 +1155,8 @@ movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
 [node name="Lantern2" type="Area2D" parent="Spawns" unique_id=210770514 groups=["Entities", "PropSpawns"] instance=ExtResource("9_kiuv2")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2392, 1632)
@@ -1090,6 +1172,8 @@ properties = {
 }
 
 [node name="Larry" type="Area2D" parent="Spawns" unique_id=1724581606 groups=["ActorSpawns", "Entities"] instance=ExtResource("11_hehk1")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2440, 1600)
@@ -1108,6 +1192,8 @@ properties = {
 }
 
 [node name="AmmoRefill1" type="Area2D" parent="Spawns" unique_id=618960910 groups=["Entities", "PropSpawns"] instance=ExtResource("9_kiuv2")]
+overridden = Array[String](["editor_hidden", "id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2416, 1632)
@@ -1122,6 +1208,8 @@ properties = {
 }
 
 [node name="Bat" type="Area2D" parent="Spawns" unique_id=1720097141 groups=["ActorSpawns", "Entities"] instance=ExtResource("11_hehk1")]
+overridden = Array[String](["debug", "id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2296, 2288)
@@ -1144,6 +1232,8 @@ properties = {
 }
 
 [node name="Stalagtite" type="Area2D" parent="Spawns" unique_id=579263131 groups=["ActorSpawns", "Entities"] instance=ExtResource("11_hehk1")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(1896, 1888)
@@ -1163,6 +1253,8 @@ properties = {
 }
 
 [node name="Frog4" type="Area2D" parent="Spawns" unique_id=953864084 groups=["ActorSpawns", "Entities"] instance=ExtResource("11_hehk1")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(1880, 2000)
@@ -1208,6 +1300,8 @@ tag_name = "player_detector"
 value = Rect2(-8, -64, 240, 96)
 
 [node name="Stalagtite1" type="Area2D" parent="Spawns" unique_id=165746658 groups=["ActorSpawns", "Entities"] instance=ExtResource("11_hehk1")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(1976, 1872)
@@ -1227,6 +1321,8 @@ properties = {
 }
 
 [node name="Stalagtite2" type="Area2D" parent="Spawns" unique_id=989952918 groups=["ActorSpawns", "Entities"] instance=ExtResource("11_hehk1")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(1960, 1888)
@@ -1246,6 +1342,8 @@ properties = {
 }
 
 [node name="BeetleCrawler6" type="Area2D" parent="Spawns" unique_id=1168564204 groups=["ActorSpawns", "Entities"] instance=ExtResource("11_hehk1")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(1976, 2000)
@@ -1286,6 +1384,8 @@ movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
 [node name="Frog5" type="Area2D" parent="Spawns" unique_id=2016609177 groups=["ActorSpawns", "Entities"] instance=ExtResource("11_hehk1")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2024, 1984)

@@ -94,6 +94,8 @@ visible = false
 [node name="Spawns" type="Node2D" parent="." unique_id=993935856]
 
 [node name="SwitchLever" type="Area2D" parent="Spawns" unique_id=1969184057 groups=["Entities", "PropSpawns"] instance=ExtResource("7_hy5g4")]
+overridden = Array[String](["connected_entity_id", "id", "toggled"])
+properties_version = 1
 z_index = 999
 position = Vector2(1728, 2016)
 collision_layer = 16384
@@ -111,6 +113,8 @@ properties = {
 }
 
 [node name="SwitchLever1" type="Area2D" parent="Spawns" unique_id=1774004550 groups=["Entities", "PropSpawns"] instance=ExtResource("7_hy5g4")]
+overridden = Array[String](["connected_entity_id", "id", "switch_type", "timer_duration"])
+properties_version = 1
 z_index = 999
 position = Vector2(1856, 2016)
 collision_layer = 16384
@@ -128,6 +132,8 @@ properties = {
 }
 
 [node name="SwitchLever2" type="Area2D" parent="Spawns" unique_id=1139234001 groups=["Entities", "PropSpawns"] instance=ExtResource("7_hy5g4")]
+overridden = Array[String](["connected_entity_id", "id"])
+properties_version = 1
 z_index = 999
 position = Vector2(1984, 1968)
 collision_layer = 16384
@@ -145,6 +151,8 @@ properties = {
 }
 
 [node name="Beetle" type="Area2D" parent="Spawns" unique_id=731612159 groups=["ActorSpawns", "Entities"] instance=ExtResource("11_c6b85")]
+overridden = Array[String](["id"])
+properties_version = 1
 z_index = 999
 position = Vector2(1896, 2160)
 collision_layer = 16384
@@ -173,6 +181,8 @@ snap_degrees = 90.0
 movement_locked = true
 
 [node name="PhysFan" type="Area2D" parent="Spawns" unique_id=1449282698 groups=["Entities", "PropSpawns"] instance=ExtResource("7_hy5g4")]
+overridden = Array[String](["id"])
+properties_version = 1
 z_index = 999
 position = Vector2(1808, 2032)
 collision_layer = 16384
@@ -205,6 +215,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan1" type="Area2D" parent="Spawns" unique_id=1929662386 groups=["Entities", "PropSpawns"] instance=ExtResource("7_hy5g4")]
+overridden = Array[String](["id"])
+properties_version = 1
 z_index = 999
 position = Vector2(1840, 2032)
 collision_layer = 16384
@@ -237,6 +249,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan2" type="Area2D" parent="Spawns" unique_id=748397328 groups=["Entities", "PropSpawns"] instance=ExtResource("7_hy5g4")]
+overridden = Array[String](["id"])
+properties_version = 1
 z_index = 999
 position = Vector2(1968, 2016)
 collision_layer = 16384
@@ -269,6 +283,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan3" type="Area2D" parent="Spawns" unique_id=1818399440 groups=["Entities", "PropSpawns"] instance=ExtResource("7_hy5g4")]
+overridden = Array[String](["id"])
+properties_version = 1
 z_index = 999
 position = Vector2(2000, 2016)
 collision_layer = 16384
@@ -300,6 +316,8 @@ tag_name = "distance"
 lock_y = true
 
 [node name="SwitchLever3" type="Area2D" parent="Spawns" unique_id=867231807 groups=["Entities", "PropSpawns"] instance=ExtResource("7_hy5g4")]
+overridden = Array[String](["connected_entity_id", "id", "toggled"])
+properties_version = 1
 z_index = 999
 position = Vector2(1760, 2016)
 collision_layer = 16384
@@ -317,6 +335,8 @@ properties = {
 }
 
 [node name="PhysFan4" type="Area2D" parent="Spawns" unique_id=638126793 groups=["Entities", "PropSpawns"] instance=ExtResource("7_hy5g4")]
+overridden = Array[String](["id"])
+properties_version = 1
 z_index = 999
 position = Vector2(1776, 2032)
 collision_layer = 16384
@@ -349,6 +369,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFanNoSwitch" type="Area2D" parent="Spawns" unique_id=1473097189 groups=["Entities", "PropSpawns"] instance=ExtResource("7_hy5g4")]
+overridden = Array[String](["id"])
+properties_version = 1
 z_index = 999
 position = Vector2(1904, 2016)
 collision_layer = 16384
@@ -382,6 +404,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="SwitchCrystal" type="Area2D" parent="Spawns" unique_id=624285957 groups=["Entities", "PropSpawns"] instance=ExtResource("7_hy5g4")]
+overridden = Array[String](["connected_entity_id", "id", "timer_duration", "toggled", "trigger_on_enemy_bullet"])
+properties_version = 1
 z_index = 999
 position = Vector2(1680, 2016)
 collision_layer = 16384
@@ -402,6 +426,8 @@ properties = {
 }
 
 [node name="PhysFan5" type="Area2D" parent="Spawns" unique_id=1913172430 groups=["Entities", "PropSpawns"] instance=ExtResource("7_hy5g4")]
+overridden = Array[String](["id"])
+properties_version = 1
 z_index = 999
 position = Vector2(1712, 2096)
 collision_layer = 16384
@@ -434,6 +460,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="SwitchPlate" type="Area2D" parent="Spawns" unique_id=1470660177 groups=["Entities", "PropSpawns"] instance=ExtResource("7_hy5g4")]
+overridden = Array[String](["connected_entity_id", "id"])
+properties_version = 1
 z_index = 999
 position = Vector2(1712, 2064)
 collision_layer = 16384

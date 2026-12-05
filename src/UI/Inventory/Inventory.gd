@@ -11,10 +11,6 @@ func _ready():
 	vs.connect("scale_changed", Callable(self, "_resolution_scale_changed"))
 	_resolution_scale_changed(vs.resolution_scale)
 	enter()
-	#For testing, remove this
-	#var pc = f.pc()
-	#var first_topic = pc.topic_array.front()
-	#first_topic.topic_stages = [0,1,2,3,4]
 
 func _input(event):
 	if event.is_action_pressed("inventory") and inp.can_act:
@@ -143,19 +139,12 @@ func _on_ItemList_item_selected(index: int):
 func _on_TopicList_item_selected(index: int):
 	var pc = f.pc()
 	var topic = pc.topic_array[index]
-	%TopicBody.text = ""
-	if topic.topic_stages.has(0):
-		%TopicBody.text = topic.d0
-	if topic.topic_stages.has(1):
-		%TopicBody.text = %TopicBody.text + "\n" + topic.d1
-	if topic.topic_stages.has(2):
-		%TopicBody.text = %TopicBody.text + "\n" + topic.d2
-	if topic.topic_stages.has(3):
-		%TopicBody.text = %TopicBody.text + "\n" + topic.d3
-	if topic.topic_stages.has(4):
-		%TopicBody.text = %TopicBody.text + "\n" + topic.d4
-	if topic.topic_stages.has(5):
-		%TopicBody.text = %TopicBody.text + "\n" + topic.d5
+	var known = pc.get_known_paragraphs(topic.get_id())
+	var texts = []
+	for p in topic.paragraphs: #in the topic's order, whatever order they were learned in
+		if known.has(p.id):
+			texts.append(p.text)
+	%TopicBody.text = "\n".join(texts)
 
 
 func _on_SideMissionList_item_selected(index: int):

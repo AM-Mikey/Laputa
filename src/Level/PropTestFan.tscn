@@ -83,6 +83,8 @@ tile_set = ExtResource("5_6aw22")
 position = Vector2(3008, 1856)
 
 [node name="PhysFan" parent="Spawns" unique_id=1449282698 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3792, 1792)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -106,6 +108,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="Billy" parent="Spawns" unique_id=1199277091 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3720, 1808)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -132,6 +136,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Sentry" parent="Spawns" unique_id=1748391449 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3656, 1808)
 actor_path = "res://src/Actor/Enemy/Sentry.tscn"
 properties = {
@@ -168,6 +174,8 @@ tag_name = "shoot_y"
 lock_x = true
 
 [node name="PhysFan1" parent="Spawns" unique_id=633800990 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3792, 1776)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -191,6 +199,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan2" parent="Spawns" unique_id=578568457 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3792, 1760)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -214,6 +224,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan3" parent="Spawns" unique_id=1342382963 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3792, 1744)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -237,6 +249,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan4" parent="Spawns" unique_id=1212712182 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "speed", "toggled"])
+properties_version = 1
 position = Vector2(4048, 1792)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -260,6 +274,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan5" parent="Spawns" unique_id=1957904665 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "speed", "toggled"])
+properties_version = 1
 position = Vector2(4048, 1776)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -283,6 +299,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan6" parent="Spawns" unique_id=1684749964 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "speed", "toggled"])
+properties_version = 1
 position = Vector2(4048, 1760)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -306,6 +324,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan7" parent="Spawns" unique_id=226386208 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "speed", "toggled"])
+properties_version = 1
 position = Vector2(4048, 1744)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -329,6 +349,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan8" parent="Spawns" unique_id=284085888 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3792, 1968)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -352,6 +374,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan9" parent="Spawns" unique_id=1931529584 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3840, 2464)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -375,6 +399,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan10" parent="Spawns" unique_id=1997004293 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3856, 2464)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -398,6 +424,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan11" parent="Spawns" unique_id=81584610 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3872, 2464)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -421,6 +449,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan12" parent="Spawns" unique_id=539493034 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3888, 2464)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -444,6 +474,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan13" parent="Spawns" unique_id=600344442 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3904, 2464)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -467,6 +499,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan14" parent="Spawns" unique_id=629800007 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3920, 2464)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -490,6 +524,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan15" parent="Spawns" unique_id=290403245 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3936, 2464)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -513,6 +549,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan16" parent="Spawns" unique_id=861681752 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3952, 2464)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -536,6 +574,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan17" parent="Spawns" unique_id=1664359034 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3968, 2464)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -559,6 +599,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan18" parent="Spawns" unique_id=1703010865 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3984, 2464)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -582,6 +624,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan19" parent="Spawns" unique_id=38008996 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(4000, 2464)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -605,6 +649,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan20" parent="Spawns" unique_id=1709520910 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(4016, 2464)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -628,6 +674,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan21" parent="Spawns" unique_id=735115347 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(4032, 2464)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -651,6 +699,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan22" parent="Spawns" unique_id=562523641 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(4048, 2464)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -674,6 +724,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan23" parent="Spawns" unique_id=2032380229 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3776, 1968)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -697,6 +749,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan24" parent="Spawns" unique_id=1689747014 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3760, 1968)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -720,6 +774,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan25" parent="Spawns" unique_id=426698748 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3744, 1968)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -743,6 +799,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan26" parent="Spawns" unique_id=791441020 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3728, 1968)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -766,6 +824,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan27" parent="Spawns" unique_id=1465410155 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3712, 1968)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -789,6 +849,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan28" parent="Spawns" unique_id=821347100 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3696, 1968)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -812,6 +874,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan29" parent="Spawns" unique_id=10413499 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3680, 1968)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -835,6 +899,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan30" parent="Spawns" unique_id=712588940 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3664, 1968)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -858,6 +924,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan31" parent="Spawns" unique_id=1706060095 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3648, 1968)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -881,6 +949,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan32" parent="Spawns" unique_id=472647678 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3632, 1968)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -904,6 +974,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan33" parent="Spawns" unique_id=457937237 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3616, 1968)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -927,6 +999,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan34" parent="Spawns" unique_id=871846925 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3600, 1968)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -950,6 +1024,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan35" parent="Spawns" unique_id=772257696 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3584, 1968)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -973,6 +1049,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan36" parent="Spawns" unique_id=1952077863 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "speed", "toggled"])
+properties_version = 1
 position = Vector2(3984, 1968)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -996,6 +1074,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan37" parent="Spawns" unique_id=216988442 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "speed", "toggled"])
+properties_version = 1
 position = Vector2(3968, 1968)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -1019,6 +1099,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan38" parent="Spawns" unique_id=1484531013 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "speed", "toggled"])
+properties_version = 1
 position = Vector2(3952, 1968)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -1042,6 +1124,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan39" parent="Spawns" unique_id=595846018 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "speed", "toggled"])
+properties_version = 1
 position = Vector2(3936, 1968)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -1065,6 +1149,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan40" parent="Spawns" unique_id=2084358418 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "speed", "toggled"])
+properties_version = 1
 position = Vector2(4048, 1968)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -1088,6 +1174,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan41" parent="Spawns" unique_id=365028530 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "speed", "toggled"])
+properties_version = 1
 position = Vector2(4032, 1968)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -1111,6 +1199,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan42" parent="Spawns" unique_id=310478708 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "speed", "toggled"])
+properties_version = 1
 position = Vector2(4016, 1968)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -1134,6 +1224,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan43" parent="Spawns" unique_id=488518549 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "speed", "toggled"])
+properties_version = 1
 position = Vector2(4000, 1968)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -1157,6 +1249,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan44" parent="Spawns" unique_id=620904970 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "speed", "toggled"])
+properties_version = 1
 position = Vector2(3920, 1968)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -1180,6 +1274,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan45" parent="Spawns" unique_id=1846278023 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "speed", "toggled"])
+properties_version = 1
 position = Vector2(3904, 1968)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -1203,6 +1299,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan46" parent="Spawns" unique_id=1213927276 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "speed", "toggled"])
+properties_version = 1
 position = Vector2(3888, 1968)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -1226,6 +1324,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan47" parent="Spawns" unique_id=433755228 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "speed", "toggled"])
+properties_version = 1
 position = Vector2(3872, 1968)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -1249,6 +1349,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan48" parent="Spawns" unique_id=768239158 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "speed", "toggled"])
+properties_version = 1
 position = Vector2(3856, 1968)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -1272,6 +1374,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan49" parent="Spawns" unique_id=467317908 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "speed", "toggled"])
+properties_version = 1
 position = Vector2(3840, 1968)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -1295,6 +1399,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="Billy1" parent="Spawns" unique_id=473942760 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3624, 1968)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -1321,6 +1427,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy2" parent="Spawns" unique_id=1692964768 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3704, 1968)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -1347,6 +1455,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Larry" parent="Spawns" unique_id=779889913 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3752, 1968)
 actor_path = "res://src/Actor/Enemy/Larry.tscn"
 properties = {
@@ -1360,6 +1470,8 @@ properties = {
 }
 
 [node name="Roller" parent="Spawns" unique_id=868852809 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3880, 1968)
 actor_path = "res://src/Actor/Enemy/Roller.tscn"
 properties = {
@@ -1376,6 +1488,8 @@ properties = {
 }
 
 [node name="Roller1" parent="Spawns" unique_id=951775688 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3656, 1968)
 actor_path = "res://src/Actor/Enemy/Roller.tscn"
 properties = {
@@ -1392,6 +1506,8 @@ properties = {
 }
 
 [node name="Sentry1" parent="Spawns" unique_id=1828022055 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3736, 1968)
 actor_path = "res://src/Actor/Enemy/Sentry.tscn"
 properties = {
@@ -1428,6 +1544,8 @@ tag_name = "shoot_y"
 lock_x = true
 
 [node name="Roller2" parent="Spawns" unique_id=1995011477 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3944, 1808)
 actor_path = "res://src/Actor/Enemy/Roller.tscn"
 properties = {
@@ -1444,6 +1562,8 @@ properties = {
 }
 
 [node name="Roller3" parent="Spawns" unique_id=1169695613 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3688, 1808)
 actor_path = "res://src/Actor/Enemy/Roller.tscn"
 properties = {
@@ -1460,6 +1580,8 @@ properties = {
 }
 
 [node name="PhysFan50" parent="Spawns" unique_id=1848297233 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3792, 2176)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -1483,6 +1605,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan51" parent="Spawns" unique_id=1913875966 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3792, 2144)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -1506,6 +1630,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan52" parent="Spawns" unique_id=567450904 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3792, 2160)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -1529,6 +1655,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan53" parent="Spawns" unique_id=819498662 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3792, 2128)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -1552,6 +1680,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan54" parent="Spawns" unique_id=11477069 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3792, 2112)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -1575,6 +1705,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan55" parent="Spawns" unique_id=382570208 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3792, 2096)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -1598,6 +1730,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan56" parent="Spawns" unique_id=233639421 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3792, 2080)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -1621,6 +1755,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan57" parent="Spawns" unique_id=1167921543 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3792, 2064)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -1644,6 +1780,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan58" parent="Spawns" unique_id=13353659 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3792, 2048)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -1667,6 +1805,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan59" parent="Spawns" unique_id=2102964433 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3792, 2032)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -1690,6 +1830,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan60" parent="Spawns" unique_id=1288384121 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3792, 2016)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -1713,6 +1855,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan61" parent="Spawns" unique_id=1409069112 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3792, 2000)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -1736,6 +1880,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="BreakBlock" parent="Spawns" unique_id=612158601 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3744, 2176)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1749,6 +1895,8 @@ properties = {
 }
 
 [node name="BreakBlock1" parent="Spawns" unique_id=1017230065 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3744, 2160)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1762,6 +1910,8 @@ properties = {
 }
 
 [node name="BreakBlock2" parent="Spawns" unique_id=494278910 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3744, 2144)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1775,6 +1925,8 @@ properties = {
 }
 
 [node name="BreakBlock3" parent="Spawns" unique_id=2132580591 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3744, 2128)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1788,6 +1940,8 @@ properties = {
 }
 
 [node name="BreakBlock4" parent="Spawns" unique_id=277554524 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3728, 2128)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1801,6 +1955,8 @@ properties = {
 }
 
 [node name="BreakBlock5" parent="Spawns" unique_id=1606457519 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3728, 2144)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1814,6 +1970,8 @@ properties = {
 }
 
 [node name="BreakBlock6" parent="Spawns" unique_id=961878538 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3728, 2160)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1827,6 +1985,8 @@ properties = {
 }
 
 [node name="BreakBlock7" parent="Spawns" unique_id=648488822 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3728, 2176)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1840,6 +2000,8 @@ properties = {
 }
 
 [node name="BreakBlock8" parent="Spawns" unique_id=1087349355 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3744, 2112)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1853,6 +2015,8 @@ properties = {
 }
 
 [node name="BreakBlock9" parent="Spawns" unique_id=474665871 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3728, 2112)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1866,6 +2030,8 @@ properties = {
 }
 
 [node name="Crusher" parent="Spawns" unique_id=1768773609 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 position = Vector2(3744, 2104)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
 properties = {
@@ -1894,6 +2060,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher1" parent="Spawns" unique_id=1828647881 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 position = Vector2(3688, 2184)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
 properties = {
@@ -1922,6 +2090,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Billy3" parent="Spawns" unique_id=832816988 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3624, 2096)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -1948,6 +2118,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Frog" parent="Spawns" unique_id=1379839189 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3656, 2096)
 actor_path = "res://src/Actor/Enemy/Frog.tscn"
 properties = {
@@ -1976,6 +2148,8 @@ tag_name = "tongue_range"
 lock_y = true
 
 [node name="Frog1" parent="Spawns" unique_id=1320217563 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3656, 2192)
 actor_path = "res://src/Actor/Enemy/Frog.tscn"
 properties = {
@@ -2004,6 +2178,8 @@ tag_name = "tongue_range"
 lock_y = true
 
 [node name="Sentry2" parent="Spawns" unique_id=240781518 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3624, 2192)
 actor_path = "res://src/Actor/Enemy/Sentry.tscn"
 properties = {
@@ -2040,6 +2216,8 @@ tag_name = "shoot_y"
 lock_x = true
 
 [node name="Sentry3" parent="Spawns" unique_id=83009603 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3592, 2096)
 actor_path = "res://src/Actor/Enemy/Sentry.tscn"
 properties = {
@@ -2076,6 +2254,8 @@ tag_name = "shoot_y"
 lock_x = true
 
 [node name="Larry1" parent="Spawns" unique_id=1357897104 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3592, 2192)
 actor_path = "res://src/Actor/Enemy/Larry.tscn"
 properties = {
@@ -2089,6 +2269,8 @@ properties = {
 }
 
 [node name="Larry2" parent="Spawns" unique_id=926950429 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3688, 2096)
 actor_path = "res://src/Actor/Enemy/Larry.tscn"
 properties = {
@@ -2102,6 +2284,8 @@ properties = {
 }
 
 [node name="PhysFan62" parent="Spawns" unique_id=1133701586 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3792, 2352)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -2125,6 +2309,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan63" parent="Spawns" unique_id=1047588705 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3792, 2368)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -2148,6 +2334,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan64" parent="Spawns" unique_id=894287411 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3792, 2384)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -2171,6 +2359,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan65" parent="Spawns" unique_id=210324505 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3792, 2400)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -2194,6 +2384,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan66" parent="Spawns" unique_id=61735727 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3792, 2416)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -2217,6 +2409,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan67" parent="Spawns" unique_id=997145401 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3792, 2432)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -2240,6 +2434,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan68" parent="Spawns" unique_id=1239610539 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3792, 2448)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -2263,6 +2459,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan69" parent="Spawns" unique_id=1304205386 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3792, 2464)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -2286,6 +2484,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan70" parent="Spawns" unique_id=2051661568 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3792, 2336)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -2309,6 +2509,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan71" parent="Spawns" unique_id=1908094708 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3792, 2320)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -2332,6 +2534,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan72" parent="Spawns" unique_id=1407451044 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3792, 2304)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -2355,6 +2559,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan73" parent="Spawns" unique_id=1095880654 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3792, 2288)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -2378,6 +2584,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan74" parent="Spawns" unique_id=1025991426 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3792, 2272)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -2401,6 +2609,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan75" parent="Spawns" unique_id=113150889 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3792, 2256)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -2424,6 +2634,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan76" parent="Spawns" unique_id=677196169 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3792, 2240)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -2447,6 +2659,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan77" parent="Spawns" unique_id=1356223055 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3792, 2224)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -2470,6 +2684,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan78" parent="Spawns" unique_id=691580177 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3792, 2208)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -2493,6 +2709,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="Larry3" parent="Spawns" unique_id=1230630198 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3736, 2240)
 actor_path = "res://src/Actor/Enemy/Larry.tscn"
 properties = {
@@ -2506,6 +2724,8 @@ properties = {
 }
 
 [node name="Larry4" parent="Spawns" unique_id=1475300634 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3736, 2288)
 actor_path = "res://src/Actor/Enemy/Larry.tscn"
 properties = {
@@ -2519,6 +2739,8 @@ properties = {
 }
 
 [node name="Larry5" parent="Spawns" unique_id=755476580 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3736, 2336)
 actor_path = "res://src/Actor/Enemy/Larry.tscn"
 properties = {
@@ -2532,6 +2754,8 @@ properties = {
 }
 
 [node name="Larry6" parent="Spawns" unique_id=880618034 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3736, 2384)
 actor_path = "res://src/Actor/Enemy/Larry.tscn"
 properties = {
@@ -2545,6 +2769,8 @@ properties = {
 }
 
 [node name="Larry7" parent="Spawns" unique_id=1379463786 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3736, 2432)
 actor_path = "res://src/Actor/Enemy/Larry.tscn"
 properties = {
@@ -2558,6 +2784,8 @@ properties = {
 }
 
 [node name="Larry8" parent="Spawns" unique_id=881897518 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3736, 2480)
 actor_path = "res://src/Actor/Enemy/Larry.tscn"
 properties = {
@@ -2571,6 +2799,8 @@ properties = {
 }
 
 [node name="Billy4" parent="Spawns" unique_id=1360165826 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3752, 2240)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -2597,6 +2827,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy5" parent="Spawns" unique_id=1098773137 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3752, 2288)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -2623,6 +2855,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy6" parent="Spawns" unique_id=1372743431 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3752, 2336)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -2649,6 +2883,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy7" parent="Spawns" unique_id=1170767736 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3752, 2384)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -2675,6 +2911,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy8" parent="Spawns" unique_id=279572768 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3752, 2432)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -2701,6 +2939,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy9" parent="Spawns" unique_id=1639456806 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3752, 2480)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -2727,6 +2967,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Sentry4" parent="Spawns" unique_id=338863541 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3768, 2240)
 actor_path = "res://src/Actor/Enemy/Sentry.tscn"
 properties = {
@@ -2763,6 +3005,8 @@ tag_name = "shoot_y"
 lock_x = true
 
 [node name="Sentry5" parent="Spawns" unique_id=643640543 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3768, 2288)
 actor_path = "res://src/Actor/Enemy/Sentry.tscn"
 properties = {
@@ -2799,6 +3043,8 @@ tag_name = "shoot_y"
 lock_x = true
 
 [node name="Sentry6" parent="Spawns" unique_id=1444842930 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3768, 2336)
 actor_path = "res://src/Actor/Enemy/Sentry.tscn"
 properties = {
@@ -2835,6 +3081,8 @@ tag_name = "shoot_y"
 lock_x = true
 
 [node name="Sentry7" parent="Spawns" unique_id=1916363844 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3768, 2384)
 actor_path = "res://src/Actor/Enemy/Sentry.tscn"
 properties = {
@@ -2871,6 +3119,8 @@ tag_name = "shoot_y"
 lock_x = true
 
 [node name="Sentry8" parent="Spawns" unique_id=1223013783 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3768, 2432)
 actor_path = "res://src/Actor/Enemy/Sentry.tscn"
 properties = {
@@ -2907,6 +3157,8 @@ tag_name = "shoot_y"
 lock_x = true
 
 [node name="Sentry9" parent="Spawns" unique_id=547787520 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3768, 2480)
 actor_path = "res://src/Actor/Enemy/Sentry.tscn"
 properties = {
@@ -2943,6 +3195,8 @@ tag_name = "shoot_y"
 lock_x = true
 
 [node name="Aikka" parent="Spawns" unique_id=1165313478 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3576, 2112)
 actor_path = "res://src/Actor/NPC/Aikka.tscn"
 properties = {
@@ -2960,6 +3214,8 @@ properties = {
 }
 
 [node name="Frog2" parent="Spawns" unique_id=979577689 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3848, 2400)
 actor_path = "res://src/Actor/Enemy/Frog.tscn"
 properties = {
@@ -2988,6 +3244,8 @@ tag_name = "tongue_range"
 lock_y = true
 
 [node name="Larry9" parent="Spawns" unique_id=954636796 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3848, 2320)
 actor_path = "res://src/Actor/Enemy/Larry.tscn"
 properties = {
@@ -3001,6 +3259,8 @@ properties = {
 }
 
 [node name="Larry10" parent="Spawns" unique_id=798566854 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3896, 2320)
 actor_path = "res://src/Actor/Enemy/Larry.tscn"
 properties = {
@@ -3014,6 +3274,8 @@ properties = {
 }
 
 [node name="Larry11" parent="Spawns" unique_id=1424144307 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3944, 2320)
 actor_path = "res://src/Actor/Enemy/Larry.tscn"
 properties = {
@@ -3027,6 +3289,8 @@ properties = {
 }
 
 [node name="Larry12" parent="Spawns" unique_id=1843740027 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3992, 2320)
 actor_path = "res://src/Actor/Enemy/Larry.tscn"
 properties = {
@@ -3040,6 +3304,8 @@ properties = {
 }
 
 [node name="Larry13" parent="Spawns" unique_id=1566297801 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(4040, 2320)
 actor_path = "res://src/Actor/Enemy/Larry.tscn"
 properties = {
@@ -3053,6 +3319,8 @@ properties = {
 }
 
 [node name="Frog3" parent="Spawns" unique_id=646501974 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3944, 2400)
 actor_path = "res://src/Actor/Enemy/Frog.tscn"
 properties = {
@@ -3081,6 +3349,8 @@ tag_name = "tongue_range"
 lock_y = true
 
 [node name="Frog4" parent="Spawns" unique_id=412995282 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3896, 2400)
 actor_path = "res://src/Actor/Enemy/Frog.tscn"
 properties = {
@@ -3109,6 +3379,8 @@ tag_name = "tongue_range"
 lock_y = true
 
 [node name="Frog5" parent="Spawns" unique_id=1483152592 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3992, 2400)
 actor_path = "res://src/Actor/Enemy/Frog.tscn"
 properties = {
@@ -3137,6 +3409,8 @@ tag_name = "tongue_range"
 lock_y = true
 
 [node name="Frog6" parent="Spawns" unique_id=836593733 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(4040, 2400)
 actor_path = "res://src/Actor/Enemy/Frog.tscn"
 properties = {
@@ -3165,6 +3439,8 @@ tag_name = "tongue_range"
 lock_y = true
 
 [node name="Shield" parent="Spawns" unique_id=2104860352 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3752, 1808)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -3184,6 +3460,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield1" parent="Spawns" unique_id=220187908 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3768, 1968)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -3203,6 +3481,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield2" parent="Spawns" unique_id=976630217 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3704, 2096)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -3222,6 +3502,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy10" parent="Spawns" unique_id=1413338682 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3864, 2400)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -3248,6 +3530,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy11" parent="Spawns" unique_id=1296921010 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3912, 2400)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -3274,6 +3558,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy12" parent="Spawns" unique_id=450781992 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3960, 2400)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -3300,6 +3586,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy13" parent="Spawns" unique_id=1911103852 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(4008, 2400)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -3326,6 +3614,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy14" parent="Spawns" unique_id=2071336924 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(4056, 2400)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -3352,6 +3642,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Aikka1" parent="Spawns" unique_id=751646884 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3624, 1808)
 actor_path = "res://src/Actor/NPC/Aikka.tscn"
 properties = {
@@ -3369,6 +3661,8 @@ properties = {
 }
 
 [node name="Aikka2" parent="Spawns" unique_id=745461672 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3688, 1968)
 actor_path = "res://src/Actor/NPC/Aikka.tscn"
 properties = {
@@ -3386,6 +3680,8 @@ properties = {
 }
 
 [node name="Aikka3" parent="Spawns" unique_id=854755793 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3720, 2096)
 actor_path = "res://src/Actor/NPC/Aikka.tscn"
 properties = {
@@ -3403,6 +3699,8 @@ properties = {
 }
 
 [node name="Aikka4" parent="Spawns" unique_id=1228810407 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3720, 2192)
 actor_path = "res://src/Actor/NPC/Aikka.tscn"
 properties = {
@@ -3420,6 +3718,8 @@ properties = {
 }
 
 [node name="Aikka5" parent="Spawns" unique_id=1039841264 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3704, 2240)
 actor_path = "res://src/Actor/NPC/Aikka.tscn"
 properties = {
@@ -3437,6 +3737,8 @@ properties = {
 }
 
 [node name="Aikka6" parent="Spawns" unique_id=1149931721 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3864, 2320)
 actor_path = "res://src/Actor/NPC/Aikka.tscn"
 properties = {
@@ -3454,6 +3756,8 @@ properties = {
 }
 
 [node name="Aikka7" parent="Spawns" unique_id=1825905032 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3912, 2320)
 actor_path = "res://src/Actor/NPC/Aikka.tscn"
 properties = {
@@ -3471,6 +3775,8 @@ properties = {
 }
 
 [node name="Aikka8" parent="Spawns" unique_id=235122112 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3960, 2320)
 actor_path = "res://src/Actor/NPC/Aikka.tscn"
 properties = {
@@ -3488,6 +3794,8 @@ properties = {
 }
 
 [node name="Aikka9" parent="Spawns" unique_id=609010643 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(4008, 2320)
 actor_path = "res://src/Actor/NPC/Aikka.tscn"
 properties = {
@@ -3505,6 +3813,8 @@ properties = {
 }
 
 [node name="Aikka10" parent="Spawns" unique_id=284268582 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(4056, 2320)
 actor_path = "res://src/Actor/NPC/Aikka.tscn"
 properties = {
@@ -3522,6 +3832,8 @@ properties = {
 }
 
 [node name="Aikka11" parent="Spawns" unique_id=1539039901 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3704, 2288)
 actor_path = "res://src/Actor/NPC/Aikka.tscn"
 properties = {
@@ -3539,6 +3851,8 @@ properties = {
 }
 
 [node name="Aikka12" parent="Spawns" unique_id=228106151 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3704, 2336)
 actor_path = "res://src/Actor/NPC/Aikka.tscn"
 properties = {
@@ -3556,6 +3870,8 @@ properties = {
 }
 
 [node name="Aikka13" parent="Spawns" unique_id=1558346202 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3704, 2384)
 actor_path = "res://src/Actor/NPC/Aikka.tscn"
 properties = {
@@ -3573,6 +3889,8 @@ properties = {
 }
 
 [node name="Aikka14" parent="Spawns" unique_id=1123475689 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3704, 2432)
 actor_path = "res://src/Actor/NPC/Aikka.tscn"
 properties = {
@@ -3590,6 +3908,8 @@ properties = {
 }
 
 [node name="Aikka15" parent="Spawns" unique_id=1525204721 instance=ExtResource("15_idcuc")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3704, 2480)
 actor_path = "res://src/Actor/NPC/Aikka.tscn"
 properties = {
@@ -3607,6 +3927,8 @@ properties = {
 }
 
 [node name="HealthUpgrade" parent="Spawns" unique_id=1227155674 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3664, 1952)
 prop_path = "res://src/Prop/HealthUpgrade.tscn"
 properties = {
@@ -3616,6 +3938,8 @@ properties = {
 }
 
 [node name="SaveDisk" parent="Spawns" unique_id=746599624 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3712, 1952)
 prop_path = "res://src/Prop/SaveDisk.tscn"
 properties = {
@@ -3625,6 +3949,8 @@ properties = {
 }
 
 [node name="AmmoRefill" parent="Spawns" unique_id=1571972813 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["editor_hidden", "id"])
+properties_version = 1
 position = Vector2(3632, 1952)
 prop_path = "res://src/Prop/AmmoRefill.tscn"
 properties = {
@@ -3634,6 +3960,8 @@ properties = {
 }
 
 [node name="HealthRefill" parent="Spawns" unique_id=503685372 instance=ExtResource("9_uijyh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3584, 1952)
 prop_path = "res://src/Prop/HealthRefill.tscn"
 properties = {

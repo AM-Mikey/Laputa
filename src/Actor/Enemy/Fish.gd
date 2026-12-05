@@ -12,7 +12,7 @@ const BONK = preload("res://src/Effect/BonkParticle.tscn")
 
 var move_dir = Vector2.LEFT
 @export var swim_dir_x = -1: set = on_swim_dir_x_changed
-@export var jump_height: int = 6: set = on_jump_height_changed
+var jump_height: int = 6: set = on_jump_height_changed
 var normal_damage = 1
 var attack_damage = 4
 

@@ -87,6 +87,8 @@ tile_set = ExtResource("5_0chf0")
 [node name="Spawns" type="Node2D" parent="." unique_id=751148410]
 
 [node name="Climber" parent="Spawns" unique_id=641683686 instance=ExtResource("6_uphkj")]
+overridden = Array[String](["arm_angle_speed", "climb_dir", "debug", "id"])
+properties_version = 1
 position = Vector2(4088, 2256)
 actor_path = "res://src/Actor/Enemy/Climber.tscn"
 properties = {
@@ -106,6 +108,8 @@ properties = {
 }
 
 [node name="BreakBlock" parent="Spawns" unique_id=1449282698 instance=ExtResource("8_l7jh2")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(4192, 2416)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -117,6 +121,8 @@ properties = {
 }
 
 [node name="BreakBlock1" parent="Spawns" unique_id=1406648667 instance=ExtResource("8_l7jh2")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(4208, 2400)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -128,6 +134,8 @@ properties = {
 }
 
 [node name="BreakBlock2" parent="Spawns" unique_id=989813404 instance=ExtResource("8_l7jh2")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(4208, 2400)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -139,6 +147,8 @@ properties = {
 }
 
 [node name="BreakBlock3" parent="Spawns" unique_id=1830630219 instance=ExtResource("8_l7jh2")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(4208, 2416)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -150,6 +160,8 @@ properties = {
 }
 
 [node name="BreakBlock4" parent="Spawns" unique_id=2055870906 instance=ExtResource("8_l7jh2")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(4192, 2400)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -161,6 +173,8 @@ properties = {
 }
 
 [node name="Aikka" parent="Spawns" unique_id=567815701 instance=ExtResource("6_uphkj")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3864, 2208)
 actor_path = "res://src/Actor/NPC/Aikka.tscn"
 properties = {
@@ -176,6 +190,8 @@ properties = {
 }
 
 [node name="Fish" parent="Spawns" unique_id=410549795 instance=ExtResource("6_uphkj")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(4136, 2336)
 actor_path = "res://src/Actor/Enemy/Fish.tscn"
 properties = {
@@ -204,6 +220,8 @@ position = Vector2(64, -8)
 tag_name = "right"
 
 [node name="Climber1" parent="Spawns" unique_id=1199277091 instance=ExtResource("6_uphkj")]
+overridden = Array[String](["arm_angle_speed", "climb_dir", "difficulty", "id"])
+properties_version = 1
 position = Vector2(4248, 2256)
 actor_path = "res://src/Actor/Enemy/Climber.tscn"
 properties = {
@@ -223,6 +241,8 @@ properties = {
 }
 
 [node name="RopeLadder" parent="Spawns" unique_id=560371566 instance=ExtResource("8_l7jh2")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(4112, 2272)
 prop_path = "res://src/Prop/RopeLadder.tscn"
 properties = {
@@ -232,6 +252,8 @@ properties = {
 }
 
 [node name="BreakBlock5" parent="Spawns" unique_id=1762763257 instance=ExtResource("8_l7jh2")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(4240, 2400)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -243,6 +265,8 @@ properties = {
 }
 
 [node name="Door" parent="Spawns" unique_id=941824699 instance=ExtResource("15_xq3bb")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 offset_left = 4032.0
 offset_top = 2400.0
@@ -262,6 +286,8 @@ properties = {
 size_is_default = false
 
 [node name="FlavorText" parent="Spawns" unique_id=1556986709 instance=ExtResource("15_xq3bb")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 offset_left = 4048.0
 offset_top = 2400.0
@@ -277,6 +303,8 @@ properties = {
 size_is_default = false
 
 [node name="Water" parent="Spawns" unique_id=1481483098 instance=ExtResource("15_xq3bb")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 offset_left = 3456.0
 offset_top = 2320.0

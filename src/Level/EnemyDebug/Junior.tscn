@@ -86,6 +86,8 @@ tile_set = ExtResource("5_ouvsi")
 position = Vector2(3008, 1856)
 
 [node name="Junior" parent="Spawns" unique_id=1199277091 instance=ExtResource("8_sxr1s")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2992, 1968)
 properties = {
 "aim_time": [0.2, 3, ""],
@@ -103,6 +105,8 @@ properties = {
 }
 
 [node name="HealthRefill" parent="Spawns" unique_id=1449282698 instance=ExtResource("11_ouvsi")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3104, 2000)
 prop_path = "res://src/Prop/HealthRefill.tscn"
 properties = {
@@ -112,6 +116,8 @@ properties = {
 }
 
 [node name="AmmoRefill" parent="Spawns" unique_id=408566141 instance=ExtResource("11_ouvsi")]
+overridden = Array[String](["editor_hidden", "id"])
+properties_version = 1
 position = Vector2(3088, 2000)
 prop_path = "res://src/Prop/AmmoRefill.tscn"
 properties = {
@@ -121,6 +127,8 @@ properties = {
 }
 
 [node name="Junior1" parent="Spawns" unique_id=504697097 instance=ExtResource("8_sxr1s")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3032, 1920)
 properties = {
 "aim_time": [0.2, 3, ""],
@@ -138,6 +146,8 @@ properties = {
 }
 
 [node name="Junior2" parent="Spawns" unique_id=126960913 instance=ExtResource("8_sxr1s")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2968, 1872)
 properties = {
 "aim_time": [0.2, 3, ""],
@@ -155,6 +165,8 @@ properties = {
 }
 
 [node name="Junior3" parent="Spawns" unique_id=1851327980 instance=ExtResource("8_sxr1s")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3080, 1856)
 properties = {
 "aim_time": [0.2, 3, ""],

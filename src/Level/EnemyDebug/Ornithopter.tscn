@@ -90,6 +90,8 @@ tile_set = ExtResource("5_1ssqe")
 [node name="Spawns" type="Node2D" parent="." unique_id=1267117855]
 
 [node name="Door" parent="Spawns" unique_id=203859521 instance=ExtResource("6_sb17e")]
+overridden = Array[String](["door_index", "id", "same_level", "same_level_next_index"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 offset_left = 2928.0
 offset_top = 2128.0
@@ -109,6 +111,8 @@ properties = {
 size_is_default = false
 
 [node name="LoadZone" parent="Spawns" unique_id=1016058949 instance=ExtResource("6_sb17e")]
+overridden = Array[String](["id", "level"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 offset_left = 3008.0
 offset_top = 1648.0
@@ -126,6 +130,8 @@ properties = {
 size_is_default = false
 
 [node name="LoadZone1" parent="Spawns" unique_id=657336798 instance=ExtResource("6_sb17e")]
+overridden = Array[String](["direction", "door_index", "id", "level"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 offset_left = 2864.0
 offset_top = 2160.0
@@ -143,6 +149,8 @@ properties = {
 size_is_default = false
 
 [node name="LoadZone2" parent="Spawns" unique_id=1492737603 instance=ExtResource("6_sb17e")]
+overridden = Array[String](["direction", "door_index", "id", "level"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 offset_left = 1584.0
 offset_top = 1648.0
@@ -160,6 +168,8 @@ properties = {
 size_is_default = false
 
 [node name="LoadZone3" parent="Spawns" unique_id=876570456 instance=ExtResource("6_sb17e")]
+overridden = Array[String](["direction", "door_index", "id", "level"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 offset_left = 1600.0
 offset_top = 1632.0
@@ -177,6 +187,8 @@ properties = {
 size_is_default = false
 
 [node name="Door1" parent="Spawns" unique_id=1647722660 instance=ExtResource("6_sb17e")]
+overridden = Array[String](["door_index", "id", "same_level", "same_level_next_index"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 offset_left = 1648.0
 offset_top = 2112.0
@@ -196,6 +208,8 @@ properties = {
 size_is_default = false
 
 [node name="Beetle" parent="Spawns" unique_id=27842196 instance=ExtResource("7_qc1pp")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2480, 2144)
 actor_path = "res://src/Actor/Enemy/Beetle.tscn"
 properties = {
@@ -218,6 +232,8 @@ snap_degrees = 90.0
 movement_locked = true
 
 [node name="ScreenSpawner" parent="Spawns" unique_id=1670924711 instance=ExtResource("6_sb17e")]
+overridden = Array[String](["id", "spawn_interval"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 offset_left = 1808.0
 offset_top = 1632.0
@@ -245,6 +261,8 @@ tag_name = "SpawnArea"
 value = Rect2(0, 0, 648, 464)
 
 [node name="VUActor" parent="Spawns/ScreenSpawner" unique_id=1199277091 instance=ExtResource("10_x2l0w")]
+overridden = Array[String](["debug"])
+properties_version = 1
 position = Vector2(-8, 24)
 actor_path = "res://src/Actor/Enemy/Ornithopter.tscn"
 filter_team = 1
@@ -264,6 +282,8 @@ properties = {
 }
 
 [node name="Beetle1" parent="Spawns" unique_id=844484614 instance=ExtResource("7_qc1pp")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2672, 2144)
 actor_path = "res://src/Actor/Enemy/Beetle.tscn"
 properties = {
@@ -285,6 +305,8 @@ snap_degrees = 90.0
 movement_locked = true
 
 [node name="BeetleCrawler" parent="Spawns" unique_id=1730983700 instance=ExtResource("7_qc1pp")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2584, 2144)
 actor_path = "res://src/Actor/Enemy/BeetleCrawler.tscn"
 properties = {
@@ -314,6 +336,8 @@ movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
 [node name="ScreenSpawner1" parent="Spawns" unique_id=1800792368 instance=ExtResource("6_sb17e")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 offset_left = 2464.0
 offset_top = 2000.0
@@ -341,6 +365,8 @@ tag_name = "SpawnArea"
 value = Rect2(0, 0, 128, 56)
 
 [node name="VUActor" parent="Spawns/ScreenSpawner1" unique_id=1711413478 instance=ExtResource("10_x2l0w")]
+overridden = Array[String]([])
+properties_version = 1
 position = Vector2(88, 64)
 actor_path = "res://src/Actor/Enemy/Ornithopter.tscn"
 filter_team = 1

@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://dsnmiualvg4jy"]
+[gd_scene format=3 uid="uid://c7kjcj70f35id"]
 
 [ext_resource type="Script" uid="uid://ct5k2fxi0u0rb" path="res://src/World.gd" id="8"]
 
@@ -48,17 +48,20 @@ do_skip_title = true
 default_gun_array = Array[String](["Revolver", "Speeder", "MPistol", "GLauncher", "Blunderbuss", "Tsurugi", "Red7", "Roberta", "TurnstileJumper"])
 default_topic_array = Array[String](["yourself"])
 default_hp = 8
-start_level_path = "res://src/Level/Tutorial.tscn"
+start_level_path = "res://src/Level/MissionTest.tscn"
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=912648782]
-scroll_offset = Vector2(-11719.999, -9647.479)
+physics_interpolation_mode = 2
+scroll_offset = Vector2(-66.00005, -759.50006)
 
 [node name="InventoryLayer" type="CanvasLayer" parent="." unique_id=1283144760]
+physics_interpolation_mode = 2
 scale = Vector2(4, 4)
 transform = Transform2D(4, 0, 0, 4, 0, 0)
 
 [node name="BlackoutLayer" type="CanvasLayer" parent="." unique_id=1856051554]
 process_mode = 3
+physics_interpolation_mode = 2
 layer = 2
 visible = false
 scale = Vector2(5, 5)
@@ -66,6 +69,7 @@ transform = Transform2D(5, 0, 0, 5, 0, 0)
 
 [node name="HUDLayer" type="CanvasLayer" parent="." unique_id=345291776]
 process_mode = 3
+physics_interpolation_mode = 2
 layer = 3
 scale = Vector2(5, 5)
 transform = Transform2D(5, 0, 0, 5, 0, 0)
@@ -78,6 +82,7 @@ autoplay = &"RESET"
 
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=1389692242]
 process_mode = 3
+physics_interpolation_mode = 2
 layer = 4
 visible = false
 scale = Vector2(5, 5)
@@ -85,22 +90,26 @@ transform = Transform2D(5, 0, 0, 5, 0, 0)
 
 [node name="DialogLayer" type="CanvasLayer" parent="." unique_id=396863006]
 process_mode = 3
+physics_interpolation_mode = 2
 layer = 5
 scale = Vector2(4, 4)
 transform = Transform2D(4, 0, 0, 4, 0, 0)
 
 [node name="EditorLayer" type="CanvasLayer" parent="." unique_id=1207639602]
+physics_interpolation_mode = 2
 layer = 6
 scale = Vector2(2, 2)
 transform = Transform2D(2, 0, 0, 2, 0, 0)
 
 [node name="DebugLayer" type="CanvasLayer" parent="." unique_id=1159031028]
+physics_interpolation_mode = 2
 layer = 7
 scale = Vector2(2, 2)
 transform = Transform2D(2, 0, 0, 2, 0, 0)
 
 [node name="MenuLayer" type="CanvasLayer" parent="." unique_id=2033685382]
 process_mode = 3
+physics_interpolation_mode = 2
 layer = 8
 scale = Vector2(4, 4)
 transform = Transform2D(4, 0, 0, 4, 0, 0)

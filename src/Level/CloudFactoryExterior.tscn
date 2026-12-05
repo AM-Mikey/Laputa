@@ -87,6 +87,8 @@ tile_set = ExtResource("5_owv0v")
 [node name="Spawns" type="Node2D" parent="." unique_id=1093703971]
 
 [node name="Basil" parent="Spawns" unique_id=369421758 instance=ExtResource("7_w643x")]
+overridden = Array[String]([])
+properties_version = 1
 position = Vector2(2504, 2176)
 actor_path = "res://src/Actor/NPC/Basil.tscn"
 properties = {
@@ -102,6 +104,8 @@ properties = {
 }
 
 [node name="Lamp" parent="Spawns" unique_id=1449282698 instance=ExtResource("9_mrs6x")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2552, 2160)
 prop_path = "res://src/Prop/Lamp.tscn"
 properties = {

@@ -89,6 +89,8 @@ tile_set = ExtResource("4_tdjow")
 [node name="Spawns" type="Node2D" parent="." unique_id=1267117855]
 
 [node name="Cardinal" parent="Spawns" unique_id=1046349528 instance=ExtResource("11_c6eqk")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2584, 1928)
 actor_path = "res://src/Actor/Enemy/Cardinal.tscn"
 properties = {
@@ -104,6 +106,8 @@ properties = {
 }
 
 [node name="Door" parent="Spawns" unique_id=27377028 instance=ExtResource("9_ag25g")]
+overridden = Array[String](["door_index", "level"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 offset_left = 1648.0
 offset_top = 2112.0
@@ -123,6 +127,8 @@ properties = {
 size_is_default = false
 
 [node name="LoadZone" parent="Spawns" unique_id=938046948 instance=ExtResource("9_ag25g")]
+overridden = Array[String](["direction", "level"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 offset_left = 2864.0
 offset_top = 2160.0
@@ -140,6 +146,8 @@ properties = {
 size_is_default = false
 
 [node name="LoadZone1" parent="Spawns" unique_id=178214680 instance=ExtResource("9_ag25g")]
+overridden = Array[String](["door_index", "level"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 offset_left = 3008.0
 offset_top = 1600.0

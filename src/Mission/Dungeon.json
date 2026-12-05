@@ -1,6 +1,6 @@
 {
 
-	"npc_set_main_conversation_queue": {
+	"npc_main_conversations": {
 		"Main": {
 			"aikka": {
 				"dialog_system_demo_start": "start",
