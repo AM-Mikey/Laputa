@@ -1,0 +1,21 @@
+{
+	"menu":
+	"
+	/newchar,kido,Fuuka What did you want to talk about?
+	",
+
+	"topics_prompt":
+	"
+	/newchar,kido,Fuuka Ask away!
+	",
+
+	"topic_yourself":
+	"
+	/newchar,kido,Fuuka Me? I'm just helping out around here.
+	",
+
+	"topic_davey":
+	"
+	/newchar,kido,Fuuka Davey? Never heard of him.
+	",
+}

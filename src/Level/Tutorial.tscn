@@ -87,6 +87,8 @@ tile_set = ExtResource("5_ts4l4")
 [node name="Spawns" type="Node2D" parent="." unique_id=993935856]
 
 [node name="Sign" parent="Spawns" unique_id=1800792368 instance=ExtResource("6_hi7oo")]
+overridden = Array[String](["id", "text"])
+properties_version = 1
 offset_left = 2144.0
 offset_top = 2144.0
 offset_right = 2160.0
@@ -101,6 +103,8 @@ properties = {
 size_is_default = false
 
 [node name="FlavorText" parent="Spawns" unique_id=157357353 instance=ExtResource("6_hi7oo")]
+overridden = Array[String](["id", "text"])
+properties_version = 1
 offset_left = 2144.0
 offset_top = 2192.0
 offset_right = 2160.0
@@ -115,6 +119,8 @@ properties = {
 size_is_default = false
 
 [node name="PunchingBag" parent="Spawns" unique_id=1199277091 instance=ExtResource("7_71f6c")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2232, 2160)
 actor_path = "res://src/Actor/Enemy/PunchingBag.tscn"
 properties = {
@@ -128,6 +134,8 @@ properties = {
 }
 
 [node name="Sign1" parent="Spawns" unique_id=1617269307 instance=ExtResource("6_hi7oo")]
+overridden = Array[String](["id", "text"])
+properties_version = 1
 offset_left = 2464.0
 offset_top = 2208.0
 offset_right = 2480.0
@@ -142,6 +150,8 @@ properties = {
 size_is_default = false
 
 [node name="HealthUpgrade" parent="Spawns" unique_id=1449282698 instance=ExtResource("8_owj3b")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2400, 2336)
 prop_path = "res://src/Prop/HealthUpgrade.tscn"
 properties = {
@@ -151,6 +161,8 @@ properties = {
 }
 
 [node name="BreakBlockExperience" parent="Spawns" unique_id=1827515193 instance=ExtResource("8_owj3b")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2496, 2048)
 prop_path = "res://src/Prop/BreakBlockExperience.tscn"
 properties = {
@@ -167,6 +179,8 @@ properties = {
 }
 
 [node name="BreakBlockExperience1" parent="Spawns" unique_id=1683796223 instance=ExtResource("8_owj3b")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2480, 2048)
 prop_path = "res://src/Prop/BreakBlockExperience.tscn"
 properties = {
@@ -183,6 +197,8 @@ properties = {
 }
 
 [node name="BreakBlockExperience2" parent="Spawns" unique_id=135749261 instance=ExtResource("8_owj3b")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2464, 2048)
 prop_path = "res://src/Prop/BreakBlockExperience.tscn"
 properties = {
@@ -199,6 +215,8 @@ properties = {
 }
 
 [node name="BreakBlockExperience3" parent="Spawns" unique_id=44201591 instance=ExtResource("8_owj3b")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2472, 2032)
 prop_path = "res://src/Prop/BreakBlockExperience.tscn"
 properties = {
@@ -215,6 +233,8 @@ properties = {
 }
 
 [node name="BreakBlockExperience4" parent="Spawns" unique_id=887939368 instance=ExtResource("8_owj3b")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2488, 2032)
 prop_path = "res://src/Prop/BreakBlockExperience.tscn"
 properties = {
@@ -231,6 +251,8 @@ properties = {
 }
 
 [node name="Frog" parent="Spawns" unique_id=149753830 instance=ExtResource("7_71f6c")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2424, 2224)
 actor_path = "res://src/Actor/Enemy/Frog.tscn"
 properties = {
@@ -259,6 +281,8 @@ tag_name = "tongue_range"
 lock_y = true
 
 [node name="Frog1" parent="Spawns" unique_id=1160945444 instance=ExtResource("7_71f6c")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2504, 2224)
 actor_path = "res://src/Actor/Enemy/Frog.tscn"
 properties = {
@@ -287,6 +311,8 @@ tag_name = "tongue_range"
 lock_y = true
 
 [node name="Sign2" parent="Spawns" unique_id=243552966 instance=ExtResource("6_hi7oo")]
+overridden = Array[String](["id", "text"])
+properties_version = 1
 offset_left = 2688.0
 offset_top = 2240.0
 offset_right = 2704.0
@@ -301,6 +327,8 @@ properties = {
 size_is_default = false
 
 [node name="Sign3" parent="Spawns" unique_id=1958626876 instance=ExtResource("6_hi7oo")]
+overridden = Array[String](["id", "text"])
+properties_version = 1
 offset_left = 2800.0
 offset_top = 2432.0
 offset_right = 2816.0
@@ -315,6 +343,8 @@ properties = {
 size_is_default = false
 
 [node name="Ladder" parent="Spawns" unique_id=1287475254 instance=ExtResource("6_hi7oo")]
+overridden = Array[String](["id"])
+properties_version = 1
 offset_left = 2656.0
 offset_top = 2256.0
 offset_right = 2672.0
@@ -328,6 +358,8 @@ properties = {
 size_is_default = false
 
 [node name="BreakBlockExperience5" parent="Spawns" unique_id=645396923 instance=ExtResource("8_owj3b")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2816, 2480)
 prop_path = "res://src/Prop/BreakBlockExperience.tscn"
 properties = {
@@ -344,6 +376,8 @@ properties = {
 }
 
 [node name="BreakBlockExperience6" parent="Spawns" unique_id=1301760064 instance=ExtResource("8_owj3b")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2800, 2480)
 prop_path = "res://src/Prop/BreakBlockExperience.tscn"
 properties = {
@@ -360,6 +394,8 @@ properties = {
 }
 
 [node name="BreakBlockExperience7" parent="Spawns" unique_id=1465238114 instance=ExtResource("8_owj3b")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2784, 2480)
 prop_path = "res://src/Prop/BreakBlockExperience.tscn"
 properties = {
@@ -376,6 +412,8 @@ properties = {
 }
 
 [node name="BreakBlockExperience8" parent="Spawns" unique_id=2067708511 instance=ExtResource("8_owj3b")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2768, 2480)
 prop_path = "res://src/Prop/BreakBlockExperience.tscn"
 properties = {
@@ -392,6 +430,8 @@ properties = {
 }
 
 [node name="BreakBlockExperience9" parent="Spawns" unique_id=1286556292 instance=ExtResource("8_owj3b")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2832, 2480)
 prop_path = "res://src/Prop/BreakBlockExperience.tscn"
 properties = {
@@ -408,6 +448,8 @@ properties = {
 }
 
 [node name="Sign4" parent="Spawns" unique_id=1135768984 instance=ExtResource("6_hi7oo")]
+overridden = Array[String](["id", "text"])
+properties_version = 1
 offset_left = 2464.0
 offset_top = 2144.0
 offset_right = 2480.0
@@ -422,6 +464,8 @@ properties = {
 size_is_default = false
 
 [node name="Frog2" parent="Spawns" unique_id=1136978418 instance=ExtResource("7_71f6c")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2776, 2352)
 actor_path = "res://src/Actor/Enemy/Frog.tscn"
 properties = {
@@ -450,6 +494,8 @@ tag_name = "tongue_range"
 lock_y = true
 
 [node name="Frog3" parent="Spawns" unique_id=1261654592 instance=ExtResource("7_71f6c")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2824, 2304)
 actor_path = "res://src/Actor/Enemy/Frog.tscn"
 properties = {
@@ -478,6 +524,8 @@ tag_name = "tongue_range"
 lock_y = true
 
 [node name="Frog4" parent="Spawns" unique_id=1618902999 instance=ExtResource("7_71f6c")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2776, 2256)
 actor_path = "res://src/Actor/Enemy/Frog.tscn"
 properties = {
@@ -506,6 +554,8 @@ tag_name = "tongue_range"
 lock_y = true
 
 [node name="PunchingBag1" parent="Spawns" unique_id=1383435637 instance=ExtResource("7_71f6c")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2520, 2160)
 actor_path = "res://src/Actor/Enemy/PunchingBag.tscn"
 properties = {
@@ -519,6 +569,8 @@ properties = {
 }
 
 [node name="Bat" parent="Spawns" unique_id=1120469504 instance=ExtResource("7_71f6c")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3080, 2208)
 actor_path = "res://src/Actor/Enemy/Bat.tscn"
 properties = {
@@ -536,6 +588,8 @@ properties = {
 }
 
 [node name="Sign5" parent="Spawns" unique_id=609251231 instance=ExtResource("6_hi7oo")]
+overridden = Array[String](["id", "text"])
+properties_version = 1
 offset_left = 2864.0
 offset_top = 2192.0
 offset_right = 2880.0
@@ -550,6 +604,8 @@ properties = {
 size_is_default = false
 
 [node name="Bat1" parent="Spawns" unique_id=54753336 instance=ExtResource("7_71f6c")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3416, 2136)
 actor_path = "res://src/Actor/Enemy/Bat.tscn"
 properties = {
@@ -567,6 +623,8 @@ properties = {
 }
 
 [node name="Bat2" parent="Spawns" unique_id=1318260863 instance=ExtResource("7_71f6c")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3448, 2160)
 actor_path = "res://src/Actor/Enemy/Bat.tscn"
 properties = {
@@ -584,6 +642,8 @@ properties = {
 }
 
 [node name="SaveDisk" parent="Spawns" unique_id=1844847872 instance=ExtResource("8_owj3b")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3600, 2032)
 prop_path = "res://src/Prop/SaveDisk.tscn"
 properties = {
@@ -593,6 +653,8 @@ properties = {
 }
 
 [node name="Sign6" parent="Spawns" unique_id=683662596 instance=ExtResource("6_hi7oo")]
+overridden = Array[String](["id", "text"])
+properties_version = 1
 offset_left = 3568.0
 offset_top = 2032.0
 offset_right = 3584.0
@@ -607,6 +669,8 @@ properties = {
 size_is_default = false
 
 [node name="Bat3" parent="Spawns" unique_id=18148315 instance=ExtResource("7_71f6c")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3384, 2160)
 actor_path = "res://src/Actor/Enemy/Bat.tscn"
 properties = {
@@ -624,6 +688,8 @@ properties = {
 }
 
 [node name="BreakBlockEnemy" parent="Spawns" unique_id=1645271367 instance=ExtResource("8_owj3b")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2576, 2048)
 prop_path = "res://src/Prop/BreakBlockEnemy.tscn"
 properties = {
@@ -639,6 +705,8 @@ properties = {
 }
 
 [node name="VUActor" parent="Spawns/BreakBlockEnemy" unique_id=1686345611 instance=ExtResource("11_ufe5f")]
+overridden = Array[String]([])
+properties_version = 1
 position = Vector2(8, 16)
 actor_path = "res://src/Actor/Enemy/Frog.tscn"
 filter_team = 1
@@ -668,6 +736,8 @@ tag_name = "tongue_range"
 lock_y = true
 
 [node name="BreakBlockEnemy1" parent="Spawns" unique_id=1313825857 instance=ExtResource("8_owj3b")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2576, 2032)
 prop_path = "res://src/Prop/BreakBlockEnemy.tscn"
 properties = {
@@ -683,6 +753,8 @@ properties = {
 }
 
 [node name="VUActor" parent="Spawns/BreakBlockEnemy1" unique_id=1352815468 instance=ExtResource("11_ufe5f")]
+overridden = Array[String]([])
+properties_version = 1
 position = Vector2(8, 16)
 actor_path = "res://src/Actor/Enemy/Frog.tscn"
 filter_team = 1
@@ -701,6 +773,8 @@ properties = {
 }
 
 [node name="FlavorText1" parent="Spawns" unique_id=266792349 instance=ExtResource("6_hi7oo")]
+overridden = Array[String](["id", "text"])
+properties_version = 1
 offset_left = 2752.0
 offset_top = 2128.0
 offset_right = 2768.0
@@ -715,6 +789,8 @@ properties = {
 size_is_default = false
 
 [node name="Sign7" parent="Spawns" unique_id=866116796 instance=ExtResource("6_hi7oo")]
+overridden = Array[String](["id", "text"])
+properties_version = 1
 offset_left = 3632.0
 offset_top = 2032.0
 offset_right = 3648.0

@@ -1,13 +1,28 @@
 {
-	"npc_append_conversation_queue": {
+	"npc_side_conversations": {
 		"SideMissionExample": {
 			"npc_d": {
-				"give": [["salmiakki1", "side", true]],
+				"find": {"label": "About the candy", "conversations": ["salmiakki_find"]},
+				"give": {"label": "About the candy", "conversations": ["salmiakki1"]},
+				"complete": {"label": "About the candy", "conversations": ["salmiakki2"]},
+			},
+		},
+		"ExampleSasuke": {
+			"sasuke": {
+				"start": {"label": "sasuke's mission", "conversations": ["sasuke_side"]},
+			},
+			"fuuka": {
+				"start": {"label": "sasuke's mission", "conversations": ["fuuka_side_sasuke"]},
+			},
+		},
+		"ExampleFuuka": {
+			"fuuka": {
+				"start": {"label": "fuuka's mission", "conversations": ["fuuka_side"]},
 			},
 		},
 	},
 
-	"npc_set_main_conversation_queue": {
+	"npc_main_conversations": {
 		"Main": {
 			"npc_a": {
 				"talk_npc_a": "a_s0",
@@ -31,11 +46,20 @@
 				"celebrate": "c_s4",
 			},
 			"npc_d": {
-				"talk_npc_a": [["d_s0", "main", false], ["salmiakki0", "side", false]],
+				"talk_npc_a": {"label": "About the journey", "conversations": ["d_s0", ["salmiakki0", false]]},
 				"talk_npc_b": "d_s1",
 				"talk_npc_c": "d_s2",
 				"talk_npc_d": "d_s3",
 				"celebrate": "d_s4",
+			},
+			"aikka": {
+				"any": "aikka_main",
+			},
+			"sasuke": {
+				"any": [["sasuke_main", false]],
+			},
+			"fuuka": {
+				"any": "fuuka_main",
 			},
 		},
 	},

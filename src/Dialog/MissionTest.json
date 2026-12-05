@@ -119,6 +119,12 @@
 	Talk to me again if you find some. /start_side_mission,SideMissionExample
 	",
 
+	"salmiakki_find":
+	"
+	/newchar,nun,NPC_D Any luck finding that salty candy?
+	Come back once you have some.
+	",
+
 	"salmiakki1":
 	"
 	/newchar,nun,NPC_D Oh you have some of that Salmiakki!
@@ -126,6 +132,44 @@
 	/db,0 Why thank you! /end_side_mission,SideMissionExample /eb
 	/db,1 Oh, alright then. /eb
 	",
+
+	"salmiakki2":
+	"
+	/newchar,nun,NPC_D Thank you again for the Salmiakki, dear.
+	",
+
+
+	"aikka_main":
+	"
+	/newchar,juniper,Aikka I'm the mission giver! Here's some side missions! /start_side_mission,ExampleFuuka /start_side_mission,ExampleSasuke
+	",
+
+	"sasuke_main":
+	"
+	/newchar,sasuke,Sasuke Here's an example of some chatter that is overridden by side mission conversations
+	",
+	
+	"sasuke_side":
+	"
+	/newchar,sasuke,Sasuke This is the conversation that replaces the main conversation
+	",
+	
+	"fuuka_main":
+	"
+	/newchar,kido,Fuuka I'm actually saying something important. Please listen!
+	",
+	
+	"fuuka_side":
+	"
+	/newchar,kido,Fuuka This is my side mission dialog!
+	",
+	
+	"fuuka_side_sasuke":
+	"
+	/newchar,kido,Fuuka I can even talk about your ongoing side mission with Sasuke!
+	",
+
+
 
 	"d_s1":
 	"

@@ -86,6 +86,11 @@ func hide_options():
 		is_exiting = false
 		return
 
+	#stop the prompt's caret, or its next tick writes the prompt back into the box we switch to
+	db.get_node("FlashTimer").stop()
+	db.flash_type = db.FLASH_NONE
+	db.flash_step = 0
+
 	db.dl.text = ""
 	db.dl = db.get_node("NPC/DialogNPC")
 	db.change_background(db.get_node("NPC"))
@@ -101,6 +106,8 @@ func hide_options():
 			get_parent().get_node("CommandHandler").on_select_branch(selected_option)
 		"topics":
 			get_parent().get_node("CommandHandler").on_select_branch(ids[selected_option])
+		"mission_menu":
+			get_parent().on_mission_menu_selected(selected_option)
 	is_exiting = false
 
 ### HELPER ###

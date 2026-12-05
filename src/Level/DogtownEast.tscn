@@ -82,6 +82,8 @@ tile_set = ExtResource("5_kbt1g")
 [node name="Spawns" type="Node2D" parent="." unique_id=904155506]
 
 [node name="Door" parent="Spawns" unique_id=146381612 instance=ExtResource("7_orb5h")]
+overridden = Array[String](["level"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 offset_left = 1632.0
 offset_top = 1952.0

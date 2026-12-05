@@ -73,6 +73,7 @@ _data = {
 collision_layer = 128
 collision_mask = 520
 script = ExtResource("1_15sr2")
+npc_dialog_json = "res://src/Dialog/NPC/Nun.json"
 starting_state = "walk"
 voice_sfx = "npc_voice_high"
 voice_delay = 0.06

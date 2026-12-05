@@ -26,17 +26,8 @@ enum ActorTeamFilter {NONE, ENEMY, NPC}
 			$CollisionShape2D.shape = collision_shape.shape
 			$CollisionShape2D.position = collision_shape.position
 
-			# Borrow from Actor.reinitialize()
-			var old_properties = properties
-			properties = {}
-			for p in actor.get_property_list():
-				if p["usage"] & 4102 == 4102: #exported properties
-					if old_properties.has(p["name"]):
-						if (old_properties[p["name"]].size() == 2): #Backward compability
-							old_properties[p["name"]].append("")
-						properties[p["name"]] = old_properties[p["name"]]
-					else:
-						properties[p["name"]] = [actor.get(p["name"]), p["type"], p["hint_string"] if p["hint"] == PROPERTY_HINT_ENUM else ""]
+			# Same as ActorSpawn.reinitialize(): overridden values are kept, the rest come from the actor scene
+			SpawnProperties.refresh(self, actor, SpawnProperties.is_exported)
 
 			if old_val != actor_path:
 				for c in get_children():
@@ -79,6 +70,8 @@ enum ActorTeamFilter {NONE, ENEMY, NPC}
 @export var tag_name: String = ""
 
 @export var properties = {}
+@export var overridden: Array[String] = []
+@export var properties_version := 0
 
 signal value_changed(what, old_val, val)
 
@@ -207,7 +200,7 @@ func spawn() -> Node:
 		return null
 
 	var actor = load(actor_path).instantiate()
-	for p in properties:
+	for p in SpawnProperties.get_applied(properties, overridden, properties_version, actor):
 		actor.set(p, properties[p][0])
 	actor.name = name
 	if properties["id"][0] == "": #no given id

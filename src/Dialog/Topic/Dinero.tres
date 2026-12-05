@@ -1,15 +1,35 @@
 [gd_resource type="Resource" script_class="Topic" format=3 uid="uid://b26p45fq252yp"]
 
 [ext_resource type="Script" uid="uid://dgc1kvoblef0o" path="res://src/Dialog/Topic/Topic.gd" id="1_kb65b"]
+[ext_resource type="Script" path="res://src/Dialog/Topic/TopicParagraph.gd" id="1_xlhpw"]
+
+[sub_resource type="Resource" id="Resource_vhqw1"]
+script = ExtResource("1_xlhpw")
+text = "The main currency of Laputa is counted in gold by weight, using the symbol ($)."
+
+[sub_resource type="Resource" id="Resource_ye741"]
+script = ExtResource("1_xlhpw")
+id = "origin"
+text = "Gold is the primary export of Laputa. It was raided from massive treasure hordes on Laputa during it's heyday. Nowadays Most Dinero comes from monsters or from mining operations, though those are drying up as well."
+
+[sub_resource type="Resource" id="Resource_msl28"]
+script = ExtResource("1_xlhpw")
+id = "monsters"
+text = "Laputan monsters have an innate lust for gold, and consume it. It's unknown if they extract nutrients from it or use it for some other biological process. Their bodies transform the gold into the well known \"spikeballs\" that are commonly traded."
+
+[sub_resource type="Resource" id="Resource_428il"]
+script = ExtResource("1_xlhpw")
+id = "coins"
+text = "Under Davey's reign, raw Dinero is being replaced with minted coins."
+
+[sub_resource type="Resource" id="Resource_7fnmx"]
+script = ExtResource("1_xlhpw")
+id = "tracking"
+text = "Raw Dinero is now illegal to trade. Coins are serialized, making them able to be traced by Corp."
 
 [resource]
 resource_local_to_scene = true
 script = ExtResource("1_kb65b")
 topic_name = "Dinero"
-topic_stages = Array[int]([0, 1, 2, 3, 4])
-d0 = "The main currency of Laputa is counted in gold by weight, using the symbol ($)."
-d1 = "Gold is the primary export of Laputa. It was raided from massive treasure hordes on Laputa during it's heyday. Nowadays Most Dinero comes from monsters or from mining operations, though those are drying up as well."
-d2 = "Laputan monsters have an innate lust for gold, and consume it. It's unknown if they extract nutrients from it or use it for some other biological process. Their bodies transform the gold into the well known \"spikeballs\" that are commonly traded."
-d3 = "Under Davey's reign, raw Dinero is being replaced with minted coins."
-d4 = "Raw Dinero is now illegal to trade. Coins are serialized, making them able to be traced by Corp."
+paragraphs = Array[ExtResource("1_xlhpw")]([SubResource("Resource_vhqw1"), SubResource("Resource_ye741"), SubResource("Resource_msl28"), SubResource("Resource_428il"), SubResource("Resource_7fnmx")])
 metadata/_custom_type_script = "uid://dgc1kvoblef0o"

@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://c7o7f5j82x8l2"]
+[gd_scene format=4 uid="uid://bqwo1bkr6vn42"]
 
 [ext_resource type="Script" uid="uid://ucr1waa8u8j1" path="res://src/Level/Level.gd" id="1_53evh"]
 [ext_resource type="PackedScene" uid="uid://deyh6xyl8c6tr" path="res://src/Background/LevelLimiter.tscn" id="2_72to3"]
@@ -25,6 +25,7 @@ level_name = "MissionTest"
 dialog_json = "res://src/Dialog/MissionTest.json"
 mission_level_update = "res://src/Mission/MissionTest.json"
 debug_main_mission_stage_name = "talk_npc_a"
+debug_topics_on_enter = Array[String](["davey", "yourself"])
 controller_color_gradient = SubResource("Gradient_53evh")
 
 [node name="LevelLimiter" parent="." unique_id=1355825292 instance=ExtResource("2_72to3")]
@@ -57,6 +58,7 @@ z_index = 1
 [node name="FarBack" type="TileMapLayer" parent="TileMap" unique_id=390810820]
 z_index = -2
 use_parent_material = true
+tile_map_data = PackedByteArray("AAADAAsAAAAAAAAAAAA=")
 tile_set = ExtResource("5_5uu0q")
 
 [node name="Back" type="TileMapLayer" parent="TileMap" unique_id=54725277]
@@ -68,7 +70,7 @@ tile_set = ExtResource("5_5uu0q")
 [node name="Front" type="TileMapLayer" parent="TileMap" unique_id=1369203978]
 z_index = 1
 use_parent_material = true
-tile_map_data = PackedByteArray("AAABAAIAAAAAAAgAAAABAAMAAAAAAAgAAAABAAQAAAAAAAgAAAABAAYAAAAAAAgAAAABAAUAAAAAAAgAAAABAAcAAAAAAAgAAAABAAgAAAAAAAgAAAABAAkAAAAAAAgAAAABAAoAAAAAAAgAAAABAAsAAAAAAAgAAAABAAwAAAAAAAgAAAABAA0AAAAAAAgAAAABAA4AAAAAAAgAAAABAA8AAAAAAAgAAAABABAAAAAAAAgAAAABABEAAAAAAAgAAAABABIAAAAAAAgAAAACABIAAAAAAAgAAAADABIAAAAAAAgAAAAEABIAAAAAAAgAAAAFABIAAAAAAAgAAAAGABIAAAAAAAgAAAAHABIAAAAAAAgAAAAIABIAAAAAAAgAAAAJABIAAAAAAAgAAAAKABIAAAAAAAgAAAALABIAAAAAAAgAAAAMABIAAAAAAAgAAAANABIAAAAAAAgAAAAOABIAAAAAAAgAAAAPABIAAAAAAAgAAAAQABIAAAAAAAgAAAARABIAAAAAAAgAAAASABIAAAAAAAgAAAATABIAAAAAAAgAAAAUABIAAAAAAAgAAAAVABIAAAAAAAgAAAAWABIAAAAAAAgAAAAXABIAAAAAAAgAAAAYABIAAAAAAAgAAAAZABIAAAAAAAgAAAAaABIAAAAAAAgAAAAbABIAAAAAAAgAAAAcABIAAAAAAAgAAAAdABIAAAAAAAgAAAAeABIAAAAAAAgAAAAfABIAAAAAAAgAAAAgABIAAAAAAAgAAAAhABIAAAAAAAgAAAAiABIAAAAAAAgAAAAjABIAAAAAAAgAAAACAAsAAAAAAAgAAAADAAsAAAAAAAgAAAAEAAsAAAAAAAgAAAAGAAsAAAAAAAgAAAAJAAsAAAAAAAgAAAALAAsAAAAAAAgAAAAMAAsAAAAAAAgAAAANAAsAAAAAAAgAAAAOAAsAAAAAAAgAAAAQAAsAAAAAAAgAAAAPAAsAAAAAAAgAAAAKAAsAAAAAAAgAAAAIAAsAAAAAAAgAAAAHAAsAAAAAAAgAAAAFAAsAAAAAAAgAAAARAAsAAAAAAAgAAAARAAgAAAAAAAgAAAAQAAgAAAAAAAgAAAAPAAgAAAAAAAgAAAAOAAgAAAAAAAgAAAANAAgAAAAAAAgAAAAMAAgAAAAAAAgAAAALAAgAAAAAAAgAAAAKAAgAAAAAAAgAAAAJAAgAAAAAAAgAAAAIAAgAAAAAAAgAAAAHAAgAAAAAAAgAAAAGAAgAAAAAAAgAAAAFAAgAAAAAAAgAAAAEAAgAAAAAAAgAAAADAAgAAAAAAAgAAAACAAgAAAAAAAgAAAAGAAkAAAAAAAgAAAAGAAoAAAAAAAgAAAALAAkAAAAAAAgAAAALAAoAAAAAAAgAAAAQAAkAAAAAAAgAAAAQAAoAAAAAAAgAAAASAAgAAAAAAAgAAAATAAgAAAAAAAgAAAAUAAgAAAAAAAgAAAAUAAsAAAAAAAgAAAAVAAgAAAAAAAgAAAAVAAkAAAAAAAgAAAAVAAoAAAAAAAgAAAAVAAsAAAAAAAgAAAATAAsAAAAAAAgAAAASAAsAAAAAAAgAAAACAA4AAAAAAAgAAAADAA4AAAAAAAgAAAAEAA4AAAAAAAgAAAAFAA4AAAAAAAgAAAAGAA4AAAAAAAgAAAAHAA4AAAAAAAgAAAAIAA4AAAAAAAgAAAAJAA4AAAAAAAgAAAAKAA4AAAAAAAgAAAALAA4AAAAAAAgAAAAMAA4AAAAAAAgAAAANAA4AAAAAAAgAAAAOAA4AAAAAAAgAAAAPAA4AAAAAAAgAAAAQAA4AAAAAAAgAAAARAA4AAAAAAAgAAAASAA4AAAAAAAgAAAATAA4AAAAAAAgAAAAUAA4AAAAAAAgAAAAVAA4AAAAAAAgAAAAVAA0AAAAAAAgAAAAVAAwAAAAAAAgAAAAQAAwAAAAAAAgAAAAQAA0AAAAAAAgAAAALAAwAAAAAAAgAAAALAA0AAAAAAAgAAAAGAAwAAAAAAAgAAAAGAA0AAAAAAAgAAAAWAA8AAAAIAAgAAAAYAAwAAAAIAAgAAAAWAAkAAAAIAAgAAAA=")
+tile_map_data = PackedByteArray("AAABAAIAAAAAAAgAAAABAAMAAAAAAAgAAAABAAQAAAAAAAgAAAABAAYAAAAAAAgAAAABAAUAAAAAAAgAAAABAAcAAAAAAAgAAAABAAgAAAAAAAgAAAABAAkAAAAAAAgAAAABAAoAAAAAAAgAAAABAAsAAAAAAAgAAAABAAwAAAAAAAgAAAABAA0AAAAAAAgAAAABAA4AAAAAAAgAAAABAA8AAAAAAAgAAAABABAAAAAAAAgAAAABABEAAAAAAAgAAAABABIAAAAAAAgAAAACABIAAAAAAAgAAAADABIAAAAAAAgAAAAEABIAAAAAAAgAAAAFABIAAAAAAAgAAAAGABIAAAAAAAgAAAAHABIAAAAAAAgAAAAIABIAAAAAAAgAAAAJABIAAAAAAAgAAAAKABIAAAAAAAgAAAALABIAAAAAAAgAAAAMABIAAAAAAAgAAAANABIAAAAAAAgAAAAOABIAAAAAAAgAAAAPABIAAAAAAAgAAAAQABIAAAAAAAgAAAARABIAAAAAAAgAAAASABIAAAAAAAgAAAATABIAAAAAAAgAAAAUABIAAAAAAAgAAAAVABIAAAAAAAgAAAAWABIAAAAAAAgAAAAXABIAAAAAAAgAAAAYABIAAAAAAAgAAAAZABIAAAAAAAgAAAAaABIAAAAAAAgAAAAbABIAAAAAAAgAAAAcABIAAAAAAAgAAAAdABIAAAAAAAgAAAAeABIAAAAAAAgAAAAfABIAAAAAAAgAAAAgABIAAAAAAAgAAAAhABIAAAAAAAgAAAAiABIAAAAAAAgAAAAjABIAAAAAAAgAAAACAAsAAAAAAAgAAAADAAsAAAAAAAgAAAAEAAsAAAAAAAgAAAAGAAsAAAAAAAgAAAAJAAsAAAAAAAgAAAALAAsAAAAAAAgAAAAMAAsAAAAAAAgAAAANAAsAAAAAAAgAAAAOAAsAAAAAAAgAAAAQAAsAAAAAAAgAAAAPAAsAAAAAAAgAAAAKAAsAAAAAAAgAAAAIAAsAAAAAAAgAAAAHAAsAAAAAAAgAAAAFAAsAAAAAAAgAAAARAAsAAAAAAAgAAAARAAgAAAAAAAgAAAAQAAgAAAAAAAgAAAAPAAgAAAAAAAgAAAAOAAgAAAAAAAgAAAANAAgAAAAAAAgAAAAMAAgAAAAAAAgAAAALAAgAAAAAAAgAAAAKAAgAAAAAAAgAAAAJAAgAAAAAAAgAAAAIAAgAAAAAAAgAAAAHAAgAAAAAAAgAAAAGAAgAAAAAAAgAAAAFAAgAAAAAAAgAAAAEAAgAAAAAAAgAAAADAAgAAAAAAAgAAAACAAgAAAAAAAgAAAAGAAkAAAAAAAgAAAAGAAoAAAAAAAgAAAALAAkAAAAAAAgAAAALAAoAAAAAAAgAAAAQAAkAAAAAAAgAAAAQAAoAAAAAAAgAAAASAAgAAAAAAAgAAAATAAgAAAAAAAgAAAAUAAgAAAAAAAgAAAAUAAsAAAAAAAgAAAAVAAgAAAAAAAgAAAAVAAkAAAAAAAgAAAAVAAoAAAAAAAgAAAAVAAsAAAAAAAgAAAATAAsAAAAAAAgAAAASAAsAAAAAAAgAAAACAA4AAAAAAAgAAAADAA4AAAAAAAgAAAAEAA4AAAAAAAgAAAAFAA4AAAAAAAgAAAAGAA4AAAAAAAgAAAAHAA4AAAAAAAgAAAAIAA4AAAAAAAgAAAAJAA4AAAAAAAgAAAAKAA4AAAAAAAgAAAALAA4AAAAAAAgAAAAMAA4AAAAAAAgAAAANAA4AAAAAAAgAAAAOAA4AAAAAAAgAAAAPAA4AAAAAAAgAAAAQAA4AAAAAAAgAAAARAA4AAAAAAAgAAAASAA4AAAAAAAgAAAATAA4AAAAAAAgAAAAUAA4AAAAAAAgAAAAVAA4AAAAAAAgAAAAVAA0AAAAAAAgAAAAVAAwAAAAAAAgAAAAQAAwAAAAAAAgAAAAQAA0AAAAAAAgAAAALAAwAAAAAAAgAAAALAA0AAAAAAAgAAAAGAAwAAAAAAAgAAAAGAA0AAAAAAAgAAAAWAA8AAAAIAAgAAAAYAAwAAAAIAAgAAAAWAAkAAAAIAAgAAAAcAA8AAAAIAAgAAAA=")
 tile_set = ExtResource("5_5uu0q")
 
 [node name="FarFront" type="TileMapLayer" parent="TileMap" unique_id=444515251]
@@ -95,10 +97,14 @@ properties = {
 "id": ["npc_d", 4, ""],
 "speed": [Vector2(150, 350), 5, ""],
 "starting_state": ["idle", 4, ""],
+"voice_delay": [0.06, 3, ""],
+"voice_sfx": ["npc_voice_high", 4, ""],
 "voiced": [true, 1, ""],
 "walk_speed": [Vector2(50, 50), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["id", "starting_state"])
+properties_version = 1
 
 [node name="Tabith" parent="Spawns" unique_id=1167471834 instance=ExtResource("7_72to3")]
 position = Vector2(64, 288)
@@ -110,10 +116,14 @@ properties = {
 "id": ["npc_a", 4, ""],
 "speed": [Vector2(150, 350), 5, ""],
 "starting_state": ["idle", 4, ""],
+"voice_delay": [0.03, 3, ""],
+"voice_sfx": ["npc_voice_normal", 4, ""],
 "voiced": [true, 1, ""],
 "walk_speed": [Vector2(50, 50), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["id", "starting_state"])
+properties_version = 1
 
 [node name="Sage" parent="Spawns" unique_id=757585549 instance=ExtResource("7_72to3")]
 position = Vector2(144, 288)
@@ -125,10 +135,14 @@ properties = {
 "id": ["npc_b", 4, ""],
 "speed": [Vector2(150, 350), 5, ""],
 "starting_state": ["idle", 4, ""],
+"voice_delay": [0.03, 3, ""],
+"voice_sfx": ["npc_voice_normal", 4, ""],
 "voiced": [true, 1, ""],
 "walk_speed": [Vector2(50, 50), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 
 [node name="Basil" parent="Spawns" unique_id=282322422 instance=ExtResource("7_72to3")]
 position = Vector2(232, 288)
@@ -140,64 +154,94 @@ properties = {
 "id": ["npc_c", 4, ""],
 "speed": [Vector2(150, 350), 5, ""],
 "starting_state": ["idle", 4, ""],
+"voice_delay": [0.03, 3, ""],
+"voice_sfx": ["npc_voice_normal", 4, ""],
 "voiced": [true, 1, ""],
 "walk_speed": [Vector2(50, 50), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 
 [node name="ChestItem" parent="Spawns" unique_id=201010743 instance=ExtResource("9_leir5")]
 position = Vector2(360, 272)
 prop_path = "res://src/Prop/ChestItem.tscn"
 properties = {
 "do_bubble": [false, 1, ""],
-"editor_hidden": [false, 1],
-"held_item_name": ["salmiakki", 4],
-"id": ["", 4]
+"editor_hidden": [false, 1, ""],
+"held_item_name": ["salmiakki", 4, ""],
+"id": ["", 4, ""]
 }
+overridden = Array[String](["held_item_name"])
+properties_version = 1
 
 [node name="BreakBlock" parent="Spawns" unique_id=40938396 instance=ExtResource("9_leir5")]
 position = Vector2(32, 208)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
-"crush_enemies": [true, 1],
-"crush_players": [false, 1],
+"break_on_fall": [false, 1, ""],
+"crush_enemies": [true, 1, ""],
+"crush_players": [false, 1, ""],
 "do_bubble": [false, 1, ""],
-"editor_hidden": [false, 1],
-"id": ["box_a", 4]
+"editor_hidden": [false, 1, ""],
+"has_gravity": [true, 1, ""],
+"id": ["box_a", 4, ""],
+"squish_enemies": [true, 1, ""],
+"squish_players": [false, 1, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 
 [node name="BreakBlock1" parent="Spawns" unique_id=914819466 instance=ExtResource("9_leir5")]
 position = Vector2(112, 208)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
-"crush_enemies": [true, 1],
-"crush_players": [false, 1],
+"break_on_fall": [false, 1, ""],
+"crush_enemies": [true, 1, ""],
+"crush_players": [false, 1, ""],
 "do_bubble": [false, 1, ""],
-"editor_hidden": [false, 1],
-"id": ["box_b", 4]
+"editor_hidden": [false, 1, ""],
+"has_gravity": [true, 1, ""],
+"id": ["box_b", 4, ""],
+"squish_enemies": [true, 1, ""],
+"squish_players": [false, 1, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 
 [node name="BreakBlock2" parent="Spawns" unique_id=1933557594 instance=ExtResource("9_leir5")]
 position = Vector2(192, 208)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
-"crush_enemies": [true, 1],
-"crush_players": [false, 1],
+"break_on_fall": [false, 1, ""],
+"crush_enemies": [true, 1, ""],
+"crush_players": [false, 1, ""],
 "do_bubble": [false, 1, ""],
-"editor_hidden": [false, 1],
-"id": ["box_c", 4]
+"editor_hidden": [false, 1, ""],
+"has_gravity": [true, 1, ""],
+"id": ["box_c", 4, ""],
+"squish_enemies": [true, 1, ""],
+"squish_players": [false, 1, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 
 [node name="BreakBlock3" parent="Spawns" unique_id=1524820434 instance=ExtResource("9_leir5")]
 position = Vector2(272, 208)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
-"crush_enemies": [true, 1],
-"crush_players": [false, 1],
+"break_on_fall": [false, 1, ""],
+"crush_enemies": [true, 1, ""],
+"crush_players": [false, 1, ""],
 "do_bubble": [false, 1, ""],
-"editor_hidden": [false, 1],
-"id": ["box_d", 4]
+"editor_hidden": [false, 1, ""],
+"has_gravity": [true, 1, ""],
+"id": ["box_d", 4, ""],
+"squish_enemies": [true, 1, ""],
+"squish_players": [false, 1, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 
 [node name="Door" parent="Spawns" unique_id=2122957837 instance=ExtResource("11_1n8rj")]
 modulate = Color(1, 1, 1, 0.75)
@@ -209,13 +253,17 @@ trigger_path = "res://src/Trigger/Door.tscn"
 properties = {
 "color": [Color(0, 0.4, 0, 1), 20, ""],
 "door_index": [0, 2, ""],
+"eat_key": [true, 1, ""],
 "editor_hidden": [false, 1, ""],
 "id": ["door_a", 4, ""],
+"key_id": ["", 4, ""],
 "level": ["", 4, ""],
 "locked": [false, 1, ""],
 "same_level": [true, 1, ""],
 "same_level_next_index": [1, 2, ""]
 }
+overridden = Array[String](["id", "same_level", "same_level_next_index"])
+properties_version = 1
 size_is_default = false
 
 [node name="Door1" parent="Spawns" unique_id=12704265 instance=ExtResource("11_1n8rj")]
@@ -228,13 +276,17 @@ trigger_path = "res://src/Trigger/Door.tscn"
 properties = {
 "color": [Color(0, 0.4, 0, 1), 20, ""],
 "door_index": [0, 2, ""],
+"eat_key": [true, 1, ""],
 "editor_hidden": [false, 1, ""],
 "id": ["door_b", 4, ""],
+"key_id": ["", 4, ""],
 "level": ["", 4, ""],
 "locked": [false, 1, ""],
 "same_level": [true, 1, ""],
 "same_level_next_index": [1, 2, ""]
 }
+overridden = Array[String](["id", "same_level", "same_level_next_index"])
+properties_version = 1
 size_is_default = false
 
 [node name="Door2" parent="Spawns" unique_id=1077282901 instance=ExtResource("11_1n8rj")]
@@ -247,13 +299,17 @@ trigger_path = "res://src/Trigger/Door.tscn"
 properties = {
 "color": [Color(0, 0.4, 0, 1), 20, ""],
 "door_index": [0, 2, ""],
+"eat_key": [true, 1, ""],
 "editor_hidden": [false, 1, ""],
 "id": ["door_c", 4, ""],
+"key_id": ["", 4, ""],
 "level": ["", 4, ""],
 "locked": [false, 1, ""],
 "same_level": [true, 1, ""],
 "same_level_next_index": [1, 2, ""]
 }
+overridden = Array[String](["id", "same_level", "same_level_next_index"])
+properties_version = 1
 size_is_default = false
 
 [node name="Door3" parent="Spawns" unique_id=1453521036 instance=ExtResource("11_1n8rj")]
@@ -266,13 +322,17 @@ trigger_path = "res://src/Trigger/Door.tscn"
 properties = {
 "color": [Color(0, 0.4, 0, 1), 20, ""],
 "door_index": [0, 2, ""],
+"eat_key": [true, 1, ""],
 "editor_hidden": [false, 1, ""],
 "id": ["door_d", 4, ""],
+"key_id": ["", 4, ""],
 "level": ["", 4, ""],
 "locked": [false, 1, ""],
 "same_level": [true, 1, ""],
 "same_level_next_index": [1, 2, ""]
 }
+overridden = Array[String](["id", "same_level", "same_level_next_index"])
+properties_version = 1
 size_is_default = false
 
 [node name="Door4" parent="Spawns" unique_id=1797776311 instance=ExtResource("11_1n8rj")]
@@ -285,13 +345,17 @@ trigger_path = "res://src/Trigger/Door.tscn"
 properties = {
 "color": [Color(0, 0.4, 0, 1), 20, ""],
 "door_index": [1, 2, ""],
+"eat_key": [true, 1, ""],
 "editor_hidden": [false, 1, ""],
 "id": ["", 4, ""],
+"key_id": ["", 4, ""],
 "level": ["", 4, ""],
 "locked": [false, 1, ""],
 "same_level": [true, 1, ""],
 "same_level_next_index": [0, 2, ""]
 }
+overridden = Array[String](["door_index", "same_level"])
+properties_version = 1
 size_is_default = false
 
 [node name="AmmoRefill" parent="Spawns" unique_id=1449282698 instance=ExtResource("9_leir5")]
@@ -299,9 +363,76 @@ position = Vector2(80, 208)
 prop_path = "res://src/Prop/AmmoRefill.tscn"
 properties = {
 "do_bubble": [false, 1, ""],
-"editor_hidden": [false, 1],
-"id": ["ammo_refill", 4]
+"editor_hidden": [false, 1, ""],
+"id": ["ammo_refill", 4, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
+
+[node name="Sasuke" parent="Spawns" unique_id=1199277091 instance=ExtResource("7_72to3")]
+position = Vector2(440, 288)
+actor_path = "res://src/Actor/NPC/Sasuke.tscn"
+properties = {
+"base_gravity": [300.0, 3, ""],
+"do_bubbles": [true, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["sasuke", 4, ""],
+"speed": [Vector2(150, 350), 5, ""],
+"starting_state": ["idle", 4, ""],
+"voice_delay": [0.03, 3, ""],
+"voice_sfx": ["npc_voice_normal", 4, ""],
+"voiced": [true, 1, ""],
+"walk_speed": [Vector2(50, 50), 5, ""],
+"water_gravity": [150.0, 3, ""]
+}
+properties_version = 1
+
+[node name="Fuuka" parent="Spawns" unique_id=2101330715 instance=ExtResource("7_72to3")]
+position = Vector2(472, 288)
+actor_path = "res://src/Actor/NPC/Fuuka.tscn"
+properties = {
+"base_gravity": [300.0, 3, ""],
+"do_bubbles": [true, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["fuuka", 4, ""],
+"speed": [Vector2(150, 350), 5, ""],
+"starting_state": ["idle", 4, ""],
+"voice_delay": [0.03, 3, ""],
+"voice_sfx": ["npc_voice_normal", 4, ""],
+"voiced": [true, 1, ""],
+"walk_speed": [Vector2(50, 50), 5, ""],
+"water_gravity": [150.0, 3, ""]
+}
+properties_version = 1
+
+[node name="Aikka" parent="Spawns" unique_id=2050954393 instance=ExtResource("7_72to3")]
+position = Vector2(456, 240)
+actor_path = "res://src/Actor/NPC/Aikka.tscn"
+properties = {
+"base_gravity": [300.0, 3, ""],
+"do_bubbles": [true, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["aikka", 4, ""],
+"speed": [Vector2(150, 350), 5, ""],
+"starting_state": ["idle", 4, ""],
+"voice_delay": [0.03, 3, ""],
+"voice_sfx": ["npc_voice_normal", 4, ""],
+"voiced": [true, 1, ""],
+"walk_speed": [Vector2(50, 50), 5, ""],
+"water_gravity": [150.0, 3, ""]
+}
+properties_version = 1
+
+[node name="SaveDisk" parent="Spawns" unique_id=83956297 instance=ExtResource("9_leir5")]
+position = Vector2(336, 272)
+prop_path = "res://src/Prop/SaveDisk.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": [&"SaveDisk", 4, ""]
+}
+overridden = Array[String](["id"])
+properties_version = 1
 
 [node name="Waypoints" type="Node2D" parent="." unique_id=1416282546]
 

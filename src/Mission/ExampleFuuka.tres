@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SideMission" format=3 uid="uid://d3nmng2dfbxsx"]
+
+[ext_resource type="Script" uid="uid://diqvc33oc8rqv" path="res://src/Mission/SideMission.gd" id="1_jc7ol"]
+
+[resource]
+script = ExtResource("1_jc7ol")
+display_name = "Fuuka's Mission"
+description = "Fuuka's mission"
+stages = Array[Array]([["start", "", ""]])
+current_stage = "start"
+metadata/_custom_type_script = "uid://diqvc33oc8rqv"

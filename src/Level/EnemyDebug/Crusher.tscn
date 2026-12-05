@@ -85,6 +85,8 @@ tile_set = ExtResource("5_6aw22")
 [node name="Spawns" type="Node2D" parent="." unique_id=751148410]
 
 [node name="Crusher" parent="Spawns" unique_id=1199277091 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["debug", "id", "path_type", "travel_time"])
+properties_version = 1
 position = Vector2(3368, 1808)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
 properties = {
@@ -113,6 +115,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher1" parent="Spawns" unique_id=1181723865 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["debug", "id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3432, 1936)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -142,6 +146,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher2" parent="Spawns" unique_id=91576435 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["debug", "id", "path_type", "travel_time"])
+properties_version = 1
 position = Vector2(3512, 1824)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
 properties = {
@@ -170,6 +176,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher5" parent="Spawns" unique_id=1008526891 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["debug", "id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3800, 1872)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -199,6 +207,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher6" parent="Spawns" unique_id=1558144139 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["debug", "id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3696, 1952)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -228,6 +238,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher7" parent="Spawns" unique_id=992269505 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4112, 1792)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -257,6 +269,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher8" parent="Spawns" unique_id=1865642544 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4048, 1792)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -286,6 +300,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher9" parent="Spawns" unique_id=162148202 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4024, 1792)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -315,6 +331,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher10" parent="Spawns" unique_id=1232174221 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3984, 1792)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -344,6 +362,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher11" parent="Spawns" unique_id=102936381 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3952, 1792)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -373,6 +393,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher12" parent="Spawns" unique_id=488247404 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3920, 1792)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -402,6 +424,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher13" parent="Spawns" unique_id=2112445765 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3872, 1792)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -431,6 +455,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher14" parent="Spawns" unique_id=2073359416 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4136, 1792)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -460,6 +486,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher15" parent="Spawns" unique_id=257098971 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4176, 1792)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -489,6 +517,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher17" parent="Spawns" unique_id=1849245554 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4208, 1792)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -518,6 +548,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher18" parent="Spawns" unique_id=1212031714 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4240, 1792)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -547,6 +579,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher19" parent="Spawns" unique_id=1635172184 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4288, 1792)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -576,6 +610,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher20" parent="Spawns" unique_id=633135661 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4112, 1968)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -605,6 +641,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher21" parent="Spawns" unique_id=515759820 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4048, 1968)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -634,6 +672,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher22" parent="Spawns" unique_id=1547490156 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4024, 1968)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -663,6 +703,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher23" parent="Spawns" unique_id=946600405 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3984, 1968)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -692,6 +734,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher24" parent="Spawns" unique_id=1897428407 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3952, 1968)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -721,6 +765,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher25" parent="Spawns" unique_id=2071641218 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3920, 1968)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -750,6 +796,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher26" parent="Spawns" unique_id=250134656 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3872, 1968)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -779,6 +827,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher27" parent="Spawns" unique_id=692424451 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4136, 1968)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -808,6 +858,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher28" parent="Spawns" unique_id=1552338938 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4176, 1968)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -837,6 +889,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher29" parent="Spawns" unique_id=593291138 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4208, 1968)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -866,6 +920,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher30" parent="Spawns" unique_id=956017260 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4240, 1968)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -895,6 +951,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher31" parent="Spawns" unique_id=102316337 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4288, 1968)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -924,6 +982,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher32" parent="Spawns" unique_id=1087170217 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3368, 2032)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -953,6 +1013,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher33" parent="Spawns" unique_id=1004468826 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type", "travel_time"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3432, 2112)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -982,6 +1044,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher34" parent="Spawns" unique_id=785773416 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3512, 2000)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -1011,6 +1075,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher3" parent="Spawns" unique_id=1118241296 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type", "travel_time"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3008, 1888)
 actor_path = "uid://bg4lsri7kp7fw"
@@ -1041,6 +1107,8 @@ position = Vector2(0, 16)
 tag_name = "to_point"
 
 [node name="Crusher4" parent="Spawns" unique_id=1071704092 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type", "travel_time"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3008, 2064)
 actor_path = "uid://bg4lsri7kp7fw"
@@ -1071,6 +1139,8 @@ position = Vector2(0, 16)
 tag_name = "to_point"
 
 [node name="Crusher16" parent="Spawns" unique_id=729456098 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "travel_time"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2504, 1808)
 actor_path = "uid://bg4lsri7kp7fw"
@@ -1101,6 +1171,8 @@ position = Vector2(0, 16)
 tag_name = "to_point"
 
 [node name="Billy" parent="Spawns" unique_id=1255341481 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3695.5762, 1840.1069)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
@@ -1128,6 +1200,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy1" parent="Spawns" unique_id=212899879 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3695.5762, 1808.1069)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
@@ -1155,6 +1229,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy2" parent="Spawns" unique_id=370992722 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3624, 1888)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
@@ -1182,6 +1258,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy3" parent="Spawns" unique_id=1212851281 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3783.5762, 1888.1069)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
@@ -1209,6 +1287,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy4" parent="Spawns" unique_id=1517460442 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3695.5762, 1920.1069)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
@@ -1236,6 +1316,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy5" parent="Spawns" unique_id=2114491459 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3695.5762, 1952.1069)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
@@ -1263,6 +1345,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Crusher35" parent="Spawns" unique_id=1173115409 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3800, 2056)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -1292,6 +1376,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher36" parent="Spawns" unique_id=474924539 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3696, 2128)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -1321,6 +1407,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher37" parent="Spawns" unique_id=2070116490 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4328, 2192)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -1350,6 +1438,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher38" parent="Spawns" unique_id=317176340 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4328, 2176)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -1379,6 +1469,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher39" parent="Spawns" unique_id=1009203596 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4328, 2160)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -1408,6 +1500,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher40" parent="Spawns" unique_id=1631949071 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4328, 2208)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -1437,6 +1531,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher41" parent="Spawns" unique_id=368919195 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4328, 2224)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -1466,6 +1562,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher42" parent="Spawns" unique_id=1959864653 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4328, 2240)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -1495,6 +1593,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher43" parent="Spawns" unique_id=1973838852 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4328, 2256)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -1524,6 +1624,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher44" parent="Spawns" unique_id=1884343002 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4328, 2272)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -1553,6 +1655,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher45" parent="Spawns" unique_id=440705821 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4328, 2288)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -1582,6 +1686,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher46" parent="Spawns" unique_id=1468882779 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4328, 2304)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -1611,6 +1717,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher47" parent="Spawns" unique_id=762256518 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4328, 2368)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -1640,6 +1748,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher48" parent="Spawns" unique_id=525340467 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4328, 2352)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -1669,6 +1779,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher49" parent="Spawns" unique_id=916656250 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4328, 2336)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -1698,6 +1810,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher50" parent="Spawns" unique_id=1325849579 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4328, 2384)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -1727,6 +1841,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher51" parent="Spawns" unique_id=670871393 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4328, 2400)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -1756,6 +1872,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher52" parent="Spawns" unique_id=284907875 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4328, 2416)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -1785,6 +1903,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher53" parent="Spawns" unique_id=322833261 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4328, 2432)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -1814,6 +1934,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher54" parent="Spawns" unique_id=1098412805 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4328, 2448)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -1843,6 +1965,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher55" parent="Spawns" unique_id=2143507286 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4328, 2464)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -1872,6 +1996,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher56" parent="Spawns" unique_id=2008001885 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4328, 2480)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -1901,6 +2027,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Billy6" parent="Spawns" unique_id=1572144057 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3695.5762, 2016.1069)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
@@ -1928,6 +2056,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy7" parent="Spawns" unique_id=1452136497 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3695.5762, 1984.1069)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
@@ -1955,6 +2085,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy8" parent="Spawns" unique_id=259141173 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3623.5762, 2064.107)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
@@ -1982,6 +2114,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy9" parent="Spawns" unique_id=1460219447 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3431.7336, 2415.5671)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
@@ -2009,6 +2143,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy10" parent="Spawns" unique_id=934157302 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3095.7336, 2255.5671)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
@@ -2036,6 +2172,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy11" parent="Spawns" unique_id=1618021811 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3471.5518, 2303.152)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
@@ -2063,6 +2201,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy12" parent="Spawns" unique_id=1470443311 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3038.6301, 2367.021)
 actor_path = "uid://ckeh37ixn76w8"
@@ -2090,6 +2230,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy16" parent="Spawns" unique_id=49413177 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3176, 1880)
 actor_path = "uid://ckeh37ixn76w8"
@@ -2117,6 +2259,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy13" parent="Spawns" unique_id=2095530526 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3783.5762, 2064.107)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
@@ -2144,6 +2288,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy14" parent="Spawns" unique_id=1830224324 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3695.5762, 2096.107)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
@@ -2171,6 +2317,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy15" parent="Spawns" unique_id=922993077 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3695.5762, 2128.107)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
@@ -2198,6 +2346,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="SpawnHole" parent="Spawns" unique_id=1449282698 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id", "launch_force"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3872, 1872)
 prop_path = "res://src/Prop/SpawnHole.tscn"
@@ -2217,6 +2367,8 @@ tag_name = "player_detection"
 value = Rect2(-16, -128, 240, 288)
 
 [node name="VUActor" parent="Spawns/SpawnHole" unique_id=920023589 instance=ExtResource("17_sbhd6")]
+overridden = Array[String]([])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(8, 0)
 actor_path = "uid://c7yhu5je8w1pf"
@@ -2237,6 +2389,8 @@ properties = {
 }
 
 [node name="SpawnHole1" parent="Spawns" unique_id=156130285 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id", "launch_force"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3904, 1872)
 prop_path = "res://src/Prop/SpawnHole.tscn"
@@ -2256,6 +2410,8 @@ tag_name = "player_detection"
 value = Rect2(-16, -128, 240, 288)
 
 [node name="VUActor" parent="Spawns/SpawnHole1" unique_id=1557705627 instance=ExtResource("17_sbhd6")]
+overridden = Array[String]([])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(8, 0)
 actor_path = "uid://c7yhu5je8w1pf"
@@ -2276,6 +2432,8 @@ properties = {
 }
 
 [node name="SpawnHole2" parent="Spawns" unique_id=1353989862 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id", "launch_force"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4016, 1872)
 prop_path = "res://src/Prop/SpawnHole.tscn"
@@ -2295,6 +2453,8 @@ tag_name = "player_detection"
 value = Rect2(-16, -128, 240, 288)
 
 [node name="VUActor" parent="Spawns/SpawnHole2" unique_id=1861378077 instance=ExtResource("17_sbhd6")]
+overridden = Array[String]([])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(8, 0)
 actor_path = "uid://c7yhu5je8w1pf"
@@ -2315,6 +2475,8 @@ properties = {
 }
 
 [node name="SpawnHole3" parent="Spawns" unique_id=1319600295 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id", "launch_force"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4128, 1872)
 prop_path = "res://src/Prop/SpawnHole.tscn"
@@ -2334,6 +2496,8 @@ tag_name = "player_detection"
 value = Rect2(-16, -128, 240, 288)
 
 [node name="VUActor" parent="Spawns/SpawnHole3" unique_id=743017305 instance=ExtResource("17_sbhd6")]
+overridden = Array[String]([])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(8, 0)
 actor_path = "uid://c7yhu5je8w1pf"
@@ -2354,6 +2518,8 @@ properties = {
 }
 
 [node name="SpawnHole4" parent="Spawns" unique_id=1237369430 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id", "launch_force"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4240, 1872)
 prop_path = "res://src/Prop/SpawnHole.tscn"
@@ -2373,6 +2539,8 @@ tag_name = "player_detection"
 value = Rect2(-16, -128, 240, 288)
 
 [node name="VUActor" parent="Spawns/SpawnHole4" unique_id=1636037234 instance=ExtResource("17_sbhd6")]
+overridden = Array[String]([])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(8, 0)
 actor_path = "uid://c7yhu5je8w1pf"
@@ -2393,6 +2561,8 @@ properties = {
 }
 
 [node name="SpawnHole5" parent="Spawns" unique_id=421958056 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id", "launch_force"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4272, 1872)
 prop_path = "res://src/Prop/SpawnHole.tscn"
@@ -2412,6 +2582,8 @@ tag_name = "player_detection"
 value = Rect2(-16, -128, 240, 288)
 
 [node name="VUActor" parent="Spawns/SpawnHole5" unique_id=1818170744 instance=ExtResource("17_sbhd6")]
+overridden = Array[String]([])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(8, 0)
 actor_path = "uid://c7yhu5je8w1pf"
@@ -2432,6 +2604,8 @@ properties = {
 }
 
 [node name="SpawnHole6" parent="Spawns" unique_id=839586628 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id", "launch_force"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3872, 2048)
 prop_path = "res://src/Prop/SpawnHole.tscn"
@@ -2451,6 +2625,8 @@ tag_name = "player_detection"
 value = Rect2(-16, -128, 240, 288)
 
 [node name="VUActor" parent="Spawns/SpawnHole6" unique_id=295433993 instance=ExtResource("17_sbhd6")]
+overridden = Array[String]([])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(8, 0)
 actor_path = "uid://c7yhu5je8w1pf"
@@ -2471,6 +2647,8 @@ properties = {
 }
 
 [node name="SpawnHole7" parent="Spawns" unique_id=1615760314 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id", "launch_force"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3904, 2048)
 prop_path = "res://src/Prop/SpawnHole.tscn"
@@ -2490,6 +2668,8 @@ tag_name = "player_detection"
 value = Rect2(-16, -128, 240, 288)
 
 [node name="VUActor" parent="Spawns/SpawnHole7" unique_id=274995424 instance=ExtResource("17_sbhd6")]
+overridden = Array[String]([])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(8, 0)
 actor_path = "uid://c7yhu5je8w1pf"
@@ -2510,6 +2690,8 @@ properties = {
 }
 
 [node name="SpawnHole8" parent="Spawns" unique_id=1371826307 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id", "launch_force"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4016, 2048)
 prop_path = "res://src/Prop/SpawnHole.tscn"
@@ -2529,6 +2711,8 @@ tag_name = "player_detection"
 value = Rect2(-16, -128, 240, 288)
 
 [node name="VUActor" parent="Spawns/SpawnHole8" unique_id=829427144 instance=ExtResource("17_sbhd6")]
+overridden = Array[String]([])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(8, 0)
 actor_path = "uid://c7yhu5je8w1pf"
@@ -2549,6 +2733,8 @@ properties = {
 }
 
 [node name="SpawnHole9" parent="Spawns" unique_id=640607148 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id", "launch_force"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4128, 2048)
 prop_path = "res://src/Prop/SpawnHole.tscn"
@@ -2568,6 +2754,8 @@ tag_name = "player_detection"
 value = Rect2(-16, -128, 240, 288)
 
 [node name="VUActor" parent="Spawns/SpawnHole9" unique_id=1227594250 instance=ExtResource("17_sbhd6")]
+overridden = Array[String]([])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(8, 0)
 actor_path = "uid://c7yhu5je8w1pf"
@@ -2588,6 +2776,8 @@ properties = {
 }
 
 [node name="SpawnHole10" parent="Spawns" unique_id=1515102066 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id", "launch_force"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4240, 2048)
 prop_path = "res://src/Prop/SpawnHole.tscn"
@@ -2607,6 +2797,8 @@ tag_name = "player_detection"
 value = Rect2(-16, -128, 240, 288)
 
 [node name="VUActor" parent="Spawns/SpawnHole10" unique_id=746536306 instance=ExtResource("17_sbhd6")]
+overridden = Array[String]([])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(8, 0)
 actor_path = "uid://c7yhu5je8w1pf"
@@ -2627,6 +2819,8 @@ properties = {
 }
 
 [node name="SpawnHole11" parent="Spawns" unique_id=510926580 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id", "launch_force"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4272, 2048)
 prop_path = "res://src/Prop/SpawnHole.tscn"
@@ -2646,6 +2840,8 @@ tag_name = "player_detection"
 value = Rect2(-16, -128, 240, 288)
 
 [node name="VUActor" parent="Spawns/SpawnHole11" unique_id=750086143 instance=ExtResource("17_sbhd6")]
+overridden = Array[String]([])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(8, 0)
 actor_path = "uid://c7yhu5je8w1pf"
@@ -2666,6 +2862,8 @@ properties = {
 }
 
 [node name="SpawnHole12" parent="Spawns" unique_id=1193287484 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id", "launch_force"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3872, 2208)
 prop_path = "res://src/Prop/SpawnHole.tscn"
@@ -2685,6 +2883,8 @@ tag_name = "player_detection"
 value = Rect2(-16, -128, 240, 288)
 
 [node name="VUActor" parent="Spawns/SpawnHole12" unique_id=99725799 instance=ExtResource("17_sbhd6")]
+overridden = Array[String]([])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(8, 0)
 actor_path = "uid://c7yhu5je8w1pf"
@@ -2705,6 +2905,8 @@ properties = {
 }
 
 [node name="SpawnHole13" parent="Spawns" unique_id=1485234649 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id", "launch_force"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3904, 2208)
 prop_path = "res://src/Prop/SpawnHole.tscn"
@@ -2724,6 +2926,8 @@ tag_name = "player_detection"
 value = Rect2(-16, -128, 240, 288)
 
 [node name="VUActor" parent="Spawns/SpawnHole13" unique_id=917471444 instance=ExtResource("17_sbhd6")]
+overridden = Array[String]([])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(8, 0)
 actor_path = "uid://c7yhu5je8w1pf"
@@ -2744,6 +2948,8 @@ properties = {
 }
 
 [node name="SpawnHole14" parent="Spawns" unique_id=1710612294 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id", "launch_force"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4016, 2208)
 prop_path = "res://src/Prop/SpawnHole.tscn"
@@ -2763,6 +2969,8 @@ tag_name = "player_detection"
 value = Rect2(-16, -128, 240, 288)
 
 [node name="VUActor" parent="Spawns/SpawnHole14" unique_id=745529292 instance=ExtResource("17_sbhd6")]
+overridden = Array[String]([])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(8, 0)
 actor_path = "uid://c7yhu5je8w1pf"
@@ -2783,6 +2991,8 @@ properties = {
 }
 
 [node name="SpawnHole15" parent="Spawns" unique_id=1254010853 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id", "launch_force"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4128, 2208)
 prop_path = "res://src/Prop/SpawnHole.tscn"
@@ -2802,6 +3012,8 @@ tag_name = "player_detection"
 value = Rect2(-16, -128, 240, 288)
 
 [node name="VUActor" parent="Spawns/SpawnHole15" unique_id=1767804430 instance=ExtResource("17_sbhd6")]
+overridden = Array[String]([])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(8, 0)
 actor_path = "uid://c7yhu5je8w1pf"
@@ -2822,6 +3034,8 @@ properties = {
 }
 
 [node name="SpawnHole16" parent="Spawns" unique_id=625691394 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id", "launch_force"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4240, 2208)
 prop_path = "res://src/Prop/SpawnHole.tscn"
@@ -2841,6 +3055,8 @@ tag_name = "player_detection"
 value = Rect2(-16, -128, 240, 288)
 
 [node name="VUActor" parent="Spawns/SpawnHole16" unique_id=1391165834 instance=ExtResource("17_sbhd6")]
+overridden = Array[String]([])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(8, 0)
 actor_path = "uid://c7yhu5je8w1pf"
@@ -2861,6 +3077,8 @@ properties = {
 }
 
 [node name="SpawnHole17" parent="Spawns" unique_id=539257148 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4200, 2176)
 prop_path = "res://src/Prop/SpawnHole.tscn"
@@ -2880,6 +3098,8 @@ tag_name = "player_detection"
 value = Rect2(-16, -128, 240, 288)
 
 [node name="VUActor" parent="Spawns/SpawnHole17" unique_id=1229167008 instance=ExtResource("17_sbhd6")]
+overridden = Array[String]([])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(8, 0)
 actor_path = "uid://c7yhu5je8w1pf"
@@ -2900,6 +3120,8 @@ properties = {
 }
 
 [node name="SpawnHole18" parent="Spawns" unique_id=359675547 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3944, 2176)
 prop_path = "res://src/Prop/SpawnHole.tscn"
@@ -2919,6 +3141,8 @@ tag_name = "player_detection"
 value = Rect2(-16, -128, 240, 288)
 
 [node name="VUActor" parent="Spawns/SpawnHole18" unique_id=286767298 instance=ExtResource("17_sbhd6")]
+overridden = Array[String]([])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(8, 0)
 actor_path = "uid://c7yhu5je8w1pf"
@@ -2939,6 +3163,8 @@ properties = {
 }
 
 [node name="SpawnHole19" parent="Spawns" unique_id=1695553497 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3944, 2352)
 prop_path = "res://src/Prop/SpawnHole.tscn"
@@ -2958,6 +3184,8 @@ tag_name = "player_detection"
 value = Rect2(-16, -128, 240, 288)
 
 [node name="VUActor" parent="Spawns/SpawnHole19" unique_id=783282927 instance=ExtResource("17_sbhd6")]
+overridden = Array[String]([])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(8, 0)
 actor_path = "uid://c7yhu5je8w1pf"
@@ -2978,6 +3206,8 @@ properties = {
 }
 
 [node name="SpawnHole20" parent="Spawns" unique_id=289678345 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4200, 2352)
 prop_path = "res://src/Prop/SpawnHole.tscn"
@@ -2997,6 +3227,8 @@ tag_name = "player_detection"
 value = Rect2(-16, -128, 240, 288)
 
 [node name="VUActor" parent="Spawns/SpawnHole20" unique_id=1791066235 instance=ExtResource("17_sbhd6")]
+overridden = Array[String]([])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(8, 0)
 actor_path = "uid://c7yhu5je8w1pf"
@@ -3017,6 +3249,8 @@ properties = {
 }
 
 [node name="SpawnHole21" parent="Spawns" unique_id=1731284711 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id", "launch_force"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4272, 2208)
 prop_path = "res://src/Prop/SpawnHole.tscn"
@@ -3036,6 +3270,8 @@ tag_name = "player_detection"
 value = Rect2(-16, -128, 240, 288)
 
 [node name="VUActor" parent="Spawns/SpawnHole21" unique_id=1176495587 instance=ExtResource("17_sbhd6")]
+overridden = Array[String]([])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(8, 0)
 actor_path = "uid://c7yhu5je8w1pf"
@@ -3056,6 +3292,8 @@ properties = {
 }
 
 [node name="SpawnHole22" parent="Spawns" unique_id=462840484 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id", "launch_force"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3872, 2384)
 prop_path = "res://src/Prop/SpawnHole.tscn"
@@ -3075,6 +3313,8 @@ tag_name = "player_detection"
 value = Rect2(-16, -128, 240, 288)
 
 [node name="VUActor" parent="Spawns/SpawnHole22" unique_id=1439529036 instance=ExtResource("17_sbhd6")]
+overridden = Array[String]([])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(8, 0)
 actor_path = "uid://c7yhu5je8w1pf"
@@ -3095,6 +3335,8 @@ properties = {
 }
 
 [node name="SpawnHole23" parent="Spawns" unique_id=2121344288 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id", "launch_force"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3904, 2384)
 prop_path = "res://src/Prop/SpawnHole.tscn"
@@ -3114,6 +3356,8 @@ tag_name = "player_detection"
 value = Rect2(-16, -128, 240, 288)
 
 [node name="VUActor" parent="Spawns/SpawnHole23" unique_id=1495051249 instance=ExtResource("17_sbhd6")]
+overridden = Array[String]([])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(8, 0)
 actor_path = "uid://c7yhu5je8w1pf"
@@ -3134,6 +3378,8 @@ properties = {
 }
 
 [node name="SpawnHole24" parent="Spawns" unique_id=998144801 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id", "launch_force"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4016, 2384)
 prop_path = "res://src/Prop/SpawnHole.tscn"
@@ -3153,6 +3399,8 @@ tag_name = "player_detection"
 value = Rect2(-16, -128, 240, 288)
 
 [node name="VUActor" parent="Spawns/SpawnHole24" unique_id=1238366982 instance=ExtResource("17_sbhd6")]
+overridden = Array[String]([])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(8, 0)
 actor_path = "uid://c7yhu5je8w1pf"
@@ -3173,6 +3421,8 @@ properties = {
 }
 
 [node name="SpawnHole25" parent="Spawns" unique_id=2014342575 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id", "launch_force"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4128, 2384)
 prop_path = "res://src/Prop/SpawnHole.tscn"
@@ -3192,6 +3442,8 @@ tag_name = "player_detection"
 value = Rect2(-16, -128, 240, 288)
 
 [node name="VUActor" parent="Spawns/SpawnHole25" unique_id=64694349 instance=ExtResource("17_sbhd6")]
+overridden = Array[String]([])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(8, 0)
 actor_path = "uid://c7yhu5je8w1pf"
@@ -3212,6 +3464,8 @@ properties = {
 }
 
 [node name="SpawnHole26" parent="Spawns" unique_id=1379523907 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id", "launch_force"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4240, 2384)
 prop_path = "res://src/Prop/SpawnHole.tscn"
@@ -3231,6 +3485,8 @@ tag_name = "player_detection"
 value = Rect2(-16, -128, 240, 288)
 
 [node name="VUActor" parent="Spawns/SpawnHole26" unique_id=937913955 instance=ExtResource("17_sbhd6")]
+overridden = Array[String]([])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(8, 0)
 actor_path = "uid://c7yhu5je8w1pf"
@@ -3251,6 +3507,8 @@ properties = {
 }
 
 [node name="SpawnHole27" parent="Spawns" unique_id=1425976372 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id", "launch_force"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4272, 2384)
 prop_path = "res://src/Prop/SpawnHole.tscn"
@@ -3270,6 +3528,8 @@ tag_name = "player_detection"
 value = Rect2(-16, -128, 240, 288)
 
 [node name="VUActor" parent="Spawns/SpawnHole27" unique_id=1918983374 instance=ExtResource("17_sbhd6")]
+overridden = Array[String]([])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(8, 0)
 actor_path = "uid://c7yhu5je8w1pf"
@@ -3290,6 +3550,8 @@ properties = {
 }
 
 [node name="Crusher57" parent="Spawns" unique_id=821997458 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2263.9802, 1903.3464)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -3319,6 +3581,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher58" parent="Spawns" unique_id=1066682673 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2263.9802, 2255.3464)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -3348,6 +3612,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher59" parent="Spawns" unique_id=800939480 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2239.9802, 2271.3464)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -3377,6 +3643,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher60" parent="Spawns" unique_id=1484316750 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2215.9802, 2287.3464)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -3406,6 +3674,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher61" parent="Spawns" unique_id=1970471804 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2191.9802, 2303.3464)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -3435,6 +3705,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher62" parent="Spawns" unique_id=745378853 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2167.9802, 2319.3464)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -3464,6 +3736,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher63" parent="Spawns" unique_id=1784108724 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2143.9802, 2335.3464)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -3493,6 +3767,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher64" parent="Spawns" unique_id=1514746747 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2119.9802, 2351.3464)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -3522,6 +3798,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher65" parent="Spawns" unique_id=1662941369 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2095.9802, 2367.3464)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -3551,6 +3829,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher66" parent="Spawns" unique_id=1017470349 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2071.9802, 2383.3464)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -3580,6 +3860,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher67" parent="Spawns" unique_id=1007046275 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2287.9802, 2239.3464)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -3609,6 +3891,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher68" parent="Spawns" unique_id=417663532 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2311.9802, 2223.3464)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -3638,6 +3922,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher69" parent="Spawns" unique_id=2092613030 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2335.9802, 2207.3464)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -3667,6 +3953,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher70" parent="Spawns" unique_id=549065952 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2359.9802, 2191.3464)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -3696,6 +3984,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher71" parent="Spawns" unique_id=1960264964 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2383.9802, 2175.3464)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -3725,6 +4015,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher72" parent="Spawns" unique_id=1966021176 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2407.9802, 2159.3464)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -3754,6 +4046,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher73" parent="Spawns" unique_id=1629818351 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2431.9802, 2143.3464)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -3783,6 +4077,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher74" parent="Spawns" unique_id=1852995393 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2455.9802, 2127.3464)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -3812,6 +4108,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher75" parent="Spawns" unique_id=441791442 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2287.9802, 1919.3464)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -3841,6 +4139,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher76" parent="Spawns" unique_id=1019594979 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2311.9802, 1935.3464)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -3870,6 +4170,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher77" parent="Spawns" unique_id=1878020937 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2335.9802, 1951.3464)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -3899,6 +4201,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher78" parent="Spawns" unique_id=2113717475 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2359.9802, 1967.3464)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -3928,6 +4232,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher79" parent="Spawns" unique_id=791823286 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2383.9802, 1983.3464)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -3957,6 +4263,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher80" parent="Spawns" unique_id=1316416549 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2407.9802, 1999.3464)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -3986,6 +4294,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher81" parent="Spawns" unique_id=737123565 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2431.9802, 2015.3464)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -4015,6 +4325,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher82" parent="Spawns" unique_id=779076558 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2455.9802, 2031.3464)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -4044,6 +4356,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher83" parent="Spawns" unique_id=1047008757 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2239.9802, 1887.3464)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -4073,6 +4387,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher84" parent="Spawns" unique_id=324762736 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2215.9802, 1871.3464)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -4102,6 +4418,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher85" parent="Spawns" unique_id=426742690 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2191.9802, 1855.3464)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -4131,6 +4449,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher86" parent="Spawns" unique_id=1718043054 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2167.9802, 1839.3464)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -4160,6 +4480,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher87" parent="Spawns" unique_id=2297475 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2143.9802, 1823.3464)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -4189,6 +4511,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher88" parent="Spawns" unique_id=695666242 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2119.9802, 1807.3464)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -4218,6 +4542,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher89" parent="Spawns" unique_id=1256271034 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2095.9802, 1791.3464)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -4247,6 +4573,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher90" parent="Spawns" unique_id=1596768615 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2071.9802, 1775.3464)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -4276,6 +4604,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="SpawnHole28" parent="Spawns" unique_id=1953488120 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2145.299, 1969.7488)
 prop_path = "res://src/Prop/SpawnHole.tscn"
@@ -4296,6 +4626,8 @@ tag_name = "player_detection"
 value = Rect2(-385.29907, -105.74878, 520, 408)
 
 [node name="VUActor" parent="Spawns/SpawnHole28" unique_id=1521530843 instance=ExtResource("17_sbhd6")]
+overridden = Array[String]([])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(8, 0)
 actor_path = "uid://c7yhu5je8w1pf"
@@ -4316,6 +4648,8 @@ properties = {
 }
 
 [node name="SpawnHole29" parent="Spawns" unique_id=848894133 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(1856, 1960)
 prop_path = "res://src/Prop/SpawnHole.tscn"
@@ -4336,6 +4670,8 @@ tag_name = "player_detection"
 value = Rect2(-105.29907, -80, 545.2991, 384)
 
 [node name="VUActor" parent="Spawns/SpawnHole29" unique_id=936944684 instance=ExtResource("17_sbhd6")]
+overridden = Array[String]([])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(8, 0)
 actor_path = "uid://c7yhu5je8w1pf"
@@ -4356,6 +4692,8 @@ properties = {
 }
 
 [node name="SpawnHole30" parent="Spawns" unique_id=1386520822 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(1873.2991, 2145.7488)
 prop_path = "res://src/Prop/SpawnHole.tscn"
@@ -4375,6 +4713,8 @@ tag_name = "player_detection"
 value = Rect2(-16, -128, 240, 288)
 
 [node name="VUActor" parent="Spawns/SpawnHole30" unique_id=399171746 instance=ExtResource("17_sbhd6")]
+overridden = Array[String]([])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(8, 0)
 actor_path = "uid://c7yhu5je8w1pf"
@@ -4395,6 +4735,8 @@ properties = {
 }
 
 [node name="SpawnHole31" parent="Spawns" unique_id=448779166 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2145.299, 2145.7488)
 prop_path = "res://src/Prop/SpawnHole.tscn"
@@ -4414,6 +4756,8 @@ tag_name = "player_detection"
 value = Rect2(-16, -128, 240, 288)
 
 [node name="VUActor" parent="Spawns/SpawnHole31" unique_id=29027627 instance=ExtResource("17_sbhd6")]
+overridden = Array[String]([])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(8, 0)
 actor_path = "uid://c7yhu5je8w1pf"
@@ -4434,6 +4778,8 @@ properties = {
 }
 
 [node name="SpawnHole32" parent="Spawns" unique_id=2111930307 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2577.299, 2281.7488)
 prop_path = "res://src/Prop/SpawnHole.tscn"
@@ -4453,6 +4799,8 @@ tag_name = "player_detection"
 value = Rect2(-16, -128, 240, 288)
 
 [node name="VUActor" parent="Spawns/SpawnHole32" unique_id=906368542 instance=ExtResource("17_sbhd6")]
+overridden = Array[String]([])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(8, 0)
 actor_path = "uid://c7yhu5je8w1pf"
@@ -4473,6 +4821,8 @@ properties = {
 }
 
 [node name="Crusher91" parent="Spawns" unique_id=151143377 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2511.5527, 2142.7554)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -4502,6 +4852,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher92" parent="Spawns" unique_id=36579648 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2543.5527, 2142.7554)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -4531,6 +4883,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher93" parent="Spawns" unique_id=142055439 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2575.5527, 2142.7554)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -4560,6 +4914,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher94" parent="Spawns" unique_id=804135105 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2607.5527, 2142.7554)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -4589,6 +4945,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher95" parent="Spawns" unique_id=538125441 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2639.5527, 2142.7554)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -4618,6 +4976,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher96" parent="Spawns" unique_id=491896383 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2671.5527, 2142.7554)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -4647,6 +5007,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher97" parent="Spawns" unique_id=392442181 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2703.5527, 2142.7554)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -4676,6 +5038,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher98" parent="Spawns" unique_id=84421973 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2735.5527, 2142.7554)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -4705,6 +5069,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher99" parent="Spawns" unique_id=756323674 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2767.5527, 2142.7554)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -4734,6 +5100,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher100" parent="Spawns" unique_id=1113193304 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2799.5527, 2142.7554)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -4763,6 +5131,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher101" parent="Spawns" unique_id=293160278 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2831.5527, 2142.7554)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -4792,6 +5162,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher102" parent="Spawns" unique_id=1044252592 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2863.5527, 2142.7554)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -4821,6 +5193,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher103" parent="Spawns" unique_id=873382169 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2895.5527, 2142.7554)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -4850,6 +5224,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher104" parent="Spawns" unique_id=177361658 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2927.5527, 2142.7554)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -4879,6 +5255,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher105" parent="Spawns" unique_id=770435134 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2927.5527, 2430.7554)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -4908,6 +5286,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher106" parent="Spawns" unique_id=1544953853 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2895.5527, 2430.7554)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -4937,6 +5317,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher107" parent="Spawns" unique_id=1054453903 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2863.5527, 2430.7554)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -4966,6 +5348,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher108" parent="Spawns" unique_id=1769127937 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2831.5527, 2430.7554)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -4995,6 +5379,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher109" parent="Spawns" unique_id=818140486 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2799.5527, 2430.7554)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -5024,6 +5410,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher110" parent="Spawns" unique_id=2100070833 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2767.5527, 2430.7554)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -5053,6 +5441,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher111" parent="Spawns" unique_id=772459144 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2735.5527, 2430.7554)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -5082,6 +5472,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher112" parent="Spawns" unique_id=1165467572 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2703.5527, 2430.7554)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -5111,6 +5503,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher113" parent="Spawns" unique_id=1895368606 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2671.5527, 2430.7554)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -5140,6 +5534,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher114" parent="Spawns" unique_id=1658226220 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2639.5527, 2430.7554)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -5169,6 +5565,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher115" parent="Spawns" unique_id=784336793 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2607.5527, 2430.7554)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -5198,6 +5596,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher116" parent="Spawns" unique_id=117909883 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2575.5527, 2430.7554)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -5227,6 +5627,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher117" parent="Spawns" unique_id=1303754936 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2543.5527, 2430.7554)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -5256,6 +5658,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher118" parent="Spawns" unique_id=2111210388 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "path_type"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2511.5527, 2430.7554)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -5285,6 +5689,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="AmmoRefill" parent="Spawns" unique_id=1134375731 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["editor_hidden", "id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2144, 2048)
 prop_path = "res://src/Prop/AmmoRefill.tscn"
@@ -5295,6 +5701,8 @@ properties = {
 }
 
 [node name="AmmoRefill1" parent="Spawns" unique_id=1434110607 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["editor_hidden", "id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2160, 2048)
 prop_path = "res://src/Prop/AmmoRefill.tscn"
@@ -5305,6 +5713,8 @@ properties = {
 }
 
 [node name="BreakBlock" parent="Spawns" unique_id=1377931491 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2192, 2048)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5319,6 +5729,8 @@ properties = {
 }
 
 [node name="BreakBlock1" parent="Spawns" unique_id=1277733560 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2208, 2032)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5333,6 +5745,8 @@ properties = {
 }
 
 [node name="BreakBlock2" parent="Spawns" unique_id=96753567 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2192, 2032)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5347,6 +5761,8 @@ properties = {
 }
 
 [node name="BreakBlock3" parent="Spawns" unique_id=292676038 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2208, 2048)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5361,6 +5777,8 @@ properties = {
 }
 
 [node name="Crusher119" parent="Spawns" unique_id=1963716158 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3048, 2256)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -5390,6 +5808,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -8, 432, 160)
 
 [node name="Aikka" parent="Spawns" unique_id=1099288069 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2216, 1744)
 actor_path = "res://src/Actor/NPC/Aikka.tscn"
@@ -5408,6 +5828,8 @@ properties = {
 }
 
 [node name="BreakBlock4" parent="Spawns" unique_id=1381121339 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4128, 2160)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5422,6 +5844,8 @@ properties = {
 }
 
 [node name="BreakBlock5" parent="Spawns" unique_id=1882749979 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4128, 2176)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5436,6 +5860,8 @@ properties = {
 }
 
 [node name="BreakBlock6" parent="Spawns" unique_id=915789048 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4144, 2176)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5450,6 +5876,8 @@ properties = {
 }
 
 [node name="BreakBlock7" parent="Spawns" unique_id=1561013948 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4144, 2160)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5464,6 +5892,8 @@ properties = {
 }
 
 [node name="BreakBlock8" parent="Spawns" unique_id=822976937 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4176, 2096)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5478,6 +5908,8 @@ properties = {
 }
 
 [node name="BreakBlock9" parent="Spawns" unique_id=358985905 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4176, 2080)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5492,6 +5924,8 @@ properties = {
 }
 
 [node name="BreakBlock10" parent="Spawns" unique_id=1973368461 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4192, 2064)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5506,6 +5940,8 @@ properties = {
 }
 
 [node name="BreakBlock11" parent="Spawns" unique_id=1154095716 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4176, 2064)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5520,6 +5956,8 @@ properties = {
 }
 
 [node name="BreakBlock12" parent="Spawns" unique_id=1334253750 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3424, 2080)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5534,6 +5972,8 @@ properties = {
 }
 
 [node name="BreakBlock13" parent="Spawns" unique_id=1755242828 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3424, 2064)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5548,6 +5988,8 @@ properties = {
 }
 
 [node name="BreakBlock14" parent="Spawns" unique_id=1528228344 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3432, 2048)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5562,6 +6004,8 @@ properties = {
 }
 
 [node name="BreakBlock15" parent="Spawns" unique_id=1512566837 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3424, 1872)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5576,6 +6020,8 @@ properties = {
 }
 
 [node name="BreakBlock16" parent="Spawns" unique_id=1187293540 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3424, 1888)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5590,6 +6036,8 @@ properties = {
 }
 
 [node name="BreakBlock17" parent="Spawns" unique_id=705973918 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3424, 1904)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5604,6 +6052,8 @@ properties = {
 }
 
 [node name="BreakBlock18" parent="Spawns" unique_id=345451316 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2584, 1872)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5618,6 +6068,8 @@ properties = {
 }
 
 [node name="BreakBlock19" parent="Spawns" unique_id=556965841 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2576, 1888)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5632,6 +6084,8 @@ properties = {
 }
 
 [node name="BreakBlock20" parent="Spawns" unique_id=1967903346 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4144, 2352)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5646,6 +6100,8 @@ properties = {
 }
 
 [node name="BreakBlock21" parent="Spawns" unique_id=1538719840 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4144, 2336)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5660,6 +6116,8 @@ properties = {
 }
 
 [node name="BreakBlock22" parent="Spawns" unique_id=1651233455 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4160, 2336)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5674,6 +6132,8 @@ properties = {
 }
 
 [node name="BreakBlock23" parent="Spawns" unique_id=1241656552 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4160, 2352)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5688,6 +6148,8 @@ properties = {
 }
 
 [node name="BreakBlock24" parent="Spawns" unique_id=1980642186 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4176, 2352)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5702,6 +6164,8 @@ properties = {
 }
 
 [node name="BreakBlock25" parent="Spawns" unique_id=1402734033 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4128, 2352)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5716,6 +6180,8 @@ properties = {
 }
 
 [node name="BreakBlock26" parent="Spawns" unique_id=1341247604 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(4176, 2336)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5730,6 +6196,8 @@ properties = {
 }
 
 [node name="BreakBlock27" parent="Spawns" unique_id=864921325 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2816, 2256)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5744,6 +6212,8 @@ properties = {
 }
 
 [node name="BreakBlock28" parent="Spawns" unique_id=92369354 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2800, 2272)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5758,6 +6228,8 @@ properties = {
 }
 
 [node name="BreakBlock29" parent="Spawns" unique_id=1027285623 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2800, 2256)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5772,6 +6244,8 @@ properties = {
 }
 
 [node name="BreakBlock30" parent="Spawns" unique_id=2092649610 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2816, 2272)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5786,6 +6260,8 @@ properties = {
 }
 
 [node name="BreakBlock31" parent="Spawns" unique_id=1172295892 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2800, 2288)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5800,6 +6276,8 @@ properties = {
 }
 
 [node name="BreakBlock32" parent="Spawns" unique_id=62817789 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2864, 2304)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5814,6 +6292,8 @@ properties = {
 }
 
 [node name="BreakBlock33" parent="Spawns" unique_id=1271183868 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2864, 2288)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5828,6 +6308,8 @@ properties = {
 }
 
 [node name="BreakBlock34" parent="Spawns" unique_id=1779071388 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2880, 2272)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5842,6 +6324,8 @@ properties = {
 }
 
 [node name="BreakBlock35" parent="Spawns" unique_id=405663890 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3328, 1888)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5856,6 +6340,8 @@ properties = {
 }
 
 [node name="BreakBlock36" parent="Spawns" unique_id=863629970 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3328, 1904)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5870,6 +6356,8 @@ properties = {
 }
 
 [node name="BreakBlock37" parent="Spawns" unique_id=1099885557 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3328, 1936)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5884,6 +6372,8 @@ properties = {
 }
 
 [node name="BreakBlock38" parent="Spawns" unique_id=736596040 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3328, 1920)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5898,6 +6388,8 @@ properties = {
 }
 
 [node name="BreakBlock39" parent="Spawns" unique_id=1359400292 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3344, 1920)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5912,6 +6404,8 @@ properties = {
 }
 
 [node name="BreakBlock40" parent="Spawns" unique_id=2105116916 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3344, 1904)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5926,6 +6420,8 @@ properties = {
 }
 
 [node name="BreakBlock41" parent="Spawns" unique_id=220879938 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3360, 1904)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5940,6 +6436,8 @@ properties = {
 }
 
 [node name="BreakBlock42" parent="Spawns" unique_id=284304624 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3360, 1920)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5954,6 +6452,8 @@ properties = {
 }
 
 [node name="BreakBlock43" parent="Spawns" unique_id=1204250468 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3344, 1936)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5968,6 +6468,8 @@ properties = {
 }
 
 [node name="BreakBlock44" parent="Spawns" unique_id=972099080 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3360, 1872)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -5982,6 +6484,8 @@ properties = {
 }
 
 [node name="BreakBlock45" parent="Spawns" unique_id=975850134 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3392, 1840)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -5995,6 +6499,8 @@ properties = {
 }
 
 [node name="BreakBlock46" parent="Spawns" unique_id=448883998 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3376, 1888)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6009,6 +6515,8 @@ properties = {
 }
 
 [node name="BreakBlock47" parent="Spawns" unique_id=1126264339 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3376, 1904)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6023,6 +6531,8 @@ properties = {
 }
 
 [node name="BreakBlock48" parent="Spawns" unique_id=1301186498 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3376, 1920)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6037,6 +6547,8 @@ properties = {
 }
 
 [node name="BreakBlock49" parent="Spawns" unique_id=1707246807 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3360, 1936)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6051,6 +6563,8 @@ properties = {
 }
 
 [node name="BreakBlock50" parent="Spawns" unique_id=916868372 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3376, 1936)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6065,6 +6579,8 @@ properties = {
 }
 
 [node name="BreakBlock51" parent="Spawns" unique_id=812549993 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3392, 1936)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6079,6 +6595,8 @@ properties = {
 }
 
 [node name="BreakBlock52" parent="Spawns" unique_id=1281684394 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3392, 1920)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6093,6 +6611,8 @@ properties = {
 }
 
 [node name="BreakBlock53" parent="Spawns" unique_id=80932679 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3392, 1904)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6107,6 +6627,8 @@ properties = {
 }
 
 [node name="BreakBlock54" parent="Spawns" unique_id=1595153033 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3392, 1888)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6121,6 +6643,8 @@ properties = {
 }
 
 [node name="BreakBlock55" parent="Spawns" unique_id=1367044369 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3392, 1856)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6135,6 +6659,8 @@ properties = {
 }
 
 [node name="BreakBlock56" parent="Spawns" unique_id=1042197900 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3392, 1872)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6149,6 +6675,8 @@ properties = {
 }
 
 [node name="BreakBlock57" parent="Spawns" unique_id=1759078144 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3408, 1904)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6163,6 +6691,8 @@ properties = {
 }
 
 [node name="BreakBlock58" parent="Spawns" unique_id=381166110 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3408, 1888)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6177,6 +6707,8 @@ properties = {
 }
 
 [node name="BreakBlock59" parent="Spawns" unique_id=685333315 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3408, 1872)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6191,6 +6723,8 @@ properties = {
 }
 
 [node name="BreakBlock60" parent="Spawns" unique_id=1228153656 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3440, 1872)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6205,6 +6739,8 @@ properties = {
 }
 
 [node name="BreakBlock61" parent="Spawns" unique_id=1630382574 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3440, 1888)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6219,6 +6755,8 @@ properties = {
 }
 
 [node name="BreakBlock62" parent="Spawns" unique_id=1617288798 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3440, 1856)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6233,6 +6771,8 @@ properties = {
 }
 
 [node name="BreakBlock63" parent="Spawns" unique_id=2042536144 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3424, 1856)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6247,6 +6787,8 @@ properties = {
 }
 
 [node name="BreakBlock64" parent="Spawns" unique_id=606541908 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3424, 1824)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6261,6 +6803,8 @@ properties = {
 }
 
 [node name="BreakBlock65" parent="Spawns" unique_id=1681674560 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3440, 1824)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6275,6 +6819,8 @@ properties = {
 }
 
 [node name="BreakBlock66" parent="Spawns" unique_id=1030242920 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3424, 1840)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6289,6 +6835,8 @@ properties = {
 }
 
 [node name="BreakBlock67" parent="Spawns" unique_id=1644691977 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3440, 1840)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6303,6 +6851,8 @@ properties = {
 }
 
 [node name="BreakBlock68" parent="Spawns" unique_id=1587811962 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3456, 1824)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6317,6 +6867,8 @@ properties = {
 }
 
 [node name="BreakBlock69" parent="Spawns" unique_id=104329241 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3456, 1840)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6331,6 +6883,8 @@ properties = {
 }
 
 [node name="BreakBlock70" parent="Spawns" unique_id=1057108081 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3456, 1856)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6345,6 +6899,8 @@ properties = {
 }
 
 [node name="BreakBlock71" parent="Spawns" unique_id=1678441487 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3456, 1872)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6359,6 +6915,8 @@ properties = {
 }
 
 [node name="BreakBlock72" parent="Spawns" unique_id=1661961530 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3488, 1888)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6373,6 +6931,8 @@ properties = {
 }
 
 [node name="BreakBlock73" parent="Spawns" unique_id=1953499181 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3472, 1872)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6387,6 +6947,8 @@ properties = {
 }
 
 [node name="BreakBlock74" parent="Spawns" unique_id=1388274958 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3472, 1888)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6401,6 +6963,8 @@ properties = {
 }
 
 [node name="BreakBlock75" parent="Spawns" unique_id=2115848595 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3472, 1904)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6415,6 +6979,8 @@ properties = {
 }
 
 [node name="BreakBlock76" parent="Spawns" unique_id=389902775 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3488, 1920)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6429,6 +6995,8 @@ properties = {
 }
 
 [node name="BreakBlock77" parent="Spawns" unique_id=1673433618 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3504, 1872)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6443,6 +7011,8 @@ properties = {
 }
 
 [node name="BreakBlock78" parent="Spawns" unique_id=1842006592 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3488, 1856)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6457,6 +7027,8 @@ properties = {
 }
 
 [node name="BreakBlock79" parent="Spawns" unique_id=1822434081 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3488, 1872)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6471,6 +7043,8 @@ properties = {
 }
 
 [node name="BreakBlock80" parent="Spawns" unique_id=253383627 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3488, 1904)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6485,6 +7059,8 @@ properties = {
 }
 
 [node name="BreakBlock81" parent="Spawns" unique_id=781127123 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3504, 1936)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6499,6 +7075,8 @@ properties = {
 }
 
 [node name="BreakBlock82" parent="Spawns" unique_id=473082685 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3504, 1920)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6513,6 +7091,8 @@ properties = {
 }
 
 [node name="BreakBlock83" parent="Spawns" unique_id=362002716 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3488, 1936)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6527,6 +7107,8 @@ properties = {
 }
 
 [node name="BreakBlock84" parent="Spawns" unique_id=1388917929 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3472, 1920)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6541,6 +7123,8 @@ properties = {
 }
 
 [node name="BreakBlock85" parent="Spawns" unique_id=1098590400 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3472, 1936)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6555,6 +7139,8 @@ properties = {
 }
 
 [node name="BreakBlock86" parent="Spawns" unique_id=370608075 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2736, 2272)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6569,6 +7155,8 @@ properties = {
 }
 
 [node name="BreakBlock87" parent="Spawns" unique_id=1228994649 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2704, 2288)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6583,6 +7171,8 @@ properties = {
 }
 
 [node name="BreakBlock88" parent="Spawns" unique_id=1915913211 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2720, 2304)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6597,6 +7187,8 @@ properties = {
 }
 
 [node name="BreakBlock89" parent="Spawns" unique_id=1882397247 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2736, 2288)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6611,6 +7203,8 @@ properties = {
 }
 
 [node name="BreakBlock90" parent="Spawns" unique_id=822103351 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2720, 2288)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6625,6 +7219,8 @@ properties = {
 }
 
 [node name="BreakBlock91" parent="Spawns" unique_id=1971572264 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2192, 2016)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6639,6 +7235,8 @@ properties = {
 }
 
 [node name="BreakBlock92" parent="Spawns" unique_id=557965006 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2192, 2000)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6653,6 +7251,8 @@ properties = {
 }
 
 [node name="BreakBlock93" parent="Spawns" unique_id=1657965867 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2176, 2016)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6667,6 +7267,8 @@ properties = {
 }
 
 [node name="BreakBlock94" parent="Spawns" unique_id=1924634544 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2176, 2032)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6681,6 +7283,8 @@ properties = {
 }
 
 [node name="BreakBlock95" parent="Spawns" unique_id=700726060 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2176, 2048)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6695,6 +7299,8 @@ properties = {
 }
 
 [node name="BreakBlock96" parent="Spawns" unique_id=1721194975 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2208, 2016)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6709,6 +7315,8 @@ properties = {
 }
 
 [node name="BreakBlock97" parent="Spawns" unique_id=1116007347 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2208, 2000)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6723,6 +7331,8 @@ properties = {
 }
 
 [node name="BreakBlock98" parent="Spawns" unique_id=1139693107 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2208, 1984)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6737,6 +7347,8 @@ properties = {
 }
 
 [node name="BreakBlock99" parent="Spawns" unique_id=514774900 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2144, 2224)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6751,6 +7363,8 @@ properties = {
 }
 
 [node name="BreakBlock100" parent="Spawns" unique_id=2096836796 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2160, 2224)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6765,6 +7379,8 @@ properties = {
 }
 
 [node name="BreakBlock101" parent="Spawns" unique_id=594655265 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2176, 2224)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6779,6 +7395,8 @@ properties = {
 }
 
 [node name="BreakBlock102" parent="Spawns" unique_id=49100706 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2176, 2208)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6793,6 +7411,8 @@ properties = {
 }
 
 [node name="BreakBlock103" parent="Spawns" unique_id=329030541 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2160, 2208)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6807,6 +7427,8 @@ properties = {
 }
 
 [node name="BreakBlock104" parent="Spawns" unique_id=490174914 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2160, 2192)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6821,6 +7443,8 @@ properties = {
 }
 
 [node name="BreakBlock105" parent="Spawns" unique_id=1284263669 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2176, 2192)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6835,6 +7459,8 @@ properties = {
 }
 
 [node name="BreakBlock106" parent="Spawns" unique_id=119310507 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2160, 2176)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6849,6 +7475,8 @@ properties = {
 }
 
 [node name="BreakBlock107" parent="Spawns" unique_id=1858872067 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2144, 2208)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6863,6 +7491,8 @@ properties = {
 }
 
 [node name="BreakBlock108" parent="Spawns" unique_id=2132453952 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2144, 2192)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6877,6 +7507,8 @@ properties = {
 }
 
 [node name="BreakBlock109" parent="Spawns" unique_id=71102800 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2760, 2096)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6891,6 +7523,8 @@ properties = {
 }
 
 [node name="BreakBlock110" parent="Spawns" unique_id=744328307 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2760, 2080)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6905,6 +7539,8 @@ properties = {
 }
 
 [node name="BreakBlock111" parent="Spawns" unique_id=708112338 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2776, 2080)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6919,6 +7555,8 @@ properties = {
 }
 
 [node name="BreakBlock112" parent="Spawns" unique_id=413105399 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2776, 2096)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6933,6 +7571,8 @@ properties = {
 }
 
 [node name="BreakBlock113" parent="Spawns" unique_id=560089449 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3408, 2064)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6947,6 +7587,8 @@ properties = {
 }
 
 [node name="BreakBlock114" parent="Spawns" unique_id=52066303 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3416, 2048)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6961,6 +7603,8 @@ properties = {
 }
 
 [node name="BreakBlock115" parent="Spawns" unique_id=386095571 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3408, 2032)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6975,6 +7619,8 @@ properties = {
 }
 
 [node name="BreakBlock116" parent="Spawns" unique_id=408925860 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3392, 2032)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -6989,6 +7635,8 @@ properties = {
 }
 
 [node name="BreakBlock117" parent="Spawns" unique_id=1356732213 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3392, 2016)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -7003,6 +7651,8 @@ properties = {
 }
 
 [node name="BreakBlock118" parent="Spawns" unique_id=903873230 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3408, 2016)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -7017,6 +7667,8 @@ properties = {
 }
 
 [node name="BreakBlock119" parent="Spawns" unique_id=77708859 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3440, 2032)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -7031,6 +7683,8 @@ properties = {
 }
 
 [node name="BreakBlock120" parent="Spawns" unique_id=1582467572 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3440, 2016)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -7045,6 +7699,8 @@ properties = {
 }
 
 [node name="BreakBlock121" parent="Spawns" unique_id=1940744892 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3448, 2048)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -7059,6 +7715,8 @@ properties = {
 }
 
 [node name="BreakBlock122" parent="Spawns" unique_id=1066662824 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3400, 2000)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -7073,6 +7731,8 @@ properties = {
 }
 
 [node name="BreakBlock123" parent="Spawns" unique_id=1665397808 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3448, 2000)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -7087,6 +7747,8 @@ properties = {
 }
 
 [node name="BreakBlock124" parent="Spawns" unique_id=1841297552 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3416, 2000)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -7101,6 +7763,8 @@ properties = {
 }
 
 [node name="BreakBlock125" parent="Spawns" unique_id=20922495 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3432, 2000)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -7115,6 +7779,8 @@ properties = {
 }
 
 [node name="BreakBlock126" parent="Spawns" unique_id=628049690 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3440, 1984)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -7129,6 +7795,8 @@ properties = {
 }
 
 [node name="BreakBlock127" parent="Spawns" unique_id=52141430 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3456, 1984)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -7143,6 +7811,8 @@ properties = {
 }
 
 [node name="BreakBlock128" parent="Spawns" unique_id=205145752 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(3464, 1968)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -7157,6 +7827,8 @@ properties = {
 }
 
 [node name="BreakBlock129" parent="Spawns" unique_id=1911446183 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2592, 1888)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -7171,6 +7843,8 @@ properties = {
 }
 
 [node name="BreakBlock130" parent="Spawns" unique_id=1377062066 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2568, 1872)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -7185,6 +7859,8 @@ properties = {
 }
 
 [node name="BreakBlock131" parent="Spawns" unique_id=1942675093 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2576, 1856)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -7199,6 +7875,8 @@ properties = {
 }
 
 [node name="BreakBlock132" parent="Spawns" unique_id=747196455 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2560, 1856)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -7213,6 +7891,8 @@ properties = {
 }
 
 [node name="BreakBlock133" parent="Spawns" unique_id=1322151064 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2608, 1856)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -7227,6 +7907,8 @@ properties = {
 }
 
 [node name="BreakBlock134" parent="Spawns" unique_id=1909123952 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2600, 1872)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -7241,6 +7923,8 @@ properties = {
 }
 
 [node name="BreakBlock135" parent="Spawns" unique_id=1015864397 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2624, 1856)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -7255,6 +7939,8 @@ properties = {
 }
 
 [node name="BreakBlock136" parent="Spawns" unique_id=151916755 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2608, 1888)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -7269,6 +7955,8 @@ properties = {
 }
 
 [node name="BreakBlock137" parent="Spawns" unique_id=6761141 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2616, 1872)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -7283,6 +7971,8 @@ properties = {
 }
 
 [node name="BreakBlock138" parent="Spawns" unique_id=1425171504 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2632, 1840)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -7297,6 +7987,8 @@ properties = {
 }
 
 [node name="BreakBlock139" parent="Spawns" unique_id=2137708938 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2616, 1840)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -7311,6 +8003,8 @@ properties = {
 }
 
 [node name="BreakBlock140" parent="Spawns" unique_id=1355304049 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2568, 1840)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -7325,6 +8019,8 @@ properties = {
 }
 
 [node name="BreakBlock141" parent="Spawns" unique_id=881787084 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2584, 1840)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -7339,6 +8035,8 @@ properties = {
 }
 
 [node name="BreakBlock142" parent="Spawns" unique_id=1430421204 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2552, 1840)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -7353,6 +8051,8 @@ properties = {
 }
 
 [node name="BreakBlock143" parent="Spawns" unique_id=814494597 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2544, 1824)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -7367,6 +8067,8 @@ properties = {
 }
 
 [node name="BreakBlock144" parent="Spawns" unique_id=1394202732 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2560, 1824)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -7381,6 +8083,8 @@ properties = {
 }
 
 [node name="BreakBlock145" parent="Spawns" unique_id=212360071 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2576, 1824)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -7395,6 +8099,8 @@ properties = {
 }
 
 [node name="BreakBlock146" parent="Spawns" unique_id=1068380925 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2592, 1824)
 prop_path = "res://src/Prop/BreakBlock.tscn"
@@ -7409,6 +8115,8 @@ properties = {
 }
 
 [node name="Crusher120" parent="Spawns" unique_id=1380131670 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "travel_time"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2600, 1912)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
@@ -7439,6 +8147,8 @@ tag_name = "shape_define"
 value = Rect2(0, 0, 280, 152)
 
 [node name="HealthUpgrade" parent="Spawns" unique_id=1165805496 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2704, 2096)
 prop_path = "res://src/Prop/HealthUpgrade.tscn"
@@ -7449,6 +8159,8 @@ properties = {
 }
 
 [node name="SaveDisk" parent="Spawns" unique_id=1143351042 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2736, 2096)
 prop_path = "res://src/Prop/SaveDisk.tscn"
@@ -7459,6 +8171,8 @@ properties = {
 }
 
 [node name="PhysFan" parent="Spawns" unique_id=1479025217 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2800, 2096)
 prop_path = "res://src/Prop/PhysFan.tscn"
@@ -7489,6 +8203,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="Lilypad" parent="Spawns" unique_id=1570646544 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2624, 2096)
 prop_path = "res://src/Prop/Lilypad.tscn"
@@ -7501,6 +8217,8 @@ properties = {
 }
 
 [node name="Fan" parent="Spawns" unique_id=563478987 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2592, 2096)
 prop_path = "res://src/Prop/Fan.tscn"
@@ -7512,6 +8230,8 @@ properties = {
 }
 
 [node name="ChestItem" parent="Spawns" unique_id=1183909373 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2560, 2096)
 prop_path = "res://src/Prop/ChestItem.tscn"
@@ -7523,6 +8243,8 @@ properties = {
 }
 
 [node name="Bucket" parent="Spawns" unique_id=1074928038 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["editor_hidden", "id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2896, 2096)
 prop_path = "res://src/Prop/Bucket.tscn"
@@ -7533,6 +8255,8 @@ properties = {
 }
 
 [node name="HealthRefill" parent="Spawns" unique_id=292367048 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(2912, 2096)
 prop_path = "res://src/Prop/HealthRefill.tscn"
@@ -7543,6 +8267,8 @@ properties = {
 }
 
 [node name="Crusher121" parent="Spawns" unique_id=1549089889 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "loop", "path_type", "travel_time"])
+properties_version = 1
 position = Vector2(3696, 2480)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
 properties = {
@@ -7571,6 +8297,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="BreakBlock147" parent="Spawns" unique_id=1653995352 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3680, 2448)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -7584,6 +8312,8 @@ properties = {
 }
 
 [node name="BreakBlock148" parent="Spawns" unique_id=968197677 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3696, 2448)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -7597,6 +8327,8 @@ properties = {
 }
 
 [node name="BreakBlock149" parent="Spawns" unique_id=678496700 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3704, 2432)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -7610,6 +8342,8 @@ properties = {
 }
 
 [node name="BreakBlock150" parent="Spawns" unique_id=1984461022 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3712, 2416)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -7623,6 +8357,8 @@ properties = {
 }
 
 [node name="BreakBlock151" parent="Spawns" unique_id=893342660 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3720, 2400)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -7636,6 +8372,8 @@ properties = {
 }
 
 [node name="BreakBlock152" parent="Spawns" unique_id=1881824939 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3728, 2384)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -7649,6 +8387,8 @@ properties = {
 }
 
 [node name="BreakBlock153" parent="Spawns" unique_id=201854536 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3736, 2368)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -7662,6 +8402,8 @@ properties = {
 }
 
 [node name="BreakBlock154" parent="Spawns" unique_id=1262398396 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3744, 2352)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -7675,6 +8417,8 @@ properties = {
 }
 
 [node name="BreakBlock155" parent="Spawns" unique_id=2048278224 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3752, 2336)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -7688,6 +8432,8 @@ properties = {
 }
 
 [node name="BreakBlock156" parent="Spawns" unique_id=572854433 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3760, 2320)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -7701,6 +8447,8 @@ properties = {
 }
 
 [node name="BreakBlock157" parent="Spawns" unique_id=28621909 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3768, 2304)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -7714,6 +8462,8 @@ properties = {
 }
 
 [node name="BreakBlock158" parent="Spawns" unique_id=556988127 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3768, 2288)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -7727,6 +8477,8 @@ properties = {
 }
 
 [node name="BreakBlock159" parent="Spawns" unique_id=1854129488 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3768, 2272)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -7740,6 +8492,8 @@ properties = {
 }
 
 [node name="BreakBlock160" parent="Spawns" unique_id=150181195 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3768, 2256)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -7753,6 +8507,8 @@ properties = {
 }
 
 [node name="BreakBlock161" parent="Spawns" unique_id=202592894 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3768, 2240)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -7766,6 +8522,8 @@ properties = {
 }
 
 [node name="BreakBlock162" parent="Spawns" unique_id=1818234058 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3776, 2224)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -7779,6 +8537,8 @@ properties = {
 }
 
 [node name="BreakBlock163" parent="Spawns" unique_id=1680403422 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3760, 2224)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -7792,6 +8552,8 @@ properties = {
 }
 
 [node name="BreakBlock164" parent="Spawns" unique_id=833202796 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3744, 2224)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -7805,6 +8567,8 @@ properties = {
 }
 
 [node name="BreakBlock165" parent="Spawns" unique_id=1644098389 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3728, 2224)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -7818,6 +8582,8 @@ properties = {
 }
 
 [node name="BreakBlock166" parent="Spawns" unique_id=575659359 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3712, 2224)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -7831,6 +8597,8 @@ properties = {
 }
 
 [node name="BreakBlock167" parent="Spawns" unique_id=1863757148 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3696, 2224)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -7844,6 +8612,8 @@ properties = {
 }
 
 [node name="BreakBlock168" parent="Spawns" unique_id=959765775 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3680, 2224)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -7857,6 +8627,8 @@ properties = {
 }
 
 [node name="BreakBlock169" parent="Spawns" unique_id=552820335 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3664, 2224)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -7870,6 +8642,8 @@ properties = {
 }
 
 [node name="BreakBlock170" parent="Spawns" unique_id=100414865 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3648, 2224)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -7883,6 +8657,8 @@ properties = {
 }
 
 [node name="BreakBlock171" parent="Spawns" unique_id=1261718235 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3632, 2224)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -7896,6 +8672,8 @@ properties = {
 }
 
 [node name="BreakBlock172" parent="Spawns" unique_id=1138581137 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3616, 2224)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -7909,6 +8687,8 @@ properties = {
 }
 
 [node name="BreakBlock173" parent="Spawns" unique_id=1888624450 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3600, 2224)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -7922,6 +8702,8 @@ properties = {
 }
 
 [node name="BreakBlock174" parent="Spawns" unique_id=1682668469 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3608, 2240)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -7935,6 +8717,8 @@ properties = {
 }
 
 [node name="BreakBlock175" parent="Spawns" unique_id=1536804642 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3608, 2256)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -7948,6 +8732,8 @@ properties = {
 }
 
 [node name="BreakBlock176" parent="Spawns" unique_id=1544390584 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3608, 2288)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -7961,6 +8747,8 @@ properties = {
 }
 
 [node name="BreakBlock177" parent="Spawns" unique_id=1179397235 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3616, 2320)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -7974,6 +8762,8 @@ properties = {
 }
 
 [node name="BreakBlock178" parent="Spawns" unique_id=1763831399 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3632, 2352)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -7987,6 +8777,8 @@ properties = {
 }
 
 [node name="BreakBlock179" parent="Spawns" unique_id=1383319895 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3648, 2384)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -8000,6 +8792,8 @@ properties = {
 }
 
 [node name="BreakBlock180" parent="Spawns" unique_id=1627251244 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3664, 2416)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -8013,6 +8807,8 @@ properties = {
 }
 
 [node name="BreakBlock181" parent="Spawns" unique_id=1532386208 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3672, 2432)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -8026,6 +8822,8 @@ properties = {
 }
 
 [node name="BreakBlock182" parent="Spawns" unique_id=538238193 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3656, 2400)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -8039,6 +8837,8 @@ properties = {
 }
 
 [node name="BreakBlock183" parent="Spawns" unique_id=485356236 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3640, 2368)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -8052,6 +8852,8 @@ properties = {
 }
 
 [node name="BreakBlock184" parent="Spawns" unique_id=37226771 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3624, 2336)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -8065,6 +8867,8 @@ properties = {
 }
 
 [node name="BreakBlock185" parent="Spawns" unique_id=239262364 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3608, 2304)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -8078,6 +8882,8 @@ properties = {
 }
 
 [node name="BreakBlock186" parent="Spawns" unique_id=71989447 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3608, 2272)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -8091,6 +8897,8 @@ properties = {
 }
 
 [node name="BreakBlock187" parent="Spawns" unique_id=1504776585 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3624, 2304)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -8104,6 +8912,8 @@ properties = {
 }
 
 [node name="BreakBlock188" parent="Spawns" unique_id=1362332330 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3632, 2288)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -8117,6 +8927,8 @@ properties = {
 }
 
 [node name="BreakBlock189" parent="Spawns" unique_id=1440705837 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3640, 2272)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -8130,6 +8942,8 @@ properties = {
 }
 
 [node name="BreakBlock190" parent="Spawns" unique_id=699928668 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3648, 2256)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -8143,6 +8957,8 @@ properties = {
 }
 
 [node name="BreakBlock191" parent="Spawns" unique_id=338099398 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3648, 2352)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -8156,6 +8972,8 @@ properties = {
 }
 
 [node name="BreakBlock192" parent="Spawns" unique_id=1771357472 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3656, 2336)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -8169,6 +8987,8 @@ properties = {
 }
 
 [node name="BreakBlock193" parent="Spawns" unique_id=688911597 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3664, 2320)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -8182,6 +9002,8 @@ properties = {
 }
 
 [node name="BreakBlock194" parent="Spawns" unique_id=678616439 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3672, 2304)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -8195,6 +9017,8 @@ properties = {
 }
 
 [node name="BreakBlock195" parent="Spawns" unique_id=1857906947 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3680, 2288)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -8208,6 +9032,8 @@ properties = {
 }
 
 [node name="BreakBlock196" parent="Spawns" unique_id=964983699 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3696, 2288)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -8221,6 +9047,8 @@ properties = {
 }
 
 [node name="BreakBlock197" parent="Spawns" unique_id=1650687426 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3704, 2304)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -8234,6 +9062,8 @@ properties = {
 }
 
 [node name="BreakBlock198" parent="Spawns" unique_id=378276240 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3712, 2320)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -8247,6 +9077,8 @@ properties = {
 }
 
 [node name="BreakBlock199" parent="Spawns" unique_id=1058939755 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3720, 2336)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -8260,6 +9092,8 @@ properties = {
 }
 
 [node name="BreakBlock200" parent="Spawns" unique_id=1282347625 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3728, 2352)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -8273,6 +9107,8 @@ properties = {
 }
 
 [node name="BreakBlock201" parent="Spawns" unique_id=658744693 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3728, 2256)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -8286,6 +9122,8 @@ properties = {
 }
 
 [node name="BreakBlock202" parent="Spawns" unique_id=940127971 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3736, 2272)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -8299,6 +9137,8 @@ properties = {
 }
 
 [node name="BreakBlock203" parent="Spawns" unique_id=82450189 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3744, 2288)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -8312,6 +9152,8 @@ properties = {
 }
 
 [node name="BreakBlock204" parent="Spawns" unique_id=1095327625 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3680, 2240)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -8325,6 +9167,8 @@ properties = {
 }
 
 [node name="BreakBlock205" parent="Spawns" unique_id=1671894175 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3680, 2256)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -8338,6 +9182,8 @@ properties = {
 }
 
 [node name="BreakBlock206" parent="Spawns" unique_id=331436363 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3680, 2272)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -8351,6 +9197,8 @@ properties = {
 }
 
 [node name="BreakBlock207" parent="Spawns" unique_id=10553342 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3696, 2240)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -8364,6 +9212,8 @@ properties = {
 }
 
 [node name="BreakBlock208" parent="Spawns" unique_id=2023575997 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3696, 2256)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -8377,6 +9227,8 @@ properties = {
 }
 
 [node name="BreakBlock209" parent="Spawns" unique_id=1410754586 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3696, 2272)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -8390,6 +9242,8 @@ properties = {
 }
 
 [node name="BreakBlock210" parent="Spawns" unique_id=1850862677 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3752, 2304)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -8403,6 +9257,8 @@ properties = {
 }
 
 [node name="Billy17" parent="Spawns" unique_id=419175179 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3624, 2224)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -8429,6 +9285,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy18" parent="Spawns" unique_id=1154159333 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3768, 2224)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -8455,6 +9313,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Frog" parent="Spawns" unique_id=206817808 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(3672, 2224)
 actor_path = "res://src/Actor/Enemy/Frog.tscn"
 properties = {
@@ -8483,6 +9343,8 @@ tag_name = "tongue_range"
 lock_y = true
 
 [node name="Frog1" parent="Spawns" unique_id=793171184 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(3720, 2224)
 actor_path = "res://src/Actor/Enemy/Frog.tscn"
 properties = {
@@ -8511,6 +9373,8 @@ tag_name = "tongue_range"
 lock_y = true
 
 [node name="BreakBlock211" parent="Spawns" unique_id=2074654264 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3720, 2240)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -8524,6 +9388,8 @@ properties = {
 }
 
 [node name="BreakBlock212" parent="Spawns" unique_id=1882138241 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3656, 2240)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -8537,6 +9403,8 @@ properties = {
 }
 
 [node name="Billy19" parent="Spawns" unique_id=1452847125 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3656, 2320)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -8563,6 +9431,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy20" parent="Spawns" unique_id=58893335 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3736, 2320)
 actor_path = "res://src/Actor/Enemy/Billy.tscn"
 properties = {
@@ -8589,6 +9459,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Crusher122" parent="Spawns" unique_id=699357706 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "loop", "path_type", "travel_time"])
+properties_version = 1
 position = Vector2(3576, 2144)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
 properties = {
@@ -8617,6 +9489,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher123" parent="Spawns" unique_id=1272710795 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "loop", "path_type", "travel_time"])
+properties_version = 1
 position = Vector2(3608, 2144)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
 properties = {
@@ -8645,6 +9519,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher124" parent="Spawns" unique_id=897995733 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "loop", "path_type", "travel_time"])
+properties_version = 1
 position = Vector2(3640, 2144)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
 properties = {
@@ -8673,6 +9549,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher125" parent="Spawns" unique_id=2086247355 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "loop", "path_type", "travel_time"])
+properties_version = 1
 position = Vector2(3672, 2144)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
 properties = {
@@ -8701,6 +9579,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher126" parent="Spawns" unique_id=1436555294 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "loop", "path_type", "travel_time"])
+properties_version = 1
 position = Vector2(3432, 2280)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
 properties = {
@@ -8729,6 +9609,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher127" parent="Spawns" unique_id=1965629949 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "loop", "path_type", "travel_time"])
+properties_version = 1
 position = Vector2(3432, 2296)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
 properties = {
@@ -8757,6 +9639,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher128" parent="Spawns" unique_id=1524950007 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "loop", "path_type", "travel_time"])
+properties_version = 1
 position = Vector2(3432, 2312)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
 properties = {
@@ -8785,6 +9669,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher129" parent="Spawns" unique_id=1822031587 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "loop", "path_type", "travel_time"])
+properties_version = 1
 position = Vector2(3432, 2328)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
 properties = {
@@ -8813,6 +9699,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher130" parent="Spawns" unique_id=2008009162 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "loop", "path_type", "travel_time"])
+properties_version = 1
 position = Vector2(3432, 2344)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
 properties = {
@@ -8841,6 +9729,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Crusher131" parent="Spawns" unique_id=1816612167 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id", "loop", "path_type", "travel_time"])
+properties_version = 1
 position = Vector2(3432, 2360)
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
 properties = {
@@ -8869,6 +9759,8 @@ tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="BreakBlock213" parent="Spawns" unique_id=759727724 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3376, 2352)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -8882,6 +9774,8 @@ properties = {
 }
 
 [node name="BreakBlock214" parent="Spawns" unique_id=369670586 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3376, 2336)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -8895,6 +9789,8 @@ properties = {
 }
 
 [node name="BreakBlock215" parent="Spawns" unique_id=1032632067 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3376, 2320)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -8908,6 +9804,8 @@ properties = {
 }
 
 [node name="BreakBlock216" parent="Spawns" unique_id=726741968 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3392, 2352)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -8921,6 +9819,8 @@ properties = {
 }
 
 [node name="BreakBlock217" parent="Spawns" unique_id=1665599364 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3392, 2336)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -8934,6 +9834,8 @@ properties = {
 }
 
 [node name="BreakBlock218" parent="Spawns" unique_id=1797891206 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3392, 2304)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -8947,6 +9849,8 @@ properties = {
 }
 
 [node name="BreakBlock219" parent="Spawns" unique_id=1913548773 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3392, 2288)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -8960,6 +9864,8 @@ properties = {
 }
 
 [node name="BreakBlock220" parent="Spawns" unique_id=814041140 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3392, 2320)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -8973,6 +9879,8 @@ properties = {
 }
 
 [node name="Frog2" parent="Spawns" unique_id=1560664344 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3384, 2320)
 actor_path = "res://src/Actor/Enemy/Frog.tscn"
 properties = {
@@ -9002,6 +9910,8 @@ tag_name = "tongue_range"
 lock_y = true
 
 [node name="Frog3" parent="Spawns" unique_id=1328337470 instance=ExtResource("9_uly8o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3336, 2368)
 actor_path = "res://src/Actor/Enemy/Frog.tscn"
 properties = {
@@ -9031,6 +9941,8 @@ tag_name = "tongue_range"
 lock_y = true
 
 [node name="BreakBlock221" parent="Spawns" unique_id=466855979 instance=ExtResource("15_lfp3o")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3392, 2272)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {

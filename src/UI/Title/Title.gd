@@ -53,14 +53,14 @@ func exit():
 func _on_continue():
 	SaveSystem.read_player_data_from_save()
 	SaveSystem.read_level_data_from_save(w.current_level)
-	SaveSystem.read_dialog_data_from_save(w.current_level)
-	SaveSystem.copy_level_and_dialog_data_from_save_to_temp()
+	SaveSystem.copy_level_data_from_save_to_temp()
 	SaveSystem.read_mission_data_from_save()
 	SaveSystem.read_other_data_from_save()
 	exit()
 
 func _on_new():
 	SaveSystem.current_slot = SaveSystem.get_last_valid_slot() + 1
+	SaveSystem.start_new_game_data()
 	w.change_level_via_code(w.start_level_path, false)
 	exit()
 
