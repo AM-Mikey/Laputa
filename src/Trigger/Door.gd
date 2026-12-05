@@ -9,6 +9,7 @@ signal level_change(level, door_index)
 @export_file("*.tscn") var level: String
 @export var door_index: int = 0
 @export var same_level_next_index: int = 0
+@export var same_level_dont_reload: bool = false
 @export var locked = false
 @export var key_id = ""
 @export var eat_key = true
@@ -58,22 +59,34 @@ func player_interact(p: Player):
 func enter_door(p: Player):
 	assert(temporarily_locked == false)
 	temporarily_locked = true
-	await get_tree().physics_frame # This await prevents a small animation flicker
 	inp.can_act = false
+	await get_tree().physics_frame # This await prevents a small animation flicker
 	p.inspect_target = self
 	p.mm.change_state("inspect")
 	p.move_to(global_position + Vector2($CollisionShape2D.shape.size.x * 0.5, $CollisionShape2D.shape.size.y))
 	am.play("door")
-	var transition = TRANSITION.instantiate()
-	if w.bl.has_node("TransitionIris"):
-		w.bl.get_node("TransitionIris").free()
-	w.bl.add_child(transition)
-	await transition.get_node("AnimationPlayer").animation_finished
-	await get_tree().physics_frame
+	if !(same_level && same_level_dont_reload):
+		var transition = TRANSITION.instantiate()
+		if w.bl.has_node("TransitionIris"):
+			w.bl.get_node("TransitionIris").free()
+		w.bl.add_child(transition)
+		await transition.get_node("AnimationPlayer").animation_finished
+		await get_tree().physics_frame
+	else:
+		await get_tree().create_timer(0.25).timeout
+		p.visible = false
+		#var next_door = 
+		w.setup_door(same_level_next_index, null)
+		await get_tree().create_timer(0.25).timeout
+		pass # TODO: Pan camera properly
 	p.mm.change_state("run")
+	p.visible = true
 
 	if same_level:
-		emit_signal("level_change", w.current_level.scene_file_path, same_level_next_index)
+		if same_level_dont_reload:
+			inp.can_act = true
+		else:
+			emit_signal("level_change", w.current_level.scene_file_path, same_level_next_index)
 	else:
 		#var level_path = str("res://src/Level/" + level + ".tscn")
 		#if !FileAccess.file_exists(l):
