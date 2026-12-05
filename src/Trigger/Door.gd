@@ -12,6 +12,7 @@ signal level_change(level, door_index)
 @export var locked = false
 @export var key_id = ""
 @export var eat_key = true
+var temporarily_locked : bool = true # Prevents the player entering the door multiple times in a row before the transition happens
 
 var inspect_time = 0.5
 
@@ -19,9 +20,13 @@ func setup():
 	var _err = connect("level_change", Callable(w, "change_level_via_trigger"), CONNECT_DEFERRED)
 	trigger_type = "door"
 	w.emit_signal("finished_spawn_entities_step")
+	print("")
+	await get_tree().create_timer(1.2).timeout
+	temporarily_locked = false
 
 func player_interact(p: Player):
 	if !p.is_on_floor(): return
+	if temporarily_locked: return
 	if !locked || spent:
 		enter_door(p)
 	else:
@@ -51,6 +56,8 @@ func player_interact(p: Player):
 			p.look_dir = previous_look_dir
 
 func enter_door(p: Player):
+	assert(temporarily_locked == false)
+	temporarily_locked = true
 	await get_tree().physics_frame # This await prevents a small animation flicker
 	inp.can_act = false
 	p.inspect_target = self
@@ -62,6 +69,7 @@ func enter_door(p: Player):
 		w.bl.get_node("TransitionIris").free()
 	w.bl.add_child(transition)
 	await transition.get_node("AnimationPlayer").animation_finished
+	await get_tree().physics_frame
 	p.mm.change_state("run")
 
 	if same_level:
@@ -72,6 +80,8 @@ func enter_door(p: Player):
 			#printerr("ERROR: No Level With Name: ", level)
 			#return
 		emit_signal("level_change", level, door_index)
+	await get_tree().create_timer(1.2).timeout
+	temporarily_locked = false
 
 func expend_trigger():
 	spent = true
