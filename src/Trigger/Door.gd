@@ -1,4 +1,5 @@
 extends Trigger
+class_name Door
 
 const TRANSITION = preload("res://src/Effect/Transition/TransitionIris.tscn")
 const LOCKED = preload("res://src/Effect/Locked.tscn")
@@ -72,19 +73,30 @@ func enter_door(p: Player):
 		w.bl.add_child(transition)
 		await transition.get_node("AnimationPlayer").animation_finished
 		await get_tree().physics_frame
+		p.mm.change_state("run")
 	else:
 		await get_tree().create_timer(0.25).timeout
 		p.visible = false
 		#var next_door = 
-		w.setup_door(same_level_next_index, null)
-		await get_tree().create_timer(0.25).timeout
-		pass # TODO: Pan camera properly
-	p.mm.change_state("run")
-	p.visible = true
+		#w.setup_door(same_level_next_index, null)
+		var target_door: Door = null
+		for door: Door in get_tree().get_nodes_in_group("Doors"):
+			if door.door_index == self.same_level_next_index:
+				target_door = door
+				break
+		assert(target_door != null)
+		p.disable()
+		var t := create_tween()
+		var target_door_size: Vector2 = target_door.get_node("CollisionShape2D").shape.size
+		var target_pos = target_door.global_position + Vector2(target_door_size.x * 0.5, target_door_size.y)
+		t.tween_property(p, "global_position", target_pos, 1.6)
+		await t.finished
 
 	if same_level:
 		if same_level_dont_reload:
-			inp.can_act = true
+			p.enable() # Also enables inp
+			p.mm.change_state("run")
+			p.visible = true
 		else:
 			emit_signal("level_change", w.current_level.scene_file_path, same_level_next_index)
 	else:
