@@ -14,7 +14,9 @@
 [ext_resource type="Script" uid="uid://brk7rbnuu6omh" path="res://src/Actor/Boss/TreasureHunter/State/Air.gd" id="11_air"]
 [ext_resource type="Script" uid="uid://m1lqjufg0bce" path="res://src/Actor/Boss/TreasureHunter/State/Landing.gd" id="12_landing"]
 [ext_resource type="Script" uid="uid://cwvp2n5a0iofu" path="res://src/Actor/Boss/TreasureHunter/State/TransToPhase2.gd" id="13_0ri4u"]
+[ext_resource type="Script" uid="uid://djf0c6o2ltx7g" path="res://src/Actor/Boss/TreasureHunter/State/Sweep.gd" id="14_sweep"]
 [ext_resource type="PackedScene" uid="uid://5f0rh3vdufdg" path="res://src/Audio/PosSFX.tscn" id="15_bf7eb"]
+[ext_resource type="Script" uid="uid://dqwbc6igt6klg" path="res://src/Actor/Boss/TreasureHunter/State/PropellerSweep.gd" id="15_propeller_sweep"]
 [ext_resource type="AudioStream" uid="uid://dgfwmtereofk6" path="res://assets/SFX/TreasureHunterPropellerLoop.mp3" id="16_wmy4b"]
 [ext_resource type="AudioStream" uid="uid://dpa10btoljo1q" path="res://assets/SFX/TreasureHunterPropellerRevLoop.mp3" id="17_wmy4b"]
 
@@ -960,6 +962,9 @@ size = Vector2(50, 45)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_SwingHitbox"]
 size = Vector2(15, 25)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bgbn8"]
+size = Vector2(17, 32)
+
 [node name="TreasureHunter" type="CharacterBody2D" unique_id=147745042 groups=["Actors", "Bosses", "Enemies", "Entities"]]
 collision_layer = 2
 collision_mask = 520
@@ -993,6 +998,7 @@ script = ExtResource("4_lvjic")
 metadata/_custom_type_script = "uid://bkttdvnxv3ulk"
 
 [node name="Timer" type="Timer" parent="StateMachine/Ground" unique_id=674287737]
+wait_time = 1.5
 one_shot = true
 
 [node name="GroundShoot" type="Node" parent="StateMachine" unique_id=1133531667]
@@ -1041,10 +1047,6 @@ one_shot = true
 wait_time = 0.5
 one_shot = true
 
-[node name="SweepFireTimer" type="Timer" parent="StateMachine/Air" unique_id=75274493]
-wait_time = 0.5
-one_shot = true
-
 [node name="Phase2SmokeTimer" type="Timer" parent="StateMachine/Air" unique_id=2112720123]
 process_callback = 0
 wait_time = 0.3
@@ -1068,6 +1070,24 @@ one_shot = true
 [node name="Phase2BulletHellBulletSpawn" type="Timer" parent="StateMachine/Air" unique_id=1348413815]
 process_callback = 0
 wait_time = 0.1
+one_shot = true
+
+[node name="Sweep" type="Node" parent="StateMachine" unique_id=1982736451]
+script = ExtResource("14_sweep")
+
+[node name="SweepFireTimer" type="Timer" parent="StateMachine/Sweep" unique_id=75274493]
+wait_time = 0.5
+one_shot = true
+
+[node name="PropellerSweep" type="Node" parent="StateMachine" unique_id=1547283619]
+script = ExtResource("15_propeller_sweep")
+
+[node name="EndLag" type="Timer" parent="StateMachine/PropellerSweep" unique_id=348647135]
+wait_time = 0.3
+one_shot = true
+
+[node name="Telegraph" type="Timer" parent="StateMachine/PropellerSweep" unique_id=1323451866]
+wait_time = 0.8
 one_shot = true
 
 [node name="Landing" type="Node" parent="StateMachine" unique_id=690660678]
@@ -1159,6 +1179,17 @@ position = Vector2(-10.5, -14.5)
 shape = SubResource("RectangleShape2D_SwingHitbox")
 debug_color = Color(1, 0, 0, 0.235294)
 
+[node name="PropellerHitbox" type="Area2D" parent="." unique_id=646588321]
+collision_layer = 262144
+collision_mask = 65536
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PropellerHitbox" unique_id=372973161]
+position = Vector2(-16.5, -24)
+shape = SubResource("RectangleShape2D_bgbn8")
+debug_color = Color(1, 0, 0, 0.235294)
+
 [node name="PropellerLoop" parent="." unique_id=1094658765 instance=ExtResource("15_bf7eb")]
 stream = ExtResource("16_wmy4b")
 volume_db = 10.0
@@ -1181,12 +1212,14 @@ pitch_scale = 1.5
 [connection signal="timeout" from="StateMachine/Air/DurationTimer" to="StateMachine/Air" method="_on_DurationTimer_timeout"]
 [connection signal="timeout" from="StateMachine/Air/FlareTimer" to="StateMachine/Air" method="_on_FlareTimer_timeout"]
 [connection signal="timeout" from="StateMachine/Air/ReloadTimer" to="StateMachine/Air" method="_on_ReloadTimer_timeout"]
-[connection signal="timeout" from="StateMachine/Air/SweepFireTimer" to="StateMachine/Air" method="_on_SweepFireTimer_timeout"]
 [connection signal="timeout" from="StateMachine/Air/Phase2SmokeTimer" to="StateMachine/Air" method="_on_Phase2SmokeTimer_timeout"]
 [connection signal="timeout" from="StateMachine/Air/Phase2SparkTimer" to="StateMachine/Air" method="_on_Phase2SparkTimer_timeout"]
 [connection signal="timeout" from="StateMachine/Air/Phase2BulletHellCooldown" to="StateMachine/Air" method="_on_Phase2BulletHellCooldown_timeout"]
 [connection signal="timeout" from="StateMachine/Air/Phase2BulletHellDuration" to="StateMachine/Air" method="_on_Phase2BulletHellDuration_timeout"]
 [connection signal="timeout" from="StateMachine/Air/Phase2BulletHellBulletSpawn" to="StateMachine/Air" method="_on_Phase2BulletHellBulletSpawn_timeout"]
+[connection signal="timeout" from="StateMachine/Sweep/SweepFireTimer" to="StateMachine/Sweep" method="_on_SweepFireTimer_timeout"]
+[connection signal="timeout" from="StateMachine/PropellerSweep/EndLag" to="StateMachine/PropellerSweep" method="_on_EndLag_timeout"]
+[connection signal="timeout" from="StateMachine/PropellerSweep/Telegraph" to="StateMachine/PropellerSweep" method="_on_Telegraph_timeout"]
 [connection signal="timeout" from="StateMachine/MoveTo/Phase2SmokeTimer" to="StateMachine/MoveTo" method="_on_Phase2SmokeTimer_timeout"]
 [connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
 [connection signal="area_exited" from="Hitbox" to="." method="_on_hitbox_area_exited"]
@@ -1194,3 +1227,4 @@ pitch_scale = 1.5
 [connection signal="body_entered" from="MeleeDetector" to="." method="_on_PlayerDetector_body_entered"]
 [connection signal="body_exited" from="MeleeDetector" to="." method="_on_PlayerDetector_body_exited"]
 [connection signal="area_entered" from="SwingHitbox" to="." method="_on_SwingHitbox_area_entered"]
+[connection signal="area_entered" from="PropellerHitbox" to="." method="_on_PropellerHitbox_area_entered"]

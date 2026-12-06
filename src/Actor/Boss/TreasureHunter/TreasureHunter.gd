@@ -167,6 +167,8 @@ func play_sound_rev(start := true):
 func update_animation():
 	if is_node_ready():
 		$MeleeDetector.scale.x = 1.0 if look_dir.x < 0.0 else -1.0
+		$SwingHitbox.scale.x = 1.0 if look_dir.x < 0.0 else -1.0
+		$PropellerHitbox.scale.x = 1.0 if look_dir.x < 0.0 else -1.0
 		$Sprite2D.flip_h = look_dir.x >= 0.0
 		$Hotspot/GunNozzle.position = gun_nozzle_position
 		$Hotspot/GunNozzle.position.x *= look_dir.x
@@ -207,6 +209,13 @@ func _on_SwingHitbox_area_entered(area: Area2D):
 		#Engine.time_scale = 0.01
 		#await get_tree().create_timer(0.4, false, true, true).timeout
 		#Engine.time_scale = 1.0
+
+
+func _on_PropellerHitbox_area_entered(area: Area2D) -> void:
+	if area.get_collision_layer_value(17):
+		#var knockback_direction = Vector2(look_dir.x * 100.0,-20.0)
+		area.get_parent().hit(2.0, look_dir, $PropellerHitbox)
+
 
 func _on_GroundRush_area_entered(area: Area2D) -> void:
 	if area.get_collision_layer_value(17):
