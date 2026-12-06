@@ -1,4 +1,5 @@
 extends Trigger
+class_name Door
 
 const TRANSITION = preload("res://src/Effect/Transition/TransitionIris.tscn")
 const LOCKED = preload("res://src/Effect/Locked.tscn")
@@ -9,9 +10,11 @@ signal level_change(level, door_index)
 @export_file("*.tscn") var level: String
 @export var door_index: int = 0
 @export var same_level_next_index: int = 0
+@export var same_level_dont_reload: bool = false
 @export var locked = false
 @export var key_id = ""
 @export var eat_key = true
+var temporarily_locked : bool = true # Prevents the player entering the door multiple times in a row before the transition happens
 
 var inspect_time = 0.5
 
@@ -19,9 +22,13 @@ func setup():
 	var _err = connect("level_change", Callable(w, "change_level_via_trigger"), CONNECT_DEFERRED)
 	trigger_type = "door"
 	w.emit_signal("finished_spawn_entities_step")
+	print("")
+	await get_tree().create_timer(1.2).timeout
+	temporarily_locked = false
 
 func player_interact(p: Player):
 	if !p.is_on_floor(): return
+	if temporarily_locked: return
 	if !locked || spent:
 		enter_door(p)
 	else:
@@ -51,27 +58,58 @@ func player_interact(p: Player):
 			p.look_dir = previous_look_dir
 
 func enter_door(p: Player):
-	await get_tree().physics_frame # This await prevents a small animation flicker
+	assert(temporarily_locked == false)
+	temporarily_locked = true
 	inp.can_act = false
-	p.inspect_target = self
+	await get_tree().physics_frame #prevents animation flicker
+	p.inspect_target = $CollisionShape2D
 	p.mm.change_state("inspect")
 	p.move_to(global_position + Vector2($CollisionShape2D.shape.size.x * 0.5, $CollisionShape2D.shape.size.y))
 	am.play("door")
-	var transition = TRANSITION.instantiate()
-	if w.bl.has_node("TransitionIris"):
-		w.bl.get_node("TransitionIris").free()
-	w.bl.add_child(transition)
-	await transition.get_node("AnimationPlayer").animation_finished
-	p.mm.change_state("run")
+	if !(same_level && same_level_dont_reload):
+		var transition = TRANSITION.instantiate()
+		if w.bl.has_node("TransitionIris"):
+			w.bl.get_node("TransitionIris").free()
+		w.bl.add_child(transition)
+		await transition.get_node("AnimationPlayer").animation_finished
+		await get_tree().physics_frame
+		p.mm.change_state("run")
+	else:
+		await get_tree().create_timer(0.25).timeout
+		p.visible = false
+		#var next_door =
+		#w.setup_door(same_level_next_index, null)
+		var target_door: Door = null
+		for door: Door in get_tree().get_nodes_in_group("Doors"):
+			if door.door_index == self.same_level_next_index:
+				target_door = door
+				break
+		assert(target_door != null)
+		p.disable()
+		var t := create_tween()
+		var target_door_size: Vector2 = target_door.get_node("CollisionShape2D").shape.size
+		var target_pos = target_door.global_position + Vector2(target_door_size.x * 0.5, target_door_size.y)
+		t.tween_property(p, "global_position", target_pos, 1.6)
+		await t.finished
 
 	if same_level:
-		emit_signal("level_change", w.current_level.scene_file_path, same_level_next_index)
+		if same_level_dont_reload:
+			p.enable() # Also enables inp
+			p.mm.change_state("run")
+			await get_tree().physics_frame
+			await get_tree().process_frame
+			am.play("door")
+			p.visible = true
+		else:
+			emit_signal("level_change", w.current_level.scene_file_path, same_level_next_index)
 	else:
 		#var level_path = str("res://src/Level/" + level + ".tscn")
 		#if !FileAccess.file_exists(l):
 			#printerr("ERROR: No Level With Name: ", level)
 			#return
 		emit_signal("level_change", level, door_index)
+	await get_tree().create_timer(1.2).timeout
+	temporarily_locked = false
 
 func expend_trigger():
 	spent = true
