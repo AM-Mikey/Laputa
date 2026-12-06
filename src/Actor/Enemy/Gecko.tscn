@@ -119,17 +119,35 @@ tracks/1/keys = {
 "values": [0.0]
 }
 
+[sub_resource type="Animation" id="Animation_mvj52"]
+resource_name = "Stuck"
+length = 0.4
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [16, 17, 18, 19]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_hpx8l"]
 _data = {
 &"Crawl": SubResource("Animation_qsmhk"),
 &"Fall": SubResource("Animation_1jc3m"),
 &"Idle": SubResource("3"),
 &"Land": SubResource("Animation_bkm1i"),
-&"RESET": SubResource("Animation_8fv4h")
+&"RESET": SubResource("Animation_8fv4h"),
+&"Stuck": SubResource("Animation_mvj52")
 }
 
 [node name="Gecko" type="CharacterBody2D" unique_id=1359591718 groups=["Actors", "Enemies", "Entities"]]
-visibility_layer = 2
 collision_layer = 2
 collision_mask = 8
 floor_max_angle = 0.17453292
@@ -185,10 +203,11 @@ shape = SubResource("RectangleShape2D_1jc3m")
 debug_color = Color(0, 0.627451, 0.27450982, 0.078431375)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=342499573]
+physics_interpolation_mode = 2
 position = Vector2(0, -16)
 texture = ExtResource("3_bkm1i")
 hframes = 4
-vframes = 4
+vframes = 5
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1763209571]
 libraries/ = SubResource("AnimationLibrary_hpx8l")

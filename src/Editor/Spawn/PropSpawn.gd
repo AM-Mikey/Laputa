@@ -2,6 +2,8 @@ extends Area2D
 
 @export_file var prop_path
 @export var properties = {}
+@export var overridden: Array[String] = [] #names in properties set on the prop, see SpawnProperties
+@export var properties_version := 0
 
 var allow_spawn := true
 var physics_prop_spawn_distance = 0.001
@@ -13,7 +15,7 @@ func _draw():
 	if prop == "": return
 
 	match prop:
-		"PhysFan":
+		"PhysFan", "PhysFanNoSwitch":
 			var from_point = Vector2(8.0, 8.0)
 			var to_point = $Distance.position
 			var color = Color.CYAN
@@ -67,10 +69,11 @@ func _ready():
 
 func initialize(): #first time set up properties
 	var prop = load(prop_path).instantiate()
-	for p in prop.get_property_list():
-		if p["usage"] == 4102 || p["usage"] == 69638: #exported properties
-			properties[p["name"]] = [prop.get(p["name"]), p["type"], p["hint_string"] if p["hint"] == PROPERTY_HINT_ENUM else ""]
+	overridden = []
+	properties_version = SpawnProperties.VERSION
+	properties = SpawnProperties.rebuild({}, [], prop, SpawnProperties.is_exported_prop)
 	properties["id"] = [name, TYPE_STRING, ""]
+	SpawnProperties.mark_overridden(self, "id")
 
 	setup_vus(prop)
 	prop.free()
@@ -78,21 +81,15 @@ func initialize(): #first time set up properties
 		on_property_changed(p, properties[p][0])
 
 
-func reinitialize(): #makes sure properties are up to date and in the right order without deleting old values
-	var old_properties = properties
-	properties = {}
+func reinitialize(): #makes sure properties are up to date and in the right order: overridden values are kept, the rest come from the scene
 	var prop = load(prop_path).instantiate()
-	for p in prop.get_property_list():
-		if p["usage"] == 4102 || p["usage"] == 69638: #exported properties
-			if old_properties.has(p["name"]):
-				properties[p["name"]] = old_properties[p["name"]]
-			else:
-				properties[p["name"]] = [prop.get(p["name"]), p["type"], p["hint_string"] if p["hint"] == PROPERTY_HINT_ENUM else ""]
+	SpawnProperties.refresh(self, prop, SpawnProperties.is_exported_prop)
 
 	setup_vus(prop)
 	prop.free()
 	for p in properties: # init all special interaction when changing property
 		on_property_changed(p, properties[p][0])
+
 
 func spawn():
 	if !allow_spawn: return
@@ -101,7 +98,7 @@ func spawn():
 		return
 
 	var prop = load(prop_path).instantiate()
-	for p in properties:
+	for p in SpawnProperties.get_applied(properties, overridden, properties_version, prop):
 		prop.set(p, properties[p][0])
 	prop.name = name
 	if prop.is_in_group("PhysicsProps"):
@@ -178,7 +175,7 @@ func on_vu_value_changed(vu, _old_value, new_value):
 	if prop == "": return
 
 	match prop:
-		"PhysFan":
+		"PhysFan", "PhysFanNoSwitch":
 			if vu.is_in_group("VUVectors") and vu.tag_name == "wind_dir":
 				var distance_waypoint = $Distance
 				var true_wp_pos = $Distance.position - Vector2(8.0, 8.0) - 8.0 * new_value

@@ -27,7 +27,7 @@ text = "Version:"
 
 [node name="Title" type="TextureRect" parent="." unique_id=1893686185]
 layout_mode = 2
-size_flags_horizontal = 4
+size_flags_horizontal = 0
 size_flags_vertical = 0
 mouse_filter = 2
 texture = ExtResource("4_03odi")
@@ -35,31 +35,39 @@ stretch_mode = 2
 
 [node name="VBox" type="VBoxContainer" parent="." unique_id=1745499973]
 layout_mode = 2
+size_flags_horizontal = 8
 
-[node name="Spacer" type="Control" parent="VBox" unique_id=539599292]
-custom_minimum_size = Vector2(0, 48)
+[node name="Continue" parent="VBox" unique_id=439565389 instance=ExtResource("4_n14jg")]
 layout_mode = 2
+size_flags_horizontal = 8
+text = "Continue"
 
 [node name="New" parent="VBox" unique_id=1082688312 instance=ExtResource("4_n14jg")]
 layout_mode = 2
+size_flags_horizontal = 8
 text = "New Game"
 
 [node name="Load" parent="VBox" unique_id=949136124 instance=ExtResource("4_n14jg")]
 layout_mode = 2
+size_flags_horizontal = 8
 text = "Load Game"
 
 [node name="Options" parent="VBox" unique_id=910375674 instance=ExtResource("4_n14jg")]
 layout_mode = 2
+size_flags_horizontal = 8
 text = "Options"
 
 [node name="KeyGuide" parent="VBox" unique_id=1175018240 instance=ExtResource("4_n14jg")]
 layout_mode = 2
-text = "How To Play"
+size_flags_horizontal = 8
+text = "Debug Hotkeys"
 
 [node name="Level" parent="VBox" unique_id=2112246992 instance=ExtResource("4_n14jg")]
 layout_mode = 2
+size_flags_horizontal = 8
 text = "Level Select"
 
 [node name="Quit" parent="VBox" unique_id=388169599 instance=ExtResource("4_n14jg")]
 layout_mode = 2
+size_flags_horizontal = 8
 text = "Quit"

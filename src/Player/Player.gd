@@ -24,28 +24,32 @@ signal invincibility_end()
 @export var max_hp: int = 16
 @export var money: int = 0
 @export var iframe_time: float = 1.5
+@export var controller_death_gradient: Gradient
 
 #STATES
 
-var invincible = false
-var disabled = false
-@export var die_from_falling = true
+var invincible: bool = false
+var disabled: bool = false
+@export var die_from_falling: bool = true
 
 #var is_on_conveyor = false
-var enemies_touching = []
-var is_on_ssp = false
-var is_crouching = false
-var forbid_crouching = false
-var is_in_water = false
-var is_in_coyote = false
-var wind_areas_inside := []
-var dead = false
-var do_bubbles = true
+var enemies_touching: Array = []
+var is_on_ssp: bool = false
+var is_crouching: bool = false
+var forbid_crouching: bool = false
+var is_in_water: bool = false
+var is_in_coyote: bool = false
+var load_zones_inside: Array = []
+var wind_areas_inside: Array = []
+var dead: bool = false
+var do_bubbles: bool = true
 @export var controller_id: int = 0
 
 
 var item_array: Array[Item]
-var topic_array: Array[Topic] #[load("res://src/Dialog/Topic/Dinero.tres")]
+var topic_array: Array[Topic] #known topics in the order they were learned; follows known_topics, change it with learn_topic()
+var known_topics: Dictionary = {} #{topic_id: [paragraph_id, ...]} what the book knows about each topic, saved with player data
+var read_conversations: Dictionary = {} #{level_name: {conversation_name: true}} conversations the player has finished, saved with player data
 var inspect_target: Node = null
 var experience_number: Node = null
 var damage_number: Node = null
@@ -123,7 +127,8 @@ func enemy_exited(enemy):
 
 
 func hit(damage, knockback_direction, _hitbox):
-	if not disabled and not invincible:
+	if !disabled && !invincible:
+		mm.knockback_direction = knockback_direction
 		if damage > 0:
 			hp -= damage
 			am.play("pc_hurt")
@@ -156,24 +161,26 @@ func hit(damage, knockback_direction, _hitbox):
 
 			var active_gun = guns.get_child(0)
 			if active_gun != null:
-				active_gun.xp = active_gun.xp - (damage * 2)
+				#print(roundi(1.5 * (damage / float(max_hp)) * active_gun.xp_loss_multiplier))
+				active_gun.xp -= roundi(1.5 * (damage / float(max_hp)) * active_gun.xp_loss_multiplier) #NOTE: if we have an issue here put a cap to the loss to the bottom of the previous level (can't lose two levels then)
+
 				if active_gun.level == 1:
 					active_gun.xp = max(active_gun.xp, 0)
 				if active_gun.xp < 0:
 					$GunManager.level_down(false)
 				emit_signal("guns_updated", guns.get_children(), "take_damage")
 
-		if knockback_direction != Vector2.ZERO:
+		if knockback_direction != Vector2.ZERO && !dead && mm.current_state != mm.states["minecart"]: #no kb while riding
 			#print("Knockback in Dir: " + str(knockback_direction))
 			mm.knockback_direction = knockback_direction
-			mm.snap_vector = Vector2.ZERO
 			mm.change_state("knockback")
 
 
-func do_iframes():
+func do_iframes(time := iframe_time):
+	if dead: return
 	invincible = true
 	$EffectPlayer.play("FlashIframe")
-	iframe_timer.start(iframe_time)
+	iframe_timer.start(max(time, iframe_timer.time_left))
 
 
 func hit_again(): #TODO: prioritize this for all forms of damage, not just enemies
@@ -189,31 +196,48 @@ func hit_again(): #TODO: prioritize this for all forms of damage, not just enemi
 	hit(toughtest_damage, knockback_direction, toughest_enemy.get_node("Hitbox"))
 
 
-func die():
-	if not dead:
+func die(via_kill_box = false):
+	if !dead:
+		inp.can_act = false
 		dead = true
-		disabled = true
-		w.add_child(DEATH_CAMERA.instantiate())
-		visible = false
+		mm.get_node("States/Death").die_via_kill_box = via_kill_box
+		invincible = true
 
+		$EffectPlayer.play("RESET")
+		#$Sprite2D.modulate = Color.WHITE
+		#$GunManager/Guns.modulate = Color.WHITE
+
+		var dc = DEATH_CAMERA.instantiate()
+		w.add_child(dc)
 		var explosion = EXPLOSION.instantiate()
 		explosion.position = global_position
+		explosion.process_mode = Node.PROCESS_MODE_ALWAYS
 		w.middle_front.add_child(explosion)
+		if !via_kill_box:
+			get_tree().paused = true
+			await get_tree().create_timer(0.5).timeout
+			get_tree().paused = false
+		mm.change_state("death")
+		am.play("pc_die")
+		am.play_music("gameover")
+		oup.fade_to_gradient(controller_death_gradient, 0.1)
 
-		w.ui.add_child(load("res://src/UI/DeathScreen/DeathScreen.tscn").instantiate())
+
+
 		if f.hud():
 			f.hud().free()
-		queue_free()
 
 
 
 ### SIGNALS ###
 
 func _on_IframeTimer_timeout() -> void:
+	if dead: return
+	$EffectPlayer.stop()
+	if mm.current_state == mm.states["fly"]: return
 	invincible = false
 	emit_signal("invincibility_end")
-	$EffectPlayer.stop()
-	if not enemies_touching.is_empty():
+	if !enemies_touching.is_empty():
 		hit_again()
 
 
@@ -321,10 +345,62 @@ func setup_hud():
 	emit_signal("guns_updated", guns.get_children(), "set_up")
 	emit_signal("money_updated", money)
 
+#Entries are topic ids ("topic", "Topic" works too), optionally with a paragraph: "topic:paragraph"
 func setup_topics(topic_string_array):
 	for t in topic_string_array:
-		var topic = load("res://src/Dialog/Topic/%s.tres" % t)
+		var parts = t.split(":")
+		learn_topic(parts[0], parts[1] if parts.size() > 1 else "basic")
+
+
+func learn_topic(topic_id: String, paragraph := "basic") -> bool:
+	topic_id = topic_id.strip_edges().to_snake_case()
+	var topic = Topic.load_by_id(topic_id)
+	if topic == null:
+		return false
+	if paragraph != "basic" and !topic.has_paragraph(paragraph):
+		printerr("ERROR: topic %s has no paragraph %s, teaching only basic" % [topic_id, paragraph])
+		paragraph = "basic"
+	var is_new = false
+	if !known_topics.has(topic_id):
+		known_topics[topic_id] = []
 		topic_array.append(topic)
+		is_new = true
+	for p in ["basic", paragraph]:
+		if !known_topics[topic_id].has(p):
+			known_topics[topic_id].append(p)
+			is_new = true
+	return is_new
+
+func knows_topic(topic_id: String) -> bool:
+	return known_topics.has(topic_id.to_snake_case())
+
+func get_known_topic(topic_id: String) -> Topic:
+	topic_id = topic_id.to_snake_case()
+	for t in topic_array:
+		if t.get_id() == topic_id:
+			return t
+	return null
+
+func get_known_paragraphs(topic_id: String) -> Array:
+	return known_topics.get(topic_id.to_snake_case(), [])
+
+func set_known_topics(saved: Dictionary):
+	known_topics = {}
+	topic_array.clear()
+	for topic_id in saved:
+		var topic = Topic.load_by_id(topic_id)
+		if topic == null:
+			continue
+		known_topics[topic_id] = Array(saved[topic_id]).duplicate()
+		topic_array.append(topic)
+
+func mark_conversation_read(level_name: String, conversation_name: String):
+	if !read_conversations.has(level_name):
+		read_conversations[level_name] = {}
+	read_conversations[level_name][conversation_name] = true
+
+func has_read_conversation(level_name: String, conversation_name: String) -> bool:
+	return read_conversations.has(level_name) and read_conversations[level_name].has(conversation_name)
 
 func setup_items(item_string_array):
 	for i in item_string_array:

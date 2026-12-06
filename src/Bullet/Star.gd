@@ -11,7 +11,7 @@ var touched_floor = false
 
 @onready var pc = f.pc()
 @onready var pc_on_floor = pc.is_on_floor()
-@onready var pc_held_down = Input.is_action_pressed("look_down") && inp.can_act
+@onready var pc_held_down = inp.analogstick.y >= inp.Y_axis_shoot_deadzone && inp.can_act
 
 func setup():
 	$FizzleTimer.start(f_time)
@@ -64,6 +64,7 @@ func get_initial_velocity() -> Vector2:
 ### SIGNALS ###
 
 func _on_CollisionDetector_body_entered(body): #shadows
+	if is_riders_cart(body): return
 	if not body is TileMapLayer:
 		#armor
 		if body.get_collision_layer_value(6):
@@ -71,6 +72,7 @@ func _on_CollisionDetector_body_entered(body): #shadows
 				do_fizzle("armor")
 		#enemys
 		elif body.get_collision_layer_value(2):
+			if blocked_by_armor_on_path(): return
 			var blood_dir = get_blood_dir(body)
 			if not touched_floor:
 				body.hit(damage, blood_dir, $PlayerCollisionDetector)

@@ -71,6 +71,8 @@ text = "Master Volume: 100%"
 [node name="Slider" type="HSlider" parent="Margin/Scroll/VBox/MasterVolume" unique_id=552506102]
 layout_mode = 2
 size_flags_horizontal = 7
+focus_neighbor_right = NodePath("../../HBox/VBoxContainer/MusicVolume/Slider")
+focus_neighbor_bottom = NodePath("../../HBox/VBoxContainer/MusicVolume/Slider")
 max_value = 20.0
 value = 10.0
 scrollable = false
@@ -97,6 +99,10 @@ text = "Music Volume: 100%"
 [node name="Slider" type="HSlider" parent="Margin/Scroll/VBox/HBox/VBoxContainer/MusicVolume" unique_id=1829743232]
 layout_mode = 2
 size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../../../../MasterVolume/Slider")
+focus_neighbor_top = NodePath("../../../../MasterVolume/Slider")
+focus_neighbor_right = NodePath("../../../VBoxContainer2/SFXVolume/Slider")
+focus_neighbor_bottom = NodePath("../../../VBoxContainer2/SFXVolume/Slider")
 max_value = 10.0
 value = 10.0
 scrollable = false
@@ -116,12 +122,16 @@ text = "Camera Pan Speed: 1.5"
 [node name="Slider" type="HSlider" parent="Margin/Scroll/VBox/HBox/VBoxContainer/CameraPanSpeed" unique_id=566326898]
 layout_mode = 2
 size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../../../VBoxContainer2/SFXVolume/Slider")
+focus_neighbor_top = NodePath("../../../VBoxContainer2/SFXVolume/Slider")
+focus_neighbor_right = NodePath("../../../../VBox/GunScreenShake/Slider")
+focus_neighbor_bottom = NodePath("../../../../VBox/GunScreenShake/Slider")
 min_value = 0.1
 max_value = 2.0
 step = 0.1
 value = 1.0
 scrollable = false
-tick_count = 11
+tick_count = 20
 ticks_on_borders = true
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="Margin/Scroll/VBox/HBox" unique_id=1216060655]
@@ -141,6 +151,10 @@ text = "SFX Volume: 100%"
 [node name="Slider" type="HSlider" parent="Margin/Scroll/VBox/HBox/VBoxContainer2/SFXVolume" unique_id=1640422647]
 layout_mode = 2
 size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../../../VBoxContainer/MusicVolume/Slider")
+focus_neighbor_top = NodePath("../../../VBoxContainer/MusicVolume/Slider")
+focus_neighbor_right = NodePath("../../../VBoxContainer/CameraPanSpeed/Slider")
+focus_neighbor_bottom = NodePath("../../../VBoxContainer/CameraPanSpeed/Slider")
 max_value = 10.0
 value = 10.0
 scrollable = false
@@ -168,6 +182,10 @@ text = "Gun Screen Shake: 100%"
 [node name="Slider" type="HSlider" parent="Margin/Scroll/VBox/VBox/GunScreenShake" unique_id=1198177565]
 layout_mode = 2
 size_flags_horizontal = 7
+focus_neighbor_left = NodePath("../../../HBox/VBoxContainer/CameraPanSpeed/Slider")
+focus_neighbor_top = NodePath("../../../HBox/VBoxContainer/CameraPanSpeed/Slider")
+focus_neighbor_right = NodePath("../../OtherScreenShake/Slider")
+focus_neighbor_bottom = NodePath("../../OtherScreenShake/Slider")
 max_value = 1.0
 step = 0.1
 value = 1.0
@@ -188,6 +206,10 @@ text = "Other Screen Shake: 100%"
 [node name="Slider" type="HSlider" parent="Margin/Scroll/VBox/VBox/OtherScreenShake" unique_id=1285456581]
 layout_mode = 2
 size_flags_horizontal = 7
+focus_neighbor_left = NodePath("../../GunScreenShake/Slider")
+focus_neighbor_top = NodePath("../../GunScreenShake/Slider")
+focus_neighbor_right = NodePath("../../../DisplayMode/OptionButton")
+focus_neighbor_bottom = NodePath("../../../DisplayMode/OptionButton")
 max_value = 1.0
 step = 0.1
 value = 1.0
@@ -213,6 +235,10 @@ text = "Display Mode"
 [node name="OptionButton" type="OptionButton" parent="Margin/Scroll/VBox/DisplayMode" unique_id=738208106]
 layout_mode = 2
 size_flags_horizontal = 2
+focus_neighbor_left = NodePath("../../VBox/OtherScreenShake/Slider")
+focus_neighbor_top = NodePath("../../VBox/OtherScreenShake/Slider")
+focus_neighbor_right = NodePath("../../../../../Corner/Margin/HBox/Reset")
+focus_neighbor_bottom = NodePath("../../../../../Corner/Margin/HBox/Reset")
 item_count = 4
 popup/item_0/text = "windowed"
 popup/item_0/id = 0
@@ -246,6 +272,7 @@ theme_override_styles/panel = ExtResource("1")
 layout_mode = 2
 
 [node name="MouseLock" type="HBoxContainer" parent="Margin/Scroll/VBox" unique_id=198550148]
+visible = false
 custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
 
@@ -257,8 +284,13 @@ text = "Mouse Lock"
 [node name="CheckButton" type="CheckButton" parent="Margin/Scroll/VBox/MouseLock" unique_id=1658597763]
 layout_mode = 2
 size_flags_horizontal = 2
+focus_neighbor_left = NodePath("../../ResolutionScale/OptionButton")
+focus_neighbor_top = NodePath("../../ResolutionScale/OptionButton")
+focus_neighbor_right = NodePath("../../../../../Corner/Margin/HBox/Reset")
+focus_neighbor_bottom = NodePath("../../../../../Corner/Margin/HBox/Reset")
 
 [node name="DeleteSave" type="HBoxContainer" parent="Margin/Scroll/VBox" unique_id=869168218]
+visible = false
 custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
 
@@ -320,11 +352,10 @@ icon_alignment = 1
 
 [connection signal="value_changed" from="Margin/Scroll/VBox/MasterVolume/Slider" to="." method="on_mastervolume_changed"]
 [connection signal="value_changed" from="Margin/Scroll/VBox/HBox/VBoxContainer/MusicVolume/Slider" to="." method="on_musicvolume_changed"]
-[connection signal="value_changed" from="Margin/Scroll/VBox/HBox/VBoxContainer/SFXVolume/Slider" to="." method="on_sfxvolume_changed"]
-[connection signal="value_changed" from="Margin/Scroll/VBox/VBox/GunScreenShake/Slider" to="." method="on_gunscreenshake_value_changed"]
-[connection signal="value_changed" from="Margin/Scroll/VBox/VBox/OtherScreenShake/Slider" to="." method="on_otherscreenshake_value_changed"]
 [connection signal="value_changed" from="Margin/Scroll/VBox/HBox/VBoxContainer/CameraPanSpeed/Slider" to="." method="_on_camera_pan_speed_changed"]
 [connection signal="value_changed" from="Margin/Scroll/VBox/HBox/VBoxContainer2/SFXVolume/Slider" to="." method="on_sfxvolume_changed"]
+[connection signal="value_changed" from="Margin/Scroll/VBox/VBox/GunScreenShake/Slider" to="." method="on_gunscreenshake_value_changed"]
+[connection signal="value_changed" from="Margin/Scroll/VBox/VBox/OtherScreenShake/Slider" to="." method="on_otherscreenshake_value_changed"]
 [connection signal="item_selected" from="Margin/Scroll/VBox/DisplayMode/OptionButton" to="." method="on_displaymode_changed"]
 [connection signal="item_selected" from="Margin/Scroll/VBox/ResolutionScale/OptionButton" to="." method="on_resolutionscale_changed"]
 [connection signal="toggled" from="Margin/Scroll/VBox/MouseLock/CheckButton" to="." method="on_mouselock"]

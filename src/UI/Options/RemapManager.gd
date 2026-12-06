@@ -13,20 +13,33 @@ var action_button_panel_tween_time = 0.1
 var button_text_color_temp = Color(0.988, 0.22, 0.22)
 
 #note, combination inputs are not remapped using this system, such as ui_text_caret_word_left
-#note2, some of these actions may need a default input along with the remapped one (ui_acept on enter for example) right now we don't do this.
+#note2, some of these actions may need a default input along with the remapped one (ui_accept on enter for example) right now we don't do this.
+
+#every action that can be remapped from a config menu (KeyConfig / ControllerConfig)
+var remappable_actions : Array[String] = [
+	"move_left",
+	"move_right",
+	"look_up",
+	"look_down",
+	"jump",
+	"fire_manual",
+	"fire_automatic",
+	"direction_lock",
+	"gun_right",
+	"gun_left",
+	"inventory",
+	"pause",
+	"ui_accept",
+	"ui_cancel",
+	]
+
+#secondary actions that always follow a main action's remap
 #structure: "main_action": ["grouped_action_one"]
 var action_groups = {
 	"move_left": ["ui_left", "ui_text_caret_left"],
 	"move_right": ["ui_right", "ui_text_caret_right"],
 	"look_up": ["ui_up", "ui_text_caret_up"],
 	"look_down": ["inspect", "ui_down", "ui_text_caret_down"],
-	"jump": ["ui_accept"],
-	"fire_manual": ["ui_cancel"],
-	"fire_automatic": [],
-	"inventory": [],
-	"gun_right": [],
-	"gun_left": [],
-	"pause": []
 	}
 
 var remapped_ui_actions : Array [String] = [
@@ -58,52 +71,28 @@ func set_temp_action_input(event, device_type):
 		"controller":
 			temp_action_input = temp_action_controller_input
 
-	#check duplicate in temp (no need to check InputMap, temp already copies this)
-	if temp_action_input.values().has(input_array):
-		am.play("ui_deny")
-		action_buttons[current_listening_action].set_pressed(false)
-		current_listening_action = null
-		print("already using this input")
-	else:
-		temp_action_input[current_listening_action] = input_array
+	#inputs may be shared between any number of actions, so no duplicate check here
+	temp_action_input[current_listening_action] = input_array
+	if !unsaved_action.has(current_listening_action):
 		unsaved_action.append(current_listening_action)
-		match device_type:
-			"keyboard":
-				p.set_button_text(true)
-				action_buttons[current_listening_action].set_pressed(false)
-			"controller":
-				p.set_action_button_icons(true)
-				action_buttons[current_listening_action].set_pressed(false)
+	match device_type:
+		"keyboard":
+			p.set_button_text(true)
+		"controller":
+			p.set_action_button_icons(true)
+	action_buttons[current_listening_action].set_pressed(false)
 
 
 func reset_temp_action_input():
 	unsaved_action = []
-	temp_action_keyboard_input = {
-	"move_left": convert_input_event_to_array(get_action_input_event("move_left", "keyboard")),
-	"move_right": convert_input_event_to_array(get_action_input_event("move_right", "keyboard")),
-	"look_up": convert_input_event_to_array(get_action_input_event("look_up", "keyboard")),
-	"look_down": convert_input_event_to_array(get_action_input_event("look_down", "keyboard")),
-	"jump": convert_input_event_to_array(get_action_input_event("jump", "keyboard")),
-	"fire_manual": convert_input_event_to_array(get_action_input_event("fire_manual", "keyboard")),
-	"fire_automatic": convert_input_event_to_array(get_action_input_event("fire_automatic", "keyboard")),
-	"gun_right": convert_input_event_to_array(get_action_input_event("gun_right", "keyboard")),
-	"gun_left": convert_input_event_to_array(get_action_input_event("gun_left", "keyboard")),
-	"inventory": convert_input_event_to_array(get_action_input_event("inventory", "keyboard")),
-	"pause": convert_input_event_to_array(get_action_input_event("pause", "keyboard"))
-	}
-	temp_action_controller_input = {
-	"move_left": convert_input_event_to_array(get_action_input_event("move_left", "controller")),
-	"move_right": convert_input_event_to_array(get_action_input_event("move_right", "controller")),
-	"look_up": convert_input_event_to_array(get_action_input_event("look_up", "controller")),
-	"look_down": convert_input_event_to_array(get_action_input_event("look_down", "controller")),
-	"jump": convert_input_event_to_array(get_action_input_event("jump", "controller")),
-	"fire_manual": convert_input_event_to_array(get_action_input_event("fire_manual", "controller")),
-	"fire_automatic": convert_input_event_to_array(get_action_input_event("fire_automatic", "controller")),
-	"gun_right": convert_input_event_to_array(get_action_input_event("gun_right", "controller")),
-	"gun_left": convert_input_event_to_array(get_action_input_event("gun_left", "controller")),
-	"inventory": convert_input_event_to_array(get_action_input_event("inventory", "controller")),
-	"pause": convert_input_event_to_array(get_action_input_event("pause", "controller")),
-	}
+	temp_action_keyboard_input = {}
+	temp_action_controller_input = {}
+	for action in remappable_actions:
+		if !InputMap.has_action(action):
+			printerr("ERROR: remappable action not in InputMap: ", action)
+			continue
+		temp_action_keyboard_input[action] = convert_input_event_to_array(get_action_input_event(action, "keyboard"))
+		temp_action_controller_input[action] = convert_input_event_to_array(get_action_input_event(action, "controller"))
 
 
 func confirm_action_input(device_type):
@@ -115,16 +104,18 @@ func confirm_action_input(device_type):
 			temp_action_input = temp_action_keyboard_input
 		"controller":
 			temp_action_input = temp_action_controller_input
-	for main_action in action_groups.keys():
-		if temp_action_input.has(main_action):
-			if temp_action_input[main_action] != null:
-				var new_input = convert_array_to_input_event(temp_action_input[main_action])
-				if new_input != null:
-					erase_old_input(main_action, device_type)
-					InputMap.action_add_event(main_action, new_input)
-					for secondary_action in action_groups[main_action]:
-						erase_old_input(secondary_action, device_type)
-						InputMap.action_add_event(secondary_action, new_input)
+	for main_action in temp_action_input.keys():
+		var input_array = temp_action_input[main_action]
+		if input_array == null or input_array.is_empty():
+			continue
+		var new_input = convert_array_to_input_event(input_array)
+		if new_input == null:
+			continue
+		erase_old_input(main_action, device_type)
+		InputMap.action_add_event(main_action, new_input)
+		for secondary_action in action_groups.get(main_action, []):
+			erase_old_input(secondary_action, device_type)
+			InputMap.action_add_event(secondary_action, new_input)
 	save_input_map()
 	match device_type:
 		"keyboard":
@@ -157,6 +148,7 @@ func tween_out_button_panel(panel):
 ### SAVE/LOAD ###
 
 func save_input_map(path = input_map_path):
+	TextInputGuard.restore_keys() #never save the map with the typing keys taken out (it strips them again next frame if still typing)
 	var data = {}
 	var input_actions = InputMap.get_actions()
 	for a in input_actions:
@@ -164,7 +156,7 @@ func save_input_map(path = input_map_path):
 			if remapped_ui_actions.has(a) == false:
 				continue
 		var inputs = []
-		for i in InputMap.action_get_events(a): #TODO: disallow controller inputs while in keyboard config #convert to use the converter
+		for i in InputMap.action_get_events(a):
 				if i is InputEventMouseButton:
 					inputs.append(["mouse", i.button_index])
 				if i is InputEventKey:
@@ -186,6 +178,7 @@ func save_input_map(path = input_map_path):
 
 
 func load_input_map(path = input_map_path): #called on savesystem load options #TODO: migrate to Inputconfig script
+	TextInputGuard.restore_keys() #otherwise the stripped keys would be put back on top of the loaded ones
 	var data
 	if FileAccess.file_exists(path):
 		var file = FileAccess.open(path, FileAccess.READ)
@@ -241,6 +234,8 @@ func convert_input_event_to_array(event) -> Array:
 
 func convert_array_to_input_event(array) -> InputEvent:
 	var out
+	if array == null or array.is_empty():
+		return null
 	match array[0]:
 		"mouse":
 			out = InputEventMouseButton.new()

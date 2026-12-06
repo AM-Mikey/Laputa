@@ -52,13 +52,19 @@ func display_options():
 		printerr("ERROR: OPTION COUNT ==: ", options.size())
 
 
-func _input(event):
-	if event.is_action_pressed("ui_up") && is_displaying:
+func _physics_process(_delta):
+	if !is_displaying:
+		return
+	var up = inp.pressed("ui_up", inp.pressbuffer, true)
+	var down = inp.pressed("ui_down", inp.pressbuffer, true)
+	if up and !down:
 		$UpDownTimer.start(up_down_cooldown_time)
 		option_up()
-	if event.is_action_pressed("ui_down") && is_displaying:
+	elif down and !up:
 		$UpDownTimer.start(up_down_cooldown_time)
 		option_down()
+
+func _input(event):
 	if event.is_action_pressed("ui_accept") && is_displaying && !is_exiting:
 		if selected_option == -1:
 			am.play("ui_deny")
@@ -80,6 +86,11 @@ func hide_options():
 		is_exiting = false
 		return
 
+	#stop the prompt's caret, or its next tick writes the prompt back into the box we switch to
+	db.get_node("FlashTimer").stop()
+	db.flash_type = db.FLASH_NONE
+	db.flash_step = 0
+
 	db.dl.text = ""
 	db.dl = db.get_node("NPC/DialogNPC")
 	db.change_background(db.get_node("NPC"))
@@ -95,6 +106,8 @@ func hide_options():
 			get_parent().get_node("CommandHandler").on_select_branch(selected_option)
 		"topics":
 			get_parent().get_node("CommandHandler").on_select_branch(ids[selected_option])
+		"mission_menu":
+			get_parent().on_mission_menu_selected(selected_option)
 	is_exiting = false
 
 ### HELPER ###
@@ -221,12 +234,16 @@ func _on_MainAnimationPlayer_animation_finished(anim_name: StringName):
 		is_entering = false
 
 
-func _on_UpDownTimer_timeout():
-	if inp.held("ui_up") and inp.held("ui_down"):
+func _on_UpDownTimer_timeout(): #hold-to-repeat
+	if !is_displaying:
 		return
-	elif inp.held("ui_up"):
+	var up = inp.held("ui_up", 900000000, 0, true)
+	var down = inp.held("ui_down", 900000000, 0, true)
+	if up and down:
+		return
+	elif up:
 		$UpDownTimer.start(up_down_cooldown_time)
 		option_up()
-	elif inp.held("ui_down"):
+	elif down:
 		$UpDownTimer.start(up_down_cooldown_time)
 		option_down()

@@ -28,7 +28,7 @@ func set_is_in_water(val):
 		super.set_is_in_water(val)
 	is_in_water = val
 
-func setup(): #Reminder: no function called can use await
+func setup():
 	match difficulty:
 		0:
 			hp = 2
@@ -50,20 +50,33 @@ func setup(): #Reminder: no function called can use await
 			$Sprite2D.texture = TX_2
 	damage_on_contact = base_damage
 	enemy_damage_on_contact = 999
+	safe_margin = 0.08
 	speed = Vector2.ZERO
 	gravity = 0
 	w.emit_signal("finished_spawn_entities_step")
+
+func link():
 	change_state("hang")
 
 
 func _on_physics_process(_delta):
 	if state == "stake":
-		velocity = Vector2.ZERO
+		#a landed stake keeps falling under gravity, so it drops when what it stands on moves away, and
+		#move_and_slide carries it along with a moving floor (minecarts, moving platforms)
+		velocity.x = 0.0
+		velocity.y += gravity * _delta
 	else:
 		velocity = calc_velocity(move_dir)
 	velocity.y = min(velocity.y, terminal_drop_velocity)
 	set_up_direction(FLOOR_NORMAL)
+	var locked_x := global_position.x
 	move_and_slide()
+	if state in ["hang", "hangactive", "drop"]:
+		#falls straight down: move_and_slide would otherwise carry it with a moving floor it touches
+		#(e.g. a golem's Standable) or add that floor's velocity when it leaves it
+		global_position.x = locked_x
+		velocity.x = 0.0
+	_check_run_wall()
 
 
 func enter_hang(_last_state):
@@ -91,6 +104,13 @@ func enter_drop(_last_state):
 
 func do_drop(_delta):
 	if is_on_floor():
+		#landing on an opted-in enemy's Standable (e.g. a golem's back) kills it instead of staking on it,
+		#then the drop continues onto whatever is below
+		var victim := _get_standable_victim()
+		if victim:
+			victim.hit(enemy_damage_on_contact, Vector2.DOWN, $Hitbox)
+			add_collision_exception_with(victim.get_node("Standable")) #fall through it even before it's freed
+			return
 		if difficulty == 0: #purple
 			change_state("stake")
 			return
@@ -110,15 +130,16 @@ func enter_squirm(_last_state):
 	$CollisionShape2D.set_deferred("disabled", true)
 	$GroundedCollision.set_deferred("disabled", false)
 
-	if target:
+	move_dir = Vector2.ZERO
+	if is_instance_valid(target):
 		match difficulty:
 			1:
-				move_dir = Vector2(sign(position.x - target.position.x), 0) #opposite direction of player
+				move_dir = Vector2(sign(global_position.x - target.global_position.x), 0) #opposite direction of player
 			2:
-				move_dir = Vector2(sign(target.position.x - position.x), 0) #direction of player
-	else:
-		# Randomize direction if no target exists
-		move_dir = Vector2([-1.0, 1.0].get(randi_range(0, 1)), 0)
+				move_dir = Vector2(sign(target.global_position.x - global_position.x), 0) #direction of player
+	if move_dir == Vector2.ZERO:
+		#Randomize direction if no target exists or the player is exactly underneath
+		move_dir = Vector2([-1.0, 1.0].pick_random(), 0)
 	match move_dir:
 		Vector2.LEFT: $Sprite2D.flip_h = false
 		Vector2.RIGHT: $Sprite2D.flip_h = true
@@ -135,15 +156,34 @@ func enter_run(_last_state):
 	$WallLeft.enabled = true
 
 func do_run(_delta):
-	match move_dir:
-		Vector2.LEFT:
-			$Sprite2D.flip_h = false
-			if ($WallLeft.is_colliding()):
-				move_dir = Vector2.RIGHT
-		Vector2.RIGHT:
-			$Sprite2D.flip_h = true
-			if ($WallRight.is_colliding()):
-				move_dir = Vector2.LEFT
+	var ahead := _wall_ray(move_dir)
+	var behind := _wall_ray(-move_dir)
+	#only turn when the way back is open, otherwise stop
+	if ahead && ahead.is_colliding() && !(behind && behind.is_colliding()):
+		_turn_around()
+	$Sprite2D.flip_h = move_dir == Vector2.RIGHT
+
+
+func _check_run_wall():
+	#catches obstacles the wall rays miss (low steps, corners)
+	if state != "run" || !is_on_wall(): return
+	var wall_normal := get_wall_normal()
+	if sign(wall_normal.x) != -sign(move_dir.x): return # wall isn't in our movement direction
+	var behind := _wall_ray(-move_dir)
+	if behind && behind.is_colliding(): return
+	_turn_around()
+
+
+func _turn_around():
+	move_dir = -move_dir
+	$Sprite2D.flip_h = move_dir == Vector2.RIGHT
+
+
+func _wall_ray(dir: Vector2) -> RayCast2D:
+	match dir:
+		Vector2.LEFT: return $WallLeft
+		Vector2.RIGHT: return $WallRight
+	return null
 
 
 func exit_run(_next_state):
@@ -155,21 +195,31 @@ func enter_stake(_last_state):
 	$AnimationPlayer.play("Stake")
 	am.play("enemy_stomp", self, null, 0.8, 0.1)
 	stake_shake()
-	await get_tree().process_frame
-	$CollisionShape2D.set_deferred("disabled", true) #so it doesn't see itself
+	#the body keeps its own shape so it can stand on things; it just ignores its own platform
+	add_collision_exception_with($Standable)
 	$Standable/CollisionShape2D.set_deferred("disabled", false)
 
 ### HELPERS ###
+
+#the enemy whose Standable we just landed on, if it opts in with killed_by_stalactites
+func _get_standable_victim() -> Node:
+	for i in get_slide_collision_count():
+		var collision := get_slide_collision(i)
+		if collision.get_normal().angle_to(FLOOR_NORMAL) > floor_max_angle: continue #not underneath us
+		var collider = collision.get_collider()
+		if !(collider is Node) || collider.name != "Standable": continue
+		var owner_enemy = collider.get_parent()
+		if owner_enemy != self && owner_enemy.has_method("hit") && owner_enemy.get("killed_by_stalactites") == true:
+			return owner_enemy
+	return null
 
 func stake_shake():
 	if f.pc():
 		var player_distance = f.pc().global_position.distance_to(global_position)
 		var max_distance := 512
 		var max_shape_pixels := 4.0
-		#var fall_velocity_modifier := (velocity.y * 300.0) / terminal_drop_velocity
 		var shake_pixels = remap(player_distance, 0, max_distance, max_shape_pixels, 0.0)
 		shake_pixels = clampf(shake_pixels, 0.0, max_shape_pixels)
-		#shake_pixels *= fall_velocity_modifier
 		f.pc().get_node("PlayerCamera").shake(shake_pixels, 0.2, 4.0)
 
 func land_impulse():
@@ -177,10 +227,8 @@ func land_impulse():
 		var player_distance = f.pc().global_position.distance_to(global_position)
 		var max_distance := 512
 		var max_shape_pixels := 2.0
-		#var fall_velocity_modifier := (velocity.y * 300.0) / terminal_drop_velocity
 		var shake_pixels = remap(player_distance, 0, max_distance, max_shape_pixels, 0.0)
 		shake_pixels = clampf(shake_pixels, 0.0, max_shape_pixels)
-		#shake_pixels *= fall_velocity_modifier
 		f.pc().get_node("PlayerCamera").impulse(Vector2.DOWN, shake_pixels, 0.2, land_impulse_curve)
 
 ### SIGNALS ###

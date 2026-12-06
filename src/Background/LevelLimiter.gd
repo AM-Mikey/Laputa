@@ -8,7 +8,7 @@ enum Focus {TOP, ONE_QUARTER, CENTER, THREE_QUARTERS, BOTTOM}
 enum TileMode {BOTH, HORIZONTAL, VERTICAL, NONE}
 
 @export var background_resource: Background
-	#set = set_background_resouce
+	#set = set_background_resource
 @export var texture: CompressedTexture2D
 @export var layers := 1
 @export var layer_scales: Dictionary
@@ -26,7 +26,7 @@ var layer_animation_offset = {} #used for moving bgs
 
 var a_star_grid: AStarGrid2D
 
-#func set_background_resouce(value): #note this goes through inspector on_changed code
+#func set_background_resource(value): #note this goes through inspector on_changed code
 	#background_resource = value
 	#print("set background resource")
 
@@ -210,6 +210,7 @@ func setup_a_star():
 					tiles_with_collision.append(Vector2i(column, row))
 	for tile_map_layer: TileMapLayer in tile_map.get_children():
 		for cell in tile_map_layer.get_used_cells():
+			if !a_star_grid.is_in_boundsv(cell): continue #tiles outside the level limiter aren't on the grid
 			var tile = tile_map_layer.get_cell_atlas_coords(cell)
 			if tiles_with_collision.has(tile):
 

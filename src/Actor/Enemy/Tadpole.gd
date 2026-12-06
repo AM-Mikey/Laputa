@@ -40,7 +40,7 @@ var scatter_cooldown_duration := 5.0
 var scatter_to_flock_cooldown_duration := 5.0
 var threats := []
 
-func setup(): #Reminder: no function called can use await
+func setup():
 	self_knockback = true
 	hp = 1
 	damage_on_contact = 0
@@ -49,6 +49,8 @@ func setup(): #Reminder: no function called can use await
 	do_bubbles = false
 	_find_water_trigger() #make sure triggers are spawned first for this to work
 	w.emit_signal("finished_spawn_entities_step")
+
+func link():
 	change_state("swim")
 
 
@@ -225,15 +227,23 @@ func _enforce_water_boundary():
 
 
 func _find_water_trigger():
+	var best_dist := INF
 	for t in get_tree().get_nodes_in_group("Triggers"):
-		if t.trigger_type == "water":
-			water_trigger = t
-			for child in t.get_children():
-				if child is CollisionShape2D and child.shape is RectangleShape2D:
-					var half = child.shape.size / 2.0
-					var center = t.global_position + child.position
-					water_rect = Rect2(center - half, child.shape.size)
-					return
+		if t.trigger_type != "water": continue
+		for child in t.get_children():
+			if child is CollisionShape2D and child.shape is RectangleShape2D:
+				var half = child.shape.size / 2.0
+				var center = t.global_position + child.position
+				var rect := Rect2(center - half, child.shape.size)
+				var closest := Vector2(
+					clamp(global_position.x, rect.position.x, rect.end.x),
+					clamp(global_position.y, rect.position.y, rect.end.y))
+				var dist := global_position.distance_squared_to(closest) # is 0 when inside water trigger
+				if dist < best_dist:
+					best_dist = dist
+					water_trigger = t
+					water_rect = rect
+				break
 
 
 ### FLOCK HELPERS ###

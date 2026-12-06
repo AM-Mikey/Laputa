@@ -1,12 +1,14 @@
 extends Node
 
 @onready var w = get_tree().get_root().get_node("World")
-@onready var pc = get_parent().get_parent().get_parent()
+@onready var pc: Player = get_parent().get_parent().get_parent()
 @onready var mm = pc.get_node("MovementManager")
 @onready var sprite = pc.get_node("Sprite2D")
 @onready var guns = pc.get_node("GunManager/Guns")
 @onready var ap = pc.get_node("AnimationPlayer")
+@onready var inspect: Area2D = pc.get_node("Inspect")
 
+const CART_PUSH_CATCHUP := 15.0 #px/s of extra speed per px of gap, closes the gap to the cart smoothly
 #var saved_move_dir := Vector2.ZERO #for the 2 frame stand
 var do_edge_turn: bool
 var push_left_wall := false
@@ -17,14 +19,25 @@ func state_process(delta):
 	set_player_directions()
 	pc.velocity = calc_velocity()
 
-	if (pc.get_node("WallLB").is_colliding() or pc.get_node("WallLT").is_colliding()) and pc.move_dir.x < 0:
+	#pushing a minecart
+	var left_wall: bool = pc.get_node("WallLB").is_colliding() or pc.get_node("WallLT").is_colliding()
+	var left_cart = get_pushed_minecart(-1, "WallLB", "WallLT") if pc.move_dir.x < 0 else null
+	if left_cart:
 		push_left_wall = true
-		pc.velocity.x = max(pc.velocity.x, 0)
+		pc.velocity.x = get_cart_push_velocity(left_cart, -1, pc.velocity.x)
+	elif left_wall and pc.move_dir.x < 0:
+		push_left_wall = true
+		pc.velocity.x = max(pc.velocity.x, 0.0)
 	else:
 		push_left_wall = false
-	if (pc.get_node("WallRB").is_colliding() or pc.get_node("WallRT").is_colliding()) and pc.move_dir.x > 0:
+	var right_wall: bool = pc.get_node("WallRB").is_colliding() or pc.get_node("WallRT").is_colliding()
+	var right_cart = get_pushed_minecart(1, "WallRB", "WallRT") if pc.move_dir.x > 0 else null
+	if right_cart:
 		push_right_wall = true
-		pc.velocity.x = min(pc.velocity.x, 0)
+		pc.velocity.x = get_cart_push_velocity(right_cart, 1, pc.velocity.x)
+	elif right_wall and pc.move_dir.x > 0:
+		push_right_wall = true
+		pc.velocity.x = min(pc.velocity.x, 0.0)
 	else: push_right_wall = false
 
 	pc.move_and_slide()
@@ -35,11 +48,44 @@ func state_process(delta):
 
 	jump_processing()
 
+	if inp.pressed("inspect"):
+		var closest_thing: Node2D = null
+		var closest_thing_distance: = INF
+		var all_overlapping_nodes: Array [Node2D] = []
+		all_overlapping_nodes.append_array(inspect.get_overlapping_bodies())
+		all_overlapping_nodes.append_array(inspect.get_overlapping_areas())
+		for body: Node2D in all_overlapping_nodes:
+			if !body.has_method(&"player_interact"):
+				continue
+			if !body.has_method(&"get_center"):
+				continue
+			if body.has_method(&"is_interactable"):
+				# By default, assume that the interactable can be interacted with
+				# If the interactable has a method for checking if it is currently active,
+				# then we ask!
+				if !body.is_interactable(pc):
+					continue
+			var distance := pc.global_position.distance_to(body.get_center())
+			if distance < closest_thing_distance:
+				closest_thing_distance = distance
+				closest_thing = body
+
+		if closest_thing != null:
+			print("Interacting with ", closest_thing, " at a distance ", closest_thing_distance)
+			closest_thing.player_interact(pc)
+		else: #nothing else to interact with, get into minecart
+			var cart := get_rideable_cart_below()
+			if cart && cart.is_ride_blocked(): #a box or enemy on top
+				am.play("ui_deny")
+			elif cart:
+				mm.get_node("States/Minecart").ride(cart)
+				return
+
 ##Processes jumps and platform drops
 func jump_processing():
 	if f.db():
 		if f.db().is_exiting:
-			return #prevent the jump while db exists and is not exiting, this does allow holdjumping, though
+			return #prevent the jump while the db is exiting, so the ui_accept press that closed it doesn't also jump
 
 	if inp.pressed("jump") && inp.held("look_down") && pc.is_on_ssp && inp.can_act:
 		is_dropping = true
@@ -805,7 +851,7 @@ func play_animation(animation):
 
 	var run_group = ["run", "crouch_run", "back_run"]
 	#var edge_group = ["edge", "edge_front"] #dont blend these
-	var stand_group = ["edge_turn", "stand", "crouch", "stand_close", "stand_close_reverse", "slight_up_slope", "slight_down_slope", "up_slope", "down_slope", "up_slope_to_stand", "stand_to_up_slope", "stand_to_down_slope", "down_slope_to_stnad", "peak", "valley", "push", "slight_up_push", "slight_down_push", "up_push", "down_push"]
+	var stand_group = ["edge_turn", "stand", "crouch", "stand_close", "stand_close_reverse", "slight_up_slope", "slight_down_slope", "up_slope", "down_slope", "up_slope_to_stand", "stand_to_up_slope", "stand_to_down_slope", "down_slope_to_stand", "peak", "valley", "push", "slight_up_push", "slight_down_push", "up_push", "down_push"]
 
 	if run_group.has(animation):
 		ap.speed_scale = max((abs(pc.velocity.x)/mm.speed.x) * 2.0, 0.1)
@@ -868,6 +914,55 @@ func calc_velocity():
 	return out
 
 
+func get_wall_minecart(bottom_ray: String, top_ray: String) -> Node:
+	for ray_name in [bottom_ray, top_ray]:
+		var ray: RayCast2D = pc.get_node(ray_name)
+		if ray.is_colliding() and ray.get_collider() is Node and ray.get_collider().is_in_group("Minecarts"):
+			return ray.get_collider()
+	return null
+
+func is_pushing_minecart(dir: int) -> bool:
+	for cart in get_tree().get_nodes_in_group("Minecarts"):
+		if cart.push_dir == dir:
+			return true
+	return false
+
+func get_rideable_cart_below() -> Node:
+	if !pc.is_on_floor(): return null
+	var space: PhysicsDirectSpaceState2D = pc.get_world_2d().direct_space_state
+	for x in [-5.0, 0.0, 5.0]:
+		var from: Vector2 = pc.global_position + Vector2(x, -1.0)
+		var query := PhysicsRayQueryParameters2D.create(from, from + Vector2(0.0, 3.0), 8)
+		var hit := space.intersect_ray(query)
+		if hit.is_empty(): continue
+		var cart = hit.collider
+		if cart.is_in_group("Minecarts") && cart.get("rideable") && cart.get("rider") == null:
+			return cart
+	return null
+
+
+func get_pushed_minecart(dir: int, bottom_ray: String, top_ray: String) -> Node:
+	var cart = get_wall_minecart(bottom_ray, top_ray)
+	if cart: return cart
+	for c in get_tree().get_nodes_in_group("Minecarts"):
+		if c.push_dir == dir:
+			return c
+	return null
+
+
+func get_cart_push_velocity(cart: Node, dir: int, _walk_vx: float) -> float:
+	var rect: Rect2 = cart._get_rect()
+	var half_width := 6.0
+	var gap: float = rect.position.x - (pc.global_position.x + half_width) if dir > 0 \
+		else (pc.global_position.x - half_width) - rect.end.x
+	var target: float = cart.linear_velocity.x + dir * gap * CART_PUSH_CATCHUP
+	var max_speed: float = mm.speed.x
+	if abs(pc.move_dir.x) <= inp.Xaxis_clampzone: #same analog scaling as calc_velocity()
+		max_speed *= abs(pc.move_dir.x)
+	if dir > 0:
+		return clampf(target, 0.0, max_speed)
+	return clampf(target, -max_speed, 0.0)
+
 func get_vframe() -> int:
 	var out = 0
 	if sprite.vframes == 8:
@@ -889,7 +984,6 @@ func get_vframe() -> int:
 		elif pc.shoot_dir.y > 0.0:
 			out += 2
 	return out
-
 
 
 ### STATE ###

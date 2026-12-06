@@ -4,9 +4,6 @@ const LAND: = preload("res://src/Effect/LandParticle.tscn")
 
 const FLOOR_NORMAL: = Vector2.UP
 const SNAP_DIRECTION = Vector2.DOWN
-const SNAP_LENGTH = 4.0
-
-var snap_vector = SNAP_DIRECTION * SNAP_LENGTH
 
 var speed = Vector2(0, 0)
 var crouch_speed = 70.0
@@ -25,8 +22,8 @@ var did_ceiling_step = false
 @export var water_gravity = 150
 
 @export var coyote_time = 0.05 #0.05
-@export var minimum_direction_time = 1.0 #cave story forces you to jump a certain x distance when going max speed before jumping
-var jump_starting_move_dir_x: int
+#@export var minimum_direction_time = 1.0 #cave story forces you to jump a certain x distance when going max speed before jumping
+#var jump_starting_move_dir_x: int
 @export var min_x_velocity = 0.01 #0.001
 
 
@@ -50,7 +47,6 @@ var is_debug = true
 @onready var sp = get_node("States")
 
 @onready var coyote_timer: Timer = get_node("CoyoteTimer")
-@onready var min_dir_timer = get_node("MinDirTimer")
 
 func _ready():
 	initialize_states()
@@ -63,11 +59,13 @@ func initialize_states():
 	return
 
 func change_state(new_state: String, do_cache_state = true):
+	var old_state: = ""
 	if current_state:
 		if do_cache_state: cached_state = current_state
+		old_state = current_state.name.to_lower()
 		current_state.exit(new_state)
 	current_state = states[new_state]
-	current_state.enter(current_state.name.to_lower())
+	current_state.enter(old_state)
 
 
 func _physics_process(_delta):
@@ -97,10 +95,10 @@ func _apply_wind():
 		pc.velocity += strong_area.wind_dir * strong_area.speed
 
 func _input(event):
-	if not pc.disabled:
-		if event.is_action_pressed("fire_automatic") and inp.can_act:
+	if !pc.disabled:
+		if event.is_action_pressed("direction_lock") && inp.can_act:
 			pc.direction_lock = pc.look_dir
-		if event.is_action_released("fire_automatic"): #bypass inp.can_act
+		if event.is_action_released("direction_lock"):
 			pc.direction_lock = Vector2i.ZERO
 
 func do_coyote_time():
@@ -118,7 +116,6 @@ func land():
 
 func jump():
 	if pc.is_crouching: return
-	snap_vector = Vector2.ZERO
 	change_state("jump")
 	# Coyote Time debug
 	if not pc.is_on_floor() and debug:
@@ -155,6 +152,12 @@ func do_ceiling_push_check():
 func get_is_on_ssp() -> bool:
 	var out = false
 	var p = pc.get_node("SSPCasts")
+	#standing on a nodropssp is treated as world
+	for cast in [p.get_node("SSPLeft"), p.get_node("SSPRight")]:
+		if !cast.is_colliding(): continue
+		var collider = cast.get_collider()
+		if collider is CollisionObject2D && collider.get_collision_layer_value(20):
+			return false
 	if p.get_node("SSPLeft").is_colliding() || p.get_node("SSPRight").is_colliding():
 		if !p.get_node("WorldLeft").is_colliding() && !p.get_node("WorldRight").is_colliding():
 			out = true

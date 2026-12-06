@@ -25,6 +25,7 @@ func _physics_process(_delta):
 	$VBox/General/Screen.text = str(get_window().get_size().x) + "x" + str(get_window().get_size().y)
 
 	update_audio_players()
+	update_side_missions()
 
 	if (f.pc()):
 		var pc = f.pc()
@@ -37,7 +38,7 @@ func _physics_process(_delta):
 		$VBox/HBox/C1/A/HP.text = str("%2.f" % pc.hp) + "/" + str("%2.f" % pc.max_hp)
 		$VBox/HBox/C1/A/Money.text = str(pc.money)
 		$VBox/HBox/C1/A/XP.text = str("%2.f" % active_gun.xp) + "/" + str("%2.f" % active_gun.max_xp)
-		$VBox/HBox/C1/A/WeaponCooldown.text = str("%2.2f" % pc.get_node("GunManager/CooldownTimer").time_left)
+		$VBox/HBox/C1/A/WeaponCooldown.text = str("%2.2f" % active_gun.cd.time_left) if active_gun != null else "-"
 
 		$VBox/HBox/C1/A/Velocity.text = str("%4.f" % pc.velocity.x) + "," + str("%4.f" % pc.velocity.y)
 		$VBox/HBox/C1/A/Speed.text = str("%4.f" % mm.speed.x) + "," + str("%4.f" % mm.speed.y)
@@ -99,6 +100,16 @@ func update_audio_players():
 		var label = Label.new()
 		label.text = p[1] #music name
 		music_array.add_child(label)
+
+
+
+func update_side_missions():
+	var side_mission_array = $VBox/General/Arrays/SideMissions
+	_clear_array(side_mission_array)
+	for m in ms.side_missions:
+		var label = Label.new()
+		label.text = m.resource_path.get_file().trim_suffix(".tres") + ": " + m.current_stage #mission name as used in mission json: current stage
+		side_mission_array.add_child(label)
 
 
 

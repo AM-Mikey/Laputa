@@ -15,6 +15,7 @@ var toggled = false
 @export var toggle_on_player := true
 @export var toggle_on_enemies := false
 @export var toggle_on_npcs := false
+@export var toggle_on_minecarts := true
 @export var timer_duration := 1.0
 
 var triggering_entities := []
@@ -22,12 +23,10 @@ var connected_entities := []
 var switch_siblings := [] #NOTE this only works for toggle switches right now
 
 
-func setup(): #Reminder: no function called can use await before finishing entities step
-	w.emit_signal("finished_spawn_entities_step") #NOTE we say this is finished immediately so we can be the LAST loaded props, this is why we then need to await four times
-	await get_tree().physics_frame
-	await get_tree().physics_frame
-	await get_tree().physics_frame
-	await get_tree().physics_frame
+func setup():
+	w.emit_signal("finished_spawn_entities_step")
+
+func link():
 	for e in get_tree().get_nodes_in_group("Entities"):
 		if e.is_in_group("EditorEntities"):
 			return
@@ -43,7 +42,6 @@ func setup(): #Reminder: no function called can use await before finishing entit
 			SwitchType.TIMER:
 				connect("switch_timer_start", Callable(c, "on_switch_timer_start"))
 				connect("switch_timer_timeout", Callable(c, "on_switch_timer_timeout"))
-
 	await get_tree().process_frame #to set connected entity
 	switch_siblings = get_switch_siblings()
 
@@ -103,6 +101,9 @@ func _do_tick():
 	am.play("switch_timer", self, null, 1.0, 0)
 	oup.vibrate_impulse_light(0.2, 0.1)
 
+func is_interactable(_p: Player):
+	return false # Should be stepped on instead of inspected!
+
 ### SIGNALS ###
 
 func _on_PlayerDetector_body_entered(body: Node2D):
@@ -119,18 +120,32 @@ func _on_Timer_timeout():
 	if triggering_entities.size() != 0:
 		activate()
 
-func _on_EntityDetector_body_entered(body: Node2D):
-	if (body.get_collision_layer_value(1) && toggle_on_player) \
-	|| (body.get_collision_layer_value(2) && toggle_on_enemies) \
+func get_triggering_entity(body: Node2D) -> Node:
+	if body.get_collision_layer_value(1) && toggle_on_player:
+		return body.get_parent() #player layer body is a child of the player
+	if (body.get_collision_layer_value(2) && toggle_on_enemies) \
 	|| (body.get_collision_layer_value(8) && toggle_on_npcs):
-		var entities_before = triggering_entities.size()
-		triggering_entities.append(body.get_parent())
-		if entities_before == 0:
-			activate()
+		return body
+	if body.is_in_group("Minecarts") && toggle_on_minecarts:
+		return body
+	return null
+
+func prune_triggering_entities():
+	triggering_entities = triggering_entities.filter(func(e): return is_instance_valid(e))
+
+func _on_EntityDetector_body_entered(body: Node2D):
+	var entity = get_triggering_entity(body)
+	if !entity: return
+	prune_triggering_entities()
+	if triggering_entities.has(entity): return
+	triggering_entities.append(entity)
+	if triggering_entities.size() == 1:
+		activate()
 
 func _on_EntityDetector_body_exited(body: Node2D):
-	if (body.get_collision_layer_value(1) && toggle_on_player) \
-	|| (body.get_collision_layer_value(2) && toggle_on_enemies) \
-	|| (body.get_collision_layer_value(8) && toggle_on_npcs):
-		triggering_entities.erase(body.get_parent())
+	var entity = get_triggering_entity(body)
+	if !entity || !triggering_entities.has(entity): return
+	triggering_entities.erase(entity)
+	prune_triggering_entities()
+	if triggering_entities.is_empty():
 		activate(false)

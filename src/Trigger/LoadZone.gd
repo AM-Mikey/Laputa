@@ -10,20 +10,21 @@ enum Direction {LEFT, RIGHT, UP, DOWN}
 @export var door_index: int = 0
 @export var direction: Direction = Direction.RIGHT
 
-func _ready(): #Reminder: no function called can use await
-	var _err = connect("level_change", Callable(w, "change_level_via_trigger"))
+func setup():
+	var _err = connect("level_change", Callable(w, "change_level_via_trigger"), CONNECT_DEFERRED)
 	trigger_type = "load_zone"
 	w.emit_signal("finished_spawn_entities_step")
 
 
 func _on_body_entered(body):
 	active_pc = body.get_parent()
+	active_pc.load_zones_inside.append(self)
 	enter_load_zone()
 func _on_body_exited(_body):
-	pass
-
+	active_pc.load_zones_inside.erase(self)
 
 func enter_load_zone(): #see if you need the inspect state
+	if f.pc().dead: return
 	inp.can_act = false
 	match direction:
 		Direction.LEFT:

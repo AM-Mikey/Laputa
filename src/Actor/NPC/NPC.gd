@@ -11,7 +11,6 @@ var predialog_state: String
 
 var dialog_box: Node
 
-var active_pc = null
 var disabled = false
 var move_dir = Vector2.LEFT
 
@@ -24,10 +23,17 @@ var bail_time = 6.0
 
 @export var starting_state := "idle"
 @export var walk_speed = Vector2(50, 50)
-var conversation_queue: Array #[[conversation_name, main_or_side, is_forced, repeatable, completed_once]]
-var side_conversation_queue: Array #[[conversation_name, main_or_side, is_forced, repeatable, completed_once]]
-var next_conversation_queue_name: String
-var next_conversation_index: int
+#Set by MissionSystem.rebuild_npc_conversations(), one slot per mission with content for this NPC at its current stage:
+#[{"mission": String, "label": String, "conversations": [[conversation_name, is_important], ...]}]
+var conversation_slots: Array = []
+#This NPC's own dialog, shared by every level it appears in (see get_npc_dialog()):
+#  "menu", "menu_2", ...         prompts before the options menu, one picked at random
+#  "topics_prompt", ...          prompts before the topics menu, one picked at random
+#  "topic_<id>"                  reply about a topic, <id> being the Topic file's name in snake_case (Davey.tres -> davey)
+#  "topic_<id>@<main stage>"     a later version of that reply, used from that main mission stage on
+@export_file("*.json") var npc_dialog_json: String
+var npc_dialog = null #parsed json
+var last_random_conversations = {} #saves the conversation picked last time, so a prompt never plays twice in a row
 @export var voiced = true
 @export var voice_sfx : String = "npc_voice_normal"
 @export var voice_delay: float = 0.03
@@ -36,15 +42,23 @@ var next_conversation_index: int
 
 var camera_forgiveness = 16
 
+func _ready():
+	setup()
 
-func _ready(): #Reminder: no function called can use await
+func get_editor_hidden_properties() -> Array:
+	return super() + ["npc_dialog_json", "voiced", "voice_sfx", "voice_delay"]
+
+func setup():
 	home = global_position
-	find_waypoints()
 	speed = Vector2.ZERO
 	setup_states()
+	#NPCs spawned by a mission are added deferred, set their own conversations to avoid timing conflict
+	ms.setup_npc_conversations(self)
 	w.emit_signal("finished_spawn_entities_step")
-	change_state(starting_state)
 
+func link():
+	find_waypoints()
+	change_state(starting_state)
 
 
 func disable():
@@ -185,60 +199,150 @@ func enter_talk(_last_state):
 	if get_tree().get_nodes_in_group("DialogBoxes") != []:
 		pass
 	else:
+		var choices = get_talk_choices(true)
+		if choices.is_empty():
+			print("no valid convos, stopping")
+			change_state(predialog_state)
+			return
+
 		dialog_box = DB.instantiate()
 		dialog_box.connect("dialog_finished", Callable(self, "on_dialog_finished"))
 		w.dll.add_child(dialog_box)
 
-		if !next_conversation_queue_name && !next_conversation_index: #fist time setup
-			var main_exhausted = true
-			var side_exhausted = true
-			var main_index: int
-			var side_index: int
-			for c in conversation_queue:
-				if !c[4]:
-					if main_exhausted: #only the first
-						main_exhausted = false
-						main_index = conversation_queue.find(c) #vulnerable to repeat entries
-			for c in side_conversation_queue:
-				if !c[4]:
-					if side_exhausted: #only the first
-						side_exhausted = false
-						side_index = side_conversation_queue.find(c) #vulnerable to repeat entries
-
-			if conversation_queue.size() == 0: #if no main convo, find the next side convo
-				if side_conversation_queue.size() == 0:
-					print("no valid convos, stopping")
-					change_state(predialog_state)
-					return
-				else:
-					next_conversation_queue_name = "side_conversation_queue"
-					if !side_exhausted: #do next side
-						next_conversation_index = side_index
-					else: #repeat last side
-						next_conversation_index = side_conversation_queue.size() -1
+		if choices.size() == 1:
+			dialog_box.play_npc_choice(choices[0])
+		else:
+			var prompt = get_random_conversation("menu", true)
+			if prompt == "":
+				printerr("ERROR: NPC %s has several things to talk about but no \"menu\" prompt in its npc_dialog_json, playing the first" % id)
+				dialog_box.play_npc_choice(choices[0])
 			else:
-				next_conversation_queue_name = "conversation_queue"
-				if !main_exhausted: #do next main
-					next_conversation_index = main_index
-				else: #repeat last main
-					next_conversation_index = conversation_queue.size() -1
+				dialog_box.start_npc_menu(prompt, choices, npc_dialog_json)
 
-		get(next_conversation_queue_name)[next_conversation_index][4] = true #completed
-		SaveSystem.write_dialog_data_to_temp(w.current_level, self)
-		dialog_box.start_printing(w.current_level.dialog_json, get(next_conversation_queue_name)[next_conversation_index][0])
+
+
+### CONVERSATIONS
+
+func get_talk_choices(remember = false) -> Array:
+	var out = []
+	for s in get_available_slots():
+		out.append({"label": s["label"], "conversation": get_slot_next_conversation(s)[0], "dialog_json": ""})
+	if out.size() != 1:
+		var topics = get_topic_choices()
+		if !topics.is_empty():
+			var prompt = get_random_conversation("topics_prompt", remember)
+			if prompt == "":
+				printerr("ERROR: NPC %s shares topics with the player but has no \"topics_prompt\" in its npc_dialog_json" % id)
+			else:
+				out.append({"label": "Topics", "submenu_prompt": prompt, "submenu": topics, "dialog_json": npc_dialog_json})
+	return out
+
+
+func get_topic_choices() -> Array:
+	var pc = f.pc()
+	if pc == null:
+		return []
+	var known = {} #topic id -> Topic
+	for t in pc.topic_array:
+		known[t.get_id()] = t
+
+	var current_stage = ms.get_main_stage_index(ms.main_mission_stage[0])
+	var best = {} #topic id -> [from stage index, conversation], -1 = first
+	for key in get_npc_dialog():
+		if !key.begins_with("topic_"):
+			continue
+		var topic_id = key.trim_prefix("topic_")
+		var from = -1
+		if topic_id.contains("@"):
+			var stage = topic_id.get_slice("@", 1)
+			topic_id = topic_id.get_slice("@", 0)
+			from = ms.get_main_stage_index(stage)
+			if from == -1:
+				printerr("ERROR: %s in %s names a main mission stage that doesn't exist" % [key, npc_dialog_json])
+				continue
+		if from > current_stage:
+			continue
+		if !best.has(topic_id) or from >= best[topic_id][0]:
+			best[topic_id] = [from, key]
+
+	var out = []
+	for topic_id in best:
+		if known.has(topic_id):
+			out.append({"label": known[topic_id].topic_name, "conversation": best[topic_id][1], "dialog_json": npc_dialog_json})
+	return out
+
+
+func get_random_conversation(prefix: String, remember = false) -> String:
+	var options = []
+	for key in get_npc_dialog():
+		if key.begins_with(prefix):
+			options.append(key)
+	if options.size() > 1:
+		options.erase(last_random_conversations.get(prefix, ""))
+	if options.is_empty():
+		return ""
+	var pick = options.pick_random()
+	if remember:
+		last_random_conversations[prefix] = pick
+	return pick
+
+func get_npc_dialog() -> Dictionary:
+	if npc_dialog == null:
+		npc_dialog = {}
+		if npc_dialog_json != "":
+			var file = FileAccess.open(npc_dialog_json, FileAccess.READ)
+			var json = JSON.new()
+			if file == null or json.parse(file.get_as_text().replace("
+", "
+")) != OK:
+				printerr("ERROR: cannot read npc_dialog_json %s for NPC %s" % [npc_dialog_json, id])
+			else:
+				npc_dialog = json.get_data()
+	return npc_dialog
+
+#unimportant main convo is skipped when side convo present
+func get_available_slots() -> Array:
+	var out = []
+	var has_side_slot = false
+	for s in conversation_slots:
+		if s["mission"] != "Main":
+			has_side_slot = true
+	for s in conversation_slots:
+		if s["mission"] == "Main" and has_side_slot and !get_slot_next_conversation(s)[1]:
+			continue
+		out.append(s)
+	return out
+
+#first unread convo, then loops on the last convo
+func get_slot_next_conversation(slot: Dictionary) -> Array:
+	for c in slot["conversations"]:
+		if !is_conversation_read(c[0]):
+			return c
+	return slot["conversations"][-1]
+
+func is_conversation_read(conversation_name: String) -> bool:
+	var pc = f.pc()
+	if pc == null or !is_instance_valid(w.current_level):
+		return false
+	return pc.has_read_conversation(w.current_level.level_name, conversation_name)
 
 
 
 ### MISC
 
-func _input(event):
-	if conversation_queue.size() == 0: return
-	if event.is_action_pressed("inspect") && active_pc && conversation_queue[0][0] != "" && state != "talk" && active_pc.mm.current_state == active_pc.mm.states["run"]:
-		if inp.can_act:
-			predialog_state = state
-			change_state("talk")
-			return
+func is_interactable(_p: Player):
+	if state == "talk":
+		return false
+	return !get_talk_choices().is_empty()
 
+func player_interact(_p: Player):
+	if inp.can_act:
+		predialog_state = state
+		change_state("talk")
+		return
+
+func get_center() -> Vector2:
+	return $CollisionShape2D.global_position
 
 func look_at_node(node, inverted = false):
 	var look_dir: float
@@ -294,16 +398,6 @@ func walk_to_waypoint(index):
 		dialog_box.busy = true
 	change_state("walkto")
 	return
-
-
-
-### SIGNALS
-
-func _on_PlayerDetector_body_entered(body):
-	active_pc = body.owner
-
-func _on_PlayerDetector_body_exited(_body):
-	active_pc = null
 
 #func _on_waypoint_bail_timer_timeout(): #TODO: consider reimplementing (ala child.tscn)
 	#pass

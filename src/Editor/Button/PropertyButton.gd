@@ -2,12 +2,14 @@ extends MarginContainer
 
 signal property_selected(property_name)
 signal property_changed(property_name, property_value)
+signal property_reset(property_name)
 
 var property_name: String
 var property_value
 var property_type
 var enum_items := []
 var disabled = false #TODO: when is this used?
+var is_overridden = false #spawn property set on this spawn rather than taken from the scene: shows a reset button
 
 var enabled_controls = []
 var is_mouse_entered = false
@@ -35,6 +37,8 @@ func _input(event: InputEvent):
 func _ready():
 	button.text = property_name
 	align_enum_menu()
+	if is_overridden:
+		add_reset_button()
 
 	match property_type:
 		"bool", Variant.Type.TYPE_BOOL:
@@ -90,11 +94,21 @@ func _ready():
 		i.connect("mouse_entered", Callable(self, "_on_mouse_entered"))
 		i.connect("mouse_exited", Callable(self, "_on_mouse_exited"))
 
+func add_reset_button():
+	var reset_button: Button = button.duplicate(0) #same look as the name button, without its signals
+	reset_button.unique_name_in_owner = false
+	reset_button.name = "Reset"
+	reset_button.text = "R"
+	reset_button.tooltip_text = "Reset to the scene's default value"
+	button.get_parent().add_child(reset_button)
+	button.get_parent().move_child(reset_button, button.get_index() + 1)
+	reset_button.pressed.connect(func(): if !disabled: emit_signal("property_reset", property_name))
+
 func align_enum_menu(): ##TODO:why?
 	#var menu = $Enum.get_popup()
 	pass
 
-func get_decimal_digits(number) -> int: #Search Labs (Google) spat this out wholesale and it fucking works, funniest shit i've read
+func get_decimal_digits(number) -> int:
 	var number_string = str(number)
 	var decimal_index = number_string.find(".")
 	if decimal_index != -1:
@@ -141,7 +155,7 @@ func _on_multiline_save():
 	button_multiline_save.disabled = true
 	button_multiline_save.text = "Save"
 	# This is a bit redundant as all of the buttons are re-created
-	# every time a property is saved... Or at least this happend with multilines
+	# every time a property is saved... Or at least this happened with multilines
 	# Leaving this in here just in case the behaviour is changed so that
 	# this doesn't break. -nero
 func _on_multiline_text_changed() -> void:

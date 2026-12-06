@@ -1,7 +1,8 @@
 extends Control
 
 const KEY_GUIDE = preload("res://src/UI/KeyGuide.tscn")
-const LEVELSELECT = preload("res://src/UI/LevelSelect/LevelSelect.tscn")
+const LEVEL_SELECT = preload("res://src/UI/LevelSelect/LevelSelect.tscn")
+const FILE_SELECT = preload("res://src/UI/FileSelect/FileSelect.tscn")
 const OPTIONS = preload("res://src/UI/Options/Options.tscn")
 
 @onready var w = get_tree().get_root().get_node("World")
@@ -14,11 +15,10 @@ func _ready():
 		$VersionLabel.text = "Release Version: " + w.development_stage + "-" + w.release_version
 	else:
 		$VersionLabel.text = "Internal Version: " + w.development_stage + "-" + w.internal_version
-										#LOAD BUTTON STUFF
-	if not FileAccess.file_exists(SaveSystem.save_path):
-		$VBox/Load.queue_free()
-
-	####
+	#
+	if !SaveSystem.has_save:
+		$VBox/Continue.free()
+		$VBox/Load.free()
 	am.play_music("title")
 	do_focus()
 	vs.connect("scale_changed", Callable(self, "_resolution_scale_changed"))
@@ -26,9 +26,8 @@ func _ready():
 
 
 func do_focus():
-	print("focusing on title screen")
-	if $VBox.has_node("Load"):
-		$VBox/Load.grab_focus()
+	if $VBox.has_node("Continue"):
+		$VBox/Continue.grab_focus()
 	else:
 		$VBox/New.grab_focus()
 
@@ -44,30 +43,42 @@ func exit():
 		if camera.is_in_group("PlayerCameras"):
 			camera.reset()
 
+### GETTERS ###
+
+
+
+
 ### SIGNALS ###
 
+func _on_continue():
+	SaveSystem.read_player_data_from_save()
+	SaveSystem.read_level_data_from_save(w.current_level)
+	SaveSystem.copy_level_data_from_save_to_temp()
+	SaveSystem.read_mission_data_from_save()
+	SaveSystem.read_other_data_from_save()
+	exit()
+
 func _on_new():
+	SaveSystem.current_slot = SaveSystem.get_last_valid_slot() + 1
+	SaveSystem.start_new_game_data()
 	w.change_level_via_code(w.start_level_path, false)
 	exit()
 
-
 func _on_load():
-	SaveSystem.read_player_data_from_save()
-	SaveSystem.read_level_data_from_save(w.current_level)
-	SaveSystem.read_dialog_data_from_save(w.current_level)
-	SaveSystem.copy_level_and_dialog_data_from_save_to_temp()
-	SaveSystem.read_mission_data_from_save()
-	exit()
+	get_parent().add_child(FILE_SELECT.instantiate())
 
 func _on_options():
 	get_parent().add_child(OPTIONS.instantiate())
 
 func _on_level():
-	get_parent().add_child(LEVELSELECT.instantiate())
+	get_parent().add_child(LEVEL_SELECT.instantiate())
 
 func _on_quit():
 	for kb in get_tree().get_nodes_in_group("KillBoxes"):
 		kb.forbid = true
+	#delete temp on game exit
+	if FileAccess.file_exists(SaveSystem.temp_path):
+		DirAccess.remove_absolute(SaveSystem.temp_path)
 	get_tree().quit()
 
 func _on_keyguide():

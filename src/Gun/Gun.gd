@@ -34,6 +34,7 @@ var max_ammo: int = 0
 
 var xp: int = 0
 var max_xp: int = 20
+var xp_loss_multiplier: int = 20
 var max_level: int = 1
 var max_unlocked_level: int = 1
 var lifetime_xp: int = 0
@@ -43,13 +44,13 @@ var rebuild_count = 0
 
 @onready var w = get_tree().get_root().get_node("World")
 @onready var pc = get_parent().get_parent().get_parent()
-@onready var cd = pc.get_node("GunManager/CooldownTimer")
+@onready var cd = $CooldownTimer
 
 func set_level(val: int) -> void:
 	_set_level(val)
 	level = val
 
-func _set_level(_val: int) -> void: #Virtual funciton for derived classes
+func _set_level(_val: int) -> void: #Virtual function for derived classes
 	pass
 
 func fire(_type):

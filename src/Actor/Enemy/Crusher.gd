@@ -96,7 +96,7 @@ func setup(): #no awaits!
 
 	w.emit_signal("finished_spawn_entities_step")
 
-	await w.finished_spawning
+func link():
 	for node in get_tree().get_nodes_in_group("PhysicsProps"):
 		if !node.has_node("BreakArea"): #Ignore all non-breakable prop
 			$Standable.add_collision_exception_with(node)
@@ -310,6 +310,11 @@ func crush_check():
 				if collide_with_world:
 					body.hit(999, Vector2.ZERO, $Standable/Crush)
 					body.die() # Pierce invis
+
+#the crusher's body is Standable, which moves along the path; the root stays where the crusher was placed
+func get_center() -> Vector2:
+	var shape_node: CollisionShape2D = $Standable/CollisionShape2D
+	return shape_node.global_transform * shape_node.shape.get_rect().get_center()
 
 func get_body_collision_shape_rect(body) -> Rect2:
 	var body_collision_shape = null

@@ -108,25 +108,24 @@ func display_data():
 			for p in active.properties:
 				if p == "dialog_json":
 					create_button("dialog_json", active.properties[p][0], "load")
-				if p in ["voiced", "voice_sfx", "voice_delay"]: #don't export these to editor as we read the base scene not the instance
-					pass
+				var enum_string =  active.properties[p][2]
+				if enum_string != "":
+					var enum_keys = Array(enum_string.split(",", false))
+					if (enum_string.find(":") != -1):
+						enum_keys = enum_keys.map(func (ele): return ele.split(":", false)[0])
+					create_button(p, active.properties[p][0], "enum", enum_keys)
 				else:
-					var enum_string =  active.properties[p][2]
-					if enum_string != "":
-						var enum_keys = Array(enum_string.split(",", false))
-						if (enum_string.find(":") != -1):
-							enum_keys = enum_keys.map(func (ele): return ele.split(":", false)[0])
-						create_button(p, active.properties[p][0], "enum", enum_keys)
-					else:
-						create_button(p, active.properties[p][0], get_property_type(active.properties[p][1], false))
+					create_button(p, active.properties[p][0], get_property_type(active.properties[p][1], false))
 		"prop_spawn":
 			for p in active.properties:
-				if p == "switch_type":
+				if p == "switch_type" || p == "flip":
 					var enum_string =  active.properties[p][2]
 					var enum_keys = Array(enum_string.split(",", false))
 					if (enum_string.find(":") != -1):
 						enum_keys = enum_keys.map(func (ele): return ele.split(":", false)[0])
 					create_button(p, active.properties[p][0], "enum", enum_keys)
+				#elif p == "flip":
+					#create_button("flip", active.properties[p][0], "enum", load(active.tr))
 				else:
 					create_button(p, active.properties[p][0], get_property_type(active.properties[p][1], false))
 		"trigger_spawn":
@@ -150,7 +149,6 @@ func display_data():
 			#create_button("tile_set", active.tile_set.resource_path, "load")
 			create_button("music", active.music, "load")
 			create_button("dialog_json", active.dialog_json, "load")
-			create_button("conversation_on_enter", active.conversation_on_enter, "string")
 		"light":
 			create_properties_button(active.get_property_list())
 		"tile_map":
@@ -204,9 +202,24 @@ func create_button(property, value, type = TYPE_NIL, enum_items = []):
 	button.property_value = value
 	button.property_type = type
 	button.enum_items = enum_items
+	button.is_overridden = is_spawn_property(property) and active.overridden.has(property)
 	$Margin/VBox/Scroll/VBox.add_child.call_deferred(button)
 	button.connect("property_changed", Callable(self, "on_property_changed"))
 	button.connect("property_selected", Callable(self, "on_property_selected"))
+	button.connect("property_reset", Callable(self, "on_property_reset"))
+
+#a property stored in a spawn's properties, rather than a field of the spawn itself
+func is_spawn_property(property) -> bool:
+	if active_type not in ["actor_spawn", "vu_actor", "prop_spawn", "trigger_spawn"]:
+		return false
+	return active.properties.has(property) and "overridden" in active
+
+func get_spawn_scene_path() -> String:
+	match active_type:
+		"actor_spawn", "vu_actor": return active.actor_path
+		"prop_spawn": return active.prop_path
+		"trigger_spawn": return active.trigger_path
+	return ""
 
 func create_layer_button(layer_id):
 	var button = LAYER_BUTTON.instantiate()
@@ -320,12 +333,11 @@ func on_property_changed(property_name, property_value):
 				active.set(property_name, property_value)
 			else:
 				active.properties[property_name][0] = property_value
+				SpawnProperties.mark_overridden(active, property_name)
 			active.on_property_changed(property_name, property_value)
-		"prop_spawn":
+		"prop_spawn", "trigger_spawn":
 			active.properties[property_name][0] = property_value
-			active.on_property_changed(property_name, property_value)
-		"trigger_spawn":
-			active.properties[property_name][0] = property_value
+			SpawnProperties.mark_overridden(active, property_name)
 			active.on_property_changed(property_name, property_value)
 		"level":
 			match property_name:
@@ -351,6 +363,15 @@ func on_property_changed(property_name, property_value):
 	editor.e_log.lprint(str("Changed ", active_type, " ", active.name, "'s ", property_name, " to ", property_value))
 	print("Changed ", active_type, " ", active.name, "'s ", property_name, " to ", property_value)
 
+
+
+func on_property_reset(property_name):
+	if !is_spawn_property(property_name):
+		return
+	SpawnProperties.reset_to_default(active, property_name, get_spawn_scene_path())
+	active.on_property_changed(property_name, active.properties[property_name][0])
+	display_data() #to reload
+	editor.e_log.lprint(str("Reset ", active_type, " ", active.name, "'s ", property_name, " to the scene default"))
 
 
 func on_file_selected(path):

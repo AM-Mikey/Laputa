@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://b648rn7n08p6b" path="res://assets/UI/Options/ArrowLeft.png" id="6_sv0a2"]
 [ext_resource type="Texture2D" uid="uid://dvit2aabssmha" path="res://assets/UI/Options/ArrowRight.png" id="7_hsdg4"]
 [ext_resource type="Theme" uid="uid://ch0b2mlj6ek78" path="res://src/UI/Theme/GreenPaperPopup.tres" id="8_hsdg4"]
+[ext_resource type="Texture2D" uid="uid://b2uxvdu2t33un" path="res://assets/UI/Options/Pointer.png" id="9_818ej"]
 
 [node name="Options" type="MarginContainer" unique_id=2043058675]
 clip_contents = true
@@ -152,12 +153,23 @@ autowrap_mode = 2
 layout_mode = 2
 alignment = 1
 
+[node name="PointerYes" type="TextureRect" parent="UnsavedConfirm/Margin/VBox/HBox" unique_id=1496488783]
+layout_mode = 2
+texture = ExtResource("9_818ej")
+stretch_mode = 3
+
 [node name="Yes" type="Button" parent="UnsavedConfirm/Margin/VBox/HBox" unique_id=468828696]
 custom_minimum_size = Vector2(42, 0)
 layout_mode = 2
 focus_neighbor_left = NodePath("../No")
 focus_neighbor_right = NodePath("../No")
 text = "Yes"
+
+[node name="PointerNo" type="TextureRect" parent="UnsavedConfirm/Margin/VBox/HBox" unique_id=592000629]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+texture = ExtResource("9_818ej")
+stretch_mode = 3
 
 [node name="No" type="Button" parent="UnsavedConfirm/Margin/VBox/HBox" unique_id=91417893]
 custom_minimum_size = Vector2(42, 0)

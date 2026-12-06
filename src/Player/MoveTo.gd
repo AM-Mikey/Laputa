@@ -1,11 +1,5 @@
 extends Node
 
-enum Jump {NORMAL, RUNNING}
-var jump_type
-
-
-
-
 @onready var w = get_tree().get_root().get_node("World")
 @onready var pc = get_parent().get_parent().get_parent()
 @onready var mm = pc.get_node("MovementManager")
@@ -17,7 +11,8 @@ var jump_type
 
 func state_process(_delta):
 	pc.move_dir.x = sign(mm.move_target.x - pc.position.x) #get direction to move
-	pc.look_dir.x = pc.move_dir.x
+	if pc.move_dir.x != 0.0: #already at the target: keep the current facing
+		pc.look_dir.x = pc.move_dir.x
 	pc.velocity = calc_velocity()
 	pc.move_and_slide()
 	var new_velocity = pc.velocity

@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dvmfxj76jww0o"]
 
 [ext_resource type="Texture2D" uid="uid://c1wouwbovbivr" path="res://assets/Actor/Enemy/Stalagtite.png" id="2"]
-[ext_resource type="PackedScene" uid="uid://7hbenrfv6p3q" path="res://src/Utility/PhysicsLayerBody.tscn" id="2_b0s3x"]
 [ext_resource type="Script" uid="uid://dutiad4j22gxd" path="res://src/Actor/Enemy/Stalagtite.gd" id="3"]
 
 [sub_resource type="RectangleShape2D" id="1"]
@@ -136,7 +135,7 @@ _data = {
 &"Stake": SubResource("Animation_57rfx")
 }
 
-[node name="Stalagtite" type="CharacterBody2D" unique_id=1485357399 groups=["Actors", "Enemies", "Entities"]]
+[node name="Stalagtite" type="CharacterBody2D" unique_id=1485357399 groups=["Actors", "CartBumpable", "Enemies", "Entities"]]
 collision_layer = 2
 collision_mask = 520
 script = ExtResource("3")
@@ -152,12 +151,6 @@ position = Vector2(0, -4)
 rotation = -1.57079
 shape = SubResource("CapsuleShape2D_pbcgp")
 disabled = true
-
-[node name="PhysicsLayerBody" parent="." unique_id=307469918 instance=ExtResource("2_b0s3x")]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PhysicsLayerBody" unique_id=1831271393]
-position = Vector2(0, -8)
-shape = SubResource("1")
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=587944831]
 collision_layer = 131072
@@ -178,7 +171,7 @@ shape = SubResource("RectangleShape2D_n2kuq")
 debug_color = Color(1, 0, 0, 0.235294)
 
 [node name="Standable" type="CharacterBody2D" parent="." unique_id=2084552391]
-collision_layer = 512
+collision_layer = 524800
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Standable" unique_id=2017913045]
@@ -203,16 +196,16 @@ collision_mask = 521
 collide_with_areas = true
 
 [node name="WallRight" type="RayCast2D" parent="." unique_id=675584364]
-position = Vector2(0, -8)
+position = Vector2(0, -4)
 enabled = false
 target_position = Vector2(9, 0)
-collision_mask = 520
+collision_mask = 8
 
 [node name="WallLeft" type="RayCast2D" parent="." unique_id=775273708]
-position = Vector2(0, -8)
+position = Vector2(0, -4)
 enabled = false
 target_position = Vector2(-9, 0)
-collision_mask = 520
+collision_mask = 8
 
 [node name="StateTimer" type="Timer" parent="." unique_id=811823215]
 process_callback = 0

@@ -29,8 +29,10 @@ var origin = Vector2.ZERO
 var direction = Vector2.ZERO
 var instant_fizzle := true
 var already_fizzle := false
+var prev_global_position = null
 
 var break_method = "cut"
+var ignored_cart: Node = null #the minecart the player was riding when this shot was fired, see is_riders_cart()
 @export var is_water_affected := false
 @export var is_wind_affected := false
 @export var is_enemy_bullet := false
@@ -54,6 +56,9 @@ const level_exit_safe_distance: float = 512.0
 
 
 func _ready():
+	ignored_cart = _get_riders_cart()
+	if ignored_cart:
+		add_collision_exception_with(ignored_cart)
 	setup_timeout()
 	if f.pc():
 		if camera_recoil_distance > 0.0:
@@ -66,6 +71,7 @@ func setup(): #for children
 	pass
 
 func _physics_process(delta):
+	prev_global_position = global_position
 	level_exit_check()
 	_on_physics_process(delta)
 	apply_wind()
@@ -100,6 +106,18 @@ func level_exit_check():
 		print("freed bullet via level bounds")
 		queue_free()
 
+#player shots fired from a minecart ignore that cart (it's solid world, they start inside it)
+func _get_riders_cart() -> Node:
+	if is_enemy_bullet || !f.pc(): return null
+	var pc = f.pc()
+	var riding = pc.get_node_or_null("MovementManager/States/Minecart")
+	if riding && pc.mm.current_state == riding && is_instance_valid(riding.cart):
+		return riding.cart
+	return null
+
+func is_riders_cart(body) -> bool:
+	return ignored_cart != null && is_instance_valid(ignored_cart) && body == ignored_cart
+
 func on_break(_method):
 	print("destroyed bullet: " + name)
 	do_fizzle("bullet")
@@ -125,15 +143,10 @@ func do_fizzle(type: String):
 		var gun = f.pc().guns.get_child(0)
 		var gun_center = gun.global_position
 		var space_state = get_world_2d().direct_space_state
-		# use global coordinates, not local to node
 		var query = PhysicsRayQueryParameters2D.create(gun_center, fizzle.position)
-		# Bullet should have its collison mask set accurately to what it intends to collide with
-		# collision mask: World (bit 3), Armor (bit 5), Breakable (bit 8)
-		# This is done so the raycast doesn't collide with the player or anything else!
 		query.collision_mask = 1<<3 | 1<<5 | 1<<8
-		# If the raycast appears already inside another body (e.g. a block), we should still consider it,
-		# otherwise the fizzle will appear incorrectly on the other side of the block
 		query.hit_from_inside = true
+		if is_riders_cart(ignored_cart): query.exclude = [ignored_cart.get_rid()]
 		var result = space_state.intersect_ray(query)
 		if result:
 			fizzle.position = result.position
@@ -149,7 +162,7 @@ func instant_fizzle_check():
 	instant_fizzle = false
 	visible = true
 
-func on_is_in_water_change(old_val, val):
+func on_is_in_water_change(_old_val, _val): #TODO: why have this?
 	pass
 
 ### GETTERS ###
@@ -176,7 +189,26 @@ func get_blood_dir(body) -> Vector2: #TODO this update changed knockback dir cal
 	return out
 
 ### UTILITY ###
-func armor_check(body) -> bool:
+func blocked_by_armor_on_path() -> bool:
+	if already_fizzle: return true
+	var to: Vector2 = $End.global_position if has_node("End") else global_position
+	var from: Vector2 = prev_global_position if prev_global_position != null else global_position
+	if from == to: return false
+	var query = PhysicsRayQueryParameters2D.create(from, to)
+	query.collision_mask = 1<<5 # armor
+	query.collide_with_areas = false
+	query.collide_with_bodies = true
+	query.hit_from_inside = true
+	var result = get_world_2d().direct_space_state.intersect_ray(query)
+	if result.is_empty(): return false
+	var armor = result.collider
+	if !("block_dir" in armor) || !armor.has_signal("blocked"): return false
+	if armor_check(armor, result.position):
+		do_fizzle("armor")
+		return true
+	return false
+
+func armor_check(body, check_position: Vector2 = global_position) -> bool:
 	if body.block_dir != Vector2.ZERO:
 		var block_dir = body.block_dir * body.scale
 		var valid_collision_shape = null
@@ -188,19 +220,19 @@ func armor_check(body) -> bool:
 			var collision_rect_center = valid_collision_shape.global_position
 			match block_dir:
 				Vector2.LEFT:
-					if global_position.x <= collision_rect_center.x:
+					if check_position.x <= collision_rect_center.x:
 						body.blocked.emit(self, body)
 						return true
 				Vector2.RIGHT:
-					if global_position.x >= collision_rect_center.x:
+					if check_position.x >= collision_rect_center.x:
 						body.blocked.emit(self, body)
 						return true
 				Vector2.DOWN:
-					if global_position.y >= collision_rect_center.y:
+					if check_position.y >= collision_rect_center.y:
 						body.blocked.emit(self, body)
 						return true
 				Vector2.UP:
-					if global_position.y <= collision_rect_center.y:
+					if check_position.y <= collision_rect_center.y:
 						body.blocked.emit(self, body)
 						return true
 		return false
@@ -210,10 +242,10 @@ func armor_check(body) -> bool:
 
 func change_side(to_player: bool):
 	var hitbox = get_node_or_null("PlayerCollisionDetector")
-	var bullet_from_player = !!hitbox
+	#var bullet_from_player = hitbox
 	if !hitbox:
 		hitbox = get_node_or_null("EnemyCollisionDetector")
-		bullet_from_player = false
+		#bullet_from_player = false
 	if !hitbox: return
 	#print("Change side to player: ", to_player)
 	set_collision_layer_value(7, to_player)
@@ -223,7 +255,7 @@ func change_side(to_player: bool):
 	hitbox.set_collision_mask_value(18, to_player)
 	hitbox.set_collision_mask_value(17, !to_player)
 
-func deflect(vel: Vector2): ## Common deflect script for bullet like BulletRevolver.tscn
+func deflect(vel: Vector2):
 	var bullet_sprite = get_node("Sprite2D")
 	direction = -direction
 	var new_bullet_rotation = get_rot(direction)
@@ -238,6 +270,7 @@ func deflect(vel: Vector2): ## Common deflect script for bullet like BulletRevol
 ### SIGNALS ###
 
 func _on_CollisionDetector_body_entered(body):
+	if is_riders_cart(body): return
 	if body is TileMapLayer:
 		if body.tile_set.get_physics_layer_collision_layer(0) == 8: #world (layer value)
 			if f.pc(): #and camera gun recoil is true
@@ -254,6 +287,8 @@ func _on_CollisionDetector_body_entered(body):
 		elif body.get_collision_layer_value(6):
 			if f.pc(): #and camera gun recoil is true
 				f.pc().get_node("PlayerCamera").impulse(f.pc().shoot_dir * -1, camera_recoil_wall_distance, camera_recoil_time, camera_recoil_curve)
+			if body.has_method("bullet_push") && !already_fizzle:
+				body.bullet_push(self)
 			do_fizzle("armor")
 		#Movable platform
 		if body.get_collision_layer_value(4):
@@ -264,6 +299,7 @@ func _on_CollisionDetector_body_entered(body):
 
 func _on_CollisionDetector_area_entered(area): #TODO: double check breakable piercing
 	if area.get_collision_layer_value(18): #enemyhurt
+		if blocked_by_armor_on_path(): return
 		var blood_dir = get_blood_dir(area.get_parent())
 		area.get_parent().hit(damage, blood_dir, $PlayerCollisionDetector, blood_dir, knockback_strength)
 		if f.pc(): #and camera gun recoil is true

@@ -9,6 +9,9 @@ const EXPLOSION = preload("res://src/Effect/Explosion.tscn")
 const HEART = preload("res://src/Actor/Pickup/Heart.tscn")
 const STATE_LABEL = preload("res://src/Utility/StateLabel.tscn")
 
+const DROP_GROUND_CLEARANCE := 8.0
+const DROP_GROUND_MASK := (1 << 3) | (1 << 9) | (1 << 19) #world, ssp, nodropssp: what pickups collide with
+
 var state: String
 
 var disabled = false
@@ -36,13 +39,12 @@ var ammo_chance := 1
 
 
 
-func _ready(): #Reminder: no function called can use await
+func _ready():
 	home = global_position
 	if disabled: return
 	var state_label = STATE_LABEL.instantiate()
 	add_child(state_label)
 	state_label.visible = debug
-	safe_margin = 0.001
 	setup()
 
 func setup(): #EVERY ENEMY MUST HAVE
@@ -64,6 +66,7 @@ func _physics_process(delta):
 	if self_knockback && knockback_velocity != Vector2.ZERO:
 		_do_self_knockback()
 	apply_wind()
+
 
 func _on_physics_process(_delta): #for child
 	pass
@@ -163,10 +166,7 @@ func _on_hit(_damage, _blood_direction, _hitbox): #inhereted for enemies to do s
 ### DAMAGE NUMBER ###
 
 func set_damagenum(damage):
-	# Get an enabled col shape from the enemy, return the first collision shape if none found.
-	var col_shapes: Array = get_children().filter(func (ele): return ele is CollisionShape2D or ele is CollisionPolygon2D)
-	var enabled_col_shapes = col_shapes.filter(func (ele): return ele.disabled == false)
-	var good_collision_shape = enabled_col_shapes.front() if !enabled_col_shapes.is_empty() else col_shapes.front()
+	var good_collision_shape = get_active_collision_shape()
 	var y_offset = good_collision_shape.shape.get_rect().position.y - (good_collision_shape.shape.get_rect().size.y / 2.0) #Warning! this assumes that the rect2 is always centered
 
 	if damage_number == null:
@@ -178,6 +178,50 @@ func set_damagenum(damage):
 	else: #add time and add values
 		damage_number.value += damage
 		damage_number.reset()
+
+
+### COLLISION SHAPE ###
+
+## The enemy's main collision shape: the first enabled CollisionShape2D/CollisionPolygon2D that is a direct child,
+## or the first one if they're all disabled (e.g. mid corner-turn). Null if the enemy has none.
+func get_active_collision_shape() -> Node2D:
+	var first: Node2D = null
+	for c in get_children():
+		if !(c is CollisionShape2D or c is CollisionPolygon2D): continue
+		if first == null: first = c
+		if !c.disabled: return c
+	return first
+
+## Global center of the active collision shape, so things can spawn from the middle of the body instead of its origin
+## (usually the feet). Follows the shape's offset and rotation. Falls back to global_position.
+func get_center() -> Vector2:
+	var shape_node := get_active_collision_shape()
+	if shape_node is CollisionShape2D and shape_node.shape:
+		return shape_node.global_transform * shape_node.shape.get_rect().get_center()
+	if shape_node is CollisionPolygon2D and shape_node.polygon.size() > 0:
+		var bounds := Rect2(shape_node.polygon[0], Vector2.ZERO)
+		for point in shape_node.polygon:
+			bounds = bounds.expand(point)
+		return shape_node.global_transform * bounds.get_center()
+	return global_position
+
+## Where death drops spawn: the body's center, raised if needed so it's at least DROP_GROUND_CLEARANCE above the ground
+## right under it. A pickup that starts inside a semisolid platform would fall straight through it.
+func get_drop_position() -> Vector2:
+	var pos := get_center()
+	var space := get_world_2d().direct_space_state
+	#a ray can't see a shape it starts inside, so first climb out of any ground the point is in (up to 2 tiles)
+	var point := PhysicsPointQueryParameters2D.new()
+	point.collision_mask = DROP_GROUND_MASK
+	for i in 32:
+		point.position = pos
+		if space.intersect_point(point, 1).is_empty(): break
+		pos.y -= 1.0
+	var query := PhysicsRayQueryParameters2D.create(pos, pos + Vector2(0, DROP_GROUND_CLEARANCE), DROP_GROUND_MASK)
+	var hit := space.intersect_ray(query)
+	if !hit.is_empty():
+		pos.y = hit.position.y - DROP_GROUND_CLEARANCE
+	return pos
 
 
 ### DEATH ###
@@ -202,6 +246,7 @@ func do_death_routine(): #shadow this for individual enemies ##note this doesnt 
 
 func do_death_drop():
 	if reward == 0: return
+	var drop_position := get_drop_position()
 
 	var heart = HEART.instantiate()
 	var ammo = AMMO.instantiate()
@@ -223,7 +268,7 @@ func do_death_drop():
 	var drop = rng.randf_range(0, total_chance)
 
 	if drop <= heart_chance: # drop hp
-		heart.position = global_position
+		heart.position = drop_position
 		match reward:
 			1,2: heart.value = 2
 			3,4,5: heart.value = 4
@@ -248,11 +293,11 @@ func do_death_drop():
 		for v in values:
 			var experience = EXPERIENCE.instantiate()
 			experience.value = v
-			experience.position = global_position
+			experience.position = drop_position
 			w.player_back.call_deferred("add_child", experience)
 
 	else: #drop ammo
-		ammo.position = global_position
+		ammo.position = drop_position
 		match reward:
 			1,2: ammo.value = 0.2
 			3,4,5,6,7,8,9,10: ammo.value = 0.5

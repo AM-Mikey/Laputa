@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c7kjcj70f35id"]
 
-[ext_resource type="Script" path="res://src/World.gd" id="8"]
+[ext_resource type="Script" uid="uid://ct5k2fxi0u0rb" path="res://src/World.gd" id="8"]
 
 [sub_resource type="Animation" id="Animation_qbf6s"]
 resource_name = "Flash"
@@ -41,34 +41,38 @@ _data = {
 }
 
 [node name="World" type="Node2D" unique_id=1498046973]
-visibility_layer = 2
 script = ExtResource("8")
 development_stage = "alpha"
 release_version = "1.8"
 do_skip_title = true
 default_gun_array = Array[String](["Revolver", "Speeder", "MPistol", "GLauncher", "Blunderbuss", "Tsurugi", "Red7", "Roberta", "TurnstileJumper"])
 default_topic_array = Array[String](["yourself"])
-start_level_path = "res://src/Level/EnemyDebug/Goalie.tscn"
+default_hp = 8
+start_level_path = "res://src/Level/DefaultGodot4.tscn"
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=912648782]
-scroll_offset = Vector2(-11040, -7359.4844)
+physics_interpolation_mode = 2
+scroll_offset = Vector2(-9279.999, -10447.499)
 
 [node name="InventoryLayer" type="CanvasLayer" parent="." unique_id=1283144760]
+physics_interpolation_mode = 2
 scale = Vector2(4, 4)
 transform = Transform2D(4, 0, 0, 4, 0, 0)
 
 [node name="BlackoutLayer" type="CanvasLayer" parent="." unique_id=1856051554]
 process_mode = 3
+physics_interpolation_mode = 2
 layer = 2
 visible = false
-scale = Vector2(4, 4)
-transform = Transform2D(4, 0, 0, 4, 0, 0)
+scale = Vector2(5, 5)
+transform = Transform2D(5, 0, 0, 5, 0, 0)
 
 [node name="HUDLayer" type="CanvasLayer" parent="." unique_id=345291776]
 process_mode = 3
+physics_interpolation_mode = 2
 layer = 3
-scale = Vector2(4, 4)
-transform = Transform2D(4, 0, 0, 4, 0, 0)
+scale = Vector2(5, 5)
+transform = Transform2D(5, 0, 0, 5, 0, 0)
 
 [node name="HUDGroup" type="CanvasGroup" parent="HUDLayer" unique_id=37916589]
 
@@ -78,54 +82,54 @@ autoplay = &"RESET"
 
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=1389692242]
 process_mode = 3
+physics_interpolation_mode = 2
 layer = 4
 visible = false
-scale = Vector2(4, 4)
-transform = Transform2D(4, 0, 0, 4, 0, 0)
+scale = Vector2(5, 5)
+transform = Transform2D(5, 0, 0, 5, 0, 0)
 
 [node name="DialogLayer" type="CanvasLayer" parent="." unique_id=396863006]
 process_mode = 3
+physics_interpolation_mode = 2
 layer = 5
 scale = Vector2(4, 4)
 transform = Transform2D(4, 0, 0, 4, 0, 0)
 
 [node name="EditorLayer" type="CanvasLayer" parent="." unique_id=1207639602]
+physics_interpolation_mode = 2
 layer = 6
 scale = Vector2(2, 2)
 transform = Transform2D(2, 0, 0, 2, 0, 0)
 
 [node name="DebugLayer" type="CanvasLayer" parent="." unique_id=1159031028]
+physics_interpolation_mode = 2
 layer = 7
 scale = Vector2(2, 2)
 transform = Transform2D(2, 0, 0, 2, 0, 0)
 
 [node name="MenuLayer" type="CanvasLayer" parent="." unique_id=2033685382]
 process_mode = 3
+physics_interpolation_mode = 2
 layer = 8
 scale = Vector2(4, 4)
 transform = Transform2D(4, 0, 0, 4, 0, 0)
 
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=813508489]
+follow_viewport_enabled = true
+
 [node name="FarthestBack" type="Node2D" parent="." unique_id=125280429]
-visibility_layer = 2
 z_index = -1
 
 [node name="MiddleBack" type="Node2D" parent="." unique_id=1451941770]
-visibility_layer = 2
 
 [node name="PlayerBack" type="Node2D" parent="." unique_id=906505202]
-visibility_layer = 2
 z_index = 1
 
 [node name="PlayerFront" type="Node2D" parent="." unique_id=892020458]
-visibility_layer = 2
 z_index = 2
 
 [node name="MiddleFront" type="Node2D" parent="." unique_id=448726191]
-visibility_layer = 2
 z_index = 3
 
 [node name="FarthestFront" type="Node2D" parent="." unique_id=421958040]
-visibility_layer = 2
 z_index = 4
-
-[connection signal="level_saved" from="EditorLayer/Editor" to="EditorLayer/Editor/Main/Win/Tab/Levels" method="on_save"]

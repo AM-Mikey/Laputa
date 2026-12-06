@@ -81,6 +81,15 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.501961, 0.501961, 0.501961, 1)
 text = "SFX"
 
+[node name="SideMissions" type="VBoxContainer" parent="VBox/General/Arrays" unique_id=1407733219]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="VBox/General/Arrays/SideMissions" unique_id=1859204716]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.501961, 0.501961, 0.501961, 1)
+text = "SIDE MISSIONS"
+
 [node name="Inventory" type="VBoxContainer" parent="VBox/General/Arrays" unique_id=1664451503]
 visible = false
 layout_mode = 2
