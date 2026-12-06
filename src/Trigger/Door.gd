@@ -61,8 +61,8 @@ func enter_door(p: Player):
 	assert(temporarily_locked == false)
 	temporarily_locked = true
 	inp.can_act = false
-	await get_tree().physics_frame # This await prevents a small animation flicker
-	p.inspect_target = self
+	await get_tree().physics_frame #prevents animation flicker
+	p.inspect_target = $CollisionShape2D
 	p.mm.change_state("inspect")
 	p.move_to(global_position + Vector2($CollisionShape2D.shape.size.x * 0.5, $CollisionShape2D.shape.size.y))
 	am.play("door")
@@ -77,7 +77,7 @@ func enter_door(p: Player):
 	else:
 		await get_tree().create_timer(0.25).timeout
 		p.visible = false
-		#var next_door = 
+		#var next_door =
 		#w.setup_door(same_level_next_index, null)
 		var target_door: Door = null
 		for door: Door in get_tree().get_nodes_in_group("Doors"):
@@ -96,6 +96,9 @@ func enter_door(p: Player):
 		if same_level_dont_reload:
 			p.enable() # Also enables inp
 			p.mm.change_state("run")
+			await get_tree().physics_frame
+			await get_tree().process_frame
+			am.play("door")
 			p.visible = true
 		else:
 			emit_signal("level_change", w.current_level.scene_file_path, same_level_next_index)

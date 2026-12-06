@@ -33,7 +33,9 @@ func animate():
 	sprite.vframes = int(reference_texture.get_height() / 32.0)
 
 	if pc.inspect_target:
-		pc.look_dir.x = sign(pc.inspect_target.global_position.x - pc.global_position.x)
+		var dx = pc.inspect_target.global_position.x - pc.global_position.x
+		if abs(dx) >= 2.0: #when roughly lined up with the target (e.g. after moveto, which stops within 1px), keep the current facing
+			pc.look_dir.x = sign(dx)
 	sprite.frame_coords.y = get_vframe()
 	if not ap.is_playing() or ap.current_animation != animation:
 		ap.stop()
