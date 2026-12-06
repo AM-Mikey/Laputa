@@ -4,9 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://bdnfq6epbm4h" path="res://assets/Actor/Pickup/Heart.png" id="2"]
 [ext_resource type="PackedScene" uid="uid://7hbenrfv6p3q" path="res://src/Utility/PhysicsLayerBody.tscn" id="2_it61f"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_mk8rt"]
-size = Vector2(9, 7)
-
 [sub_resource type="RectangleShape2D" id="1"]
 size = Vector2(13, 11)
 
@@ -374,6 +371,9 @@ tracks/0/keys = {
 "values": [Vector2i(0, 1)]
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mk8rt"]
+size = Vector2(9, 7)
+
 [sub_resource type="Animation" id="7"]
 length = 0.2
 loop_mode = 1
@@ -563,13 +563,16 @@ _data = {
 
 [node name="Heart" type="CharacterBody2D" unique_id=823047809 groups=["Actors", "Entities", "HeartPickups", "Pickups"]]
 collision_layer = 0
-collision_mask = 8
+collision_mask = 524808
 script = ExtResource("1")
+do_bubbles = false
+base_gravity = 50.0
+water_gravity = 25.0
 speed = Vector2(0, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1414595694]
 position = Vector2(-0.5, -0.5)
-shape = SubResource("RectangleShape2D_mk8rt")
+shape = SubResource("1")
 
 [node name="PhysicsLayerBody" parent="." unique_id=307469918 instance=ExtResource("2_it61f")]
 
@@ -594,6 +597,7 @@ texture = ExtResource("2")
 centered = false
 hframes = 3
 vframes = 4
+frame = 9
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1971186418]
 position = Vector2(-8, -8)

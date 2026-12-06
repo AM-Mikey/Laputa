@@ -4,6 +4,7 @@ const ICON = preload("res://assets/Prop/SaveDiskIcon.png")
 const SPARKLE = preload("res://src/Effect/Sparkle.tscn")
 
 var touching_ground := false
+var _spawn_checked := false
 var bounce_number := 0
 var bounce_volumes := [1.0, 0.75, 0.5, 0.25]
 var bounce_sparkle_speeds := [[40.0, 50.0], [30.0, 40.0], [20.0, 30.0], [10.0, 20.0]]
@@ -32,6 +33,10 @@ func player_interact(p: Player):
 	p.look_dir = previous_look_dir
 
 func _physics_process(_delta):
+	if !_spawn_checked:
+		_spawn_checked = true
+		$Ground.force_raycast_update()
+		touching_ground = $Ground.is_colliding()
 	if $Ground.is_colliding():
 		if !touching_ground:
 			sparkle_on_land()

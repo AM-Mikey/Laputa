@@ -203,6 +203,7 @@ func exit():
 		f.pc().get_node("PlayerCamera").enabled = true
 		f.pc().get_node("PlayerCamera").make_current()
 		f.pc().get_node("PlayerCamera").reset()
+		f.pc().setup_hud()
 	#set_entities_pickable(false)
 	await w.spawn_entities()
 	w.setup_missions(false, "code")

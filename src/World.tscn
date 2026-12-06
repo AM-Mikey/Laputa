@@ -48,11 +48,11 @@ do_skip_title = true
 default_gun_array = Array[String](["Revolver", "Speeder", "MPistol", "GLauncher", "Blunderbuss", "Tsurugi", "Red7", "Roberta", "TurnstileJumper"])
 default_topic_array = Array[String](["yourself"])
 default_hp = 8
-start_level_path = "res://src/Level/MissionTest.tscn"
+start_level_path = "res://src/Level/DefaultGodot4.tscn"
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=912648782]
 physics_interpolation_mode = 2
-scroll_offset = Vector2(-66.00005, -759.50006)
+scroll_offset = Vector2(-9279.999, -10447.499)
 
 [node name="InventoryLayer" type="CanvasLayer" parent="." unique_id=1283144760]
 physics_interpolation_mode = 2

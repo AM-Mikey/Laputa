@@ -421,8 +421,11 @@ _data = {
 
 [node name="Ammo" type="CharacterBody2D" unique_id=955546025 groups=["Actors", "AmmoPickups", "Entities", "Pickups"]]
 collision_layer = 0
-collision_mask = 8
+collision_mask = 524808
 script = ExtResource("1")
+do_bubbles = false
+base_gravity = 100.0
+water_gravity = 50.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=610748265]
 shape = SubResource("6")

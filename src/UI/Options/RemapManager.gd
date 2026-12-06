@@ -148,6 +148,7 @@ func tween_out_button_panel(panel):
 ### SAVE/LOAD ###
 
 func save_input_map(path = input_map_path):
+	TextInputGuard.restore_keys() #never save the map with the typing keys taken out (it strips them again next frame if still typing)
 	var data = {}
 	var input_actions = InputMap.get_actions()
 	for a in input_actions:
@@ -155,7 +156,7 @@ func save_input_map(path = input_map_path):
 			if remapped_ui_actions.has(a) == false:
 				continue
 		var inputs = []
-		for i in InputMap.action_get_events(a): #TODO: disallow controller inputs while in keyboard config #convert to use the converter
+		for i in InputMap.action_get_events(a):
 				if i is InputEventMouseButton:
 					inputs.append(["mouse", i.button_index])
 				if i is InputEventKey:
@@ -177,6 +178,7 @@ func save_input_map(path = input_map_path):
 
 
 func load_input_map(path = input_map_path): #called on savesystem load options #TODO: migrate to Inputconfig script
+	TextInputGuard.restore_keys() #otherwise the stripped keys would be put back on top of the loaded ones
 	var data
 	if FileAccess.file_exists(path):
 		var file = FileAccess.open(path, FileAccess.READ)

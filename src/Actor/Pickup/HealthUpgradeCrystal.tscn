@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://bqmuo2xup1ch8"]
+[gd_scene format=3 uid="uid://bqmuo2xup1ch8"]
 
 [ext_resource type="Script" uid="uid://bsmmd6bw78uwn" path="res://src/Actor/Pickup/HealthUpgradeCrystal.gd" id="1_4iom7"]
 [ext_resource type="Texture2D" uid="uid://c48s76khflvbl" path="res://assets/Actor/Pickup/HealthUpgradeCrystal.png" id="2_4iom7"]
@@ -47,38 +47,37 @@ _data = {
 &"Shine": SubResource("Animation_4iom7")
 }
 
-[node name="HealthUpgradeCrystal" type="CharacterBody2D" groups=["Actors", "Entities", "HealthUpgradeCrystalPickups", "Pickups"]]
+[node name="HealthUpgradeCrystal" type="CharacterBody2D" unique_id=1331857847 groups=["Actors", "Entities", "HealthUpgradeCrystalPickups", "Pickups"]]
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("1_4iom7")
+do_bubbles = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1944478528]
 shape = SubResource("RectangleShape2D_mk8rt")
 
-[node name="CollectArea" type="Area2D" parent="." groups=["Actors", "Entities", "HealthUpgradeCrystalPickups", "Pickups"]]
+[node name="CollectArea" type="Area2D" parent="." unique_id=258389060 groups=["Actors", "Entities", "HealthUpgradeCrystalPickups", "Pickups"]]
 position = Vector2(0, 8)
 collision_layer = 1024
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CollectArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollectArea" unique_id=750393788]
 modulate = Color(0.360784, 0.901961, 0.172549, 0.639216)
 position = Vector2(0, -8)
 shape = SubResource("2")
 
-[node name="Shadow" type="Sprite2D" parent="."]
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1348688699]
 modulate = Color(0, 0, 0, 0.392157)
 position = Vector2(-3, -3)
 texture = ExtResource("2_4iom7")
 centered = false
 hframes = 4
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1123402184]
 position = Vector2(-4, -4)
 texture = ExtResource("2_4iom7")
 centered = false
 hframes = 4
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_a8hkq")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1028000596]
+libraries/ = SubResource("AnimationLibrary_a8hkq")

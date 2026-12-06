@@ -227,24 +227,22 @@ func read_player_data_from_save():
 
 
 func read_level_data_from_temp(current_level):
-	#check_dat_file_presence("save")
-	#check_dat_file_presence("temp")
-	var scoped_data = read_from_file(temp_path)
-	if !scoped_data["level_data"].has(current_level.level_name):
+	var level_data := _read_level_data(temp_path)
+	if !level_data.has(current_level.level_name):
 		print("no previous level data in temp")
 		return
-	var current_level_data = scoped_data["level_data"][current_level.level_name]
+	var current_level_data = level_data[current_level.level_name]
 	set_props_spent(current_level_data["limited_props"])
 	set_triggers_spent(current_level_data["limited_triggers"])
 	print("level data loaded from temp")
 
 
 func read_level_data_from_save(current_level):
-	var scoped_data = read_from_file(save_path)
-	if !scoped_data["level_data"].has(current_level.level_name):
+	var level_data := _read_level_data(save_path)
+	if !level_data.has(current_level.level_name):
 		print("no previous level data in save")
 		return
-	var current_level_data = scoped_data["level_data"][current_level.level_name]
+	var current_level_data = level_data[current_level.level_name]
 	set_props_spent(current_level_data["limited_props"])
 	set_triggers_spent(current_level_data["limited_triggers"])
 	print("level data loaded from save")
@@ -257,6 +255,16 @@ func read_other_data_from_save(): #misc system data, not saved in temp
 	print("other data loaded from save")
 
 #### HELPER ###
+
+func _read_level_data(file_path) -> Dictionary:
+	if !FileAccess.file_exists(file_path):
+		return {}
+	var scoped_data = read_from_file(file_path)
+	if !(scoped_data is Dictionary) or !(scoped_data.get("level_data") is Dictionary):
+		printerr("ERROR: no level data in file: " + file_path)
+		return {}
+	return scoped_data["level_data"]
+
 
 func read_from_file(file_path):
 	var read_data

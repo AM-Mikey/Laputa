@@ -311,6 +311,11 @@ func crush_check():
 					body.hit(999, Vector2.ZERO, $Standable/Crush)
 					body.die() # Pierce invis
 
+#the crusher's body is Standable, which moves along the path; the root stays where the crusher was placed
+func get_center() -> Vector2:
+	var shape_node: CollisionShape2D = $Standable/CollisionShape2D
+	return shape_node.global_transform * shape_node.shape.get_rect().get_center()
+
 func get_body_collision_shape_rect(body) -> Rect2:
 	var body_collision_shape = null
 	for child in body.get_children():

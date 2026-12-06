@@ -144,8 +144,8 @@ func do_conversation_on_enter(conversation: String, _hide_player = false): #TODO
 func setup_kill_box():
 	var ll = get_node("LevelLimiter")
 	var forgiveness_bottom = 64
-	var forgiveness_top = 64
-	var forgiveness_side = 64
+	var forgiveness_top = 128
+	var forgiveness_side = 128
 	var box_thickness = 5.0
 	var level_rect = ll.get_level_rect()
 

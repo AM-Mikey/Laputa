@@ -27,10 +27,9 @@ func _process(_delta: float) -> void:
 ### SIGNALS ###
 
 func _on_Continue_pressed():
-	Engine.time_scale = 1.0
+	resume_time()
 	visible = false
-	w.get_node("DeathCamera").queue_free()
-	w.get_node("DeathTransition").queue_free()
+	clear_death_effects()
 	SaveSystem.read_player_data_from_save()
 	SaveSystem.read_level_data_from_save(w.current_level)
 	SaveSystem.copy_level_data_from_save_to_temp()
@@ -38,19 +37,33 @@ func _on_Continue_pressed():
 	queue_free()
 
 func _on_DebugReload_pressed():
+	resume_time()
 	visible = false
-	w.get_node("DeathCamera").queue_free()
-	w.get_node("DeathTransition").queue_free()
+	clear_death_effects()
 	DebugHotkeys.reload_level()
 	queue_free()
 
 func _on_Quit_pressed():
-	Engine.time_scale = 1.0
+	resume_time()
 	visible = false
-	w.get_node("DeathCamera").queue_free()
-	w.get_node("DeathTransition").queue_free()
-	w.get_node("UILayer").add_child(TITLE.instantiate())
+	clear_death_effects()
+	if !w.ml.has_node("Title"):
+		w.ml.add_child(TITLE.instantiate())
+	queue_free()
 	#TODO: instead, return to a demo screen/level preview
+
+
+func clear_death_effects():
+	for n in ["DeathCamera", "DeathTransition"]:
+		if w.has_node(n):
+			w.get_node(n).queue_free()
+
+
+func resume_time():
+	if f.pc():
+		f.pc().mm.get_node("States/Death").stop_slowdown()
+	else:
+		Engine.time_scale = 1.0
 
 func _resolution_scale_changed(resolution_scale):
 	set_deferred("size", get_tree().get_root().size / resolution_scale)
