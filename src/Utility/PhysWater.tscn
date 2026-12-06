@@ -20,4 +20,3 @@ collision_mask = 32768
 shape = SubResource("RectangleShape2D_x2d66")
 
 [connection signal="body_entered" from="SplashDetector" to="." method="_on_SplashDetector_body_entered"]
-[connection signal="body_exited" from="SplashDetector" to="." method="_on_SplashDetector_body_exited"]
