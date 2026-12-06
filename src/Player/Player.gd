@@ -233,9 +233,10 @@ func die(via_kill_box = false):
 
 func _on_IframeTimer_timeout() -> void:
 	if dead: return
+	$EffectPlayer.stop()
+	if mm.current_state == mm.states["fly"]: return
 	invincible = false
 	emit_signal("invincibility_end")
-	$EffectPlayer.stop()
 	if !enemies_touching.is_empty():
 		hit_again()
 

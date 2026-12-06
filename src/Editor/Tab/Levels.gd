@@ -101,7 +101,7 @@ func save_level(level, path):
 
 
 func load_level(path):
-	if f.pc: f.pc().free()
+	if f.pc(): f.pc().free()
 	if f.hud(): f.hud().free()
 	if w.ml.has_node("Title"): w.ml.get_node("Title").queue_free()
 	if w.ml.has_node("PauseMenu"): w.ml.get_node("PauseMenu").exit()

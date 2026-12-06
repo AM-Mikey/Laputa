@@ -3,7 +3,6 @@
 [ext_resource type="Theme" uid="uid://deptsttubjnfv" path="res://src/Editor/EditorTheme.tres" id="1"]
 [ext_resource type="Script" uid="uid://ul3hypjc8cyj" path="res://src/Editor/Inspector.gd" id="2"]
 [ext_resource type="FontFile" uid="uid://crpbt8dbs8j7a" path="res://assets/UI/Font/momo.ttf" id="3_x868a"]
-[ext_resource type="Script" uid="uid://6ci8g1yjeufc" path="res://src/Editor/FileDialogOverride.gd" id="4_b2bhf"]
 
 [node name="Inspector" type="MarginContainer" unique_id=1226368358]
 offset_right = 415.0
@@ -82,12 +81,10 @@ size = Vector2i(400, 400)
 ok_button_text = "Open"
 file_mode = 0
 filters = PackedStringArray(".json")
-script = ExtResource("4_b2bhf")
 
 [node name="SaveDialog" type="FileDialog" parent="." unique_id=1223095879]
 initial_position = 1
 size = Vector2i(400, 400)
-script = ExtResource("4_b2bhf")
 
 [connection signal="file_selected" from="FileDialog" to="." method="on_file_selected"]
 [connection signal="file_selected" from="SaveDialog" to="." method="_on_SaveDialog_file_selected"]

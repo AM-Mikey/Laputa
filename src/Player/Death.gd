@@ -24,6 +24,7 @@ var bounces := 0
 var landed := false
 var death_screen_displayed = false
 var bailing = false
+var slowdown_tween: Tween
 
 func state_process(_delta):
 	if bailing: return
@@ -72,12 +73,18 @@ func death_transition():
 
 func slowdown():
 	if death_screen_displayed: return
-	var tween = create_tween()
-	tween.set_process_mode(Tween.TWEEN_PROCESS_IDLE)
-	tween.set_ignore_time_scale(true)
-	tween.tween_property(Engine, "time_scale", 0.001, SLOWDOWN_DURATION)
+	slowdown_tween = create_tween()
+	slowdown_tween.set_process_mode(Tween.TWEEN_PROCESS_IDLE)
+	slowdown_tween.set_ignore_time_scale(true)
+	slowdown_tween.tween_property(Engine, "time_scale", 0.001, SLOWDOWN_DURATION)
 	#await tween.finished
 	#get_tree().paused = true #don't do this. stuff on process_mode = always will stop too
+
+func stop_slowdown():
+	if slowdown_tween:
+		slowdown_tween.kill()
+		slowdown_tween = null
+	Engine.time_scale = 1.0
 
 func bail(do_explosion = true):
 	bailing = true

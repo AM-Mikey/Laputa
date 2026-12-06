@@ -5,7 +5,6 @@
 [ext_resource type="Script" uid="uid://dhuooyagsaocp" path="res://src/Editor/Button/PropertyButton.gd" id="3"]
 [ext_resource type="StyleBox" uid="uid://dyck1dw7csaip" path="res://src/UI/StyleBox/RustRoundInset.tres" id="4"]
 [ext_resource type="FontFile" uid="uid://crpbt8dbs8j7a" path="res://assets/UI/Font/momo.ttf" id="4_sdg3t"]
-[ext_resource type="Script" uid="uid://q2r8s3f687q7" path="res://src/Editor/LineEditOverride.gd" id="6_yjys0"]
 [ext_resource type="StyleBox" uid="uid://cql2au3d3637e" path="res://src/UI/StyleBox/SteelRoundInset.tres" id="7_l6t5d"]
 
 [sub_resource type="StyleBoxEmpty" id="5"]
@@ -129,7 +128,6 @@ theme_override_fonts/font = ExtResource("4_sdg3t")
 placeholder_text = "Null"
 alignment = 2
 deselect_on_focus_loss_enabled = false
-script = ExtResource("6_yjys0")
 
 [node name="Multiline" type="VBoxContainer" parent="HBox/HBox" unique_id=1959380687]
 unique_name_in_owner = true
@@ -168,7 +166,6 @@ theme_override_fonts/font = ExtResource("4_sdg3t")
 placeholder_text = "Null"
 alignment = 2
 deselect_on_focus_loss_enabled = false
-script = ExtResource("6_yjys0")
 
 [node name="Float" type="LineEdit" parent="HBox/HBox" unique_id=952509177]
 unique_name_in_owner = true
@@ -180,7 +177,6 @@ theme_override_fonts/font = ExtResource("4_sdg3t")
 placeholder_text = "Null"
 alignment = 2
 deselect_on_focus_loss_enabled = false
-script = ExtResource("6_yjys0")
 
 [node name="Load" type="LineEdit" parent="HBox/HBox" unique_id=1239961595]
 unique_name_in_owner = true
@@ -193,7 +189,6 @@ theme_override_styles/read_only = ExtResource("7_l6t5d")
 placeholder_text = "Null"
 alignment = 2
 editable = false
-script = ExtResource("6_yjys0")
 
 [node name="Vector2X" type="LineEdit" parent="HBox/HBox" unique_id=765417263]
 unique_name_in_owner = true
@@ -204,7 +199,6 @@ mouse_filter = 1
 theme_override_fonts/font = ExtResource("4_sdg3t")
 placeholder_text = "Null"
 alignment = 2
-script = ExtResource("6_yjys0")
 
 [node name="Vector2Y" type="LineEdit" parent="HBox/HBox" unique_id=1477945210]
 unique_name_in_owner = true
@@ -214,7 +208,6 @@ size_flags_horizontal = 8
 mouse_filter = 1
 theme_override_fonts/font = ExtResource("4_sdg3t")
 alignment = 2
-script = ExtResource("6_yjys0")
 
 [node name="Spacer2" type="Control" parent="HBox" unique_id=351535716]
 custom_minimum_size = Vector2(8, 0)
