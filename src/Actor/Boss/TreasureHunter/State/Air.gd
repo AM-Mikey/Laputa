@@ -15,6 +15,8 @@ var phase := 0.0
 var phase_speed := 0.0
 var hover_height := 0.0
 var prev_global_position: = Vector2.ZERO
+var phase_1_done_flying: = false
+var phase_1_destination_x: = 0.0
 
 var propeller_sfx = null
 var propeller_rev_sfx = null
@@ -102,6 +104,7 @@ func state_start(_prev_state: StringName):
 	hover_height = main.get_hover_height()
 	main.ap.play("fly")
 	propeller_sfx.play()
+	phase_1_done_flying = false
 	if main.phase_2_active:
 		phase_speed = PHASE_2_HORIZONTAL_SPEED / horizontal_radius
 		propeller_phase_2_spark_times = 0
@@ -117,11 +120,10 @@ func state_start(_prev_state: StringName):
 		$Phase2SmokeTimer.start(randf_range(SMOKE_TIMER_MIN, SMOKE_TIMER_MAX))
 		#$Phase2SparkTimer.start(randf_range(PHASE_2_SPARK_INTERVAL_MIN, PHASE_2_SPARK_INTERVAL_MAX))
 		start_flare_timer()
-		return
 	else:
 		main.reload()
-	$DurationTimer.start(hover_duration)
-	start_flare_timer()
+		$DurationTimer.start(hover_duration)
+		start_flare_timer()
 
 func state_end(_next_state: StringName):
 	$DurationTimer.stop()
@@ -132,6 +134,7 @@ func state_end(_next_state: StringName):
 	$Phase2BulletHellCooldown.stop()
 	$Phase2BulletHellDuration.stop()
 	$Phase2BulletHellBulletSpawn.stop()
+	phase_1_done_flying = false
 	propeller_sfx.stop()
 	#$Phase2SparkTimer.stop()
 	propeller_phase_2_spark_times = 0
@@ -149,9 +152,14 @@ func state_physics_process(delta: float):
 		hover_height + hover_vertical_amplitude * sin(phase * 2.0)
 	)
 	if main.pc:
-		main.look_dir = Vector2(sign(main.pc.global_position.x - main.global_position.x), 0.0)
+		if main.ap.current_animation not in ["fly_shoot_down_diagonal", "fly_shoot_down"]:
+			main.face_player()
 	else:
 		main.look_dir = Vector2(sign(cos(phase)), 0.0)
+
+	if phase_1_done_flying:
+		if main.is_at_x(phase_1_destination_x):
+			sm.change_state("propeller_sweep" if randi() % 2 == 1 else "sweep")
 
 func process_phase_2(delta: float):
 	phase += phase_speed * delta
@@ -233,7 +241,14 @@ func _on_ReloadTimer_timeout():
 		main.ap.play("fly")
 
 func _on_DurationTimer_timeout():
-	sm.change_state("propeller_sweep" if randi() % 2 == 0 else "sweep")
+	$FlareTimer.stop()
+	$ReloadTimer.stop()
+	arena_rect = main.get_arena_rect()
+	arena_center_x = arena_rect.get_center().x
+	left_end_x = arena_rect.position.x + 24.0
+	right_end_x = arena_rect.end.x - 24.0
+	phase_1_destination_x = left_end_x if abs(main.global_position.x - left_end_x) < abs(main.global_position.x - right_end_x) else right_end_x
+	phase_1_done_flying = true
 
 func _on_Phase2SmokeTimer_timeout():
 	var rand: = randi_range(1, 3)

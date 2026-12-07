@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bchvyj3ul5sce"]
 
-[ext_resource type="Script" uid="uid://bbjcfv3fpfnln" path="res://src/Effect/FlareExplosion.gd" id="1_f4ur8"]
+[ext_resource type="Script" path="res://src/Effect/FlareExplosion.gd" id="1_f4ur8"]
 [ext_resource type="Texture2D" uid="uid://bouenluspymaw" path="res://assets/Effect/0GrenadeExplosion.png" id="2_1vwxs"]
 [ext_resource type="AudioStream" uid="uid://88muarxd303c" path="res://assets/SFX/Placeholder/snd_big_crash.ogg" id="3_mjtgj"]
 
@@ -73,5 +73,5 @@ libraries/ = SubResource("AnimationLibrary_k5xv5")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=140407941]
 stream = ExtResource("3_mjtgj")
-volume_db = 5.0
+volume_db = 12.0
 bus = &"SFX"

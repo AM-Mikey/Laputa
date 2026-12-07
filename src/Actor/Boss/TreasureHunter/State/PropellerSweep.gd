@@ -63,6 +63,7 @@ func state_start(_prev_state: StringName):
 func state_end(_next_state: StringName):
 	propeller_hitbox.monitoring = false
 	propeller_hitbox.monitorable = false
+	propeller_sfx.pitch_scale = 1.5
 	propeller_sfx.stop()
 	$EndLag.stop()
 	$Telegraph.stop()
@@ -102,6 +103,8 @@ func state_physics_process(delta: float):
 				flip_elapsed = 0.0
 				main.look_dir = Vector2(-sweep_direction, 0.0)
 				main.ap.play("fly")
+		SweepPhase.END_LAG:
+			propeller_sfx.pitch_scale = max(propeller_sfx.pitch_scale * 0.25, 1.5)
 
 
 func begin_sweep_telegraph():
@@ -110,14 +113,14 @@ func begin_sweep_telegraph():
 	sweep_phase = SweepPhase.TELEGRAPH_SWEEPING
 	propeller_sfx.volume_db = 15.0
 	var tween = main.create_tween()
-	tween.tween_property(propeller_sfx, "pitch_scale", 2.5, 0.8)
+	tween.tween_property(propeller_sfx, "pitch_scale", 2.5, 1.2)
 	await tween.finished
 	begin_sweep()
 	#$Telegraph.start()
 
 func begin_sweep():
 	propeller_sfx.volume_db = 10.0
-	propeller_sfx.pitch_scale = 1.5
+	propeller_sfx.pitch_scale = 2.0
 	start_y = hover_height
 	main.global_position.y = start_y
 	sweep_phase = SweepPhase.SWEEPING
@@ -125,6 +128,3 @@ func begin_sweep():
 
 func _on_EndLag_timeout() -> void:
 	sm.change_state("landing")
-
-#func _on_Telegraph_timeout() -> void:
-	#begin_sweep()

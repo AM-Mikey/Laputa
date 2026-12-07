@@ -279,18 +279,6 @@ tracks/1/keys = {
 "update": 1,
 "values": [0]
 }
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath(".:gun_nozzle_position")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0, -15)]
-}
 
 [sub_resource type="Animation" id="Animation_bf7eb"]
 resource_name = "fly"
@@ -924,7 +912,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(14, -19)]
+"values": [Vector2(14, -17)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_tf65y"]
@@ -957,7 +945,7 @@ size = Vector2(14, 15)
 size = Vector2(16, 27)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kxyrx"]
-size = Vector2(50, 45)
+size = Vector2(100, 45)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_SwingHitbox"]
 size = Vector2(15, 25)
@@ -970,7 +958,7 @@ collision_layer = 2
 collision_mask = 520
 floor_max_angle = 0.87266463
 script = ExtResource("1_f2ibc")
-gun_nozzle_position = Vector2(0, -15)
+gun_nozzle_position = Vector2(14, -17)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1482682800]
 position = Vector2(0, -7)
@@ -990,7 +978,6 @@ position = Vector2(0, -27)
 script = ExtResource("4_6rjg4")
 main = NodePath("..")
 start_state = NodePath("Cutscene")
-debug = true
 metadata/_custom_type_script = "uid://bpn00lnksso5w"
 
 [node name="Ground" type="Node" parent="StateMachine" unique_id=1427873403]
@@ -1074,6 +1061,7 @@ one_shot = true
 
 [node name="Sweep" type="Node" parent="StateMachine" unique_id=1982736451]
 script = ExtResource("14_sweep")
+move_horizontal_speed = 20.0
 
 [node name="SweepFireTimer" type="Timer" parent="StateMachine/Sweep" unique_id=75274493]
 wait_time = 0.5
@@ -1164,7 +1152,7 @@ monitoring = false
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MeleeDetector" unique_id=1005903294]
-position = Vector2(-25, -7.5)
+position = Vector2(0, -7.5)
 shape = SubResource("RectangleShape2D_kxyrx")
 debug_color = Color(0.2, 0.6, 1, 0.2)
 

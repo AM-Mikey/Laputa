@@ -9,13 +9,13 @@
 size = Vector2(5, 4)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vp88b"]
-radius = 5.0
+radius = 6.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_r1qhw"]
 radius = 30.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_avt3f"]
-radius = 24.020824
+radius = 30.016663
 
 [sub_resource type="Animation" id="Animation_r1qhw"]
 resource_name = "Blinking"
@@ -103,7 +103,7 @@ position = Vector2(-2.5, 0)
 shape = SubResource("1")
 
 [node name="EnemyCollisionDetector" parent="." unique_id=2067146907 instance=ExtResource("2_xjacc")]
-collision_layer = 8192
+collision_layer = 8448
 collision_mask = 65576
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyCollisionDetector" unique_id=1985748410]
@@ -126,6 +126,7 @@ wait_time = 0.2
 one_shot = true
 
 [node name="DetectExplosionTimer" type="Timer" parent="." unique_id=1810892786]
+wait_time = 0.5
 one_shot = true
 
 [node name="ExplosionDetector" type="Area2D" parent="." unique_id=1282939163]

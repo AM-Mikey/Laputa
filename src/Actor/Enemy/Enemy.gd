@@ -214,9 +214,6 @@ func do_death_routine(): #shadow this for individual enemies ##note this doesnt 
 func do_death_drop():
 	if reward == 0: return
 
-	var heart = HEART.instantiate()
-	var ammo = AMMO.instantiate()
-
 	#ammo chance
 	var player_needs_ammo = false
 	if f.pc():
@@ -234,6 +231,7 @@ func do_death_drop():
 	var drop = rng.randf_range(0, total_chance)
 
 	if drop <= heart_chance: # drop hp
+		var heart = HEART.instantiate()
 		heart.position = global_position
 		match reward:
 			1,2: heart.value = 2
@@ -263,6 +261,7 @@ func do_death_drop():
 			w.player_back.call_deferred("add_child", experience)
 
 	else: #drop ammo
+		var ammo = AMMO.instantiate()
 		ammo.position = global_position
 		match reward:
 			1,2: ammo.value = 0.2

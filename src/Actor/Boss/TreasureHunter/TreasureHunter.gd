@@ -10,7 +10,7 @@ const RUSH = preload("res://src/Effect/LandParticle.tscn")
 
 @onready var ap = $AnimationPlayer
 
-@export var gun_nozzle_position: Vector2 = Vector2(14, -19):
+@export var gun_nozzle_position: Vector2 = Vector2(14, -18):
 	set(val):
 		gun_nozzle_position = val
 		update_animation()
@@ -100,10 +100,11 @@ func get_hover_height() -> float:
 	var arena_rect = get_arena_rect()
 	return arena_rect.position.y + arena_rect.size.y * 0.6
 
-func fire(dir):
+func fire(dir, prox_detect: = false):
 	var flare_shot = FLARE_BULLET.instantiate()
 	flare_shot.direction = dir
 	flare_shot.global_position = $Hotspot/GunNozzle.global_position
+	flare_shot.proximity_detection = prox_detect
 	am.play("boss_treasure_hunter_flare_shot", self, null, 2.0)
 	w.player_front.add_child(flare_shot)
 

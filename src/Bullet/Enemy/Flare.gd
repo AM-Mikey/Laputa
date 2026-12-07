@@ -3,10 +3,15 @@ extends Bullet
 @onready var FLARE_TRAIL = preload("res://src/Bullet/Enemy/FlareTrail.tscn")
 @onready var FLARE_EXPLOSION = preload("res://src/Effect/FlareExplosion.tscn")
 
+const AMMO = preload("res://src/Actor/Pickup/Ammo.tscn")
+const EXPERIENCE = preload("res://src/Actor/Pickup/Experience.tscn")
+const HEART = preload("res://src/Actor/Pickup/Heart.tscn")
+
 @export var explosion_damage: = 2.0
 @export var trail_timer: = 0.2
 @export var proximity_detection: = true
-@export var player_detect_delay: = 0.3
+@export var player_detect_delay: = 0.5
+
 
 var state = "normal"
 
@@ -47,6 +52,8 @@ func explode():
 		state = "explode"
 		$TrailSpawnTimer.stop()
 		$DetectExplosionTimer.stop()
+		$EnemyCollisionDetector.set_deferred("monitoring", false)
+		$EnemyCollisionDetector.set_deferred("monitorable", false)
 		$PlayerDetectionZone.set_deferred("monitoring", false)
 		$ExplosionDetector.set_deferred("monitorable", true)
 		$ExplosionDetector.set_deferred("monitoring", true)
@@ -82,6 +89,43 @@ func is_world_blocking(target) -> bool:
 			return true
 	else:
 		return false
+
+func on_break(_method):
+	explode()
+	do_death_drop()
+
+func do_death_drop():
+	var drop_chance: = randf()
+
+	if drop_chance < 0.7:
+		var reward = randi() % 3
+		var values = [1]
+		match reward:
+			1: pass
+			2: values = [1,1]
+			3: values = [1,1,1]
+			4: values = [1,1,1,1]
+			5: values = [5]
+			6: values = [5,1]
+			7: values = [5,1,1]
+			8: values = [5,1,1,1]
+			9: values = [5,1,1,1,1]
+			10: values = [10]
+
+		for v in values:
+			var experience = EXPERIENCE.instantiate()
+			experience.value = v
+			experience.position = global_position
+			w.player_back.call_deferred("add_child", experience)
+
+	#else: #drop ammo
+		#var reward = 1
+		#var ammo = AMMO.instantiate()
+		#ammo.position = global_position
+		#match reward:
+			#1,2: ammo.value = 0.2
+			#3,4,5,6,7,8,9,10: ammo.value = 0.5
+		#w.player_back.call_deferred("add_child", ammo)
 
 ### SIGNALS ###
 func _on_CollisionDetector_body_entered(body):
@@ -164,7 +208,7 @@ func _on_ExplosionDetector_area_entered(area):
 func _on_PlayerDetectionZone_body_entered(body: Node2D) -> void:
 	if !proximity_detection:
 		return
-	if state ==  "normal":
+	if state == "normal":
 		$PlayerDetectionZone.set_deferred("monitoring", false)
 		$DetectExplosionTimer.start(player_detect_delay)
 		$AnimationPlayer.play("BlinkingExpire")

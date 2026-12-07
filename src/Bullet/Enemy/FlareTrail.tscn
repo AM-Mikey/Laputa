@@ -70,6 +70,7 @@ _data = {
 }
 
 [node name="FlareTrail" type="CharacterBody2D" unique_id=525010911]
+z_index = -1
 collision_layer = 8192
 collision_mask = 8
 script = ExtResource("1_dxt3s")
