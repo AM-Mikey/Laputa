@@ -6,13 +6,14 @@ var elapsed := 0.0
 var next_explosion_time := 0.0
 var was_grounded := false
 
-func state_start(_prev_state: StringName):
+func state_start(prev_state: StringName):
 	main.invincible = true
-	was_grounded = main.is_on_floor()
+	was_grounded = main.global_position.y > main.get_hover_height() + 10.0
 	elapsed = 0.0
 	next_explosion_time = 0.0
 	main.velocity = Vector2.ZERO
-	main.ap.play("fly")
+	if !was_grounded:
+		main.ap.play("fly")
 
 func state_physics_process(_delta: float):
 	main.velocity = Vector2.ZERO

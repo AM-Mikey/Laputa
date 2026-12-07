@@ -159,7 +159,7 @@ func state_physics_process(delta: float):
 
 	if phase_1_done_flying:
 		if main.is_at_x(phase_1_destination_x):
-			sm.change_state("propeller_sweep" if randi() % 2 == 1 else "sweep")
+			sm.change_state("propeller_sweep" if randi() % 1 == 0 else "sweep")
 
 func process_phase_2(delta: float):
 	phase += phase_speed * delta
