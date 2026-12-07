@@ -4525,6 +4525,7 @@ position = Vector2(0, -8)
 unique_name_in_owner = true
 process_callback = 0
 wait_time = 2.0
+one_shot = true
 
 [connection signal="timeout" from="MovementManager/CoyoteTimer" to="MovementManager" method="_on_CoyoteTimer_timeout"]
 [connection signal="area_entered" from="ItemDetector" to="." method="_on_ItemDetector_area_entered"]
