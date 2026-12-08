@@ -264,6 +264,7 @@ func deflect(vel: Vector2):
 	velocity = direction * vel.length()
 	global_position = new_bullet_position
 	rotation_degrees = get_rot(direction)
+	reset_physics_interpolation()
 
 
 

@@ -147,6 +147,7 @@ func hit(damage, blood_direction, hitbox, knockback_direction = Vector2.ZERO, kn
 	var blood = BLOOD.instantiate()
 	w.middle_front.add_child(blood)
 	blood.global_position = $Sprite2D.global_position #more accurate for visual
+	blood.reset_physics_interpolation()
 	blood.direction = blood_direction
 
 	if knockback_direction != Vector2.ZERO && self_knockback:

@@ -86,6 +86,7 @@ func _on_TpTimer_timeout() -> void:
 	var screen_rect :Rect2 = vs.get_screen_global_rect()
 	if screen_rect.position.y - global_position.y >= 0.0:
 		global_position.y = screen_rect.position.y - 5.0
+		reset_physics_interpolation()
 
 func _on_VisibleOnScreenNotifier2d_screen_exited() -> void:
 	$NotOnScreenTimer.start()

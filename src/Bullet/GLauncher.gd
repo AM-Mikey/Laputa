@@ -160,6 +160,7 @@ func deflect(vel: Vector2):
 	direction = vel.normalized()
 	calc_velocity = vel
 	global_position = new_bullet_position
+	reset_physics_interpolation()
 
 ### SIGNALS ###
 
