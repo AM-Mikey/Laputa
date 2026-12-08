@@ -111,7 +111,7 @@ properties = {
 "door_index": [1, 2, ""],
 "editor_hidden": [false, 1, ""],
 "id": [&"Door", 4, ""],
-"level": ["res://src/Level/DungeonBSide.tscn", 4, ""],
+"level": ["res://src/Level/DungeonBSide_old.tscn", 4, ""],
 "locked": [false, 1, ""],
 "same_level": [false, 1, ""],
 "same_level_next_index": [0, 2, ""]
@@ -136,7 +136,7 @@ properties = {
 "door_index": [2, 2, ""],
 "editor_hidden": [false, 1, ""],
 "id": [&"Door1", 4, ""],
-"level": ["res://src/Level/DungeonBSide.tscn", 4, ""],
+"level": ["res://src/Level/DungeonBSide_old.tscn", 4, ""],
 "locked": [false, 1, ""],
 "same_level": [false, 1, ""],
 "same_level_next_index": [0, 2, ""]
@@ -161,7 +161,7 @@ properties = {
 "door_index": [3, 2, ""],
 "editor_hidden": [false, 1, ""],
 "id": [&"Door2", 4, ""],
-"level": ["res://src/Level/DungeonBSide.tscn", 4, ""],
+"level": ["res://src/Level/DungeonBSide_old.tscn", 4, ""],
 "locked": [false, 1, ""],
 "same_level": [false, 1, ""],
 "same_level_next_index": [0, 2, ""]
@@ -487,7 +487,7 @@ properties = {
 "door_index": [0, 2, ""],
 "editor_hidden": [false, 1, ""],
 "id": [&"LoadZone", 4, ""],
-"level": ["res://src/Level/DungeonBSide.tscn", 4, ""]
+"level": ["res://src/Level/DungeonBSide_old.tscn", 4, ""]
 }
 size_is_default = false
 
@@ -1431,6 +1431,8 @@ tag_name = "player_detector"
 value = Rect2(-136, -64, 152, 80)
 
 [node name="Waypoints" type="Node2D" parent="." unique_id=1416282546]
+
+[node name="Notes" type="Node2D" parent="." unique_id=577013388]
 
 [node name="VanishingPoint" type="Area2D" parent="." unique_id=9884164 groups=["VanishingPoints"] instance=ExtResource("9_d2u17")]
 z_index = 999

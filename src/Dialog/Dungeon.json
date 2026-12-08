@@ -1,16 +1,44 @@
 {
-	"scrumm_tip_1":
+	"kida_found":
 	"
-	test1
+	/newchar,kido,Kid_A PLACEHOLDER: Kid A is found.
+	PLACEHOLDER: Go find Kid B next. /progress_main_mission
 	",
 
-	"scrumm_tip_2":
+	"kida_waiting":
 	"
-	test2
+	/newchar,kido,Kid_A PLACEHOLDER: Kid A is waiting.
 	",
-	
-	"scrumm_tip_3":
+
+	"kidb_not_yet":
 	"
-	test3
+	/newchar,kido,Kid_B PLACEHOLDER: Kid B is not ready to be found yet.
+	",
+
+	"kidb_found":
+	"
+	/newchar,kido,Kid_B PLACEHOLDER: Kid B is found.
+	PLACEHOLDER: Go find Kid C next. /progress_main_mission
+	",
+
+	"kidb_waiting":
+	"
+	/newchar,kido,Kid_B PLACEHOLDER: Kid B is waiting.
+	",
+
+	"kidc_not_yet":
+	"
+	/newchar,kido,Kid_C PLACEHOLDER: Kid C is not ready to be found yet.
+	",
+
+	"kidc_found":
+	"
+	/newchar,kido,Kid_C PLACEHOLDER: Kid C is found.
+	PLACEHOLDER: Everyone is found. /progress_main_mission
+	",
+
+	"kids_done":
+	"
+	/newchar,kido,Kid PLACEHOLDER: Shared dialog once all kids are found.
 	",
 }
