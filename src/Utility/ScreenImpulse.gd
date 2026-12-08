@@ -1,4 +1,4 @@
-extends Node
+extends RefCounted
 class_name ScreenImpulse
 
 var direction: Vector2   # normalized direction of the kick
