@@ -76,6 +76,10 @@ alignment = 1
 layout_mode = 2
 text = "Continue"
 
+[node name="DebugReloadRevive" type="Button" parent="VBox/HBox" unique_id=834146490]
+layout_mode = 2
+text = "Debug Reload + Revive"
+
 [node name="DebugReload" type="Button" parent="VBox/HBox" unique_id=810381277]
 layout_mode = 2
 text = "Debug Reload"
@@ -93,6 +97,7 @@ libraries/ = SubResource("AnimationLibrary_xys32")
 autoplay = &"In"
 
 [connection signal="pressed" from="VBox/HBox/Continue" to="." method="_on_Continue_pressed"]
+[connection signal="pressed" from="VBox/HBox/DebugReloadRevive" to="." method="_on_DebugReloadRevive_pressed"]
 [connection signal="pressed" from="VBox/HBox/DebugReload" to="." method="_on_DebugReload_pressed"]
 [connection signal="pressed" from="VBox/HBox/DebugRevive" to="." method="_on_DebugRevive_pressed"]
 [connection signal="pressed" from="VBox/HBox/Quit" to="." method="_on_Quit_pressed"]

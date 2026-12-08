@@ -141,8 +141,8 @@ func debug_wind():
 	else:
 		w.dl.get_node("WindVisual").queue_free()
 
-func reload_level():
+func reload_level(spawn_position = null, revive_iframes := false):
 	print("reloading level")
-	w.change_level_via_code(w.current_level.scene_file_path, false)
+	w.change_level_via_code(w.current_level.scene_file_path, false, spawn_position, revive_iframes)
 	current_time_scale_index = 6
 	Engine.time_scale = time_scales[current_time_scale_index]

@@ -214,7 +214,7 @@ func first_time_level_setup():
 	run_conversation_on_enter(current_level) #after setup_missions, which sets the mission state it depends on
 
 
-func change_level_via_code(level_path, use_save_data):
+func change_level_via_code(level_path, use_save_data, spawn_position = null, revive_iframes := false):
 	print("changing level via code")
 	inp.can_act = true
 	if ml.has_node("Title"): ml.get_node("Title").exit()
@@ -265,8 +265,13 @@ func change_level_via_code(level_path, use_save_data):
 
 	await spawn_entities()
 
-	$Juniper.global_position = get_spawn_point().global_position
+	var respawn_position = spawn_position
+	if respawn_position == null:
+		respawn_position = get_spawn_point().global_position
+	$Juniper.global_position = respawn_position
 	$Juniper/PlayerCamera.reset()
+	if revive_iframes:
+		pc.do_iframes()
 
 	#wipe would go here if we want one
 	display_level_text(current_level)

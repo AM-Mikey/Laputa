@@ -24,6 +24,7 @@ var bounces := 0
 var landed := false
 var death_screen_displayed = false
 var bailing = false
+var previous_z_index: int
 var slowdown_tween: Tween
 var bail_timer: Timer
 
@@ -70,7 +71,6 @@ func state_process(_delta):
 func wipe():
 	if death_screen_displayed: return
 	pc.z_index = 999
-	w.clear_spawn_layers()
 	death_transition()
 
 func death_transition():
@@ -103,7 +103,6 @@ func bail(do_explosion = true):
 		explosion.position = pc.global_position
 		w.middle_front.add_child(explosion)
 		await get_tree().create_timer(0.2).timeout #Make sure we still get to see the explosion
-		w.clear_spawn_layers()
 		death_transition()
 	death_screen_displayed = true
 	w.ui.add_child(load("res://src/UI/DeathScreen/DeathScreen.tscn").instantiate())
@@ -191,6 +190,7 @@ func get_launch_velocity() -> Vector2:
 ### STATE ###
 
 func enter(_prev_state: String):
+	previous_z_index = pc.z_index
 	reset_death_state() # Note: this is used for debug revival
 	if die_via_kill_box:
 		bail(false)
@@ -221,6 +221,7 @@ func enter(_prev_state: String):
 
 func exit(_next_state: String):
 	bail_timer.stop()
+	pc.z_index = previous_z_index
 
 ### SIGNALS ###
 

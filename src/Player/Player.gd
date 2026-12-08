@@ -221,9 +221,9 @@ func revive():
 	# Restore the flags
 	hp = max_hp
 	dead = false
-	invincible = false
 	inp.can_act = true
 	mm.change_state("run", false)
+	do_iframes()
 
 	return true
 
