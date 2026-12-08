@@ -686,7 +686,7 @@ collision_layer = 16384
 collision_mask = 0
 script = ExtResource("18_xb7iu")
 tag_name = "move_dir"
-direction = Vector2(-1, -8.742278e-08)
+direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Golem1" type="Area2D" parent="Spawns" unique_id=872674338 groups=["ActorSpawns", "Entities"] instance=ExtResource("7_jsexh")]
@@ -759,7 +759,7 @@ collision_layer = 16384
 collision_mask = 0
 script = ExtResource("18_xb7iu")
 tag_name = "move_dir"
-direction = Vector2(-1, -8.742278e-08)
+direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Golem4" type="Area2D" parent="Spawns" unique_id=1769200788 groups=["ActorSpawns", "Entities"] instance=ExtResource("7_jsexh")]
@@ -784,7 +784,7 @@ collision_layer = 16384
 collision_mask = 0
 script = ExtResource("18_xb7iu")
 tag_name = "move_dir"
-direction = Vector2(-1, -8.742278e-08)
+direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Golem5" type="Area2D" parent="Spawns" unique_id=1490115497 groups=["ActorSpawns", "Entities"] instance=ExtResource("7_jsexh")]
@@ -877,7 +877,7 @@ collision_layer = 16384
 collision_mask = 0
 script = ExtResource("18_xb7iu")
 tag_name = "move_dir"
-direction = Vector2(-1, 8.742278e-08)
+direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="BreakBlock5" type="Area2D" parent="Spawns" unique_id=1203075476 groups=["Entities", "PropSpawns"] instance=ExtResource("17_h8b7i")]
@@ -1571,7 +1571,7 @@ collision_layer = 16384
 collision_mask = 0
 script = ExtResource("18_xb7iu")
 tag_name = "move_dir"
-direction = Vector2(-1, 8.742278e-08)
+direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy1" type="Area2D" parent="Spawns" unique_id=2116310418 groups=["ActorSpawns", "Entities"] instance=ExtResource("7_jsexh")]
@@ -1588,7 +1588,7 @@ properties = {
 "deaggro_delay": [3.0, 3, ""],
 "debug": [true, 1, ""],
 "difficulty": [0, 2, ""],
-"id": [&"Billy1", 4, ""],
+"id": ["Billy1", 4, ""],
 "idle_max_time": [5.0, 3, ""],
 "lock_distance": [128, 2, ""],
 "lock_tolerance": [16, 2, ""],
@@ -1603,7 +1603,7 @@ collision_layer = 16384
 collision_mask = 0
 script = ExtResource("18_xb7iu")
 tag_name = "move_dir"
-direction = Vector2(-1, -8.742278e-08)
+direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy2" type="Area2D" parent="Spawns" unique_id=1642801595 groups=["ActorSpawns", "Entities"] instance=ExtResource("7_jsexh")]
@@ -1620,7 +1620,7 @@ properties = {
 "deaggro_delay": [3.0, 3, ""],
 "debug": [true, 1, ""],
 "difficulty": [0, 2, ""],
-"id": [&"Billy2", 4, ""],
+"id": ["Billy2", 4, ""],
 "idle_max_time": [5.0, 3, ""],
 "lock_distance": [128, 2, ""],
 "lock_tolerance": [16, 2, ""],
@@ -1635,7 +1635,7 @@ collision_layer = 16384
 collision_mask = 0
 script = ExtResource("18_xb7iu")
 tag_name = "move_dir"
-direction = Vector2(-1, -8.742278e-08)
+direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy3" type="Area2D" parent="Spawns" unique_id=320206780 groups=["ActorSpawns", "Entities"] instance=ExtResource("7_jsexh")]
@@ -1652,7 +1652,7 @@ properties = {
 "deaggro_delay": [3.0, 3, ""],
 "debug": [true, 1, ""],
 "difficulty": [0, 2, ""],
-"id": [&"Billy3", 4, ""],
+"id": ["Billy3", 4, ""],
 "idle_max_time": [5.0, 3, ""],
 "lock_distance": [128, 2, ""],
 "lock_tolerance": [16, 2, ""],
@@ -1667,7 +1667,7 @@ collision_layer = 16384
 collision_mask = 0
 script = ExtResource("18_xb7iu")
 tag_name = "move_dir"
-direction = Vector2(-1, -8.742278e-08)
+direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Billy4" type="Area2D" parent="Spawns" unique_id=440128163 groups=["ActorSpawns", "Entities"] instance=ExtResource("7_jsexh")]
@@ -1684,7 +1684,7 @@ properties = {
 "deaggro_delay": [3.0, 3, ""],
 "debug": [true, 1, ""],
 "difficulty": [0, 2, ""],
-"id": [&"Billy4", 4, ""],
+"id": ["Billy4", 4, ""],
 "idle_max_time": [5.0, 3, ""],
 "lock_distance": [128, 2, ""],
 "lock_tolerance": [16, 2, ""],
@@ -1694,6 +1694,31 @@ overridden = Array[String](["id", "difficulty"])
 properties_version = 1
 
 [node name="VUVector" type="Area2D" parent="Spawns/Billy4" unique_id=234765896 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_nwn56")]
+physics_interpolation_mode = 2
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("18_xb7iu")
+tag_name = "move_dir"
+direction = Vector2(-1, 8.742278e-08)
+snap_degrees = 180.0
+
+[node name="Golem10" type="Area2D" parent="Spawns" unique_id=1368952358 groups=["ActorSpawns", "Entities"] instance=ExtResource("7_jsexh")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(3528, 2208)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_4fel8")
+actor_path = "res://src/Actor/Enemy/Golem.tscn"
+properties = {
+"debug": [true, 1, ""],
+"difficulty": [0, 2, ""],
+"id": [&"Golem10", 4, ""]
+}
+overridden = Array[String](["id", "difficulty"])
+properties_version = 1
+
+[node name="VUVector" type="Area2D" parent="Spawns/Golem10" unique_id=1073659297 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_nwn56")]
 physics_interpolation_mode = 2
 collision_layer = 16384
 collision_mask = 0
@@ -1818,4 +1843,5 @@ script = ExtResource("25_v0vsj")
 [connection signal="input_event" from="Spawns/Billy2" to="Spawns/Billy2" method="_on_input_event"]
 [connection signal="input_event" from="Spawns/Billy3" to="Spawns/Billy3" method="_on_input_event"]
 [connection signal="input_event" from="Spawns/Billy4" to="Spawns/Billy4" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/Golem10" to="Spawns/Golem10" method="_on_input_event"]
 [connection signal="gui_input" from="Notes/Note" to="Notes/Note" method="_on_gui_input"]
