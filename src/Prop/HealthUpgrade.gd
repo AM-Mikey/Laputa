@@ -7,9 +7,11 @@ const CRYSTAL = preload("res://src/Actor/Pickup/HealthUpgradeCrystal.tscn")
 var broken = false
 #spent is only triggered when we collect the crystal
 var has_left_ground = false
-var value := 2
+@export var value := 1
 
 func setup():
+	if value > 1:
+		$Sprite2D.texture = load("res://assets/Prop/HealthUpgradeDouble.png")
 	w.emit_signal("finished_spawn_entities_step")
 
 func on_break(_method = "cut"): #prevent from breaking midair?

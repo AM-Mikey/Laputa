@@ -42,6 +42,10 @@ func _physics_process(_delta):
 
 		$VBox/HBox/C1/A/Velocity.text = str("%4.f" % pc.velocity.x) + "," + str("%4.f" % pc.velocity.y)
 		$VBox/HBox/C1/A/Speed.text = str("%4.f" % mm.speed.x) + "," + str("%4.f" % mm.speed.y)
+		var fan_vel: Vector2 = mm.get_applied_wind()
+		$VBox/HBox/C1/A/FanVelocity.text = str("%4.f" % fan_vel.x) + "," + str("%4.f" % fan_vel.y)
+		var total_vel: Vector2 = pc.get_real_velocity() #what the player actually moved at last tick: own + fan, after collisions
+		$VBox/HBox/C1/A/TotalVelocity.text = str("%4.f" % total_vel.x) + "," + str("%4.f" % total_vel.y)
 		$VBox/HBox/C1/A/Gravity.text = str("%.f" % pc.mm.gravity)
 		$VBox/HBox/C1/A/Pos.text = str("%4.2f" % pc.global_position.x) + "," + str("%4.2f" % pc.global_position.y)
 		$VBox/HBox/C1/A/Animation.text = str(pc.get_node("AnimationPlayer").current_animation)

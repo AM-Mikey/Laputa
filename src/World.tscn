@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dsnmiualvg4jy"]
 
-[ext_resource type="Script" uid="uid://ct5k2fxi0u0rb" path="res://src/World.gd" id="8"]
+[ext_resource type="Script" path="res://src/World.gd" id="8"]
 
 [sub_resource type="Animation" id="Animation_qbf6s"]
 resource_name = "Flash"
@@ -52,7 +52,7 @@ start_level_path = "res://src/Level/EnemyDebug/Golem.tscn"
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=912648782]
 physics_interpolation_mode = 2
-scroll_offset = Vector2(-9279.999, -10447.499)
+scroll_offset = Vector2(-9279.999, -10419.999)
 
 [node name="InventoryLayer" type="CanvasLayer" parent="." unique_id=1283144760]
 physics_interpolation_mode = 2
@@ -133,3 +133,5 @@ z_index = 3
 
 [node name="FarthestFront" type="Node2D" parent="." unique_id=421958040]
 z_index = 4
+
+[connection signal="level_saved" from="EditorLayer/Editor" to="EditorLayer/Editor/Main/Win/Tab/Levels" method="on_save"]

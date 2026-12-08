@@ -31,7 +31,7 @@ func state_process(_delta):
 		return
 
 	pc.velocity = get_move_velocity(pc.velocity, pc.move_dir)
-	pc.move_and_slide()
+	mm.move_and_slide_with_wind()
 	var new_velocity = pc.velocity
 
 	if pc.is_on_wall():

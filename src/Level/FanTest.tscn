@@ -1,0 +1,2025 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://src/Level/Level.gd" id="1_bvo06"]
+[ext_resource type="PackedScene" path="res://src/Background/LevelLimiter.tscn" id="2_v0pks"]
+[ext_resource type="Script" path="res://src/Background/LevelLimiter.gd" id="3_bei85"]
+[ext_resource type="Resource" path="res://src/Background/TiledPlains.tres" id="4_72j4v"]
+[ext_resource type="Texture2D" path="res://assets/Background/TiledPlainsColor.png" id="5_aawe1"]
+[ext_resource type="TileSet" path="res://src/Tile/Debug.tres" id="6_00yho"]
+[ext_resource type="PackedScene" path="res://src/Editor/Spawn/PropSpawn.tscn" id="7_62cvj"]
+[ext_resource type="PackedScene" path="res://src/Editor/VanishingPoint.tscn" id="7_skqar"]
+[ext_resource type="Script" path="res://src/Editor/VanishingPoint.gd" id="8_62cvj"]
+[ext_resource type="Script" path="res://src/Editor/Spawn/PropSpawn.gd" id="8_og0yg"]
+[ext_resource type="PackedScene" path="res://src/Editor/SpawnPoint.tscn" id="9_og0yg"]
+[ext_resource type="PackedScene" path="res://src/Editor/VisualUtility/VUVector.tscn" id="9_rfnx4"]
+[ext_resource type="Script" path="res://src/Editor/VisualUtility/VUVector.gd" id="10_kjms7"]
+[ext_resource type="Script" path="res://src/Editor/SpawnPoint.gd" id="10_rfnx4"]
+[ext_resource type="PackedScene" path="res://src/Editor/VisualUtility/WaypointLocal.tscn" id="11_d2ec2"]
+[ext_resource type="PackedScene" path="res://src/Editor/TitlePreview.tscn" id="11_kjms7"]
+[ext_resource type="Script" path="res://src/Editor/VisualUtility/WaypointLocal.gd" id="12_scvey"]
+[ext_resource type="PackedScene" path="res://src/Editor/Spawn/ActorSpawn.tscn" id="13_og0yg"]
+[ext_resource type="Script" path="res://src/Editor/Spawn/ActorSpawn.gd" id="14_rfnx4"]
+
+[sub_resource type="Gradient" id="Gradient_iuj41"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.25, 0.5, 0.75, 1)
+colors = PackedColorArray(0.76862746, 0.42745098, 1, 1, 0, 0.79607844, 0.93333334, 1, 0, 0.5294886, 0.89988226, 1, 0, 0.79607844, 0.93333334, 1, 0.76862746, 0.42745098, 1, 1)
+metadata/_snap_enabled = true
+metadata/_snap_count = 12
+
+[node name="FanTest" type="Node2D" unique_id=1165197377]
+script = ExtResource("1_bvo06")
+level_name = "FanTest"
+controller_color_gradient = SubResource("Gradient_iuj41")
+
+[node name="LevelLimiter" type="MarginContainer" parent="." unique_id=10937438 instance=ExtResource("2_v0pks")]
+offset_left = 2000.0
+offset_top = 2000.0
+offset_right = 3696.0
+offset_bottom = 3184.0
+mouse_filter = 2
+script = ExtResource("3_bei85")
+background_resource = ExtResource("4_72j4v")
+texture = ExtResource("5_aawe1")
+layers = 5
+layer_scales = {
+0: Vector2(0, 0),
+1: Vector2(0.4, 0.4),
+2: Vector2(0.5, 0.6),
+3: Vector2(0.7, 0.7),
+4: Vector2(0.9, 0.9)
+}
+layer_height_offsets = {
+0: 0.0,
+1: -100.0,
+2: -50.0,
+3: 0.0,
+4: 0.0
+}
+tile_mode = 1
+
+[node name="TileMap" type="Node2D" parent="." unique_id=1148391406]
+z_index = 1
+
+[node name="FarBack" type="TileMapLayer" parent="TileMap" unique_id=1394156717]
+z_index = -2
+use_parent_material = true
+tile_map_data = PackedByteArray("AADaALsAAAAAAAAAAADbALsAAAAAAAAAAADcALsAAAAAAAAAAADdALsAAAAAAAAAAADeALsAAAAAAAAAAADfALsAAAAAAAAAAADgALsAAAAAAAAAAADhALsAAAAAAAAAAADiALsAAAAAAAAAAADjALsAAAAAAAAAAADkALsAAAAAAAAAAADlALsAAAAAAAAAAADmALsAAAAAAAAAAADaALwAAAAAAAAAAADbALwAAAAAAAAAAADcALwAAAAAAAAAAADdALwAAAAAAAAAAADeALwAAAAAAAAAAADfALwAAAAAAAAAAADgALwAAAAAAAAAAADhALwAAAAAAAAAAADiALwAAAAAAAAAAADjALwAAAAAAAAAAADkALwAAAAAAAAAAADlALwAAAAAAAAAAADmALwAAAAAAAAAAADaAL0AAAAAAAAAAADbAL0AAAAAAAAAAADcAL0AAAAAAAAAAADdAL0AAAAAAAAAAADeAL0AAAAAAAAAAADfAL0AAAAAAAAAAADgAL0AAAAAAAAAAADhAL0AAAAAAAAAAADiAL0AAAAAAAAAAADjAL0AAAAAAAAAAADkAL0AAAAAAAAAAADlAL0AAAAAAAAAAADmAL0AAAAAAAAAAADaAL4AAAAAAAAAAADbAL4AAAAAAAAAAADcAL4AAAAAAAAAAADdAL4AAAAAAAAAAADeAL4AAAAAAAAAAADfAL4AAAAAAAAAAADgAL4AAAAAAAAAAADhAL4AAAAAAAAAAADjAL4AAAAAAAAAAADkAL4AAAAAAAAAAADlAL4AAAAAAAAAAADaAL8AAAAAAAAAAADbAL8AAAAAAAAAAADcAL8AAAAAAAAAAADdAL8AAAAAAAAAAADeAL8AAAAAAAAAAADfAL8AAAAAAAAAAADgAL8AAAAAAAAAAADhAL8AAAAAAAAAAADiAL8AAAAAAAAAAADjAL8AAAAAAAAAAADkAL8AAAAAAAAAAADlAL8AAAAAAAAAAADmAL8AAAAAAAAAAADaAMAAAAAAAAAAAADbAMAAAAAAAAAAAADcAMAAAAAAAAAAAADdAMAAAAAAAAAAAADeAMAAAAAAAAAAAADfAMAAAAAAAAAAAADgAMAAAAAAAAAAAADhAMAAAAAAAAAAAADiAMAAAAAAAAAAAADjAMAAAAAAAAAAAADkAMAAAAAAAAAAAADlAMAAAAAAAAAAAADmAMAAAAAAAAAAAADaAMEAAAAAAAAAAADbAMEAAAAAAAAAAADcAMEAAAAAAAAAAADdAMEAAAAAAAAAAADeAMEAAAAAAAAAAADfAMEAAAAAAAAAAADgAMEAAAAAAAAAAADhAMEAAAAAAAAAAADjAMEAAAAAAAAAAADkAMEAAAAAAAAAAADlAMEAAAAAAAAAAADaAMIAAAAAAAAAAADbAMIAAAAAAAAAAADcAMIAAAAAAAAAAADdAMIAAAAAAAAAAADeAMIAAAAAAAAAAADfAMIAAAAAAAAAAADgAMIAAAAAAAAAAADhAMIAAAAAAAAAAADiAMIAAAAAAAAAAADjAMIAAAAAAAAAAADkAMIAAAAAAAAAAADlAMIAAAAAAAAAAADmAMIAAAAAAAAAAADaAMMAAAAAAAAAAADbAMMAAAAAAAAAAADcAMMAAAAAAAAAAADdAMMAAAAAAAAAAADfAMMAAAAAAAAAAADgAMMAAAAAAAAAAADhAMMAAAAAAAAAAADjAMMAAAAAAAAAAADkAMMAAAAAAAAAAADlAMMAAAAAAAAAAADaAMQAAAAAAAAAAADbAMQAAAAAAAAAAADcAMQAAAAAAAAAAADdAMQAAAAAAAAAAADeAMQAAAAAAAAAAADfAMQAAAAAAAAAAADgAMQAAAAAAAAAAADhAMQAAAAAAAAAAADiAMQAAAAAAAAAAADjAMQAAAAAAAAAAADkAMQAAAAAAAAAAADlAMQAAAAAAAAAAADmAMQAAAAAAAAAAADaAMUAAAAAAAAAAADbAMUAAAAAAAAAAADcAMUAAAAAAAAAAADdAMUAAAAAAAAAAADeAMUAAAAAAAAAAADfAMUAAAAAAAAAAADgAMUAAAAAAAAAAADhAMUAAAAAAAAAAADiAMUAAAAAAAAAAADjAMUAAAAAAAAAAADkAMUAAAAAAAAAAADlAMUAAAAAAAAAAADmAMUAAAAAAAAAAADYALcAAAAAAAAAAADZALcAAAAAAAAAAADaALcAAAAAAAAAAADbALcAAAAAAAAAAADcALcAAAAAAAAAAADdALcAAAAAAAAAAADeALcAAAAAAAAAAADfALcAAAAAAAAAAADgALcAAAAAAAAAAADhALcAAAAAAAAAAADiALcAAAAAAAAAAADjALcAAAAAAAAAAADkALcAAAAAAAAAAADlALcAAAAAAAAAAADmALcAAAAAAAAAAADYALgAAAAAAAAAAADZALgAAAAAAAAAAADaALgAAAAAAAAAAADbALgAAAAAAAAAAADcALgAAAAAAAAAAADdALgAAAAAAAAAAADeALgAAAAAAAAAAADfALgAAAAAAAAAAADgALgAAAAAAAAAAADhALgAAAAAAAAAAADiALgAAAAAAAAAAADjALgAAAAAAAAAAADkALgAAAAAAAAAAADlALgAAAAAAAAAAADmALgAAAAAAAAAAADYALkAAAAAAAAAAADZALkAAAAAAAAAAADaALkAAAAAAAAAAADbALkAAAAAAAAAAADcALkAAAAAAAAAAADdALkAAAAAAAAAAADeALkAAAAAAAAAAADfALkAAAAAAAAAAADgALkAAAAAAAAAAADhALkAAAAAAAAAAADiALkAAAAAAAAAAADjALkAAAAAAAAAAADkALkAAAAAAAAAAADlALkAAAAAAAAAAADmALkAAAAAAAAAAADYALoAAAAAAAAAAADZALoAAAAAAAAAAADaALoAAAAAAAAAAADbALoAAAAAAAAAAADcALoAAAAAAAAAAADdALoAAAAAAAAAAADeALoAAAAAAAAAAADfALoAAAAAAAAAAADgALoAAAAAAAAAAADhALoAAAAAAAAAAADiALoAAAAAAAAAAADjALoAAAAAAAAAAADkALoAAAAAAAAAAADlALoAAAAAAAAAAADmALoAAAAAAAAAAADYALsAAAAAAAAAAADZALsAAAAAAAAAAADYALwAAAAAAAAAAADZALwAAAAAAAAAAADYAL0AAAAAAAAAAADZAL0AAAAAAAAAAADYAL4AAAAAAAAAAADZAL4AAAAAAAAAAADYAL8AAAAAAAAAAADZAL8AAAAAAAAAAADYAMAAAAAAAAAAAADZAMAAAAAAAAAAAADYAMEAAAAAAAAAAADZAMEAAAAAAAAAAADYAMIAAAAAAAAAAADZAMIAAAAAAAAAAADYAMMAAAAAAAAAAADZAMMAAAAAAAAAAADYAMQAAAAAAAAAAADZAMQAAAAAAAAAAADYAMUAAAAAAAAAAADZAMUAAAAAAAAAAADeAMMAAAAAAAAAAADTAMIAAAAAAAAAAADTAMMAAAAAAAAAAADSAMMAAAAAAAAAAADSAMQAAAAAAAAAAADSAMUAAAAAAAAAAADSAMIAAAAAAAAAAADTAMQAAAAAAAAAAADTAMUAAAAAAAAAAADOAMEAAAAAAAAAAADOAMIAAAAAAAAAAADPAMIAAAAAAAAAAADPAMMAAAAAAAAAAADPAMQAAAAAAAAAAADPAMUAAAAAAAAAAADOAMMAAAAAAAAAAADOAMQAAAAAAAAAAADOAMUAAAAAAAAAAADPAMEAAAAAAAAAAADMAMEAAAAAAAAAAADMAMIAAAAAAAAAAADMAMMAAAAAAAAAAADMAMQAAAAAAAAAAADMAMUAAAAAAAAAAACCAMQAAAAAAAAAAACCAMMAAAAAAAAAAACCAMEAAAAAAAAAAACEAMAAAAAAAAAAAACEAL8AAAAAAAAAAACEAL4AAAAAAAAAAACDAL4AAAAAAAAAAACDAL0AAAAAAAAAAACCAL0AAAAAAAAAAACBAL0AAAAAAAAAAACAAL0AAAAAAAAAAACAAL4AAAAAAAAAAACAAL8AAAAAAAAAAACBAL8AAAAAAAAAAACCAL4AAAAAAAAAAACCAL8AAAAAAAAAAACDAL8AAAAAAAAAAAA=")
+tile_set = ExtResource("6_00yho")
+
+[node name="Back" type="TileMapLayer" parent="TileMap" unique_id=387206527]
+z_index = -1
+use_parent_material = true
+tile_map_data = PackedByteArray("AADQAMQAAAAAAAQAAADQAMUAAAAAAAUAAADSAMQAAAAAAAQAAADSAMUAAAAAAAUAAADTAMUAAAADAAQAAADUAMUAAAAFAAQAAADHAMUAAAAEAAQAAADjAMIAAAABAAQAAADjAMAAAAABAAQAAADkAMAAAAABAAQAAADlAMIAAAABAAQAAADlAMAAAAABAAQAAADjAL8AAAABAAQAAADlAL8AAAABAAQAAADlAMEAAAABAAQAAADjAMEAAAABAAQAAADjAL4AAAABAAQAAADlAL4AAAABAAQAAAA=")
+tile_set = ExtResource("6_00yho")
+
+[node name="Front" type="TileMapLayer" parent="TileMap" unique_id=2126912126]
+z_index = 1
+use_parent_material = true
+tile_map_data = PackedByteArray("AAB9AIoAAAAAAAgAAAB+AIoAAAAAAAgAAAB/AIoAAAAAAAgAAACAAIoAAAAAAAgAAACBAIoAAAAAAAgAAAB9AMYAAAAAAAgAAAB+AMYAAAAAAAgAAAB/AMYAAAAAAAgAAACAAMYAAAAAAAgAAACBAMYAAAAAAAgAAACCAMYAAAAAAAgAAACDAMYAAAAAAAgAAACEAMYAAAAAAAgAAACFAMYAAAAAAAgAAACGAMYAAAAAAAgAAACHAMYAAAAAAAgAAACIAMYAAAAAAAgAAACJAMYAAAAAAAgAAACKAMYAAAAAAAgAAACLAMYAAAAAAAgAAACMAMYAAAAAAAgAAACNAMYAAAAAAAgAAACOAMYAAAAAAAgAAACPAMYAAAAAAAgAAACQAMYAAAAAAAgAAACRAMYAAAAAAAgAAACSAMYAAAAAAAgAAACTAMYAAAAAAAgAAACUAMYAAAAAAAgAAACVAMYAAAAAAAgAAACWAMYAAAAAAAgAAACXAMYAAAAAAAgAAACYAMYAAAAAAAgAAACZAMYAAAAAAAgAAACaAMYAAAAAAAgAAACbAMYAAAAAAAgAAACcAMYAAAAAAAgAAACdAMYAAAAAAAgAAACeAMYAAAAAAAgAAACfAMYAAAAAAAgAAACgAMYAAAAAAAgAAAChAMYAAAAAAAgAAACiAMYAAAAAAAgAAACjAMYAAAAAAAgAAACkAMYAAAAAAAgAAAClAMYAAAAAAAgAAACmAMYAAAAAAAgAAACnAMYAAAAAAAgAAACoAMYAAAAAAAgAAACpAMYAAAAAAAgAAACqAMYAAAAAAAgAAACrAMYAAAAAAAgAAACsAMYAAAAAAAgAAACtAMYAAAAAAAgAAACuAMYAAAAAAAgAAACvAMYAAAAAAAgAAACwAMYAAAAAAAgAAACxAMYAAAAAAAgAAACyAMYAAAAAAAgAAACzAMYAAAAAAAgAAAC0AMYAAAAAAAgAAAC1AMYAAAAAAAgAAAC2AMYAAAAAAAgAAAC3AMYAAAAAAAgAAAC4AMYAAAAAAAgAAAC5AMYAAAAAAAgAAAC6AMYAAAAAAAgAAAC7AMYAAAAAAAgAAAC8AMYAAAAAAAgAAAC9AMYAAAAAAAgAAAC+AMYAAAAAAAgAAAC/AMYAAAAAAAgAAADAAMYAAAAAAAgAAADBAMYAAAAAAAgAAADCAMYAAAAAAAgAAADDAMYAAAAAAAgAAADEAMYAAAAAAAgAAADFAMYAAAAAAAgAAADGAMYAAAAAAAgAAADHAMYAAAAAAAgAAADIAMYAAAAAAAgAAADJAMYAAAAAAAgAAADKAMYAAAAAAAgAAADLAMYAAAAAAAgAAADMAMYAAAAAAAgAAADNAMYAAAAAAAgAAADOAMYAAAAAAAgAAADPAMYAAAAAAAgAAADQAMYAAAAAAAgAAADRAMYAAAAAAAgAAADSAMYAAAAAAAgAAADTAMYAAAAAAAgAAADUAMYAAAAAAAgAAADVAMYAAAAAAAgAAADWAMYAAAAAAAgAAADXAMYAAAAAAAgAAADYAMYAAAAAAAgAAADZAMYAAAAAAAgAAADaAMYAAAAAAAgAAADbAMYAAAAAAAgAAADcAMYAAAAAAAgAAADdAMYAAAAAAAgAAADeAMYAAAAAAAgAAADfAMYAAAAAAAgAAADgAMYAAAAAAAgAAADhAMYAAAAAAAgAAADiAMYAAAAAAAgAAADjAMYAAAAAAAgAAADkAMYAAAAAAAgAAADlAMYAAAAAAAgAAADmAMYAAAAAAAgAAACKAIoAAAAAAAgAAACLAIoAAAAAAAgAAACMAIoAAAAAAAgAAACNAIoAAAAAAAgAAACOAIoAAAAAAAgAAACPAIoAAAAAAAgAAACQAIoAAAAAAAgAAACRAIoAAAAAAAgAAACSAIoAAAAAAAgAAACTAIoAAAAAAAgAAACUAIoAAAAAAAgAAACVAIoAAAAAAAgAAACWAIoAAAAAAAgAAACXAIoAAAAAAAgAAACYAIoAAAAAAAgAAACZAIoAAAAAAAgAAACWAI4AAAAAAAgAAACXAI4AAAAAAAgAAACYAI4AAAAAAAgAAACZAI4AAAAAAAgAAACaAI4AAAAAAAgAAACbAI4AAAAAAAgAAACcAI4AAAAAAAgAAACdAI4AAAAAAAgAAACeAI4AAAAAAAgAAACfAI4AAAAAAAgAAACgAI4AAAAAAAgAAAChAI4AAAAAAAgAAACiAI4AAAAAAAgAAACjAI4AAAAAAAgAAACkAI4AAAAAAAgAAAClAI4AAAAAAAgAAACmAI4AAAAAAAgAAACnAI4AAAAAAAgAAACoAI4AAAAAAAgAAACpAI4AAAAAAAgAAACqAI4AAAAAAAgAAACrAI4AAAAAAAgAAACsAI4AAAAAAAgAAACtAI4AAAAAAAgAAACuAI4AAAAAAAgAAACvAI4AAAAAAAgAAACwAI4AAAAAAAgAAACxAI4AAAAAAAgAAADZAL4AAAAAAAgAAADaAMAAAAAAAAkAAADZAMAAAAAAAAkAAADbAMAAAAAAAAkAAADcAMAAAAAAAAkAAADdAMAAAAAAAAkAAADZAMMAAAAAAAkAAADaAMMAAAAAAAkAAADbAMMAAAAAAAkAAADcAMMAAAAAAAkAAADdAMMAAAAAAAkAAADRAMQAAAAFAAgAAADQAMQAAAAAAAgAAADRAMIAAAAFAAkAAAA=")
+tile_set = ExtResource("6_00yho")
+
+[node name="FarFront" type="TileMapLayer" parent="TileMap" unique_id=1690667449]
+z_index = 2
+use_parent_material = true
+tile_map_data = PackedByteArray("AADEAMUAAAAAAAwAAADEAMQAAAAAAAwAAAA=")
+tile_set = ExtResource("6_00yho")
+
+[node name="Props" type="Node2D" parent="." unique_id=96715822]
+
+[node name="Actors" type="Node2D" parent="." unique_id=1174921448]
+
+[node name="Triggers" type="Node2D" parent="." unique_id=135787628]
+
+[node name="Spawns" type="Node2D" parent="." unique_id=993935856]
+
+[node name="PhysFanNoSwitch" type="Area2D" parent="Spawns" unique_id=1449282698 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(2080, 2288)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["PhysFanNoSwitch", 4, ""],
+"protected_toggled": [true, 1, ""],
+"speed": [20.0, 3, ""]
+}
+overridden = Array[String](["id"])
+properties_version = 1
+
+[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch" unique_id=872564127 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(8, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "wind_dir"
+direction = Vector2(-4.371139e-08, -1)
+snap_degrees = 90.0
+movement_locked = true
+
+[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch" unique_id=1432238783 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(7.9999876, -272.1176)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "distance"
+lock_x = true
+
+[node name="PhysFanNoSwitch1" type="Area2D" parent="Spawns" unique_id=1646648267 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(2096, 2288)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["PhysFanNoSwitch1", 4, ""],
+"protected_toggled": [true, 1, ""],
+"speed": [20.0, 3, ""]
+}
+overridden = Array[String](["id"])
+properties_version = 1
+
+[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch1" unique_id=2125876308 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(8, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "wind_dir"
+direction = Vector2(-4.371139e-08, -1)
+snap_degrees = 90.0
+movement_locked = true
+
+[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch1" unique_id=353069398 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(7.9999876, -272.1176)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "distance"
+lock_x = true
+
+[node name="PhysFanNoSwitch2" type="Area2D" parent="Spawns" unique_id=1230678772 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(2112, 2288)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["PhysFanNoSwitch2", 4, ""],
+"protected_toggled": [true, 1, ""],
+"speed": [20.0, 3, ""]
+}
+overridden = Array[String](["id"])
+properties_version = 1
+
+[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch2" unique_id=1842157594 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(8, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "wind_dir"
+direction = Vector2(-4.371139e-08, -1)
+snap_degrees = 90.0
+movement_locked = true
+
+[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch2" unique_id=1131839652 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(7.9999876, -272.1176)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "distance"
+lock_x = true
+
+[node name="PhysFanNoSwitch3" type="Area2D" parent="Spawns" unique_id=1453945087 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(2128, 2288)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["PhysFanNoSwitch3", 4, ""],
+"protected_toggled": [true, 1, ""],
+"speed": [20.0, 3, ""]
+}
+overridden = Array[String](["id"])
+properties_version = 1
+
+[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch3" unique_id=402529817 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(8, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "wind_dir"
+direction = Vector2(-4.371139e-08, -1)
+snap_degrees = 90.0
+movement_locked = true
+
+[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch3" unique_id=1426099536 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(7.9999876, -272.1176)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "distance"
+lock_x = true
+
+[node name="PhysFanNoSwitch4" type="Area2D" parent="Spawns" unique_id=617665008 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(2144, 2288)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["PhysFanNoSwitch4", 4, ""],
+"protected_toggled": [true, 1, ""],
+"speed": [20.0, 3, ""]
+}
+overridden = Array[String](["id"])
+properties_version = 1
+
+[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch4" unique_id=1773462261 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(8, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "wind_dir"
+direction = Vector2(-4.371139e-08, -1)
+snap_degrees = 90.0
+movement_locked = true
+
+[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch4" unique_id=1693198053 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(7.9999876, -272.1176)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "distance"
+lock_x = true
+
+[node name="PhysFanNoSwitch5" type="Area2D" parent="Spawns" unique_id=1542543467 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(2160, 2288)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["PhysFanNoSwitch5", 4, ""],
+"protected_toggled": [true, 1, ""],
+"speed": [20.0, 3, ""]
+}
+overridden = Array[String](["id"])
+properties_version = 1
+
+[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch5" unique_id=1523405746 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(8, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "wind_dir"
+direction = Vector2(-4.371139e-08, -1)
+snap_degrees = 90.0
+movement_locked = true
+
+[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch5" unique_id=457128934 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(7.9999876, -272.1176)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "distance"
+lock_x = true
+
+[node name="PhysFanNoSwitch6" type="Area2D" parent="Spawns" unique_id=1644431573 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(2176, 2288)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["PhysFanNoSwitch6", 4, ""],
+"protected_toggled": [true, 1, ""],
+"speed": [20.0, 3, ""]
+}
+overridden = Array[String](["id"])
+properties_version = 1
+
+[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch6" unique_id=731350922 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(8, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "wind_dir"
+direction = Vector2(-4.371139e-08, -1)
+snap_degrees = 90.0
+movement_locked = true
+
+[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch6" unique_id=799588466 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(7.9999876, -272.1176)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "distance"
+lock_x = true
+
+[node name="PhysFanNoSwitch7" type="Area2D" parent="Spawns" unique_id=2015407067 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(2192, 2288)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["PhysFanNoSwitch7", 4, ""],
+"protected_toggled": [true, 1, ""],
+"speed": [20.0, 3, ""]
+}
+overridden = Array[String](["id"])
+properties_version = 1
+
+[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch7" unique_id=1332035180 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(8, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "wind_dir"
+direction = Vector2(-4.371139e-08, -1)
+snap_degrees = 90.0
+movement_locked = true
+
+[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch7" unique_id=2022670348 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(7.9999876, -272.1176)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "distance"
+lock_x = true
+
+[node name="PhysFanNoSwitch8" type="Area2D" parent="Spawns" unique_id=1530325772 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(2304, 2192)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["PhysFanNoSwitch8", 4, ""],
+"protected_toggled": [true, 1, ""],
+"speed": [20.0, 3, ""]
+}
+overridden = Array[String](["id"])
+properties_version = 1
+
+[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch8" unique_id=1429799804 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(8, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "wind_dir"
+snap_degrees = 90.0
+movement_locked = true
+
+[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch8" unique_id=1650661678 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(296.2318, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "distance"
+lock_y = true
+
+[node name="BreakBlock" type="Area2D" parent="Spawns" unique_id=757206150 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(2416, 2144)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/BreakBlock.tscn"
+properties = {
+"break_on_fall": [false, 1, ""],
+"crush_enemies": [true, 1, ""],
+"crush_players": [false, 1, ""],
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"has_gravity": [true, 1, ""],
+"id": ["BreakBlock", 4, ""],
+"squish_enemies": [true, 1, ""],
+"squish_players": [false, 1, ""]
+}
+overridden = Array[String](["id"])
+properties_version = 1
+
+[node name="BreakBlock1" type="Area2D" parent="Spawns" unique_id=1794370084 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(2432, 2128)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/BreakBlock.tscn"
+properties = {
+"break_on_fall": [false, 1, ""],
+"crush_enemies": [true, 1, ""],
+"crush_players": [false, 1, ""],
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"has_gravity": [true, 1, ""],
+"id": ["BreakBlock1", 4, ""],
+"squish_enemies": [true, 1, ""],
+"squish_players": [false, 1, ""]
+}
+overridden = Array[String](["id"])
+properties_version = 1
+
+[node name="BreakBlock2" type="Area2D" parent="Spawns" unique_id=1578524128 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(2448, 2256)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/BreakBlock.tscn"
+properties = {
+"break_on_fall": [false, 1, ""],
+"crush_enemies": [true, 1, ""],
+"crush_players": [false, 1, ""],
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"has_gravity": [true, 1, ""],
+"id": ["BreakBlock2", 4, ""],
+"squish_enemies": [true, 1, ""],
+"squish_players": [false, 1, ""]
+}
+overridden = Array[String](["id"])
+properties_version = 1
+
+[node name="PhysFanNoSwitch9" type="Area2D" parent="Spawns" unique_id=1287870738 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(2304, 2112)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["PhysFanNoSwitch9", 4, ""],
+"protected_toggled": [true, 1, ""],
+"speed": [20.0, 3, ""]
+}
+overridden = Array[String](["id"])
+properties_version = 1
+
+[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch9" unique_id=924776557 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(8, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "wind_dir"
+snap_degrees = 90.0
+movement_locked = true
+
+[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch9" unique_id=372296354 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(296.2318, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "distance"
+lock_y = true
+
+[node name="PhysFanNoSwitch10" type="Area2D" parent="Spawns" unique_id=1865034057 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(2520, 2072)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["PhysFanNoSwitch10", 4, ""],
+"protected_toggled": [true, 1, ""],
+"speed": [20.0, 3, ""]
+}
+overridden = Array[String](["id"])
+properties_version = 1
+
+[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch10" unique_id=813609312 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(8, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "wind_dir"
+direction = Vector2(-4.371139e-08, 1)
+snap_degrees = 90.0
+movement_locked = true
+
+[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch10" unique_id=1821648142 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(7.999987, 304.3428)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "distance"
+lock_x = true
+
+[node name="PhysFanNoSwitch11" type="Area2D" parent="Spawns" unique_id=104969418 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(2480, 2232)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["PhysFanNoSwitch11", 4, ""],
+"protected_toggled": [true, 1, ""],
+"speed": [20.0, 3, ""]
+}
+overridden = Array[String](["id"])
+properties_version = 1
+
+[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch11" unique_id=705331612 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(8, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "wind_dir"
+direction = Vector2(-4.371139e-08, -1)
+snap_degrees = 90.0
+movement_locked = true
+
+[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch11" unique_id=1906528681 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(7.999986, -304.55588)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "distance"
+lock_x = true
+
+[node name="SwitchLever" type="Area2D" parent="Spawns" unique_id=237305923 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(2048, 3152)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/SwitchLever.tscn"
+properties = {
+"connected_entity_id": ["FanL1", 4, ""],
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["L1", 4, ""],
+"switch_type": [0, 2, "Toggle:0,Impulse:1,Timer:2"],
+"timer_duration": [1.0, 3, ""],
+"toggled": [false, 1, ""]
+}
+overridden = Array[String](["id", "connected_entity_id"])
+properties_version = 1
+
+[node name="PhysFan" type="Area2D" parent="Spawns" unique_id=1930806874 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(2080, 3152)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/PhysFan.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["FanL1", 4, ""],
+"speed": [20.0, 3, ""]
+}
+overridden = Array[String](["id"])
+properties_version = 1
+
+[node name="WindVector" type="Area2D" parent="Spawns/PhysFan" unique_id=712439790 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(8, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "wind_dir"
+direction = Vector2(-4.371139e-08, -1)
+snap_degrees = 90.0
+movement_locked = true
+
+[node name="Distance" type="Area2D" parent="Spawns/PhysFan" unique_id=1071077734 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(8, -160)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "distance"
+lock_x = true
+
+[node name="SwitchPlate" type="Area2D" parent="Spawns" unique_id=1339905796 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(2160, 3152)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/SwitchPlate.tscn"
+properties = {
+"connected_entity_id": ["FanP1", 4, ""],
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["P1a", 4, ""],
+"switch_type": [0, 2, "Toggle:0,Impulse:1,Timer:2"],
+"timer_duration": [1.0, 3, ""],
+"toggle_on_enemies": [false, 1, ""],
+"toggle_on_minecarts": [true, 1, ""],
+"toggle_on_npcs": [false, 1, ""],
+"toggle_on_player": [true, 1, ""]
+}
+overridden = Array[String](["id", "connected_entity_id"])
+properties_version = 1
+
+[node name="SwitchPlate1" type="Area2D" parent="Spawns" unique_id=1572918360 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(2176, 3152)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/SwitchPlate.tscn"
+properties = {
+"connected_entity_id": ["FanP1", 4, ""],
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["P1b", 4, ""],
+"switch_type": [0, 2, "Toggle:0,Impulse:1,Timer:2"],
+"timer_duration": [1.0, 3, ""],
+"toggle_on_enemies": [false, 1, ""],
+"toggle_on_minecarts": [true, 1, ""],
+"toggle_on_npcs": [false, 1, ""],
+"toggle_on_player": [true, 1, ""]
+}
+overridden = Array[String](["id", "connected_entity_id"])
+properties_version = 1
+
+[node name="PhysFan1" type="Area2D" parent="Spawns" unique_id=1153789854 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(2240, 3152)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/PhysFan.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["FanP1", 4, ""],
+"speed": [20.0, 3, ""]
+}
+overridden = Array[String](["id"])
+properties_version = 1
+
+[node name="WindVector" type="Area2D" parent="Spawns/PhysFan1" unique_id=2013860226 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(8, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "wind_dir"
+direction = Vector2(-4.371139e-08, -1)
+snap_degrees = 90.0
+movement_locked = true
+
+[node name="Distance" type="Area2D" parent="Spawns/PhysFan1" unique_id=1089724345 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(8, -160)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "distance"
+lock_x = true
+
+[node name="SwitchPlate2" type="Area2D" parent="Spawns" unique_id=1653374582 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(2336, 3152)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/SwitchPlate.tscn"
+properties = {
+"connected_entity_id": ["FanP2", 4, ""],
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["P2", 4, ""],
+"switch_type": [0, 2, "Toggle:0,Impulse:1,Timer:2"],
+"timer_duration": [1.0, 3, ""],
+"toggle_on_enemies": [false, 1, ""],
+"toggle_on_minecarts": [true, 1, ""],
+"toggle_on_npcs": [false, 1, ""],
+"toggle_on_player": [true, 1, ""]
+}
+overridden = Array[String](["id", "connected_entity_id"])
+properties_version = 1
+
+[node name="PhysFan2" type="Area2D" parent="Spawns" unique_id=1870670913 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(2384, 3152)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/PhysFan.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["FanP2", 4, ""],
+"speed": [20.0, 3, ""]
+}
+overridden = Array[String](["id"])
+properties_version = 1
+
+[node name="WindVector" type="Area2D" parent="Spawns/PhysFan2" unique_id=843703472 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(8, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "wind_dir"
+direction = Vector2(-4.371139e-08, -1)
+snap_degrees = 90.0
+movement_locked = true
+
+[node name="Distance" type="Area2D" parent="Spawns/PhysFan2" unique_id=1472549402 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(8, -160)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "distance"
+lock_x = true
+
+[node name="PhysFanNoSwitch12" type="Area2D" parent="Spawns" unique_id=337710619 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(2496, 3152)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["T4_Right20_a", 4, ""],
+"protected_toggled": [true, 1, ""],
+"speed": [20.0, 3, ""]
+}
+overridden = Array[String](["id", "speed"])
+properties_version = 1
+
+[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch12" unique_id=252339890 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(8, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "wind_dir"
+snap_degrees = 90.0
+movement_locked = true
+
+[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch12" unique_id=285553688 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(336, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "distance"
+lock_y = true
+
+[node name="PhysFanNoSwitch13" type="Area2D" parent="Spawns" unique_id=949381631 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(2496, 3136)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["T4_Right20_b", 4, ""],
+"protected_toggled": [true, 1, ""],
+"speed": [20.0, 3, ""]
+}
+overridden = Array[String](["id", "speed"])
+properties_version = 1
+
+[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch13" unique_id=450321716 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(8, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "wind_dir"
+snap_degrees = 90.0
+movement_locked = true
+
+[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch13" unique_id=2015613162 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(336, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "distance"
+lock_y = true
+
+[node name="PhysFanNoSwitch14" type="Area2D" parent="Spawns" unique_id=1057690729 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(2496, 3120)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["T4_Right20_c", 4, ""],
+"protected_toggled": [true, 1, ""],
+"speed": [20.0, 3, ""]
+}
+overridden = Array[String](["id", "speed"])
+properties_version = 1
+
+[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch14" unique_id=1539669160 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(8, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "wind_dir"
+snap_degrees = 90.0
+movement_locked = true
+
+[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch14" unique_id=718349482 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(336, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "distance"
+lock_y = true
+
+[node name="PhysFanNoSwitch15" type="Area2D" parent="Spawns" unique_id=1067115240 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(2496, 3104)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["T4_Right20_d", 4, ""],
+"protected_toggled": [true, 1, ""],
+"speed": [20.0, 3, ""]
+}
+overridden = Array[String](["id", "speed"])
+properties_version = 1
+
+[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch15" unique_id=638982564 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(8, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "wind_dir"
+snap_degrees = 90.0
+movement_locked = true
+
+[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch15" unique_id=1436951017 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(336, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "distance"
+lock_y = true
+
+[node name="PhysFanNoSwitch16" type="Area2D" parent="Spawns" unique_id=1468731328 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(3024, 3152)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["T5_Left8_a", 4, ""],
+"protected_toggled": [true, 1, ""],
+"speed": [8.0, 3, ""]
+}
+overridden = Array[String](["id", "speed"])
+properties_version = 1
+
+[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch16" unique_id=824873420 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(8, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "wind_dir"
+direction = Vector2(-1, 8.742278e-08)
+snap_degrees = 90.0
+movement_locked = true
+
+[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch16" unique_id=171951623 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(-128, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "distance"
+lock_y = true
+
+[node name="PhysFanNoSwitch17" type="Area2D" parent="Spawns" unique_id=692171258 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(3024, 3136)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["T5_Left8_b", 4, ""],
+"protected_toggled": [true, 1, ""],
+"speed": [8.0, 3, ""]
+}
+overridden = Array[String](["id", "speed"])
+properties_version = 1
+
+[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch17" unique_id=1759968442 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(8, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "wind_dir"
+direction = Vector2(-1, 8.742278e-08)
+snap_degrees = 90.0
+movement_locked = true
+
+[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch17" unique_id=159780283 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(-128, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "distance"
+lock_y = true
+
+[node name="PhysFanNoSwitch18" type="Area2D" parent="Spawns" unique_id=937804038 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(3024, 3120)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["T5_Left8_c", 4, ""],
+"protected_toggled": [true, 1, ""],
+"speed": [8.0, 3, ""]
+}
+overridden = Array[String](["id", "speed"])
+properties_version = 1
+
+[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch18" unique_id=635726784 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(8, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "wind_dir"
+direction = Vector2(-1, 8.742278e-08)
+snap_degrees = 90.0
+movement_locked = true
+
+[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch18" unique_id=1441491013 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(-128, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "distance"
+lock_y = true
+
+[node name="PhysFanNoSwitch19" type="Area2D" parent="Spawns" unique_id=1658222453 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(3024, 3104)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["T5_Left8_d", 4, ""],
+"protected_toggled": [true, 1, ""],
+"speed": [8.0, 3, ""]
+}
+overridden = Array[String](["id", "speed"])
+properties_version = 1
+
+[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch19" unique_id=708201103 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(8, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "wind_dir"
+direction = Vector2(-1, 8.742278e-08)
+snap_degrees = 90.0
+movement_locked = true
+
+[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch19" unique_id=940528128 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(-128, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "distance"
+lock_y = true
+
+[node name="PhysFanNoSwitch20" type="Area2D" parent="Spawns" unique_id=1912878097 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(3232, 3152)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["T6_Left15_a", 4, ""],
+"protected_toggled": [true, 1, ""],
+"speed": [15.0, 3, ""]
+}
+overridden = Array[String](["id", "speed"])
+properties_version = 1
+
+[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch20" unique_id=1296801467 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(8, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "wind_dir"
+direction = Vector2(-1, 8.742278e-08)
+snap_degrees = 90.0
+movement_locked = true
+
+[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch20" unique_id=878078980 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(-128, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "distance"
+lock_y = true
+
+[node name="PhysFanNoSwitch21" type="Area2D" parent="Spawns" unique_id=1292800602 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(3232, 3136)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["T6_Left15_b", 4, ""],
+"protected_toggled": [true, 1, ""],
+"speed": [15.0, 3, ""]
+}
+overridden = Array[String](["id", "speed"])
+properties_version = 1
+
+[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch21" unique_id=1647276058 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(8, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "wind_dir"
+direction = Vector2(-1, 8.742278e-08)
+snap_degrees = 90.0
+movement_locked = true
+
+[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch21" unique_id=258822265 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(-128, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "distance"
+lock_y = true
+
+[node name="PhysFanNoSwitch22" type="Area2D" parent="Spawns" unique_id=1428784875 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(3232, 3120)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["T6_Left15_c", 4, ""],
+"protected_toggled": [true, 1, ""],
+"speed": [15.0, 3, ""]
+}
+overridden = Array[String](["id", "speed"])
+properties_version = 1
+
+[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch22" unique_id=1011117074 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(8, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "wind_dir"
+direction = Vector2(-1, 8.742278e-08)
+snap_degrees = 90.0
+movement_locked = true
+
+[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch22" unique_id=242476935 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(-128, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "distance"
+lock_y = true
+
+[node name="PhysFanNoSwitch23" type="Area2D" parent="Spawns" unique_id=1601563598 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(3232, 3104)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["T6_Left15_d", 4, ""],
+"protected_toggled": [true, 1, ""],
+"speed": [15.0, 3, ""]
+}
+overridden = Array[String](["id", "speed"])
+properties_version = 1
+
+[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch23" unique_id=635575890 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(8, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "wind_dir"
+direction = Vector2(-1, 8.742278e-08)
+snap_degrees = 90.0
+movement_locked = true
+
+[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch23" unique_id=1785932675 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(-128, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "distance"
+lock_y = true
+
+[node name="PhysFanNoSwitch24" type="Area2D" parent="Spawns" unique_id=1480731108 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(3440, 3152)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["T7_Left25_a", 4, ""],
+"protected_toggled": [true, 1, ""],
+"speed": [8.0, 3, ""]
+}
+overridden = Array[String](["id", "speed"])
+properties_version = 1
+
+[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch24" unique_id=467267731 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(8, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "wind_dir"
+direction = Vector2(-1, 8.742278e-08)
+snap_degrees = 90.0
+movement_locked = true
+
+[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch24" unique_id=450088160 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(-128, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "distance"
+lock_y = true
+
+[node name="PhysFanNoSwitch25" type="Area2D" parent="Spawns" unique_id=1911297978 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(3440, 3136)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["T7_Left25_b", 4, ""],
+"protected_toggled": [true, 1, ""],
+"speed": [8.0, 3, ""]
+}
+overridden = Array[String](["id", "speed"])
+properties_version = 1
+
+[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch25" unique_id=914013902 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(8, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "wind_dir"
+direction = Vector2(-1, 8.742278e-08)
+snap_degrees = 90.0
+movement_locked = true
+
+[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch25" unique_id=945615359 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(-128, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "distance"
+lock_y = true
+
+[node name="PhysFanNoSwitch26" type="Area2D" parent="Spawns" unique_id=1884663602 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(3440, 3120)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["T7_Left25_c", 4, ""],
+"protected_toggled": [true, 1, ""],
+"speed": [8.0, 3, ""]
+}
+overridden = Array[String](["id", "speed"])
+properties_version = 1
+
+[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch26" unique_id=584615105 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(8, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "wind_dir"
+direction = Vector2(-1, 8.742278e-08)
+snap_degrees = 90.0
+movement_locked = true
+
+[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch26" unique_id=1509067404 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(-128, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "distance"
+lock_y = true
+
+[node name="PhysFanNoSwitch27" type="Area2D" parent="Spawns" unique_id=810519235 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(3440, 3104)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["T7_Left25_d", 4, ""],
+"protected_toggled": [true, 1, ""],
+"speed": [8.0, 3, ""]
+}
+overridden = Array[String](["id", "speed"])
+properties_version = 1
+
+[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch27" unique_id=368923744 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(8, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "wind_dir"
+direction = Vector2(-1, 8.742278e-08)
+snap_degrees = 90.0
+movement_locked = true
+
+[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch27" unique_id=347249979 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(-128, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "distance"
+lock_y = true
+
+[node name="PhysFan3" type="Area2D" parent="Spawns" unique_id=970571083 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(2400, 3152)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/PhysFan.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["FanP2", 4, ""],
+"speed": [5.0, 3, ""]
+}
+overridden = Array[String](["id", "speed"])
+properties_version = 1
+
+[node name="WindVector" type="Area2D" parent="Spawns/PhysFan3" unique_id=1213374850 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(8, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "wind_dir"
+direction = Vector2(-4.371139e-08, -1)
+snap_degrees = 90.0
+movement_locked = true
+
+[node name="Distance" type="Area2D" parent="Spawns/PhysFan3" unique_id=1722523791 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(8, -160)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "distance"
+lock_x = true
+
+[node name="Frog" type="Area2D" parent="Spawns" unique_id=1199277091 groups=["ActorSpawns", "Entities"] instance=ExtResource("13_og0yg")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(2248, 3152)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("14_rfnx4")
+actor_path = "res://src/Actor/Enemy/Frog.tscn"
+properties = {
+"croak_time": [1.0, 3, ""],
+"debug": [true, 1, ""],
+"difficulty": [1, 2, ""],
+"id": ["Frog", 4, ""],
+"jump_delay": [3.0, 3, ""],
+"tongue_damage": [2.0, 3, ""]
+}
+overridden = Array[String](["id", "difficulty"])
+properties_version = 1
+
+[node name="LookVector" type="Area2D" parent="Spawns/Frog" unique_id=300357952 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(0, -7)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "look"
+snap_degrees = 180.0
+movement_locked = true
+
+[node name="TongueRange" type="Area2D" parent="Spawns/Frog" unique_id=1341249916 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(-16, -8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "tongue_range"
+lock_y = true
+
+[node name="Minecart" type="Area2D" parent="Spawns" unique_id=465937174 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(2320, 3152)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/Minecart.tscn"
+properties = {
+"can_fall_off_ledges": [true, 1, ""],
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"fast": [false, 1, ""],
+"id": ["Minecart", 4, ""],
+"rideable": [false, 1, ""]
+}
+overridden = Array[String](["id"])
+properties_version = 1
+
+[node name="PhysFanNoSwitch28" type="Area2D" parent="Spawns" unique_id=884401404 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(3552, 3040)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["PhysFanNoSwitch28", 4, ""],
+"protected_toggled": [true, 1, ""],
+"speed": [20.0, 3, ""]
+}
+overridden = Array[String](["id"])
+properties_version = 1
+
+[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch28" unique_id=595865118 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(8, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "wind_dir"
+direction = Vector2(-1, 8.742278e-08)
+snap_degrees = 90.0
+movement_locked = true
+
+[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch28" unique_id=1362106915 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(-272, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "distance"
+lock_y = true
+
+[node name="PhysFanNoSwitch29" type="Area2D" parent="Spawns" unique_id=2075344899 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(3568, 3056)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["PhysFanNoSwitch29", 4, ""],
+"protected_toggled": [true, 1, ""],
+"speed": [20.0, 3, ""]
+}
+overridden = Array[String](["id"])
+properties_version = 1
+
+[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch29" unique_id=768590380 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(8, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "wind_dir"
+direction = Vector2(-4.371139e-08, 1)
+snap_degrees = 90.0
+movement_locked = true
+
+[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch29" unique_id=436886869 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(7.9999876, 288.1176)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "distance"
+lock_x = true
+
+[node name="PhysFanNoSwitch30" type="Area2D" parent="Spawns" unique_id=2067212192 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(3584, 3040)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["PhysFanNoSwitch30", 4, ""],
+"protected_toggled": [true, 1, ""],
+"speed": [20.0, 3, ""]
+}
+overridden = Array[String](["id"])
+properties_version = 1
+
+[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch30" unique_id=1856466316 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(8, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "wind_dir"
+snap_degrees = 90.0
+movement_locked = true
+
+[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch30" unique_id=2066944676 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(296.2318, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "distance"
+lock_y = true
+
+[node name="PhysFanNoSwitch31" type="Area2D" parent="Spawns" unique_id=1211318115 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(3568, 3024)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["PhysFanNoSwitch31", 4, ""],
+"protected_toggled": [true, 1, ""],
+"speed": [20.0, 3, ""]
+}
+overridden = Array[String](["id"])
+properties_version = 1
+
+[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch31" unique_id=240317386 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(8, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "wind_dir"
+direction = Vector2(-4.371139e-08, -1)
+snap_degrees = 90.0
+movement_locked = true
+
+[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch31" unique_id=790472048 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(7.9999876, -272.1176)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "distance"
+lock_x = true
+
+[node name="PhysFanNoSwitch32" type="Area2D" parent="Spawns" unique_id=1612848994 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(3552, 3056)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["PhysFanNoSwitch32", 4, ""],
+"protected_toggled": [true, 1, ""],
+"speed": [20.0, 3, ""]
+}
+overridden = Array[String](["id"])
+properties_version = 1
+
+[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch32" unique_id=726777365 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(8, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "wind_dir"
+direction = Vector2(-1, 8.742278e-08)
+snap_degrees = 90.0
+movement_locked = true
+
+[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch32" unique_id=166988841 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(-56, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "distance"
+lock_y = true
+
+[node name="PhysFanNoSwitch33" type="Area2D" parent="Spawns" unique_id=1841400909 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(3584, 3056)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["PhysFanNoSwitch33", 4, ""],
+"protected_toggled": [true, 1, ""],
+"speed": [20.0, 3, ""]
+}
+overridden = Array[String](["id"])
+properties_version = 1
+
+[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch33" unique_id=718743129 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(8, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "wind_dir"
+snap_degrees = 90.0
+movement_locked = true
+
+[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch33" unique_id=2040373374 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(296.2318, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "distance"
+lock_y = true
+
+[node name="PhysFanNoSwitch34" type="Area2D" parent="Spawns" unique_id=1921326153 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(3584, 3072)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["PhysFanNoSwitch34", 4, ""],
+"protected_toggled": [true, 1, ""],
+"speed": [20.0, 3, ""]
+}
+overridden = Array[String](["id"])
+properties_version = 1
+
+[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch34" unique_id=2146507494 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(8, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "wind_dir"
+snap_degrees = 90.0
+movement_locked = true
+
+[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch34" unique_id=689637851 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(296.2318, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "distance"
+lock_y = true
+
+[node name="PhysFanNoSwitch35" type="Area2D" parent="Spawns" unique_id=360849791 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(3584, 3088)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["PhysFanNoSwitch35", 4, ""],
+"protected_toggled": [true, 1, ""],
+"speed": [10.0, 3, ""]
+}
+overridden = Array[String](["id", "speed"])
+properties_version = 1
+
+[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch35" unique_id=1066244075 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(8, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "wind_dir"
+snap_degrees = 90.0
+movement_locked = true
+
+[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch35" unique_id=47921659 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(296.2318, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "distance"
+lock_y = true
+
+[node name="PhysFanNoSwitch36" type="Area2D" parent="Spawns" unique_id=1585460865 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(3584, 3104)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["PhysFanNoSwitch36", 4, ""],
+"protected_toggled": [true, 1, ""],
+"speed": [20.0, 3, ""]
+}
+overridden = Array[String](["id"])
+properties_version = 1
+
+[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch36" unique_id=1214408209 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(8, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "wind_dir"
+snap_degrees = 90.0
+movement_locked = true
+
+[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch36" unique_id=1527249494 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(296.2318, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "distance"
+lock_y = true
+
+[node name="PhysFanNoSwitch37" type="Area2D" parent="Spawns" unique_id=1890777985 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(3584, 3120)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["PhysFanNoSwitch37", 4, ""],
+"protected_toggled": [true, 1, ""],
+"speed": [20.0, 3, ""]
+}
+overridden = Array[String](["id"])
+properties_version = 1
+
+[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch37" unique_id=1371091634 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(8, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "wind_dir"
+snap_degrees = 90.0
+movement_locked = true
+
+[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch37" unique_id=2024418119 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(296.2318, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "distance"
+lock_y = true
+
+[node name="PhysFanNoSwitch38" type="Area2D" parent="Spawns" unique_id=1757712508 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(3584, 3136)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["PhysFanNoSwitch38", 4, ""],
+"protected_toggled": [true, 1, ""],
+"speed": [20.0, 3, ""]
+}
+overridden = Array[String](["id"])
+properties_version = 1
+
+[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch38" unique_id=2072332536 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("9_rfnx4")]
+physics_interpolation_mode = 2
+position = Vector2(8, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_kjms7")
+tag_name = "wind_dir"
+snap_degrees = 90.0
+movement_locked = true
+
+[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch38" unique_id=766284433 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_d2ec2")]
+physics_interpolation_mode = 2
+position = Vector2(296.2318, 8)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_scvey")
+tag_name = "distance"
+lock_y = true
+
+[node name="HealthUpgrade" type="Area2D" parent="Spawns" unique_id=1991603469 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(3488, 3152)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/HealthUpgrade.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": [&"HealthUpgrade", 4, ""],
+"value": [2, 2, ""]
+}
+overridden = Array[String](["id", "value"])
+properties_version = 1
+
+[node name="Waypoints" type="Node2D" parent="." unique_id=1140943479]
+
+[node name="Notes" type="Node2D" parent="." unique_id=577013387]
+
+[node name="VanishingPoint" type="Area2D" parent="." unique_id=852042071 groups=["VanishingPoints"] instance=ExtResource("7_skqar")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(3032, 3024)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_62cvj")
+
+[node name="SpawnPoint" type="Area2D" parent="." unique_id=1505342073 groups=["SpawnPoints"] instance=ExtResource("9_og0yg")]
+physics_interpolation_mode = 2
+position = Vector2(3544, 3168)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_rfnx4")
+
+[node name="TitlePreview" type="Area2D" parent="." unique_id=2052223351 groups=["TitlePreviews"] instance=ExtResource("11_kjms7")]
+z_index = 999
+position = Vector2(2136, 2112)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_62cvj")
+zoom = 2.0
+
+[connection signal="body_entered" from="Triggers/KillBoundaryU" to="Triggers/KillBoundaryU" method="_on_body_entered"]
+[connection signal="body_entered" from="Triggers/KillBoundaryD" to="Triggers/KillBoundaryD" method="_on_body_entered"]
+[connection signal="body_entered" from="Triggers/KillBoundaryL" to="Triggers/KillBoundaryL" method="_on_body_entered"]
+[connection signal="body_entered" from="Triggers/KillBoundaryR" to="Triggers/KillBoundaryR" method="_on_body_entered"]
+[connection signal="input_event" from="Spawns/PhysFanNoSwitch" to="Spawns/PhysFanNoSwitch" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/PhysFanNoSwitch1" to="Spawns/PhysFanNoSwitch1" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/PhysFanNoSwitch2" to="Spawns/PhysFanNoSwitch2" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/PhysFanNoSwitch3" to="Spawns/PhysFanNoSwitch3" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/PhysFanNoSwitch4" to="Spawns/PhysFanNoSwitch4" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/PhysFanNoSwitch5" to="Spawns/PhysFanNoSwitch5" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/PhysFanNoSwitch6" to="Spawns/PhysFanNoSwitch6" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/PhysFanNoSwitch7" to="Spawns/PhysFanNoSwitch7" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/PhysFanNoSwitch8" to="Spawns/PhysFanNoSwitch8" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/BreakBlock" to="Spawns/BreakBlock" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/BreakBlock1" to="Spawns/BreakBlock1" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/BreakBlock2" to="Spawns/BreakBlock2" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/PhysFanNoSwitch9" to="Spawns/PhysFanNoSwitch9" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/PhysFanNoSwitch10" to="Spawns/PhysFanNoSwitch10" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/PhysFanNoSwitch11" to="Spawns/PhysFanNoSwitch11" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/SwitchLever" to="Spawns/SwitchLever" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/PhysFan" to="Spawns/PhysFan" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/SwitchPlate" to="Spawns/SwitchPlate" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/SwitchPlate1" to="Spawns/SwitchPlate1" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/PhysFan1" to="Spawns/PhysFan1" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/SwitchPlate2" to="Spawns/SwitchPlate2" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/PhysFan2" to="Spawns/PhysFan2" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/PhysFanNoSwitch12" to="Spawns/PhysFanNoSwitch12" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/PhysFanNoSwitch13" to="Spawns/PhysFanNoSwitch13" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/PhysFanNoSwitch14" to="Spawns/PhysFanNoSwitch14" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/PhysFanNoSwitch15" to="Spawns/PhysFanNoSwitch15" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/PhysFanNoSwitch16" to="Spawns/PhysFanNoSwitch16" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/PhysFanNoSwitch17" to="Spawns/PhysFanNoSwitch17" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/PhysFanNoSwitch18" to="Spawns/PhysFanNoSwitch18" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/PhysFanNoSwitch19" to="Spawns/PhysFanNoSwitch19" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/PhysFanNoSwitch20" to="Spawns/PhysFanNoSwitch20" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/PhysFanNoSwitch21" to="Spawns/PhysFanNoSwitch21" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/PhysFanNoSwitch22" to="Spawns/PhysFanNoSwitch22" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/PhysFanNoSwitch23" to="Spawns/PhysFanNoSwitch23" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/PhysFanNoSwitch24" to="Spawns/PhysFanNoSwitch24" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/PhysFanNoSwitch25" to="Spawns/PhysFanNoSwitch25" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/PhysFanNoSwitch26" to="Spawns/PhysFanNoSwitch26" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/PhysFanNoSwitch27" to="Spawns/PhysFanNoSwitch27" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/PhysFan3" to="Spawns/PhysFan3" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/Frog" to="Spawns/Frog" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/Minecart" to="Spawns/Minecart" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/PhysFanNoSwitch28" to="Spawns/PhysFanNoSwitch28" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/PhysFanNoSwitch29" to="Spawns/PhysFanNoSwitch29" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/PhysFanNoSwitch30" to="Spawns/PhysFanNoSwitch30" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/PhysFanNoSwitch31" to="Spawns/PhysFanNoSwitch31" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/PhysFanNoSwitch32" to="Spawns/PhysFanNoSwitch32" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/PhysFanNoSwitch33" to="Spawns/PhysFanNoSwitch33" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/PhysFanNoSwitch34" to="Spawns/PhysFanNoSwitch34" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/PhysFanNoSwitch35" to="Spawns/PhysFanNoSwitch35" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/PhysFanNoSwitch36" to="Spawns/PhysFanNoSwitch36" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/PhysFanNoSwitch37" to="Spawns/PhysFanNoSwitch37" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/PhysFanNoSwitch38" to="Spawns/PhysFanNoSwitch38" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/HealthUpgrade" to="Spawns/HealthUpgrade" method="_on_input_event"]
