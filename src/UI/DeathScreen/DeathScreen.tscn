@@ -50,8 +50,6 @@ _data = {
 
 [node name="DeathScreen" type="MarginContainer" unique_id=1945799975]
 process_mode = 3
-layout_mode = 3
-anchors_preset = 0
 offset_right = 480.0
 offset_bottom = 270.0
 theme = ExtResource("1")
@@ -82,6 +80,10 @@ text = "Continue"
 layout_mode = 2
 text = "Debug Reload"
 
+[node name="DebugRevive" type="Button" parent="VBox/HBox" unique_id=211867575]
+layout_mode = 2
+text = "Debug Revive"
+
 [node name="Quit" type="Button" parent="VBox/HBox" unique_id=809691355]
 layout_mode = 2
 text = "Quit"
@@ -92,4 +94,5 @@ autoplay = &"In"
 
 [connection signal="pressed" from="VBox/HBox/Continue" to="." method="_on_Continue_pressed"]
 [connection signal="pressed" from="VBox/HBox/DebugReload" to="." method="_on_DebugReload_pressed"]
+[connection signal="pressed" from="VBox/HBox/DebugRevive" to="." method="_on_DebugRevive_pressed"]
 [connection signal="pressed" from="VBox/HBox/Quit" to="." method="_on_Quit_pressed"]

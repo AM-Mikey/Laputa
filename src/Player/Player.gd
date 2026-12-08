@@ -196,8 +196,43 @@ func hit_again(): #TODO: prioritize this for all forms of damage, not just enemi
 	hit(toughtest_damage, knockback_direction, toughest_enemy.get_node("Hitbox"))
 
 
+func revive():
+	if not dead or not mm.has_grounded_position:
+		return false
+
+	global_position = mm.last_grounded_position
+
+	velocity = Vector2.ZERO
+	move_dir = Vector2.ZERO
+	mm.knockback_velocity = Vector2.ZERO
+
+
+	# not sure if these are needed actually, 
+	# but these are sort of edge cases with collision that can occur
+	# if the player dies while jumping or crouching
+	mm.disable_collision_shapes([$JumpCollision, $CrouchingCollision])
+	mm.enable_collision_shapes([$CollisionShape2D])
+
+
+	# Show the player and their guns again
+	show()
+	guns.show()
+
+	# Restore the flags
+	hp = max_hp
+	dead = false
+	invincible = false
+	inp.can_act = true
+	mm.change_state("run", false)
+
+	return true
+
+
+	
 func die(via_kill_box = false):
 	if !dead:
+		# if mm.has_grounded_position:
+		# 	print("Last grounded position: ", mm.last_grounded_position)
 		inp.can_act = false
 		dead = true
 		mm.get_node("States/Death").die_via_kill_box = via_kill_box

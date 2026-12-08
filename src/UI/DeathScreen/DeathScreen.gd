@@ -43,6 +43,20 @@ func _on_DebugReload_pressed():
 	DebugHotkeys.reload_level()
 	queue_free()
 
+func _on_DebugRevive_pressed():
+	var pc = f.pc()
+	if not pc.revive():
+		print("No prev ground location to spawn from...")
+		return
+
+	resume_time()
+	# Set the camera back to the player
+	pc.get_node("PlayerCamera").make_current()
+	clear_death_effects()
+	w.restore_hud(pc)
+	hide()
+	queue_free()
+
 func _on_Quit_pressed():
 	resume_time()
 	visible = false

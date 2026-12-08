@@ -25,6 +25,14 @@ var landed := false
 var death_screen_displayed = false
 var bailing = false
 var slowdown_tween: Tween
+var bail_timer: Timer
+
+func _ready() -> void:
+	bail_timer = Timer.new()
+	bail_timer.one_shot = true
+	add_child(bail_timer)
+	bail_timer.timeout.connect(_on_bail_timer_timeout)
+
 
 func state_process(_delta):
 	if bailing: return
@@ -100,6 +108,11 @@ func bail(do_explosion = true):
 	death_screen_displayed = true
 	w.ui.add_child(load("res://src/UI/DeathScreen/DeathScreen.tscn").instantiate())
 
+func reset_death_state():
+	bailing = false
+	death_screen_displayed = false
+	landed = false
+	bounces = 0
 
 func set_move_dir():
 	var move_dir = Vector2.ZERO
@@ -178,6 +191,7 @@ func get_launch_velocity() -> Vector2:
 ### STATE ###
 
 func enter(_prev_state: String):
+	reset_death_state() # Note: this is used for debug revival
 	if die_via_kill_box:
 		bail(false)
 		return
@@ -203,10 +217,13 @@ func enter(_prev_state: String):
 	pc.velocity = mm.knockback_velocity
 	facing = "front" if sign(pc.velocity.x) == sign(pc.look_dir.x) or pc.velocity.x == 0.0 else "back"
 
-	await get_tree().create_timer(BAIL_TIME).timeout
-	if !death_screen_displayed:
-		bail()
-
+	bail_timer.start(BAIL_TIME)
 
 func exit(_next_state: String):
-	pass
+	bail_timer.stop()
+
+### SIGNALS ###
+
+func _on_bail_timer_timeout() -> void:
+	if not death_screen_displayed:
+		bail()
