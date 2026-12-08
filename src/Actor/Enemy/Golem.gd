@@ -128,6 +128,8 @@ func do_charge(_delta):
 
 func enter_wallslam(_last_state):
 	$AnimationPlayer.play("WallSlam")
+	$HitboxStomp.set_deferred("monitoring", false)
+	$HitboxStomp.set_deferred("monitorable", false)
 	speed = Vector2(0, 0)
 	gravity_velocity = Vector2.ZERO
 	await get_tree().create_timer(wallslam_time, false, true).timeout
@@ -138,6 +140,9 @@ func enter_wallslam(_last_state):
 		$Sprite2D.flip_h = sign(move_dir.x) == 1
 		change_state("fall")
 
+func exit_wallslam(_next_state):
+	$HitboxStomp.set_deferred("monitoring", true)
+	$HitboxStomp.set_deferred("monitorable", true)
 
 var _fall_id := 0 #tracks TurnFall waits
 
@@ -153,7 +158,7 @@ func enter_fall(last_state):
 	$AnimationPlayer.play("Fall")
 
 func do_fall(_delta):
-	if has_floor_both_sides():
+	if is_on_floor():
 		change_state("walk")
 		return
 	velocity = calc_velocity(move_dir)
@@ -287,6 +292,25 @@ func _on_hitbox_horn_area_exited(area):
 	if area.get_collision_layer_value(17): #playerhurt
 		_horn_player_areas.erase(area)
 		update_contact_damage()
+		area.get_parent().enemy_exited(self)
+
+func _on_HitboxStomp_area_entered(area: Area2D) -> void:
+	if area.global_position.y > global_position.y:
+		var crush_rect: Rect2 = Rect2($HitboxStomp/NormalShape.global_position - $HitboxStomp/NormalShape.shape.size / 2.0, $HitboxStomp/NormalShape.shape.size)
+		if area.get_collision_layer_value(17): #playerhurt
+			if area.global_position.x > crush_rect.position.x \
+				&& area.global_position.x <= crush_rect.end.x:
+					area.get_parent().enemy_entered(self)
+		elif area.get_collision_layer_value(18): #enemyhurt
+			if area.global_position.x > crush_rect.position.x \
+				&& area.global_position.x <= crush_rect.end.x:
+					if area.get_parent() != self:
+						area.get_parent().hit(999, Vector2(area.global_position - global_position).normalized(), $HitboxStomp)
+		elif area.get_collision_layer_value(9): #Breakable
+			area.get_parent().on_break("cut")
+
+func _on_HitboxStomp_area_exited(area: Area2D) -> void:
+	if area.get_collision_layer_value(17): #playerhurt
 		area.get_parent().enemy_exited(self)
 
 ### HELPERS ###

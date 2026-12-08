@@ -450,6 +450,9 @@ size = Vector2(4, 6)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0ayfq"]
 size = Vector2(4, 6)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wvikc"]
+size = Vector2(30, 4)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kljak"]
 size = Vector2(32, 1)
 
@@ -545,14 +548,23 @@ visible = false
 position = Vector2(0, -13)
 debug_color = Color(1, 0, 0, 0.235294)
 
+[node name="HitboxStomp" type="Area2D" parent="." unique_id=760480797]
+collision_layer = 262144
+collision_mask = 196864
+
+[node name="NormalShape" type="CollisionShape2D" parent="HitboxStomp" unique_id=2133036296]
+position = Vector2(-1, -1)
+shape = SubResource("RectangleShape2D_wvikc")
+debug_color = Color(1, 0, 0, 0.235294)
+
 [node name="FloorDetectorL" type="RayCast2D" parent="." unique_id=1314022133]
-position = Vector2(-16, -8)
-target_position = Vector2(0, 24)
+position = Vector2(-8, -8)
+target_position = Vector2(0, 22)
 collision_mask = 520
 
 [node name="FloorDetectorR" type="RayCast2D" parent="." unique_id=1337091757]
-position = Vector2(16, -8)
-target_position = Vector2(0, 24)
+position = Vector2(8, -8)
+target_position = Vector2(0, 22)
 collision_mask = 520
 
 [node name="VUVector" parent="." unique_id=872564127 instance=ExtResource("4_tf2u3")]
@@ -575,3 +587,5 @@ one_way_collision = true
 [connection signal="area_exited" from="Hitbox" to="." method="_on_hitbox_area_exited"]
 [connection signal="area_entered" from="HitboxHorn" to="." method="_on_hitbox_horn_area_entered"]
 [connection signal="area_exited" from="HitboxHorn" to="." method="_on_hitbox_horn_area_exited"]
+[connection signal="area_entered" from="HitboxStomp" to="." method="_on_HitboxStomp_area_entered"]
+[connection signal="area_exited" from="HitboxStomp" to="." method="_on_HitboxStomp_area_exited"]
