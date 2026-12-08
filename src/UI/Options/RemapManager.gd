@@ -15,6 +15,24 @@ var button_text_color_temp = Color(0.988, 0.22, 0.22)
 #note, combination inputs are not remapped using this system, such as ui_text_caret_word_left
 #note2, some of these actions may need a default input along with the remapped one (ui_accept on enter for example) right now we don't do this.
 
+
+const MENU_CONFLICTS = [
+	"move_left", "move_right", "look_up", "look_down",
+	"ui_accept", "ui_cancel",
+]
+
+const GAMEPLAY_CONFLICTS = [
+	"move_left", "move_right", "look_up", "look_down",
+	"jump", "fire_manual", "fire_automatic", "direction_lock",
+	"gun_left", "gun_right", "inventory", "pause",
+]
+
+# So far... "fire_automatic", "direction_lock" are the only actions in the gameplay that can share the same keybind
+# Should it be forced that both should be the same keybind?
+const ALLOWED_SHARED_BINDINGS := [
+	["fire_automatic", "direction_lock"],
+]
+
 #every action that can be remapped from a config menu (KeyConfig / ControllerConfig)
 var remappable_actions : Array[String] = [
 	"move_left",
@@ -277,3 +295,19 @@ func erase_old_input(action, device_type):
 		var old_input = get_action_input_event(action, device_type)
 		if old_input != null:
 			InputMap.action_erase_event(action, old_input) #this works if there is only one keyboard/mousebutton input per action, including ui actions (or controller button/motion)
+			
+
+func actions_conflict(first: String, second: String) -> bool:
+	if first == second:
+		return false
+
+	# exceptions... these actions are allowed to share the same key bindings
+	for pair in ALLOWED_SHARED_BINDINGS:
+		if first in pair and second in pair:
+			return false
+
+	for group in [MENU_CONFLICTS, GAMEPLAY_CONFLICTS]:
+		if first in group and second in group:
+			return true
+
+	return false
