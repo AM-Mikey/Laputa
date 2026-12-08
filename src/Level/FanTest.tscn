@@ -986,7 +986,7 @@ collision_layer = 16384
 collision_mask = 0
 script = ExtResource("10_kjms7")
 tag_name = "wind_dir"
-direction = Vector2(-1, -8.742278e-08)
+direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 90.0
 movement_locked = true
 
@@ -1024,7 +1024,7 @@ collision_layer = 16384
 collision_mask = 0
 script = ExtResource("10_kjms7")
 tag_name = "wind_dir"
-direction = Vector2(-1, -8.742278e-08)
+direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 90.0
 movement_locked = true
 
@@ -1062,7 +1062,7 @@ collision_layer = 16384
 collision_mask = 0
 script = ExtResource("10_kjms7")
 tag_name = "wind_dir"
-direction = Vector2(-1, -8.742278e-08)
+direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 90.0
 movement_locked = true
 
@@ -1100,7 +1100,7 @@ collision_layer = 16384
 collision_mask = 0
 script = ExtResource("10_kjms7")
 tag_name = "wind_dir"
-direction = Vector2(-1, -8.742278e-08)
+direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 90.0
 movement_locked = true
 
@@ -1138,7 +1138,7 @@ collision_layer = 16384
 collision_mask = 0
 script = ExtResource("10_kjms7")
 tag_name = "wind_dir"
-direction = Vector2(-1, -8.742278e-08)
+direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 90.0
 movement_locked = true
 
@@ -1176,7 +1176,7 @@ collision_layer = 16384
 collision_mask = 0
 script = ExtResource("10_kjms7")
 tag_name = "wind_dir"
-direction = Vector2(-1, -8.742278e-08)
+direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 90.0
 movement_locked = true
 
@@ -1214,7 +1214,7 @@ collision_layer = 16384
 collision_mask = 0
 script = ExtResource("10_kjms7")
 tag_name = "wind_dir"
-direction = Vector2(-1, -8.742278e-08)
+direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 90.0
 movement_locked = true
 
@@ -1252,7 +1252,7 @@ collision_layer = 16384
 collision_mask = 0
 script = ExtResource("10_kjms7")
 tag_name = "wind_dir"
-direction = Vector2(-1, -8.742278e-08)
+direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 90.0
 movement_locked = true
 
@@ -1290,7 +1290,7 @@ collision_layer = 16384
 collision_mask = 0
 script = ExtResource("10_kjms7")
 tag_name = "wind_dir"
-direction = Vector2(-1, -8.742278e-08)
+direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 90.0
 movement_locked = true
 
@@ -1328,7 +1328,7 @@ collision_layer = 16384
 collision_mask = 0
 script = ExtResource("10_kjms7")
 tag_name = "wind_dir"
-direction = Vector2(-1, -8.742278e-08)
+direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 90.0
 movement_locked = true
 
@@ -1366,7 +1366,7 @@ collision_layer = 16384
 collision_mask = 0
 script = ExtResource("10_kjms7")
 tag_name = "wind_dir"
-direction = Vector2(-1, -8.742278e-08)
+direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 90.0
 movement_locked = true
 
@@ -1404,7 +1404,7 @@ collision_layer = 16384
 collision_mask = 0
 script = ExtResource("10_kjms7")
 tag_name = "wind_dir"
-direction = Vector2(-1, -8.742278e-08)
+direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 90.0
 movement_locked = true
 
@@ -1536,7 +1536,7 @@ collision_layer = 16384
 collision_mask = 0
 script = ExtResource("10_kjms7")
 tag_name = "wind_dir"
-direction = Vector2(-1, -8.742278e-08)
+direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 90.0
 movement_locked = true
 
@@ -1687,7 +1687,7 @@ collision_layer = 16384
 collision_mask = 0
 script = ExtResource("10_kjms7")
 tag_name = "wind_dir"
-direction = Vector2(-1, -8.742278e-08)
+direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 90.0
 movement_locked = true
 
@@ -1922,6 +1922,23 @@ script = ExtResource("12_scvey")
 tag_name = "distance"
 lock_y = true
 
+[node name="HealthUpgrade" type="Area2D" parent="Spawns" unique_id=1991603469 groups=["Entities", "PropSpawns"] instance=ExtResource("7_62cvj")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(3488, 3152)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_og0yg")
+prop_path = "res://src/Prop/HealthUpgrade.tscn"
+properties = {
+"do_bubble": [false, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": [&"HealthUpgrade", 4, ""],
+"value": [2, 2, ""]
+}
+overridden = Array[String](["id", "value"])
+properties_version = 1
+
 [node name="Waypoints" type="Node2D" parent="." unique_id=1140943479]
 
 [node name="Notes" type="Node2D" parent="." unique_id=577013387]
@@ -2005,3 +2022,4 @@ zoom = 2.0
 [connection signal="input_event" from="Spawns/PhysFanNoSwitch36" to="Spawns/PhysFanNoSwitch36" method="_on_input_event"]
 [connection signal="input_event" from="Spawns/PhysFanNoSwitch37" to="Spawns/PhysFanNoSwitch37" method="_on_input_event"]
 [connection signal="input_event" from="Spawns/PhysFanNoSwitch38" to="Spawns/PhysFanNoSwitch38" method="_on_input_event"]
+[connection signal="input_event" from="Spawns/HealthUpgrade" to="Spawns/HealthUpgrade" method="_on_input_event"]
