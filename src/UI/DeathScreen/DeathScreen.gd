@@ -2,20 +2,28 @@ extends MarginContainer
 
 const TITLE = preload("res://src/UI//Title/Title.tscn")
 
+@export var debug: bool = true
+
 var _last_ticks := Time.get_ticks_usec()
 
 @onready var w = get_tree().get_root().get_node("World")
 
 func _ready():
-	do_focus()
 	vs.connect("scale_changed", Callable(self, "_resolution_scale_changed"))
 	_resolution_scale_changed(vs.resolution_scale)
-	if !SaveSystem.has_save:
-		$VBox/HBox/Continue.visible = false
+	$VBox/HBox/Continue.visible = SaveSystem.has_save
+	$VBox/HBox/DebugReload.visible = debug
+	$VBox/HBox/DebugRevive.visible = debug
+	do_focus()
 
 
 func do_focus():
-	$VBox/HBox/Continue.grab_focus()
+	if $VBox/HBox/Continue.visible:
+		$VBox/HBox/Continue.grab_focus()
+	elif debug:
+		$VBox/HBox/DebugReload.grab_focus()
+	else:
+		$VBox/HBox/Quit.grab_focus()
 
 
 func _process(_delta: float) -> void:

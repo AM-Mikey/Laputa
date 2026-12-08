@@ -27,7 +27,7 @@ var bailing = false
 var slowdown_tween: Tween
 var bail_timer: Timer
 
-func _ready() -> void:
+func _ready():
 	bail_timer = Timer.new()
 	bail_timer.one_shot = true
 	add_child(bail_timer)
