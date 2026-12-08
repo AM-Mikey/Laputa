@@ -1,20 +1,11 @@
 extends Node
 
-#Keeps a body's sprite on whole world px vertically while it's in water, for drawing only.
-#The water distortion (WaterMirage.gdshader) shifts every world px row on its own. A sprite drawn at a fractional y
-#has each of its pixels straddling two of those rows, so they get cut into slivers wherever neighbouring rows shift
-#differently.
-#The project uses physics interpolation, so what's drawn isn't the body's position but a blend of its last two
-#physics positions. So while this is active the body's own interpolation is off and this does the blend instead:
-#right before the frame is drawn the body is placed where interpolation would have drawn it, with y rounded so the
-#sprite's top edge sits on the grid, and right after it's put back, so physics and gameplay never see it.
-#Added to the body on demand: call WaterPixelSnap.set_active(body, in_water) from its is_in_water setter.
-
+#snaps bodies to y pixel alignment
 const NODE_NAME := &"WaterPixelSnap"
 
 var _body: Node2D
 var _prev: Transform2D #body's transform at the end of the previous physics tick
-var _curr: Transform2D #...and of the latest one
+var _curr: Transform2D #latest one
 var _true: Transform2D #body's real transform while it's placed for drawing
 var _placed := false
 var _old_mode := Node.PHYSICS_INTERPOLATION_MODE_INHERIT
