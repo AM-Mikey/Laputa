@@ -1025,7 +1025,7 @@ actor_path = "res://src/Actor/Enemy/Golem.tscn"
 properties = {
 "debug": [true, 1, ""],
 "difficulty": [0, 2, ""],
-"id": ["Golem3", 4, ""]
+"id": ["golem_3", 4, ""]
 }
 overridden = Array[String](["id", "difficulty"])
 properties_version = 1

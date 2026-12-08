@@ -10,7 +10,7 @@ _data = [Vector2(0, 0), 0.0, 10.229628, 0, 0, Vector2(0.22947763, 1), 0.0, 0.0, 
 point_count = 5
 
 [sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_ieiyb"]
-points = PackedVector2Array(-16, -31, 0, 0, 4, 0, 8, -8, 16, -31)
+points = PackedVector2Array(-15.5, -31, 0, 0, 4, 0, 8, -8, 16, -31)
 
 [sub_resource type="Animation" id="Animation_4jdro"]
 resource_name = "Charge"
@@ -461,14 +461,9 @@ collision_layer = 2
 collision_mask = 520
 floor_max_angle = 0.87266463
 script = ExtResource("1_wvikc")
-difficulty = null
 charge_impulse_curve = SubResource("Curve_wvikc")
 debug = true
-id = null
 do_bubbles = false
-base_gravity = null
-water_gravity = null
-speed = null
 editor_hidden = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1482682800]

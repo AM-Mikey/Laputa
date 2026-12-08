@@ -499,12 +499,8 @@ func calc_velocity(dir, _do_gravity = true, _do_acceleration = true, _do_frictio
 		on_floor = false
 
 	if wall_collision:
-		#if id == "golem_0":
-			#print("A")
 		on_wall = is_wall_normal(wall_collision.get_normal())
 	else:
-		#if id == "golem_0":
-			#print("BB")
 		on_wall = false
 
 	if on_wall:
@@ -532,6 +528,7 @@ func calc_velocity(dir, _do_gravity = true, _do_acceleration = true, _do_frictio
 			(floor_normal_angle > -PI / 2.0 - floor_max_angle && floor_normal_angle < deg_to_rad(-100)):
 			var surface_speed := move_velocity.length()
 			move_velocity = move_velocity.slide(floor_normal).normalized() * surface_speed
+
 
 	out = move_velocity + gravity_velocity
 	return out
