@@ -3,6 +3,7 @@ extends CharacterBody2D
 class_name Actor
 
 const DAMAGE_NUMBER = preload("res://src/Effect/EnemyDamageNumber.tscn")
+const WATER_PIXEL_SNAP = preload("res://src/Utility/WaterPixelSnap.gd")
 const FLOOR_NORMAL: = Vector2.UP
 
 var acceleration = 50
@@ -34,6 +35,7 @@ func get_editor_hidden_properties() -> Array:
 func set_is_in_water(val):
 	gravity = base_gravity if !val else water_gravity
 	is_in_water = val
+	WATER_PIXEL_SNAP.set_active(self, val) #keeps the sprite crisp under the water distortion
 
 func apply_wind():
 	if !is_wind_affected: return

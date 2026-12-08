@@ -4,6 +4,7 @@ class_name Player
 
 #const POPUP = preload("res://src/UI/PopupText.tscn")
 const EXPLOSION = preload("res://src/Effect/Explosion.tscn")
+const WATER_PIXEL_SNAP = preload("res://src/Utility/WaterPixelSnap.gd")
 const DEATH_CAMERA = preload("res://src/UI/DeathScreen/DeathCamera.tscn")
 const EXPERIENCE_GET = preload("res://src/Effect/ExperienceGet.tscn")
 const HEART_GET = preload("res://src/Effect/HeartGet.tscn")
@@ -37,7 +38,10 @@ var enemies_touching: Array = []
 var is_on_ssp: bool = false
 var is_crouching: bool = false
 var forbid_crouching: bool = false
-var is_in_water: bool = false
+var is_in_water: bool = false:
+	set(val):
+		is_in_water = val
+		WATER_PIXEL_SNAP.set_active(self, val) #keeps the sprite crisp under the water distortion
 var is_in_coyote: bool = false
 var load_zones_inside: Array = []
 var wind_areas_inside: Array = []
