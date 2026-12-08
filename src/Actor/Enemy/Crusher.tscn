@@ -334,6 +334,10 @@ script = ExtResource("2")
 do_bubbles = false
 editor_hidden = false
 
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=810336750]
+shape = SubResource("2")
+disabled = true
+
 [node name="PhysicsLayerBody" parent="." unique_id=307469918 instance=ExtResource("2_hn3b7")]
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="PhysicsLayerBody" unique_id=1013294970]

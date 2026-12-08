@@ -64,7 +64,7 @@ func setup():
 			damage_on_contact = normal_damage
 			enemy_damage_on_contact = 999
 			speed = walk_speed
-
+	$WallslamTime.wait_time = wallslam_time
 	is_wind_affected = false
 	move_dir = $VUVector.direction.snappedf(1.0)
 	$Sprite2D.flip_h = sign(move_dir.x) == 1 #face the starting direction
@@ -132,17 +132,26 @@ func enter_wallslam(_last_state):
 	$HitboxStomp.set_deferred("monitorable", false)
 	speed = Vector2(0, 0)
 	gravity_velocity = Vector2.ZERO
-	await get_tree().create_timer(wallslam_time, false, true).timeout
+	$WallslamTime.start()
+
+func do_wallslam(_delta):
+	calc_velocity(move_dir)
+	if !on_wall:
+		end_wallslam()
+
+func exit_wallslam(_next_state):
+	gravity_velocity = Vector2.ZERO
+	$HitboxStomp.set_deferred("monitoring", true)
+	$HitboxStomp.set_deferred("monitorable", true)
+	$WallslamTime.stop()
+
+func end_wallslam():
 	if has_floor_both_sides():
 		change_state("turn")
 	else:
 		move_dir.x = -move_dir.x
 		$Sprite2D.flip_h = sign(move_dir.x) == 1
 		change_state("fall")
-
-func exit_wallslam(_next_state):
-	$HitboxStomp.set_deferred("monitoring", true)
-	$HitboxStomp.set_deferred("monitorable", true)
 
 var _fall_id := 0 #tracks TurnFall waits
 
@@ -302,16 +311,20 @@ func _on_HitboxStomp_area_entered(area: Area2D) -> void:
 				&& area.global_position.x <= crush_rect.end.x:
 					area.get_parent().enemy_entered(self)
 		elif area.get_collision_layer_value(18): #enemyhurt
-			if area.global_position.x > crush_rect.position.x \
-				&& area.global_position.x <= crush_rect.end.x:
-					if area.get_parent() != self:
-						area.get_parent().hit(999, Vector2(area.global_position - global_position).normalized(), $HitboxStomp)
+			var enemy = area.get_parent()
+			if !enemy.is_in_group("Golems"):
+				if area.global_position.x > crush_rect.position.x \
+					&& area.global_position.x <= crush_rect.end.x:
+						enemy.hit(999, Vector2(area.global_position - global_position).normalized(), $HitboxStomp)
 		elif area.get_collision_layer_value(9): #Breakable
 			area.get_parent().on_break("cut")
 
 func _on_HitboxStomp_area_exited(area: Area2D) -> void:
 	if area.get_collision_layer_value(17): #playerhurt
 		area.get_parent().enemy_exited(self)
+
+func _on_WallslamTime_timeout() -> void:
+	end_wallslam()
 
 ### HELPERS ###
 
@@ -486,8 +499,12 @@ func calc_velocity(dir, _do_gravity = true, _do_acceleration = true, _do_frictio
 		on_floor = false
 
 	if wall_collision:
+		#if id == "golem_0":
+			#print("A")
 		on_wall = is_wall_normal(wall_collision.get_normal())
 	else:
+		#if id == "golem_0":
+			#print("BB")
 		on_wall = false
 
 	if on_wall:

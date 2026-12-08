@@ -456,14 +456,19 @@ size = Vector2(30, 4)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kljak"]
 size = Vector2(32, 1)
 
-[node name="Golem" type="CharacterBody2D" unique_id=147745042 groups=["Actors", "Enemies", "Entities"]]
+[node name="Golem" type="CharacterBody2D" unique_id=147745042 groups=["Actors", "Enemies", "Entities", "Golems"]]
 collision_layer = 2
 collision_mask = 520
 floor_max_angle = 0.87266463
 script = ExtResource("1_wvikc")
+difficulty = null
 charge_impulse_curve = SubResource("Curve_wvikc")
 debug = true
+id = null
 do_bubbles = false
+base_gravity = null
+water_gravity = null
+speed = null
 editor_hidden = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1482682800]
@@ -583,9 +588,14 @@ position = Vector2(-0.120961666, 1.0764008)
 shape = SubResource("RectangleShape2D_kljak")
 one_way_collision = true
 
+[node name="WallslamTime" type="Timer" parent="." unique_id=638623207]
+process_callback = 0
+one_shot = true
+
 [connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
 [connection signal="area_exited" from="Hitbox" to="." method="_on_hitbox_area_exited"]
 [connection signal="area_entered" from="HitboxHorn" to="." method="_on_hitbox_horn_area_entered"]
 [connection signal="area_exited" from="HitboxHorn" to="." method="_on_hitbox_horn_area_exited"]
 [connection signal="area_entered" from="HitboxStomp" to="." method="_on_HitboxStomp_area_entered"]
 [connection signal="area_exited" from="HitboxStomp" to="." method="_on_HitboxStomp_area_exited"]
+[connection signal="timeout" from="WallslamTime" to="." method="_on_WallslamTime_timeout"]
