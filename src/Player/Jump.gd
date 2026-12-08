@@ -116,6 +116,7 @@ func bonk(normal):
 	effect.position = pc.position
 	effect.normal = normal
 	w.middle_front.add_child(effect)
+	effect.reset_physics_interpolation()
 
 ### GETTERS ###
 
