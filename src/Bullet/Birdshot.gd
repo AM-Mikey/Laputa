@@ -55,7 +55,7 @@ func get_initial_velocity() -> Vector2:
 	direction = get_direction_from_spread_degrees()
 	out.x = speed * direction.x
 	out.y = speed * direction.y
-	out += f.pc().velocity #this fixes bullets traveling less because we're moving forward
+	out += f.pc().get_real_velocity() #this fixes bullets traveling less because we're moving forward
 	#if pc_on_floor and pc_held_down:  #look down on ground
 		#out.y -= 50
 	#elif pc_held_down: #look down midair

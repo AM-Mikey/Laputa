@@ -66,16 +66,22 @@ func activate(stepping_on = true):
 
 	match switch_type:
 		SwitchType.TOGGLE:
+			var any_down: bool = pushed_down
+			for s in switch_siblings:
+				if s.is_in_group("SwitchPlates") && s.is_pressed():
+					any_down = true
+			if any_down == toggled:
+				return
 			#sibling code
 			for s in switch_siblings:
-				s.toggled = toggled
+				s.toggled = any_down
 				if s.is_in_group("SwitchPlates"):
-					if pushed_down: s.get_node("AnimationPlayer").play("Down")
+					if any_down: s.get_node("AnimationPlayer").play("Down")
 					else: s.get_node("AnimationPlayer").play("Up")
 			#self code
-			if pushed_down: $AnimationPlayer.play("Down")
+			if any_down: $AnimationPlayer.play("Down")
 			else: $AnimationPlayer.play("Up")
-			toggled = pushed_down
+			toggled = any_down
 			emit_signal("switch_toggled", toggled)
 		SwitchType.IMPULSE:
 			if stepping_on:
@@ -114,21 +120,28 @@ func _on_PlayerDetector_body_exited(body: Node2D):
 
 
 func _on_Timer_timeout():
+	prune_triggering_entities()
+	if !triggering_entities.is_empty():
+		#still held down
+		$Timer.start(timer_duration)
+		return
 	toggled = false
 	$AnimationPlayer.play("Up")
 	emit_signal("switch_timer_timeout")
-	if triggering_entities.size() != 0:
-		activate()
 
 func get_triggering_entity(body: Node2D) -> Node:
 	if body.get_collision_layer_value(1) && toggle_on_player:
-		return body.get_parent() #player layer body is a child of the player
+		return body.get_parent()
 	if (body.get_collision_layer_value(2) && toggle_on_enemies) \
 	|| (body.get_collision_layer_value(8) && toggle_on_npcs):
 		return body
 	if body.is_in_group("Minecarts") && toggle_on_minecarts:
 		return body
 	return null
+
+func is_pressed() -> bool:
+	prune_triggering_entities()
+	return !triggering_entities.is_empty()
 
 func prune_triggering_entities():
 	triggering_entities = triggering_entities.filter(func(e): return is_instance_valid(e))

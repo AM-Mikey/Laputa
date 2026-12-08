@@ -37,7 +37,7 @@ func state_process(_delta):
 	pc.velocity = calc_velocity()
 	pc.velocity.y = min(mm.terminal_velocity, pc.velocity.y)
 	var pre_vel: float = pc.velocity.y
-	pc.move_and_slide()
+	mm.move_and_slide_with_wind()
 	if pc.velocity.y < pre_vel && !is_zero_approx(pc.velocity.y):
 		print("Jump: negated vertical velocity gain by move_and_slide()")
 		pc.velocity.y = pre_vel
@@ -90,11 +90,12 @@ func animate():
 		reference_texture = preload("res://assets/Player/BackAerial.png")
 		do_back = true
 
-	if abs(pc.velocity.y) < 20:
+	var vel_y: float = pc.get_real_velocity().y #includes wind, so riding an updraft reads as rising
+	if abs(vel_y) < 20:
 		animation = "back_aerial_top" if do_back else "aerial_top"
-	elif pc.velocity.y < 0:
+	elif vel_y < 0:
 		animation = "back_aerial_rise" if do_back else "aerial_rise"
-	elif pc.velocity.y > 0:
+	elif vel_y > 0:
 		animation = "back_aerial_fall" if do_back else "aerial_fall"
 
 
@@ -123,17 +124,15 @@ func calc_velocity():
 	# The player's move dir is vertically up. This happens only for a single frame
 	if sign(pc.move_dir.y) == -1:
 		out.y = mm.speed.y * pc.move_dir.y
-	# In a wind column
-	elif pc.wind_areas_inside.size() != 0:
-		out.y += mm.gravity * get_physics_process_delta_time()
-		if pc.velocity.y < 0.0:
-			out.y *= 0.9
 	# Otherwise, perform gravity calculations
 	else:
 		#print(mm.gravity * get_physics_process_delta_time())
 		out.y += mm.gravity * get_physics_process_delta_time()
 		if not holding_jump and pc.velocity.y < 0.0:
 			out.y *= 0.9
+		# In an updraft the wind velocity does the lifting; just cushion falling so gravity can't outgrow it
+		if mm.is_in_updraft and out.y > 0.0:
+			out.y *= mm.updraft_fall_damp
 	#X
 	if pc.move_dir.x != 0.0:
 		var value = out.x + mm.acceleration * pc.move_dir.x

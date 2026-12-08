@@ -1,5 +1,7 @@
 extends Control
 
+const EMPTY_SKY_MARKER = preload("res://src/Effect/EmptySkyMarker.gdshader")
+
 @onready var sub_viewport: SubViewport = %SubViewport
 @onready var camera: Camera2D = %Camera2D
 @onready var base_position: Node2D = %BasePosition
@@ -11,6 +13,7 @@ func _ready() -> void:
 	sub_viewport.world_2d = get_world_2d()
 	get_viewport().canvas_cull_mask = 1
 	sub_viewport.canvas_cull_mask = 2
+	_add_empty_sky_marker()
 
 func _process(_delta: float) -> void:
 	var active_cam := get_viewport().get_camera_2d()
@@ -22,6 +25,22 @@ func _process(_delta: float) -> void:
 	base_position.global_position = canvas_center
 	camera.zoom = active_cam.zoom
 
+
+
+#Fills the world viewport with the empty sky marker before anything else draws, so screen-reading effects can tell
+#empty sky from pure black art (see EmptySky.gdshaderinc). Alpha 0, so it never shows
+func _add_empty_sky_marker() -> void:
+	var layer := CanvasLayer.new()
+	layer.name = "EmptySkyMarker"
+	layer.layer = -128
+	var rect := ColorRect.new()
+	rect.visibility_layer = 2
+	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	rect.material = ShaderMaterial.new()
+	rect.material.shader = EMPTY_SKY_MARKER
+	layer.add_child(rect)
+	sub_viewport.add_child(layer)
 
 
 ### SIGNALS ###

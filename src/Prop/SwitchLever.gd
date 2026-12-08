@@ -45,7 +45,10 @@ func link():
 			s.toggled = false
 	if switch_type == SwitchType.TOGGLE:
 		for c in connected_entities:
-			c.toggled = toggled
+			if c.has_method("preset_toggled"):
+				c.preset_toggled(toggled) #lets the entity react (e.g. PhysFan builds its wind column)
+			else:
+				c.toggled = toggled
 		if toggled:
 			$AnimationPlayer.play("PresetDown")
 		else:

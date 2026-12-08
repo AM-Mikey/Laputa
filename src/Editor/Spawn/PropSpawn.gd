@@ -67,6 +67,8 @@ func _ready():
 		visible = false
 		input_pickable = false
 
+	sync_fan_distance_lock()
+
 func initialize(): #first time set up properties
 	var prop = load(prop_path).instantiate()
 	overridden = []
@@ -135,6 +137,23 @@ func setup_vus(prop):
 		if j.is_in_group("VisualUtilities"):
 			if j.has_signal("value_changed") && !j.value_changed.is_connected(on_vu_value_changed):
 				j.value_changed.connect(on_vu_value_changed)
+	sync_fan_distance_lock()
+
+#fixes vu handles for fans
+func sync_fan_distance_lock():
+	match get_prop_name():
+		"PhysFan", "PhysFanNoSwitch":
+			var wind_vu: Node = null
+			var distance_vu: Node = null
+			for c in get_children():
+				if c.is_in_group("VUVectors") && c.tag_name == "wind_dir":
+					wind_vu = c
+				elif c.is_in_group("WaypointLocals") && c.tag_name == "distance":
+					distance_vu = c
+			if wind_vu && distance_vu:
+				var is_dir_vertical = wind_vu.direction.snappedf(1.0) in [Vector2.UP, Vector2.DOWN]
+				distance_vu.lock_x = is_dir_vertical
+				distance_vu.lock_y = !is_dir_vertical
 
 
 

@@ -164,6 +164,18 @@ theme = ExtResource("2")
 theme_override_fonts/font = ExtResource("3_d57kx")
 text = "Speed: "
 
+[node name="FanVelocity" type="Label" parent="VBox/HBox/C1/Q" unique_id=1694687799]
+layout_mode = 2
+theme = ExtResource("2")
+theme_override_fonts/font = ExtResource("3_d57kx")
+text = "Fan Vel: "
+
+[node name="TotalVelocity" type="Label" parent="VBox/HBox/C1/Q" unique_id=1580950110]
+layout_mode = 2
+theme = ExtResource("2")
+theme_override_fonts/font = ExtResource("3_d57kx")
+text = "Total Vel: "
+
 [node name="Gravity" type="Label" parent="VBox/HBox/C1/Q" unique_id=1255183355]
 layout_mode = 2
 theme = ExtResource("2")
@@ -268,6 +280,18 @@ theme_override_fonts/font = ExtResource("5_osv66")
 text = "-"
 
 [node name="Speed" type="Label" parent="VBox/HBox/C1/A" unique_id=375166262]
+layout_mode = 2
+theme = ExtResource("2")
+theme_override_fonts/font = ExtResource("5_osv66")
+text = "-"
+
+[node name="FanVelocity" type="Label" parent="VBox/HBox/C1/A" unique_id=1681672591]
+layout_mode = 2
+theme = ExtResource("2")
+theme_override_fonts/font = ExtResource("5_osv66")
+text = "-"
+
+[node name="TotalVelocity" type="Label" parent="VBox/HBox/C1/A" unique_id=995632493]
 layout_mode = 2
 theme = ExtResource("2")
 theme_override_fonts/font = ExtResource("5_osv66")
