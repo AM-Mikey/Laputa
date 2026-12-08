@@ -8,7 +8,7 @@ extends Node
 #Created on demand under the World's PlayerBack layer, first in it so the mirages draw before the wind particles.
 #PhysWindColumn calls register() / unregister(); everything else is polled from the columns every frame.
 
-const WIND_MIRAGE = preload("res://src/Effect/WindMirage.tscn")
+const WIND_MIRAGE = preload("res://src/Effect/Mirage/WindMirage.tscn")
 
 const FULL_STRENGTH_SPEED := 20.0 #column speed (PhysFan.speed) at which a column's distortion is at full strength
 const FADE_TIME := 0.6 #s for a column's distortion to fade fully in or out
@@ -51,7 +51,7 @@ static func _get_or_create(column: Node) -> Node:
 		var world := column.get_tree().get_root().get_node_or_null("World")
 		if !world:
 			return null
-		_instance = load("res://src/Effect/WindMirageManager.gd").new()
+		_instance = load("res://src/Effect/Mirage/WindMirageManager.gd").new()
 		_instance.name = "WindMirageManager"
 		world.player_back.add_child(_instance)
 	_instance.get_parent().move_child(_instance, 0)
