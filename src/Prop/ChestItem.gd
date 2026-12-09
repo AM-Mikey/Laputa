@@ -33,7 +33,7 @@ func activate(player):
 	am.play("chest_open")
 	am.play_interrupt("get_item")
 	var got_item = GOT_ITEM.instantiate()
-	got_item.item_name = held_item.display_name
+	got_item.assign_item(held_item)
 	w.ui.add_child(got_item)
 	$AnimationPlayer.play("Used")
 	spent = true

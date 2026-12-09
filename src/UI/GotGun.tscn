@@ -104,7 +104,7 @@ step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("VBox2/Control:custom_minimum_size")
+tracks/0/path = NodePath("VBoxGun/Control:custom_minimum_size")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -133,7 +133,7 @@ step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("VBox2/Control:custom_minimum_size")
+tracks/0/path = NodePath("VBoxGun/Control:custom_minimum_size")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -160,7 +160,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("VBox2/Control:custom_minimum_size")
+tracks/0/path = NodePath("VBoxGun/Control:custom_minimum_size")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -199,15 +199,15 @@ theme_override_constants/margin_right = 32
 theme_override_constants/margin_bottom = 32
 script = ExtResource("2_yjbs5")
 
-[node name="VBox2" type="VBoxContainer" parent="." unique_id=1215672410]
+[node name="VBoxGun" type="VBoxContainer" parent="." unique_id=1215672410]
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="Control" type="Control" parent="VBox2" unique_id=1125366191]
+[node name="Control" type="Control" parent="VBoxGun" unique_id=1125366191]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 
-[node name="GotGun" type="RichTextLabel" parent="VBox2" unique_id=713252238]
+[node name="GotGun" type="RichTextLabel" parent="VBoxGun" unique_id=713252238]
 unique_name_in_owner = true
 clip_contents = false
 layout_mode = 2
@@ -221,33 +221,33 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 0
 
-[node name="HSeparator" type="HSeparator" parent="VBox2" unique_id=1205879105]
+[node name="HSeparator" type="HSeparator" parent="VBoxGun" unique_id=1205879105]
 custom_minimum_size = Vector2(0, 2)
 layout_mode = 2
 
-[node name="BigPanel" type="PanelContainer" parent="VBox2" unique_id=1691367227]
+[node name="BigPanel" type="PanelContainer" parent="VBoxGun" unique_id=1691367227]
 custom_minimum_size = Vector2(250, 72)
 layout_mode = 2
 theme_override_styles/panel = ExtResource("3_y4u7r")
 
-[node name="MarginContainer" type="MarginContainer" parent="VBox2/BigPanel" unique_id=1155021107]
+[node name="MarginContainer" type="MarginContainer" parent="VBoxGun/BigPanel" unique_id=1155021107]
 layout_mode = 2
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 8
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBox2/BigPanel/MarginContainer" unique_id=649840689]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxGun/BigPanel/MarginContainer" unique_id=649840689]
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="VBox2/BigPanel/MarginContainer/HBoxContainer" unique_id=1751585601]
+[node name="Panel" type="Panel" parent="VBoxGun/BigPanel/MarginContainer/HBoxContainer" unique_id=1751585601]
 custom_minimum_size = Vector2(70, 50)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_styles/panel = ExtResource("3_y1xgp")
 
-[node name="Gun" type="TextureRect" parent="VBox2/BigPanel/MarginContainer/HBoxContainer/Panel" unique_id=1401944618]
+[node name="Gun" type="TextureRect" parent="VBoxGun/BigPanel/MarginContainer/HBoxContainer/Panel" unique_id=1401944618]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -259,7 +259,7 @@ texture = ExtResource("5_1neky")
 expand_mode = 2
 stretch_mode = 3
 
-[node name="GunShadow" type="TextureRect" parent="VBox2/BigPanel/MarginContainer/HBoxContainer/Panel/Gun" unique_id=2037595747]
+[node name="GunShadow" type="TextureRect" parent="VBoxGun/BigPanel/MarginContainer/HBoxContainer/Panel/Gun" unique_id=2037595747]
 unique_name_in_owner = true
 show_behind_parent = true
 material = SubResource("ShaderMaterial_lva65")
@@ -277,7 +277,7 @@ texture = ExtResource("5_1neky")
 expand_mode = 2
 stretch_mode = 3
 
-[node name="GunDescription" type="RichTextLabel" parent="VBox2/BigPanel/MarginContainer/HBoxContainer" unique_id=1391926015]
+[node name="GunDescription" type="RichTextLabel" parent="VBoxGun/BigPanel/MarginContainer/HBoxContainer" unique_id=1391926015]
 unique_name_in_owner = true
 clip_contents = false
 custom_minimum_size = Vector2(170, 0)
@@ -293,7 +293,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 2
 
-[node name="ProceedArrow" type="RichTextLabel" parent="VBox2/BigPanel/MarginContainer" unique_id=681405858]
+[node name="ProceedArrow" type="RichTextLabel" parent="VBoxGun/BigPanel/MarginContainer" unique_id=681405858]
 modulate = Color(1, 1, 1, 0)
 clip_contents = false
 custom_minimum_size = Vector2(14, 0)
@@ -308,7 +308,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 2
 
-[node name="ArrowPlayer" type="AnimationPlayer" parent="VBox2/BigPanel" unique_id=666023193]
+[node name="ArrowPlayer" type="AnimationPlayer" parent="VBoxGun/BigPanel" unique_id=666023193]
 unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_1neky")
 

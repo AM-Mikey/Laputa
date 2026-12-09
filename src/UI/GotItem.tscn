@@ -3,8 +3,98 @@
 [ext_resource type="Theme" uid="uid://45e84j2sj7w0" path="res://src/UI/Theme/LaputaTheme.tres" id="1_81yb6"]
 [ext_resource type="Script" uid="uid://ddutburcie5er" path="res://src/UI/GotItem.gd" id="2_81yb6"]
 [ext_resource type="StyleBox" uid="uid://4n3eltlwqyie" path="res://src/UI/StyleBox/PaperBorder.tres" id="3_81yb6"]
+[ext_resource type="StyleBox" uid="uid://c5j6vtg2j4n1v" path="res://src/UI/StyleBox/RustRoundRiveted.tres" id="3_mi34q"]
 [ext_resource type="Texture2D" uid="uid://dml1i4m4ybgs3" path="res://assets/Item/Salmiakki.png" id="4_dx54j"]
 [ext_resource type="Shader" uid="uid://dero0bty7fsn4" path="res://src/Shader/SimpleRecolor.gdshader" id="5_mi34q"]
+[ext_resource type="FontFile" uid="uid://crpbt8dbs8j7a" path="res://assets/UI/Font/momo.ttf" id="7_hrih8"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u1aib"]
+shader = ExtResource("5_mi34q")
+shader_parameter/color = Color(0.78431374, 0.78431374, 0.6392157, 1)
+
+[sub_resource type="Animation" id="Animation_y4u7r"]
+resource_name = "Flash"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = false
+tracks/0/path = NodePath("MarginContainer/ProceedArrow:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = false
+tracks/1/path = NodePath("MarginContainer/ProceedArrow:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MarginContainer/ProceedArrow:self_modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("MarginContainer/ProceedArrow:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(1, 1, 0),
+"points": PackedFloat32Array(0.8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.8, 0, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.23333333, 0.5)
+}
+
+[sub_resource type="Animation" id="Animation_jarfr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer/ProceedArrow:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MarginContainer/ProceedArrow:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2b055"]
+_data = {
+&"Flash": SubResource("Animation_y4u7r"),
+&"RESET": SubResource("Animation_jarfr")
+}
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lva65"]
 shader = ExtResource("5_mi34q")
@@ -103,8 +193,6 @@ _data = {
 }
 
 [node name="GotItem" type="MarginContainer" unique_id=309332791]
-layout_mode = 3
-anchors_preset = 0
 offset_right = 480.0
 offset_bottom = 270.0
 theme = ExtResource("1_81yb6")
@@ -114,7 +202,120 @@ theme_override_constants/margin_right = 32
 theme_override_constants/margin_bottom = 32
 script = ExtResource("2_81yb6")
 
+[node name="VBoxItem" type="VBoxContainer" parent="." unique_id=1927736811]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Control" type="Control" parent="VBoxItem" unique_id=727631205]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+
+[node name="ItemTitle" type="RichTextLabel" parent="VBoxItem" unique_id=85711888]
+unique_name_in_owner = true
+clip_contents = false
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_shadow_color = Color(0.11372549, 0.15686275, 0.22745098, 1)
+theme_override_constants/shadow_outline_size = 0
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "Got the [color=f3b131]ItemName[/color]!"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="HSeparator" type="HSeparator" parent="VBoxItem" unique_id=2093923591]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+
+[node name="BigPanel" type="PanelContainer" parent="VBoxItem" unique_id=536646407]
+custom_minimum_size = Vector2(250, 72)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("3_mi34q")
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxItem/BigPanel" unique_id=156732883]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxItem/BigPanel/MarginContainer" unique_id=1406358240]
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="VBoxItem/BigPanel/MarginContainer/HBoxContainer" unique_id=986984486]
+custom_minimum_size = Vector2(70, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = ExtResource("3_81yb6")
+
+[node name="Item" type="TextureRect" parent="VBoxItem/BigPanel/MarginContainer/HBoxContainer/Panel" unique_id=204263533]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_dx54j")
+expand_mode = 2
+stretch_mode = 3
+
+[node name="ItemShadow" type="TextureRect" parent="VBoxItem/BigPanel/MarginContainer/HBoxContainer/Panel/Item" unique_id=1108085490]
+unique_name_in_owner = true
+show_behind_parent = true
+material = SubResource("ShaderMaterial_u1aib")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = 2.0
+offset_right = 1.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_dx54j")
+expand_mode = 2
+stretch_mode = 3
+
+[node name="ItemDescription" type="RichTextLabel" parent="VBoxItem/BigPanel/MarginContainer/HBoxContainer" unique_id=1812678558]
+unique_name_in_owner = true
+clip_contents = false
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_shadow_color = Color(0.11372549, 0.15686275, 0.22745098, 1)
+theme_override_constants/shadow_outline_size = 0
+theme_override_fonts/normal_font = ExtResource("7_hrih8")
+bbcode_enabled = true
+text = "An item of day, keeps the magical unicorns away. The item is an item"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+
+[node name="ProceedArrow" type="RichTextLabel" parent="VBoxItem/BigPanel/MarginContainer" unique_id=989795684]
+modulate = Color(1, 1, 1, 0)
+clip_contents = false
+custom_minimum_size = Vector2(14, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_colors/font_shadow_color = Color(0.11372549, 0.15686275, 0.22745098, 1)
+theme_override_constants/shadow_outline_size = 0
+bbcode_enabled = true
+text = ">>>"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+
+[node name="ArrowPlayer" type="AnimationPlayer" parent="VBoxItem/BigPanel" unique_id=387303199]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_2b055")
+
 [node name="VBox" type="VBoxContainer" parent="." unique_id=83085520]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
@@ -137,6 +338,7 @@ scroll_active = false
 autowrap_mode = 0
 
 [node name="Control" type="Control" parent="." unique_id=1391527796]
+visible = false
 layout_mode = 2
 
 [node name="Panel" type="Panel" parent="Control" unique_id=1862018848]
