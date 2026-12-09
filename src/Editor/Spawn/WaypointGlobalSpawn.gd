@@ -1,14 +1,21 @@
 extends Area2D
 
 const WAYPOINT_GLOBAL = preload("res://src/Editor/VisualUtility/WaypointGlobal.tscn")
+const WAYPOINT_GLOBAL_SCRIPT = preload("res://src/Editor/VisualUtility/WaypointGlobal.gd")
+
+#Colors go on $Sprite2D only, never this root node: levels don't save an instanced scene's children,
+#so the selection color doesn't end up stored in the level file.
+const BASE_COLOR := Color(0.0, 0.502, 1.0)
+const SELECTED_COLOR := Color.RED
 
 #@export var properties = {} #TODO: save and export hese
-@export var tag_name: String
+@export var tag_name: String: set = set_tag_name
 @export var index: int = 0
 @export var lock_x: bool = false
 @export var lock_y: bool = false
 
 var prev_global_position
+var selected := false
 signal value_changed(what, old_val, val)
 
 @onready var w = get_tree().get_root().get_node("World")
@@ -17,6 +24,8 @@ func _ready():
 	if w.el.get_child_count() == 0: #not in editor
 		visible = false
 		input_pickable = false
+	modulate = Color(1, 1, 1) #levels saved before colors moved to the sprite stored them here
+	update_color()
 #name
 	var name_index = 0
 	for wpgs in get_parent().get_children():
@@ -47,13 +56,30 @@ func spawn():
 	w.current_level.get_node("Waypoints").add_child(waypoint_global)
 
 
+func set_tag_name(value: String):
+	tag_name = value
+	update_color()
+
+func update_color():
+	if !is_node_ready():
+		return
+	if selected:
+		$Sprite2D.modulate = SELECTED_COLOR
+	elif tag_name == "jump":
+		$Sprite2D.modulate = WAYPOINT_GLOBAL_SCRIPT.JUMP_COLOR
+	else:
+		$Sprite2D.modulate = BASE_COLOR
+
+
 ### SIGNALS
 
-func on_editor_select(): #when
-	modulate = Color.RED
+func on_editor_select():
+	selected = true
+	update_color()
 
 func on_editor_deselect():
-	modulate = Color(0.0, 0.502, 1.0)
+	selected = false
+	update_color()
 
 
 func _input_event(_viewport, event, _shape_idx): #selecting in editor

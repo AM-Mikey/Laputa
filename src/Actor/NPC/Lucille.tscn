@@ -11,6 +11,23 @@ height = 26.0
 [sub_resource type="RectangleShape2D" id="2"]
 size = Vector2(16, 26)
 
+[sub_resource type="Animation" id="Animation_tdqb7"]
+resource_name = "Aerial"
+length = 0.1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [38]
+}
+
 [sub_resource type="Animation" id="Animation_foenv"]
 resource_name = "Angry"
 length = 3.2
@@ -28,6 +45,40 @@ tracks/0/keys = {
 "values": [24, 25]
 }
 
+[sub_resource type="Animation" id="Animation_6oy1o"]
+resource_name = "HeadNod"
+length = 0.6
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.25, 0.35000002, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 12, 0, 12, 0]
+}
+
+[sub_resource type="Animation" id="Animation_aopic"]
+resource_name = "HeadShake"
+length = 0.75
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.39999998, 0.5, 0.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 4, 20, 8, 20, 4, 0]
+}
+
 [sub_resource type="Animation" id="3"]
 resource_name = "Idle"
 length = 3.2
@@ -43,6 +94,40 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [0, 1]
+}
+
+[sub_resource type="Animation" id="Animation_hgd67"]
+resource_name = "Jump"
+length = 0.6
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.5, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [36, 37, 36, 38]
+}
+
+[sub_resource type="Animation" id="Animation_nll4e"]
+resource_name = "Land"
+length = 0.6
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [39, 37, 36]
 }
 
 [sub_resource type="Animation" id="Animation_nuhhg"]
@@ -79,6 +164,38 @@ tracks/0/keys = {
 "values": [8, 9]
 }
 
+[sub_resource type="Animation" id="Animation_0o84y"]
+resource_name = "Notice"
+length = 3.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [12, 13]
+}
+
+[sub_resource type="Animation" id="Animation_fspcc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
 [sub_resource type="Animation" id="4"]
 resource_name = "Run"
 length = 0.6
@@ -94,7 +211,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.15, 0.3, 0.45),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
-"values": [28, 29, 30, 31]
+"values": [32, 33, 34, 35]
 }
 
 [sub_resource type="Animation" id="Animation_k7o22"]
@@ -115,7 +232,7 @@ tracks/0/keys = {
 }
 
 [sub_resource type="Animation" id="Animation_l4veo"]
-resource_name = "Talking"
+resource_name = "Talk"
 length = 3.2
 loop_mode = 1
 step = 0.1
@@ -132,21 +249,50 @@ tracks/0/keys = {
 "values": [16, 17, 16, 17, 16, 17, 16, 17, 16, 17, 16, 17, 16, 17, 16, 17, 16, 17, 16, 17, 16, 17, 16, 17, 18]
 }
 
+[sub_resource type="Animation" id="Animation_tptqx"]
+resource_name = "Walk"
+length = 0.6
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [28, 29, 30, 31]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_pim0s"]
 _data = {
+&"Aerial": SubResource("Animation_tdqb7"),
 &"Angry": SubResource("Animation_foenv"),
+&"HeadNod": SubResource("Animation_6oy1o"),
+&"HeadShake": SubResource("Animation_aopic"),
 &"Idle": SubResource("3"),
+&"Jump": SubResource("Animation_hgd67"),
+&"Land": SubResource("Animation_nll4e"),
 &"LookLeft": SubResource("Animation_nuhhg"),
 &"LookRight": SubResource("Animation_hw5n4"),
+&"Notice": SubResource("Animation_0o84y"),
+&"RESET": SubResource("Animation_fspcc"),
 &"Run": SubResource("4"),
 &"Stare": SubResource("Animation_k7o22"),
-&"Talking": SubResource("Animation_l4veo")
+&"Talk": SubResource("Animation_l4veo"),
+&"Walk": SubResource("Animation_tptqx")
 }
 
 [node name="Lucille" type="CharacterBody2D" unique_id=1509321550 groups=["Actors", "Entities", "NPCs"]]
 collision_layer = 128
 collision_mask = 520
 script = ExtResource("1_q8vty")
+anim_sync_groups = Dictionary[String, PackedStringArray]({
+"blinking": PackedStringArray("Angry", "Idle", "LookLeft", "LookRight", "Notice", "Stare", "Talking")
+})
 id = "lucille"
 editor_hidden = false
 
@@ -172,8 +318,7 @@ shape = SubResource("2")
 position = Vector2(0, -16)
 texture = ExtResource("2")
 hframes = 4
-vframes = 8
-frame = 28
+vframes = 10
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1560426452]
 libraries/ = SubResource("AnimationLibrary_pim0s")
