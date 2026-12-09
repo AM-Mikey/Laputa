@@ -172,7 +172,7 @@ func _on_BuildButton_pressed():
 
 		am.play_interrupt("get_item")
 		var got_gun = GOT_GUN.instantiate()
-		got_gun.gun_name = gun.display_name
+		got_gun.assign_gun(gun)
 		w.ui.add_child(got_gun)
 
 		shop.build_blueprint()
@@ -255,7 +255,7 @@ func _on_RebuildButton_pressed():
 
 		am.play_interrupt("get_item")
 		var got_gun = GOT_GUN.instantiate()
-		got_gun.gun_name = gun.display_name
+		got_gun.assign_gun(gun)
 		w.ui.add_child(got_gun)
 
 		shop.build_blueprint()

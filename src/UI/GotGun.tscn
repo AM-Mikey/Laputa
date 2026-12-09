@@ -3,12 +3,99 @@
 [ext_resource type="Theme" uid="uid://45e84j2sj7w0" path="res://src/UI/Theme/LaputaTheme.tres" id="1_ni4hj"]
 [ext_resource type="Script" uid="uid://drepx1vui3j57" path="res://src/UI/GotGun.gd" id="2_yjbs5"]
 [ext_resource type="StyleBox" uid="uid://byg47wg5teo1" path="res://src/UI/StyleBox/ChromeRimmed.tres" id="3_y1xgp"]
+[ext_resource type="StyleBox" uid="uid://c5j6vtg2j4n1v" path="res://src/UI/StyleBox/RustRoundRiveted.tres" id="3_y4u7r"]
 [ext_resource type="Texture2D" uid="uid://cl7uidhdx20wc" path="res://assets/Gun/RevolverIcon.png" id="4_y4u7r"]
+[ext_resource type="Texture2D" uid="uid://cma55bs6stbrm" path="res://assets/Gun/SpeederIcon.png" id="5_1neky"]
 [ext_resource type="Shader" uid="uid://dero0bty7fsn4" path="res://src/Shader/SimpleRecolor.gdshader" id="5_jarfr"]
+[ext_resource type="FontFile" uid="uid://crpbt8dbs8j7a" path="res://assets/UI/Font/momo.ttf" id="7_dqs7k"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lva65"]
 shader = ExtResource("5_jarfr")
-shader_parameter/color = Color(1, 0.81, 0.8131666, 1)
+shader_parameter/color = Color(0.18717614, 0.18717614, 0.18717614, 1)
+
+[sub_resource type="Animation" id="Animation_y4u7r"]
+resource_name = "Flash"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = false
+tracks/0/path = NodePath("MarginContainer/ProceedArrow:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = false
+tracks/1/path = NodePath("MarginContainer/ProceedArrow:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MarginContainer/ProceedArrow:self_modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("MarginContainer/ProceedArrow:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(1, 1, 0),
+"points": PackedFloat32Array(0.8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.8, 0, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.23333333, 0.5)
+}
+
+[sub_resource type="Animation" id="Animation_jarfr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer/ProceedArrow:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MarginContainer/ProceedArrow:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1neky"]
+_data = {
+&"Flash": SubResource("Animation_y4u7r"),
+&"RESET": SubResource("Animation_jarfr")
+}
 
 [sub_resource type="Animation" id="Animation_v2c3i"]
 resource_name = "FloatIn"
@@ -17,7 +104,7 @@ step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("VBox/Control:custom_minimum_size")
+tracks/0/path = NodePath("VBox2/Control:custom_minimum_size")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -46,7 +133,7 @@ step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("VBox/Control:custom_minimum_size")
+tracks/0/path = NodePath("VBox2/Control:custom_minimum_size")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -73,7 +160,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("VBox/Control:custom_minimum_size")
+tracks/0/path = NodePath("VBox2/Control:custom_minimum_size")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -103,8 +190,6 @@ _data = {
 }
 
 [node name="GotGun" type="MarginContainer" unique_id=1155231595]
-layout_mode = 3
-anchors_preset = 0
 offset_right = 480.0
 offset_bottom = 270.0
 theme = ExtResource("1_ni4hj")
@@ -114,29 +199,127 @@ theme_override_constants/margin_right = 32
 theme_override_constants/margin_bottom = 32
 script = ExtResource("2_yjbs5")
 
-[node name="VBox" type="VBoxContainer" parent="." unique_id=1144410131]
+[node name="VBox2" type="VBoxContainer" parent="." unique_id=1215672410]
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 0
 
-[node name="Control" type="Control" parent="VBox" unique_id=1125366191]
+[node name="Control" type="Control" parent="VBox2" unique_id=1125366191]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 
-[node name="Label" type="RichTextLabel" parent="VBox" unique_id=713252238]
+[node name="GotGun" type="RichTextLabel" parent="VBox2" unique_id=713252238]
 unique_name_in_owner = true
 clip_contents = false
 layout_mode = 2
-size_flags_vertical = 3
+size_flags_horizontal = 4
 theme_override_colors/font_shadow_color = Color(0.11372549, 0.15686275, 0.22745098, 1)
 theme_override_constants/shadow_outline_size = 0
+theme_override_font_sizes/normal_font_size = 32
 bbcode_enabled = true
 text = "Got the [color=f3b131]ItemName[/color]!"
 fit_content = true
 scroll_active = false
 autowrap_mode = 0
 
+[node name="HSeparator" type="HSeparator" parent="VBox2" unique_id=1205879105]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+
+[node name="BigPanel" type="PanelContainer" parent="VBox2" unique_id=1691367227]
+custom_minimum_size = Vector2(250, 72)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("3_y4u7r")
+
+[node name="MarginContainer" type="MarginContainer" parent="VBox2/BigPanel" unique_id=1155021107]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBox2/BigPanel/MarginContainer" unique_id=649840689]
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="VBox2/BigPanel/MarginContainer/HBoxContainer" unique_id=1751585601]
+custom_minimum_size = Vector2(70, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = ExtResource("3_y1xgp")
+
+[node name="Gun" type="TextureRect" parent="VBox2/BigPanel/MarginContainer/HBoxContainer/Panel" unique_id=1401944618]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_1neky")
+expand_mode = 2
+stretch_mode = 3
+
+[node name="GunShadow" type="TextureRect" parent="VBox2/BigPanel/MarginContainer/HBoxContainer/Panel/Gun" unique_id=2037595747]
+unique_name_in_owner = true
+show_behind_parent = true
+material = SubResource("ShaderMaterial_lva65")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = 2.0
+offset_right = 1.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_1neky")
+expand_mode = 2
+stretch_mode = 3
+
+[node name="GunDescription" type="RichTextLabel" parent="VBox2/BigPanel/MarginContainer/HBoxContainer" unique_id=1391926015]
+unique_name_in_owner = true
+clip_contents = false
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_shadow_color = Color(0.11372549, 0.15686275, 0.22745098, 1)
+theme_override_constants/shadow_outline_size = 0
+theme_override_fonts/normal_font = ExtResource("7_dqs7k")
+bbcode_enabled = true
+text = "A gun is a gun. It goes pew pew pew pew or something like that.
+"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+
+[node name="ProceedArrow" type="RichTextLabel" parent="VBox2/BigPanel/MarginContainer" unique_id=681405858]
+modulate = Color(1, 1, 1, 0)
+clip_contents = false
+custom_minimum_size = Vector2(14, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_colors/font_shadow_color = Color(0.11372549, 0.15686275, 0.22745098, 1)
+theme_override_constants/shadow_outline_size = 0
+bbcode_enabled = true
+text = ">>>"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+
+[node name="ArrowPlayer" type="AnimationPlayer" parent="VBox2/BigPanel" unique_id=666023193]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_1neky")
+
+[node name="VBox" type="VBoxContainer" parent="." unique_id=1144410131]
+custom_minimum_size = Vector2(10, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+
 [node name="Control" type="Control" parent="." unique_id=437044632]
+visible = false
 layout_mode = 2
 
 [node name="Panel" type="Panel" parent="Control" unique_id=1260315737]
@@ -147,7 +330,7 @@ offset_right = 198.0
 offset_bottom = 97.0
 theme_override_styles/panel = ExtResource("3_y1xgp")
 
-[node name="TextureRect" type="TextureRect" parent="Control/Panel" unique_id=499140868]
+[node name="Gun" type="TextureRect" parent="Control/Panel" unique_id=499140868]
 layout_mode = 0
 offset_left = -23.0
 offset_top = -14.0
@@ -157,7 +340,7 @@ texture = ExtResource("4_y4u7r")
 expand_mode = 2
 stretch_mode = 3
 
-[node name="Shadow" type="TextureRect" parent="Control/Panel/TextureRect" unique_id=1312598653]
+[node name="GunShadow" type="TextureRect" parent="Control/Panel/Gun" unique_id=1312598653]
 show_behind_parent = true
 material = SubResource("ShaderMaterial_lva65")
 layout_mode = 0
