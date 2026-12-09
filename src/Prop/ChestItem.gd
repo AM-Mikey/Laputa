@@ -8,7 +8,6 @@ const GOT_ITEM = preload("res://src/UI/GotItem.tscn")
 var held_item: Item
 
 func setup(): #TODO:check if items are orphaned or not
-	inspect_time = 4.0 #got item interrupt length
 	held_item = load("res://src/Item/%s.tres" % held_item_name.to_pascal_case())
 	if !held_item:
 		expend_prop()
@@ -23,8 +22,9 @@ func player_interact(p: Player):
 	var previous_look_dir = p.look_dir
 	p.mm.change_state("inspect")
 	p.inspect_target = $CollisionShape2D
-	activate(p)
-	await get_tree().create_timer(inspect_time, false, true).timeout
+	var popup = activate(p)
+	if popup:
+		await popup.tree_exited
 	p.mm.change_state("run")
 	p.look_dir = previous_look_dir
 
@@ -51,6 +51,7 @@ func activate(player):
 			print("WARNING: Item: ", held_item.display_name, " already in item array, ignoring")
 	else:
 		printerr("ERROR: INVALID ITEM: ", held_item_name)
+	return got_item
 
 
 func expend_prop():

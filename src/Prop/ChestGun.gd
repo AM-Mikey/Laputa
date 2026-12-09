@@ -9,7 +9,6 @@ var gun
 
 
 func setup():
-	inspect_time = 4.0 #got item interrupt length
 	var gun_scene = load("res://src/Gun/%s" % gun_name.to_pascal_case() + ".tscn")
 	if gun_scene != null:
 			gun = gun_scene.instantiate()
@@ -28,8 +27,9 @@ func player_interact(p: Player):
 	var previous_look_dir = p.look_dir
 	p.mm.change_state("inspect")
 	p.inspect_target = $CollisionShape2D
-	activate(p)
-	await get_tree().create_timer(inspect_time, false, true).timeout
+	var popup = activate(p)
+	if popup:
+		await popup.tree_exited
 	p.mm.change_state("run")
 	p.look_dir = previous_look_dir
 
@@ -65,8 +65,10 @@ func activate(player: Player):
 		var got_gun = GOT_GUN.instantiate()
 		got_gun.assign_gun(popup_gun)
 		w.ui.add_child(got_gun)
+		return got_gun
 	else:
 		printerr("ERROR: INVALID GUN: ", gun_name)
+		return null
 
 
 
