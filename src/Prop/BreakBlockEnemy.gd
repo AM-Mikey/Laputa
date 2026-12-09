@@ -53,9 +53,8 @@ func on_break(method = "cut"):
 
 
 func _physics_process(_delta):
-	var supported := !broken && is_supported()
 	if !broken:
-		if !linear_velocity.y > 50.0 || supported:
+		if !linear_velocity.y > 50.0 || is_supported():
 			if !is_grounded:
 				is_grounded = true
 				am.play("block_thud", self)
@@ -69,7 +68,7 @@ func _physics_process(_delta):
 
 	if !($GroundLeft.is_colliding() || $GroundRight.is_colliding()) && broken:
 		$Sprite2D.visible = false
-	if !broken && !crush_targets.is_empty() && linear_velocity.y >= crush_min_fall_speed && !supported:
+	if !broken && !crush_targets.is_empty() && linear_velocity.y >= crush_min_fall_speed && !is_supported():
 		for t in crush_targets.duplicate():
 			crush(t[0], t[1])
 			crush_targets.erase(t)
