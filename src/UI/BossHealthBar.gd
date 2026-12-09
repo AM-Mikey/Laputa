@@ -9,8 +9,9 @@ const NAME_LETTER_SPACING := 8
 
 # Used for animating individual letters
 const ALPHABET := "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+
+# 1/60 = around 0.0167
 const LETTER_FRAME_TIME := 0.016
-const SPACE_WAIT_TIME := 0.1
 
 const FILL_SOUND_COUNT := 20 # how many times the blip sounds will play while the hp bar is going up
 var last_sound_step := 0
@@ -157,10 +158,9 @@ func _play_fill_sound():
 
 func animate_letter(letter_rect: TextureRect, letter: String):
 	var target := ALPHABET.find(letter.to_upper())
-
+	
 	if target < 0:
 		letter_rect.texture = letter_texture(" ")
-		await get_tree().create_timer(SPACE_WAIT_TIME).timeout
 		return
 
 	for i in range(target + 1):
@@ -176,7 +176,7 @@ func animate_letter(letter_rect: TextureRect, letter: String):
 func animate_name(display_name: String):
 	for index in range(display_name.length()):
 		var letter_rect: TextureRect = boss_bar_name_back.get_child(index)
-		await animate_letter(letter_rect, display_name[index])
+		animate_letter(letter_rect, display_name[index])
 
 # Map the letter to the texture location on the AtlasTexture
 func letter_origin(letter: String):
