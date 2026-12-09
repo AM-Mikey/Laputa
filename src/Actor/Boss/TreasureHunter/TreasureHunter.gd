@@ -34,6 +34,7 @@ var phase_2_active := false
 var reloading: = false
 
 func setup():
+	display_name = "Artorias the Abysswalker" #todo: figure out name
 	hp = 80
 	max_hp = 80
 	w.emit_signal("finished_spawn_entities_step")

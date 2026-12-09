@@ -1,8 +1,35 @@
 [gd_scene format=3 uid="uid://bopnpt1we4pha"]
 
 [ext_resource type="Script" uid="uid://cx3t4bu5jj46x" path="res://src/UI/BossHealthBar.gd" id="1_qm20l"]
+[ext_resource type="Texture2D" uid="uid://c0cvxrrh0rf6w" path="res://assets/UI/BossBar/BossBar.png" id="2_ia1sf"]
+[ext_resource type="Texture2D" uid="uid://qir1qos0nnsy" path="res://assets/UI/BossBar/BossBarProgressLost.png" id="3_3vpsn"]
+[ext_resource type="Texture2D" uid="uid://bkb72wfsoptor" path="res://assets/UI/BossBar/BossBarProgress.png" id="4_6xvhx"]
+[ext_resource type="Texture2D" uid="uid://8rbifw24v4kf" path="res://assets/UI/BossBar/BossBarProgressCap.png" id="5_cap"]
+[ext_resource type="Texture2D" uid="uid://cv8gfwapq7xax" path="res://assets/UI/BossBar/BossBarNameFont.png" id="5_l4n0h"]
+[ext_resource type="Texture2D" uid="uid://dvce74drt35ss" path="res://assets/UI/BossBar/BossBarTop.png" id="6_bar_top"]
+[ext_resource type="Texture2D" uid="uid://dpsbt4s86jo7h" path="res://assets/UI/BossBar/BossBarNameBack.png" id="7_cxw8e"]
 
-[node name="BossHealthBar" type="ProgressBar" unique_id=33357467]
+[sub_resource type="AtlasTexture" id="AtlasTexture_8cgsu"]
+atlas = ExtResource("5_l4n0h")
+region = Rect2(7, 0, 6, 8)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3vpsn"]
+atlas = ExtResource("5_cap")
+region = Rect2(1, 1, 4, 4)
+filter_clip = true
+
+[node name="Test" type="TextureProgressBar" unique_id=608156225]
+offset_left = -4.0
+offset_top = -3.0
+offset_right = 956.0
+offset_bottom = 537.0
+mouse_filter = 2
+script = ExtResource("1_qm20l")
+
+[node name="BossHealthBar" type="MarginContainer" parent="." unique_id=99107034]
+visible = false
+layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
@@ -10,7 +37,104 @@ anchor_bottom = 1.0
 offset_top = -27.0
 grow_horizontal = 2
 grow_vertical = 0
+
+[node name="Bar" type="ProgressBar" parent="BossHealthBar" unique_id=33357467]
+layout_mode = 2
 mouse_filter = 2
-script = ExtResource("1_qm20l")
+
+[node name="MainBar" type="TextureRect" parent="." unique_id=1656469545]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -145.0
+offset_top = -28.0
+offset_right = 144.0
+offset_bottom = -6.0
+pivot_offset_ratio = Vector2(0.5, 1)
+texture = ExtResource("2_ia1sf")
+expand_mode = 1
+
+[node name="BarTopNineRect" type="NinePatchRect" parent="MainBar" unique_id=1395506067]
+layout_mode = 0
+offset_top = -8.0
+offset_right = 49.0
+offset_bottom = 10.0
+texture = ExtResource("6_bar_top")
+region_rect = Rect2(0, 0, 51, 18)
+patch_margin_left = 26
+patch_margin_right = 23
+axis_stretch_vertical = 2
+
+[node name="BossBarNameBack" type="NinePatchRect" parent="MainBar/BarTopNineRect" unique_id=1341914697]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+offset_left = 6.0
+offset_top = 3.0
+offset_right = -9.0
+offset_bottom = 15.0
+texture = ExtResource("7_cxw8e")
+region_rect = Rect2(0, 0, 34, 13)
+patch_margin_left = 17
+patch_margin_right = 9
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="BossBarNameLetter" type="TextureRect" parent="MainBar/BarTopNineRect/BossBarNameBack" unique_id=1453218455]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 2.0
+offset_right = 7.0
+offset_bottom = 10.0
+texture = SubResource("AtlasTexture_8cgsu")
+
+[node name="Control" type="Control" parent="MainBar" unique_id=1372283391]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="MainBar" unique_id=1932465904]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 20.0
+offset_top = 12.0
+offset_right = 268.0
+offset_bottom = 16.0
+step = 0.0
+value = 100.0
+nine_patch_stretch = true
+stretch_margin_left = 2
+stretch_margin_top = 1
+stretch_margin_right = 2
+stretch_margin_bottom = 1
+texture_under = ExtResource("3_3vpsn")
+texture_progress = ExtResource("4_6xvhx")
+
+[node name="FillCap" type="TextureRect" parent="MainBar/TextureProgressBar" unique_id=10057884]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("AtlasTexture_3vpsn")
+expand_mode = 1
+
+[node name="BarTop" type="TextureRect" parent="MainBar" unique_id=1139727572]
+visible = false
+layout_mode = 0
+offset_top = -8.0
+offset_right = 51.0
+offset_bottom = 10.0
+mouse_filter = 2
+texture = ExtResource("6_bar_top")
 
 [connection signal="value_changed" from="." to="." method="_on_value_changed"]
