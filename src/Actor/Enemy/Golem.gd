@@ -195,6 +195,10 @@ func enter_turn(_last_state):
 	$Sprite2D.flip_h = sign(move_dir.x) == 1
 	change_state("walk")
 
+func do_turn(_delta):
+	velocity = calc_velocity(move_dir)
+	move()
+
 ### SHAPES ###
 
 func setup_shapes():
@@ -315,9 +319,9 @@ func _on_HitboxStomp_area_entered(area: Area2D) -> void:
 			if !enemy.is_in_group("Golems"):
 				if area.global_position.x > crush_rect.position.x \
 					&& area.global_position.x <= crush_rect.end.x:
-						enemy.hit(999, Vector2(area.global_position - global_position).normalized(), $HitboxStomp)
-		elif area.get_collision_layer_value(9): #Breakable
-			area.get_parent().on_break("cut")
+					enemy.hit(999, Vector2(area.global_position - global_position).normalized(), $HitboxStomp)
+	if area.get_collision_layer_value(9): #Breakable
+		area.get_parent().on_break("cut")
 
 func _on_HitboxStomp_area_exited(area: Area2D) -> void:
 	if area.get_collision_layer_value(17): #playerhurt

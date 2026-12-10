@@ -451,7 +451,7 @@ size = Vector2(4, 6)
 size = Vector2(4, 6)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wvikc"]
-size = Vector2(30, 4)
+size = Vector2(26, 4)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kljak"]
 size = Vector2(32, 1)
