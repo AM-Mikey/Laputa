@@ -96,7 +96,7 @@ func _physics_process(_delta):
 	pc.is_on_ssp = get_is_on_ssp()
 	_update_wind(_delta)
 	current_state.state_process(_delta)
-  _check_wind_lift()
+	_check_wind_lift()
 	if not pc.dead and pc.is_on_floor():
 		last_grounded_position = pc.global_position
 		has_grounded_position = true

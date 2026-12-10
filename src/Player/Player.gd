@@ -211,7 +211,7 @@ func revive():
 	mm.knockback_velocity = Vector2.ZERO
 
 
-	# not sure if these are needed actually, 
+	# not sure if these are needed actually,
 	# but these are sort of edge cases with collision that can occur
 	# if the player dies while jumping or crouching
 	mm.disable_collision_shapes([$JumpCollision, $CrouchingCollision])
@@ -232,7 +232,7 @@ func revive():
 	return true
 
 
-	
+
 func die(via_kill_box = false):
 	if !dead:
 		# if mm.has_grounded_position:

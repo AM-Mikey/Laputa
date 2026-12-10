@@ -266,7 +266,7 @@ func do_death_drop():
 	var drop = rng.randf_range(0, total_chance)
 
 	if drop <= heart_chance: # drop hp
-		var heart = HEART.instantiate() 
+		var heart = HEART.instantiate()
 		heart.position = drop_position
 		match reward:
 			1,2: heart.value = 2
