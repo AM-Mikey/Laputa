@@ -40,7 +40,6 @@ var land_time := 0.3
 
 var avoid_cooldown_time := 1.5
 var avoid_cooldown_left := 0.0 #wall/edge hit while this is > 0 sends avoid straight to flee
-var flee_keep_dir := false #set when move_dir was already turned around before entering flee
 var startup_flip_grace := 0.25
 const BODY_CENTER_OFFSET := 7.0 #fall shape centre is 7px off the surface (matches the (0, -7) shape positions)
 
@@ -171,7 +170,6 @@ func do_stuck(_delta):
 		change_state("fall")
 
 func exit_stuck(_next_state):
-	move_dir.x = 1.0 if randi() % 2 == 0 else -1.0
 	$WallCheckMercy.stop()
 
 func enter_flee(_last_state):
@@ -179,19 +177,14 @@ func enter_flee(_last_state):
 	$AnimationPlayer.speed_scale = 2.0
 	speed = flee_speed
 	$FleeTimer.start(randf_range(flee_min_time, flee_max_time))
-	#if flee_keep_dir: #already turned around, don't flip back into it
-		#flee_keep_dir = false
-	#else:
-		#move_dir *= -1.0
-		#update_facing()
 
-func do_flee(_delta):
+func do_flee(delta):
 	# Prevent pixel gaps between the beetle and the terrain by making the beetle stick closer to the wall
-	var collision := move_and_collide(wall_dir * 5, true)
+	var collision := move_and_collide(wall_dir * 5.0, true)
 	# The first move_and_collide doesn't move the body, instead it tests if the body *would* collide if moved
 	if collision != null:
 		if collision.get_travel().length() > 0.0001:
-			move_and_collide(wall_dir * 5)
+			move_and_collide(wall_dir * 5.0)
 
 	if !%FloorCastL.is_colliding() && !%FloorCastR.is_colliding(): #past edge
 		var drift = Vector2(sign(move_dir.x), 0.0)
@@ -242,15 +235,13 @@ func enter_fall(_last_state):
 
 func do_fall(delta):
 	fall_time += delta
-	var collision = get_last_slide_collision()
+	var collision = move_and_collide(Vector2.DOWN * 5.0, true)
 	if collision:
-		var collision_normal: Vector2 = collision.get_normal()
-		if is_on_wall() and collision_normal.dot(Vector2.UP) > 0.9:
-			#global_position.y = round(global_position.y) #snap to the exact pixel height
-			if $FleeTimer.time_left > 0.0:
-				change_state("flee")
-			else:
-				change_state("land")
+		#global_position.y = round(global_position.y) #snap to the exact pixel height
+		if $FleeTimer.time_left > 0.0:
+			change_state("flee")
+		else:
+			change_state("land")
 
 func exit_fall(_next_state):
 	update_gravity()
@@ -345,6 +336,8 @@ func is_on_wall_surface() -> bool:
 		var collision_normal: Vector2 = collision.get_normal()
 		if is_on_wall() and collision_normal.dot(normal_dir) > 0.7:
 			return true
+	#if name == "Gecko13":
+		#print("A")
 	return false
 
 func is_not_near_other_comrede() -> bool:
