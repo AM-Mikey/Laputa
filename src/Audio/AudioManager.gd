@@ -26,6 +26,7 @@ signal music_fadeout_finished
 	"block_break": preload("res://assets/SFX/Placeholder/snd_block_destroy.ogg"),
 	"block_thud": preload("res://assets/SFX/Placeholder/snd_quake.ogg"),
 	"chest_open": preload("res://assets/SFX/Placeholder/snd_chest_open.ogg"),
+	"water_splash": preload("res://assets/SFX/Placeholder/snd_splash.ogg"),
 	"health_upgrade_break": preload("res://assets/SFX/PotterySmash.ogg"),
 	"rope_loose": preload("res://assets/SFX/RopeLoose.ogg"),
 	"rope_land": preload("res://assets/SFX/RopeLand.ogg"),
@@ -141,10 +142,12 @@ var interrupt_queue = []
 
 @export var attenuate_music: bool = true
 
-var underwater_tween_1: Tween
-var underwater_tween_2: Tween
-var underwater_tween_3: Tween
-var underwater_tween_4: Tween
+@export var underwater_cutoff_hz := 1000.0
+@export var underwater_reverb_wet := 0.12
+@export var underwater_gain_db := 4.0
+@export var underwater_enter_time := 0.2
+@export var underwater_exit_time := 0.15
+var underwater_tween: Tween
 
 var pos_actors := {} #positional player -> the node it follows (the actor given to play())
 
@@ -353,70 +356,37 @@ func fade_music(duration = 1.0):
 		_clear_player("music", music_queue.front())
 	emit_signal("music_fadeout_finished")
 
+func _ready():
+	for fx in _underwater_effects(["SFX", "Music"]):
+		fx.lpf.cutoff_hz = _land_cutoff_hz()
+
+func _land_cutoff_hz() -> float:
+	return AudioServer.get_mix_rate() * 0.48
+
+func _underwater_effects(buses: Array) -> Array:
+	var out := []
+	for bus in buses:
+		var i := AudioServer.get_bus_index(bus)
+		var fx := {}
+		for e in AudioServer.get_bus_effect_count(i):
+			var effect := AudioServer.get_bus_effect(i, e)
+			if effect is AudioEffectLowPassFilter: fx.lpf = effect
+			elif effect is AudioEffectReverb: fx.reverb = effect
+			elif effect is AudioEffectAmplify: fx.amplify = effect
+		out.append(fx)
+	return out
+
 func underwater_attenuate(do_attenuate: bool):
-	var audio_bus_music_idx: int = AudioServer.get_bus_index("Music")
-	var audio_bus_sfx_idx: int = AudioServer.get_bus_index("SFX")
-	var enter_time = 0.4
-	var exit_time = 0.2
-
-	var music_lpf = AudioServer.get_bus_effect(audio_bus_music_idx, 0)
-	var music_rev = AudioServer.get_bus_effect(audio_bus_music_idx, 1)
-	var sfx_lpf = AudioServer.get_bus_effect(audio_bus_sfx_idx, 0)
-	var sfx_rev = AudioServer.get_bus_effect(audio_bus_sfx_idx, 1)
-
-	if underwater_tween_1 and underwater_tween_1.is_valid():
-		underwater_tween_1.kill()
-	underwater_tween_1 = create_tween()
-	if underwater_tween_2 and underwater_tween_2.is_valid():
-		underwater_tween_2.kill()
-	underwater_tween_2 = create_tween()
-	if underwater_tween_3 and underwater_tween_3.is_valid():
-		underwater_tween_3.kill()
-	underwater_tween_3 = create_tween()
-	if underwater_tween_4 and underwater_tween_4.is_valid():
-		underwater_tween_4.kill()
-	underwater_tween_4 = create_tween()
-
-	if do_attenuate:
-		if attenuate_music:
-			music_lpf.cutoff_hz = 20500.0
-			underwater_tween_1.set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
-			underwater_tween_1.tween_property(music_lpf, "cutoff_hz", 300.0, enter_time)
-
-			music_rev.dry = 1.0
-			music_rev.wet = 0.0
-			underwater_tween_2.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-			underwater_tween_2.tween_property(music_rev, "wet", 0.5, enter_time)
-			underwater_tween_2.parallel().tween_property(music_rev, "dry", 0.5, enter_time)
-
-
-		sfx_lpf.cutoff_hz = 20500.0
-		underwater_tween_3.set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
-		underwater_tween_3.tween_property(sfx_lpf, "cutoff_hz", 300.0, enter_time)
-
-		sfx_rev.dry = 1.0
-		sfx_rev.wet = 0.0
-		underwater_tween_4.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-		underwater_tween_4.tween_property(sfx_rev, "wet", 0.5, enter_time)
-		underwater_tween_4.parallel().tween_property(sfx_rev, "dry", 0.5, enter_time)
-
-	else:
-		if attenuate_music:
-			underwater_tween_1.set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
-			underwater_tween_1.tween_property(music_lpf, "cutoff_hz", 20500.0, exit_time)
-
-			underwater_tween_2.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-			underwater_tween_2.tween_property(music_rev, "wet", 0.0, exit_time)
-			underwater_tween_2.parallel().tween_property(music_rev, "dry", 1.0, exit_time)
-
-		underwater_tween_3.set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
-		underwater_tween_3.tween_property(sfx_lpf, "cutoff_hz", 20500.0, exit_time)
-
-		underwater_tween_4.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-		underwater_tween_4.tween_property(sfx_rev, "wet", 0.0, exit_time)
-		underwater_tween_4.parallel().tween_property(sfx_rev, "dry", 1.0, exit_time)
-
-
+	if underwater_tween and underwater_tween.is_valid():
+		underwater_tween.kill()
+	var time := underwater_enter_time if do_attenuate else underwater_exit_time
+	underwater_tween = create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	for fx in _underwater_effects(["SFX", "Music"] if attenuate_music else ["SFX"]):
+		var lpf: AudioEffectLowPassFilter = fx.lpf
+		var to_hz := underwater_cutoff_hz if do_attenuate else _land_cutoff_hz()
+		underwater_tween.tween_method(func(v): lpf.cutoff_hz = exp(v), log(lpf.cutoff_hz), log(to_hz), time)
+		underwater_tween.tween_property(fx.reverb, "wet", underwater_reverb_wet if do_attenuate else 0.0, time)
+		underwater_tween.tween_property(fx.amplify, "volume_db", underwater_gain_db if do_attenuate else 0.0, time)
 
 ### GETTERS ###
 
