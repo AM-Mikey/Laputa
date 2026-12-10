@@ -125,15 +125,13 @@ func enter_crawl(_last_state):
 
 func do_crawl(_delta):
 	# Prevent pixel gaps between the beetle and the terrain by making the beetle stick closer to the wall
-	var collision := move_and_collide(wall_dir * 5, true)
+	var collision := move_and_collide(wall_dir * 5.0, true)
 	# The first move_and_collide doesn't move the body, instead it tests if the body *would* collide if moved
 	if collision != null:
 		if collision.get_travel().length() > 0.0001:
 			move_and_collide(wall_dir * 5.0)
 
 	flip_if_blocked()
-
-
 
 	if player_in_detector:
 		stop_all_timers()
@@ -178,7 +176,7 @@ func enter_flee(_last_state):
 	speed = flee_speed
 	$FleeTimer.start(randf_range(flee_min_time, flee_max_time))
 
-func do_flee(delta):
+func do_flee(_delta):
 	# Prevent pixel gaps between the beetle and the terrain by making the beetle stick closer to the wall
 	var collision := move_and_collide(wall_dir * 5.0, true)
 	# The first move_and_collide doesn't move the body, instead it tests if the body *would* collide if moved
@@ -192,7 +190,6 @@ func do_flee(delta):
 			drift = Vector2(-sign(wall_dir.x), 0.0)
 		fall_land_dir = drift
 		fall_drift_dir = drift
-		#stop_all_timers()
 		change_state("fall")
 		return
 	elif is_heading_into_wall(): #At wall
@@ -202,7 +199,6 @@ func do_flee(delta):
 			var away = get_wall_hit_away_dir()
 			fall_land_dir = away
 			fall_drift_dir = away
-			#stop_all_timers()
 			change_state("fall")
 			return
 
@@ -235,9 +231,7 @@ func enter_fall(_last_state):
 
 func do_fall(delta):
 	fall_time += delta
-	var collision = move_and_collide(Vector2.DOWN * 5.0, true)
-	if collision:
-		#global_position.y = round(global_position.y) #snap to the exact pixel height
+	if is_on_wall_surface():
 		if $FleeTimer.time_left > 0.0:
 			change_state("flee")
 		else:
@@ -252,7 +246,6 @@ func enter_land(_last_state):
 	speed = Vector2.ZERO
 	normal_dir = Vector2.UP
 	wall_dir = Vector2.DOWN
-	#velocity = Vector2.ZERO allow us to slide a bit
 	$LandTimer.start(land_time)
 
 func do_land(_delta):
@@ -292,11 +285,7 @@ func do_avoid(delta):
 	update_facing()
 
 	if is_heading_off_edge() || is_heading_into_wall():
-		#if name == "Gecko14":
-			#print(%LeftCast.is_colliding(), " ", %RightCast.is_colliding())
-			#print("A: ", is_heading_off_edge(), " ", is_heading_into_wall())
 		force_flip() #ignore the flip cooldown
-		#stop_all_timers()
 		speed = Vector2.ZERO
 		$AnimationPlayer.play("Idle")
 		if avoid_cooldown_left > 0.0 || player_in_detector: #cornered quickly (or player still near)
@@ -331,13 +320,9 @@ func is_on_floor_surface() -> bool:
 
 func is_on_wall_surface() -> bool:
 	if $WallCheckMercy.time_left > 0.0: return true
-	var collision = get_last_slide_collision()
+	var collision = move_and_collide(wall_dir * 5.0, true)
 	if collision:
-		var collision_normal: Vector2 = collision.get_normal()
-		if is_on_wall() and collision_normal.dot(normal_dir) > 0.7:
-			return true
-	#if name == "Gecko13":
-		#print("A")
+		return true
 	return false
 
 func is_not_near_other_comrede() -> bool:

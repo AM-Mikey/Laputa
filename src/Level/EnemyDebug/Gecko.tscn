@@ -1,28 +1,19 @@
-[gd_scene format=4]
+[gd_scene format=4 uid="uid://iuhsl366bpes"]
 
-[ext_resource type="Script" path="res://src/Level/Level.gd" id="1_ach10"]
-[ext_resource type="PackedScene" path="res://src/Background/LevelLimiter.tscn" id="2_mvysm"]
+[ext_resource type="Script" uid="uid://ucr1waa8u8j1" path="res://src/Level/Level.gd" id="1_ach10"]
+[ext_resource type="PackedScene" uid="uid://deyh6xyl8c6tr" path="res://src/Background/LevelLimiter.tscn" id="2_mvysm"]
 [ext_resource type="Resource" path="res://src/Background/iedge.tres" id="3_clpjg"]
-[ext_resource type="Script" path="res://src/Background/LevelLimiter.gd" id="3_fo8jt"]
-[ext_resource type="Texture2D" path="res://assets/Background/IslandEdge.png" id="4_rejpx"]
-[ext_resource type="TileSet" path="res://src/Tile/Debug.tres" id="5_26rfk"]
-[ext_resource type="PackedScene" path="res://src/Editor/Spawn/PropSpawn.tscn" id="6_h0f0u"]
-[ext_resource type="Script" path="res://src/Editor/Spawn/TriggerSpawn.gd" id="8_wg6ti"]
-[ext_resource type="PackedScene" path="res://src/Editor/Spawn/TriggerSpawn.tscn" id="9_l3pvj"]
-[ext_resource type="Script" path="res://src/Editor/Spawn/PropSpawn.gd" id="10_6rxio"]
-[ext_resource type="PackedScene" path="res://src/Editor/VisualUtility/VUVector.tscn" id="10_fo8jt"]
-[ext_resource type="PackedScene" path="res://src/Editor/VisualUtility/WaypointLocal.tscn" id="11_wg6ti"]
-[ext_resource type="PackedScene" path="res://src/Editor/VanishingPoint.tscn" id="12_6rxio"]
-[ext_resource type="Script" path="res://src/Editor/VisualUtility/VUVector.gd" id="12_jaqln"]
-[ext_resource type="PackedScene" path="res://src/Editor/SpawnPoint.tscn" id="13_jaqln"]
-[ext_resource type="PackedScene" path="res://src/Editor/TitlePreview.tscn" id="14_8m7p0"]
-[ext_resource type="Script" path="res://src/Editor/VisualUtility/WaypointLocal.gd" id="14_whgv2"]
-[ext_resource type="PackedScene" path="res://src/Editor/Spawn/ActorSpawn.tscn" id="15_r2tw4"]
-[ext_resource type="Script" path="res://src/Editor/Spawn/ActorSpawn.gd" id="16_r2tw4"]
-[ext_resource type="PackedScene" path="res://src/Editor/VisualUtility/VURect.tscn" id="17_s6w8v"]
-[ext_resource type="Script" path="res://src/Editor/VisualUtility/VURect.gd" id="18_s6w8v"]
-[ext_resource type="Script" path="res://src/Editor/VanishingPoint.gd" id="20_rabni"]
-[ext_resource type="Script" path="res://src/Editor/SpawnPoint.gd" id="22_racfq"]
+[ext_resource type="Texture2D" uid="uid://maf247vr1ab" path="res://assets/Background/IslandEdge.png" id="4_rejpx"]
+[ext_resource type="TileSet" uid="uid://dct5q86qhnom8" path="res://src/Tile/Debug.tres" id="5_26rfk"]
+[ext_resource type="PackedScene" uid="uid://beorrh1dm573t" path="res://src/Editor/Spawn/PropSpawn.tscn" id="6_h0f0u"]
+[ext_resource type="PackedScene" uid="uid://ciahlvrcyq5yt" path="res://src/Editor/Spawn/TriggerSpawn.tscn" id="9_l3pvj"]
+[ext_resource type="PackedScene" uid="uid://bwp6sqdlvfo84" path="res://src/Editor/VisualUtility/VUVector.tscn" id="10_fo8jt"]
+[ext_resource type="PackedScene" uid="uid://cyg86p7wau0n7" path="res://src/Editor/VisualUtility/WaypointLocal.tscn" id="11_wg6ti"]
+[ext_resource type="PackedScene" uid="uid://dovj8uq00xato" path="res://src/Editor/VanishingPoint.tscn" id="12_6rxio"]
+[ext_resource type="PackedScene" uid="uid://cpkdlvdxe3pdh" path="res://src/Editor/SpawnPoint.tscn" id="13_jaqln"]
+[ext_resource type="PackedScene" uid="uid://dhjqke0pgo21f" path="res://src/Editor/TitlePreview.tscn" id="14_8m7p0"]
+[ext_resource type="PackedScene" uid="uid://cs5m8mi2rih5f" path="res://src/Editor/Spawn/ActorSpawn.tscn" id="15_r2tw4"]
+[ext_resource type="PackedScene" uid="uid://b0hildwypv8q5" path="res://src/Editor/VisualUtility/VURect.tscn" id="17_s6w8v"]
 
 [sub_resource type="Gradient" id="Gradient_j2d1k"]
 offsets = PackedFloat32Array(0, 0.25, 0.5, 0.75, 1)
@@ -37,13 +28,11 @@ music = "train"
 dialog_json = "res://src/Dialog/Village.json"
 controller_color_gradient = SubResource("Gradient_j2d1k")
 
-[node name="LevelLimiter" type="MarginContainer" parent="." unique_id=1011068996 instance=ExtResource("2_mvysm")]
+[node name="LevelLimiter" parent="." unique_id=1011068996 instance=ExtResource("2_mvysm")]
 offset_left = 1600.0
 offset_top = 1600.0
 offset_right = 4432.0
 offset_bottom = 2496.0
-mouse_filter = 2
-script = ExtResource("3_fo8jt")
 background_resource = ExtResource("3_clpjg")
 texture = ExtResource("4_rejpx")
 layers = 5
@@ -98,15 +87,11 @@ tile_set = ExtResource("5_26rfk")
 
 [node name="Spawns" type="Node2D" parent="." unique_id=751148410]
 
-[node name="Water" type="MarginContainer" parent="Spawns" unique_id=1800792368 groups=["TriggerSpawns"] instance=ExtResource("9_l3pvj")]
-z_index = 999
-custom_minimum_size = Vector2(8, 8)
+[node name="Water" parent="Spawns" unique_id=1800792368 instance=ExtResource("9_l3pvj")]
 offset_left = 2704.0
 offset_top = 2000.0
 offset_right = 4320.0
 offset_bottom = 2160.0
-mouse_filter = 2
-script = ExtResource("8_wg6ti")
 trigger_path = "res://src/Trigger/Water.tscn"
 properties = {
 "editor_hidden": [false, 1, ""],
@@ -118,16 +103,12 @@ properties_version = 1
 size_is_default = false
 metadata/_edit_use_anchors_ = true
 
-[node name="Water1" type="MarginContainer" parent="Spawns" unique_id=841179443 groups=["TriggerSpawns"] instance=ExtResource("9_l3pvj")]
+[node name="Water1" parent="Spawns" unique_id=841179443 instance=ExtResource("9_l3pvj")]
 modulate = Color(1, 1, 1, 0.75)
-z_index = 999
-custom_minimum_size = Vector2(8, 8)
 offset_left = 2224.0
 offset_top = 1840.0
 offset_right = 2304.0
 offset_bottom = 2415.0
-mouse_filter = 2
-script = ExtResource("8_wg6ti")
 trigger_path = "res://src/Trigger/Water.tscn"
 properties = {
 "editor_hidden": [false, 1, ""],
@@ -139,13 +120,8 @@ properties_version = 1
 size_is_default = false
 metadata/_edit_use_anchors_ = true
 
-[node name="PhysFan" type="Area2D" parent="Spawns" unique_id=1274900001 groups=["Entities", "PropSpawns"] instance=ExtResource("6_h0f0u")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="PhysFan" parent="Spawns" unique_id=1274900001 instance=ExtResource("6_h0f0u")]
 position = Vector2(1904, 2400)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("10_6rxio")
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
 "do_bubble": [false, 1, ""],
@@ -156,33 +132,20 @@ properties = {
 overridden = Array[String](["id", "speed"])
 properties_version = 1
 
-[node name="WindVector" type="Area2D" parent="Spawns/PhysFan" unique_id=872564127 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="WindVector" parent="Spawns/PhysFan" unique_id=872564127 instance=ExtResource("10_fo8jt")]
 position = Vector2(8, 8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "wind_dir"
 direction = Vector2(-4.371139e-08, -1)
 snap_degrees = 90.0
 movement_locked = true
 
-[node name="Distance" type="Area2D" parent="Spawns/PhysFan" unique_id=1432238783 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_wg6ti")]
-physics_interpolation_mode = 2
+[node name="Distance" parent="Spawns/PhysFan" unique_id=1432238783 instance=ExtResource("11_wg6ti")]
 position = Vector2(8, -152)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("14_whgv2")
 tag_name = "distance"
 lock_x = true
 
-[node name="PhysFan1" type="Area2D" parent="Spawns" unique_id=302883157 groups=["Entities", "PropSpawns"] instance=ExtResource("6_h0f0u")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="PhysFan1" parent="Spawns" unique_id=302883157 instance=ExtResource("6_h0f0u")]
 position = Vector2(1888, 2400)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("10_6rxio")
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
 "do_bubble": [false, 1, ""],
@@ -193,33 +156,20 @@ properties = {
 overridden = Array[String](["id", "speed"])
 properties_version = 1
 
-[node name="WindVector" type="Area2D" parent="Spawns/PhysFan1" unique_id=552028849 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="WindVector" parent="Spawns/PhysFan1" unique_id=552028849 instance=ExtResource("10_fo8jt")]
 position = Vector2(8, 8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "wind_dir"
 direction = Vector2(-4.371139e-08, -1)
 snap_degrees = 90.0
 movement_locked = true
 
-[node name="Distance" type="Area2D" parent="Spawns/PhysFan1" unique_id=621719750 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_wg6ti")]
-physics_interpolation_mode = 2
+[node name="Distance" parent="Spawns/PhysFan1" unique_id=621719750 instance=ExtResource("11_wg6ti")]
 position = Vector2(8, -152)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("14_whgv2")
 tag_name = "distance"
 lock_x = true
 
-[node name="PhysFan2" type="Area2D" parent="Spawns" unique_id=1443600894 groups=["Entities", "PropSpawns"] instance=ExtResource("6_h0f0u")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="PhysFan2" parent="Spawns" unique_id=1443600894 instance=ExtResource("6_h0f0u")]
 position = Vector2(1872, 2400)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("10_6rxio")
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
 "do_bubble": [false, 1, ""],
@@ -230,33 +180,20 @@ properties = {
 overridden = Array[String](["id", "speed"])
 properties_version = 1
 
-[node name="WindVector" type="Area2D" parent="Spawns/PhysFan2" unique_id=1212828967 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="WindVector" parent="Spawns/PhysFan2" unique_id=1212828967 instance=ExtResource("10_fo8jt")]
 position = Vector2(8, 8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "wind_dir"
 direction = Vector2(-4.371139e-08, -1)
 snap_degrees = 90.0
 movement_locked = true
 
-[node name="Distance" type="Area2D" parent="Spawns/PhysFan2" unique_id=1093584088 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_wg6ti")]
-physics_interpolation_mode = 2
+[node name="Distance" parent="Spawns/PhysFan2" unique_id=1093584088 instance=ExtResource("11_wg6ti")]
 position = Vector2(8, -152)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("14_whgv2")
 tag_name = "distance"
 lock_x = true
 
-[node name="PhysFan3" type="Area2D" parent="Spawns" unique_id=2045048899 groups=["Entities", "PropSpawns"] instance=ExtResource("6_h0f0u")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="PhysFan3" parent="Spawns" unique_id=2045048899 instance=ExtResource("6_h0f0u")]
 position = Vector2(1856, 2400)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("10_6rxio")
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
 "do_bubble": [false, 1, ""],
@@ -267,33 +204,20 @@ properties = {
 overridden = Array[String](["id", "speed"])
 properties_version = 1
 
-[node name="WindVector" type="Area2D" parent="Spawns/PhysFan3" unique_id=92508230 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="WindVector" parent="Spawns/PhysFan3" unique_id=92508230 instance=ExtResource("10_fo8jt")]
 position = Vector2(8, 8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "wind_dir"
 direction = Vector2(-4.371139e-08, -1)
 snap_degrees = 90.0
 movement_locked = true
 
-[node name="Distance" type="Area2D" parent="Spawns/PhysFan3" unique_id=139668842 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_wg6ti")]
-physics_interpolation_mode = 2
+[node name="Distance" parent="Spawns/PhysFan3" unique_id=139668842 instance=ExtResource("11_wg6ti")]
 position = Vector2(8, -152)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("14_whgv2")
 tag_name = "distance"
 lock_x = true
 
-[node name="PhysFan4" type="Area2D" parent="Spawns" unique_id=344182991 groups=["Entities", "PropSpawns"] instance=ExtResource("6_h0f0u")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="PhysFan4" parent="Spawns" unique_id=344182991 instance=ExtResource("6_h0f0u")]
 position = Vector2(1840, 2400)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("10_6rxio")
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
 "do_bubble": [false, 1, ""],
@@ -304,33 +228,20 @@ properties = {
 overridden = Array[String](["id", "speed"])
 properties_version = 1
 
-[node name="WindVector" type="Area2D" parent="Spawns/PhysFan4" unique_id=583864752 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="WindVector" parent="Spawns/PhysFan4" unique_id=583864752 instance=ExtResource("10_fo8jt")]
 position = Vector2(8, 8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "wind_dir"
 direction = Vector2(-4.371139e-08, -1)
 snap_degrees = 90.0
 movement_locked = true
 
-[node name="Distance" type="Area2D" parent="Spawns/PhysFan4" unique_id=600298067 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_wg6ti")]
-physics_interpolation_mode = 2
+[node name="Distance" parent="Spawns/PhysFan4" unique_id=600298067 instance=ExtResource("11_wg6ti")]
 position = Vector2(8, -152)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("14_whgv2")
 tag_name = "distance"
 lock_x = true
 
-[node name="PhysFan5" type="Area2D" parent="Spawns" unique_id=843314155 groups=["Entities", "PropSpawns"] instance=ExtResource("6_h0f0u")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="PhysFan5" parent="Spawns" unique_id=843314155 instance=ExtResource("6_h0f0u")]
 position = Vector2(2000, 2400)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("10_6rxio")
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
 "do_bubble": [false, 1, ""],
@@ -341,33 +252,20 @@ properties = {
 overridden = Array[String](["id", "speed"])
 properties_version = 1
 
-[node name="WindVector" type="Area2D" parent="Spawns/PhysFan5" unique_id=917226416 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="WindVector" parent="Spawns/PhysFan5" unique_id=917226416 instance=ExtResource("10_fo8jt")]
 position = Vector2(8, 8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "wind_dir"
 direction = Vector2(-4.371139e-08, -1)
 snap_degrees = 90.0
 movement_locked = true
 
-[node name="Distance" type="Area2D" parent="Spawns/PhysFan5" unique_id=1201449725 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_wg6ti")]
-physics_interpolation_mode = 2
+[node name="Distance" parent="Spawns/PhysFan5" unique_id=1201449725 instance=ExtResource("11_wg6ti")]
 position = Vector2(8, -56)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("14_whgv2")
 tag_name = "distance"
 lock_x = true
 
-[node name="PhysFan6" type="Area2D" parent="Spawns" unique_id=2104509425 groups=["Entities", "PropSpawns"] instance=ExtResource("6_h0f0u")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="PhysFan6" parent="Spawns" unique_id=2104509425 instance=ExtResource("6_h0f0u")]
 position = Vector2(1984, 2400)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("10_6rxio")
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
 "do_bubble": [false, 1, ""],
@@ -378,33 +276,20 @@ properties = {
 overridden = Array[String](["id", "speed"])
 properties_version = 1
 
-[node name="WindVector" type="Area2D" parent="Spawns/PhysFan6" unique_id=833356019 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="WindVector" parent="Spawns/PhysFan6" unique_id=833356019 instance=ExtResource("10_fo8jt")]
 position = Vector2(8, 8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "wind_dir"
 direction = Vector2(-4.371139e-08, -1)
 snap_degrees = 90.0
 movement_locked = true
 
-[node name="Distance" type="Area2D" parent="Spawns/PhysFan6" unique_id=2131783666 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_wg6ti")]
-physics_interpolation_mode = 2
+[node name="Distance" parent="Spawns/PhysFan6" unique_id=2131783666 instance=ExtResource("11_wg6ti")]
 position = Vector2(8, -56)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("14_whgv2")
 tag_name = "distance"
 lock_x = true
 
-[node name="PhysFan7" type="Area2D" parent="Spawns" unique_id=1363040386 groups=["Entities", "PropSpawns"] instance=ExtResource("6_h0f0u")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="PhysFan7" parent="Spawns" unique_id=1363040386 instance=ExtResource("6_h0f0u")]
 position = Vector2(1968, 2400)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("10_6rxio")
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
 "do_bubble": [false, 1, ""],
@@ -415,33 +300,20 @@ properties = {
 overridden = Array[String](["id", "speed"])
 properties_version = 1
 
-[node name="WindVector" type="Area2D" parent="Spawns/PhysFan7" unique_id=1858229614 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="WindVector" parent="Spawns/PhysFan7" unique_id=1858229614 instance=ExtResource("10_fo8jt")]
 position = Vector2(8, 8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "wind_dir"
 direction = Vector2(-4.371139e-08, -1)
 snap_degrees = 90.0
 movement_locked = true
 
-[node name="Distance" type="Area2D" parent="Spawns/PhysFan7" unique_id=772418375 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_wg6ti")]
-physics_interpolation_mode = 2
+[node name="Distance" parent="Spawns/PhysFan7" unique_id=772418375 instance=ExtResource("11_wg6ti")]
 position = Vector2(8, -56)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("14_whgv2")
 tag_name = "distance"
 lock_x = true
 
-[node name="PhysFan8" type="Area2D" parent="Spawns" unique_id=279582626 groups=["Entities", "PropSpawns"] instance=ExtResource("6_h0f0u")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="PhysFan8" parent="Spawns" unique_id=279582626 instance=ExtResource("6_h0f0u")]
 position = Vector2(1952, 2400)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("10_6rxio")
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
 "do_bubble": [false, 1, ""],
@@ -452,33 +324,20 @@ properties = {
 overridden = Array[String](["id", "speed"])
 properties_version = 1
 
-[node name="WindVector" type="Area2D" parent="Spawns/PhysFan8" unique_id=1561620057 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="WindVector" parent="Spawns/PhysFan8" unique_id=1561620057 instance=ExtResource("10_fo8jt")]
 position = Vector2(8, 8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "wind_dir"
 direction = Vector2(-4.371139e-08, -1)
 snap_degrees = 90.0
 movement_locked = true
 
-[node name="Distance" type="Area2D" parent="Spawns/PhysFan8" unique_id=1336294738 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_wg6ti")]
-physics_interpolation_mode = 2
+[node name="Distance" parent="Spawns/PhysFan8" unique_id=1336294738 instance=ExtResource("11_wg6ti")]
 position = Vector2(8, -56)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("14_whgv2")
 tag_name = "distance"
 lock_x = true
 
-[node name="PhysFan9" type="Area2D" parent="Spawns" unique_id=23397215 groups=["Entities", "PropSpawns"] instance=ExtResource("6_h0f0u")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="PhysFan9" parent="Spawns" unique_id=23397215 instance=ExtResource("6_h0f0u")]
 position = Vector2(1936, 2400)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("10_6rxio")
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
 "do_bubble": [false, 1, ""],
@@ -489,33 +348,20 @@ properties = {
 overridden = Array[String](["id", "speed"])
 properties_version = 1
 
-[node name="WindVector" type="Area2D" parent="Spawns/PhysFan9" unique_id=1902264000 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="WindVector" parent="Spawns/PhysFan9" unique_id=1902264000 instance=ExtResource("10_fo8jt")]
 position = Vector2(8, 8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "wind_dir"
 direction = Vector2(-4.371139e-08, -1)
 snap_degrees = 90.0
 movement_locked = true
 
-[node name="Distance" type="Area2D" parent="Spawns/PhysFan9" unique_id=12489422 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_wg6ti")]
-physics_interpolation_mode = 2
+[node name="Distance" parent="Spawns/PhysFan9" unique_id=12489422 instance=ExtResource("11_wg6ti")]
 position = Vector2(8, -56)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("14_whgv2")
 tag_name = "distance"
 lock_x = true
 
-[node name="Gecko" type="Area2D" parent="Spawns" unique_id=1961470587 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko" parent="Spawns" unique_id=1961470587 instance=ExtResource("15_r2tw4")]
 position = Vector2(2920, 1920)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -524,22 +370,14 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko" unique_id=1706287263 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko" unique_id=1706287263 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, -1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko" unique_id=63835893 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko" unique_id=63835893 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 direction = Vector2(-1, -8.742278e-08)
@@ -547,13 +385,8 @@ snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko1" type="Area2D" parent="Spawns" unique_id=187431295 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko1" parent="Spawns" unique_id=187431295 instance=ExtResource("15_r2tw4")]
 position = Vector2(2808, 1872)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -562,35 +395,22 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko1" unique_id=2042065264 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko1" unique_id=2042065264 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, -1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko1" unique_id=813844437 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko1" unique_id=813844437 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko2" type="Area2D" parent="Spawns" unique_id=167466274 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko2" parent="Spawns" unique_id=167466274 instance=ExtResource("15_r2tw4")]
 position = Vector2(2664, 1920)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -599,22 +419,14 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko2" unique_id=1170285321 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko2" unique_id=1170285321 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-1, -8.742278e-08)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko2" unique_id=1248365051 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko2" unique_id=1248365051 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 direction = Vector2(-4.371139e-08, -1)
@@ -622,13 +434,8 @@ snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko3" type="Area2D" parent="Spawns" unique_id=137999141 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko3" parent="Spawns" unique_id=137999141 instance=ExtResource("15_r2tw4")]
 position = Vector2(3048, 1888)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -637,22 +444,14 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko3" unique_id=1396920965 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko3" unique_id=1396920965 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, -1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko3" unique_id=1020351796 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko3" unique_id=1020351796 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 direction = Vector2(-1, 8.742278e-08)
@@ -660,13 +459,8 @@ snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko4" type="Area2D" parent="Spawns" unique_id=244710834 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko4" parent="Spawns" unique_id=244710834 instance=ExtResource("15_r2tw4")]
 position = Vector2(3416, 1984)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -675,35 +469,22 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko4" unique_id=947717631 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko4" unique_id=947717631 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, -1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko4" unique_id=1396643339 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko4" unique_id=1396643339 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko5" type="Area2D" parent="Spawns" unique_id=831767439 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko5" parent="Spawns" unique_id=831767439 instance=ExtResource("15_r2tw4")]
 position = Vector2(3688, 1872)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -712,35 +493,22 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko5" unique_id=795605814 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko5" unique_id=795605814 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, -1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko5" unique_id=260441729 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko5" unique_id=260441729 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko6" type="Area2D" parent="Spawns" unique_id=1495394160 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko6" parent="Spawns" unique_id=1495394160 instance=ExtResource("15_r2tw4")]
 position = Vector2(3688, 1984)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -749,35 +517,22 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko6" unique_id=1832849809 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko6" unique_id=1832849809 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, -1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko6" unique_id=814988300 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko6" unique_id=814988300 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko7" type="Area2D" parent="Spawns" unique_id=1512647037 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko7" parent="Spawns" unique_id=1512647037 instance=ExtResource("15_r2tw4")]
 position = Vector2(3936, 1872)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -786,35 +541,22 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko7" unique_id=748446270 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko7" unique_id=748446270 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, -1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko7" unique_id=1682743716 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko7" unique_id=1682743716 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko8" type="Area2D" parent="Spawns" unique_id=1010856566 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko8" parent="Spawns" unique_id=1010856566 instance=ExtResource("15_r2tw4")]
 position = Vector2(3944, 1984)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -823,35 +565,22 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko8" unique_id=849519108 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko8" unique_id=849519108 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, -1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko8" unique_id=1582302830 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko8" unique_id=1582302830 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko9" type="Area2D" parent="Spawns" unique_id=1306341375 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko9" parent="Spawns" unique_id=1306341375 instance=ExtResource("15_r2tw4")]
 position = Vector2(4200, 1872)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -860,35 +589,22 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko9" unique_id=1137398669 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko9" unique_id=1137398669 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, -1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko9" unique_id=1095163503 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko9" unique_id=1095163503 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko10" type="Area2D" parent="Spawns" unique_id=257403457 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko10" parent="Spawns" unique_id=257403457 instance=ExtResource("15_r2tw4")]
 position = Vector2(4200, 1984)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -897,35 +613,22 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko10" unique_id=1869468214 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko10" unique_id=1869468214 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, -1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko10" unique_id=1978131088 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko10" unique_id=1978131088 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko11" type="Area2D" parent="Spawns" unique_id=1534987681 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko11" parent="Spawns" unique_id=1534987681 instance=ExtResource("15_r2tw4")]
 position = Vector2(3336, 1904)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -934,21 +637,13 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko11" unique_id=2145084859 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko11" unique_id=2145084859 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko11" unique_id=155512756 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko11" unique_id=155512756 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 direction = Vector2(-4.371139e-08, -1)
@@ -956,13 +651,8 @@ snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko12" type="Area2D" parent="Spawns" unique_id=311497353 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko12" parent="Spawns" unique_id=311497353 instance=ExtResource("15_r2tw4")]
 position = Vector2(3432, 1832)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -971,35 +661,22 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko12" unique_id=1715143227 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko12" unique_id=1715143227 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, 1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko12" unique_id=970626953 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko12" unique_id=970626953 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko13" type="Area2D" parent="Spawns" unique_id=186220308 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko13" parent="Spawns" unique_id=186220308 instance=ExtResource("15_r2tw4")]
 position = Vector2(3544, 1904)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -1008,22 +685,14 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko13" unique_id=1583548492 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko13" unique_id=1583548492 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-1, 8.742278e-08)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko13" unique_id=1517872879 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko13" unique_id=1517872879 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 direction = Vector2(-4.371139e-08, 1)
@@ -1031,13 +700,8 @@ snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko14" type="Area2D" parent="Spawns" unique_id=1021733977 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko14" parent="Spawns" unique_id=1021733977 instance=ExtResource("15_r2tw4")]
 position = Vector2(3848, 1888)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -1046,21 +710,13 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko14" unique_id=1566080550 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko14" unique_id=1566080550 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko14" unique_id=17999350 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko14" unique_id=17999350 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 direction = Vector2(-4.371139e-08, -1)
@@ -1068,13 +724,8 @@ snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko15" type="Area2D" parent="Spawns" unique_id=523268531 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko15" parent="Spawns" unique_id=523268531 instance=ExtResource("15_r2tw4")]
 position = Vector2(4200, 1840)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -1083,35 +734,22 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko15" unique_id=32926863 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko15" unique_id=32926863 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, 1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko15" unique_id=584566512 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko15" unique_id=584566512 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko16" type="Area2D" parent="Spawns" unique_id=941718788 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko16" parent="Spawns" unique_id=941718788 instance=ExtResource("15_r2tw4")]
 position = Vector2(4056, 1872)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -1120,22 +758,14 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko16" unique_id=882350186 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko16" unique_id=882350186 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-1, -8.742278e-08)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko16" unique_id=1500169726 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko16" unique_id=1500169726 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 direction = Vector2(-4.371139e-08, 1)
@@ -1143,13 +773,8 @@ snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko17" type="Area2D" parent="Spawns" unique_id=2104640406 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko17" parent="Spawns" unique_id=2104640406 instance=ExtResource("15_r2tw4")]
 position = Vector2(4104, 1840)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -1158,21 +783,13 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko17" unique_id=1903748181 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko17" unique_id=1903748181 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko17" unique_id=1980556963 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko17" unique_id=1980556963 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 direction = Vector2(-4.371139e-08, 1)
@@ -1180,13 +797,8 @@ snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko18" type="Area2D" parent="Spawns" unique_id=1022931963 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko18" parent="Spawns" unique_id=1022931963 instance=ExtResource("15_r2tw4")]
 position = Vector2(4312, 1840)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -1195,22 +807,14 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko18" unique_id=1831440629 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko18" unique_id=1831440629 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-1, -8.742278e-08)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko18" unique_id=684566761 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko18" unique_id=684566761 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 direction = Vector2(-4.371139e-08, 1)
@@ -1218,13 +822,8 @@ snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko19" type="Area2D" parent="Spawns" unique_id=1010942513 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko19" parent="Spawns" unique_id=1010942513 instance=ExtResource("15_r2tw4")]
 position = Vector2(3592, 1872)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -1233,21 +832,13 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko19" unique_id=798563486 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko19" unique_id=798563486 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko19" unique_id=1116949648 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko19" unique_id=1116949648 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 direction = Vector2(-4.371139e-08, 1)
@@ -1255,13 +846,8 @@ snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko20" type="Area2D" parent="Spawns" unique_id=350955951 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko20" parent="Spawns" unique_id=350955951 instance=ExtResource("15_r2tw4")]
 position = Vector2(3800, 1872)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -1270,22 +856,14 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko20" unique_id=1593597528 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko20" unique_id=1593597528 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-1, -8.742278e-08)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko20" unique_id=1023301591 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko20" unique_id=1023301591 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 direction = Vector2(-4.371139e-08, 1)
@@ -1293,13 +871,8 @@ snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko21" type="Area2D" parent="Spawns" unique_id=1025661118 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko21" parent="Spawns" unique_id=1025661118 instance=ExtResource("15_r2tw4")]
 position = Vector2(3704, 1840)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -1308,35 +881,22 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko21" unique_id=1330994331 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko21" unique_id=1330994331 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, 1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko21" unique_id=754531619 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko21" unique_id=754531619 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko22" type="Area2D" parent="Spawns" unique_id=2110403107 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko22" parent="Spawns" unique_id=2110403107 instance=ExtResource("15_r2tw4")]
 position = Vector2(2920, 2096)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -1345,22 +905,14 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko22" unique_id=2034236997 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko22" unique_id=2034236997 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, -1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko22" unique_id=466478622 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko22" unique_id=466478622 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 direction = Vector2(-1, -8.742278e-08)
@@ -1368,13 +920,8 @@ snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko23" type="Area2D" parent="Spawns" unique_id=1115342305 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko23" parent="Spawns" unique_id=1115342305 instance=ExtResource("15_r2tw4")]
 position = Vector2(2808, 2048)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -1383,35 +930,22 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko23" unique_id=1460619735 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko23" unique_id=1460619735 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, -1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko23" unique_id=879991775 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko23" unique_id=879991775 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko24" type="Area2D" parent="Spawns" unique_id=1110651318 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko24" parent="Spawns" unique_id=1110651318 instance=ExtResource("15_r2tw4")]
 position = Vector2(3048, 2064)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -1420,22 +954,14 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko24" unique_id=2053222715 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko24" unique_id=2053222715 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, -1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko24" unique_id=206266786 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko24" unique_id=206266786 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 direction = Vector2(-1, 8.742278e-08)
@@ -1443,13 +969,8 @@ snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko25" type="Area2D" parent="Spawns" unique_id=600424767 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko25" parent="Spawns" unique_id=600424767 instance=ExtResource("15_r2tw4")]
 position = Vector2(3416, 2160)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -1458,35 +979,22 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko25" unique_id=565268783 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko25" unique_id=565268783 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, -1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko25" unique_id=2131745029 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko25" unique_id=2131745029 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko26" type="Area2D" parent="Spawns" unique_id=285891959 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko26" parent="Spawns" unique_id=285891959 instance=ExtResource("15_r2tw4")]
 position = Vector2(3688, 2048)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -1495,35 +1003,22 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko26" unique_id=54533345 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko26" unique_id=54533345 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, -1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko26" unique_id=1949462383 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko26" unique_id=1949462383 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko27" type="Area2D" parent="Spawns" unique_id=871689337 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko27" parent="Spawns" unique_id=871689337 instance=ExtResource("15_r2tw4")]
 position = Vector2(3688, 2160)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -1532,35 +1027,22 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko27" unique_id=1118222756 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko27" unique_id=1118222756 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, -1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko27" unique_id=1690245514 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko27" unique_id=1690245514 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko28" type="Area2D" parent="Spawns" unique_id=1380581987 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko28" parent="Spawns" unique_id=1380581987 instance=ExtResource("15_r2tw4")]
 position = Vector2(3936, 2048)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -1569,35 +1051,22 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko28" unique_id=1134792170 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko28" unique_id=1134792170 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, -1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko28" unique_id=1700600836 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko28" unique_id=1700600836 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko29" type="Area2D" parent="Spawns" unique_id=252899346 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko29" parent="Spawns" unique_id=252899346 instance=ExtResource("15_r2tw4")]
 position = Vector2(3944, 2160)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -1606,35 +1075,22 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko29" unique_id=908087419 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko29" unique_id=908087419 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, -1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko29" unique_id=527810569 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko29" unique_id=527810569 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko30" type="Area2D" parent="Spawns" unique_id=1113864544 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko30" parent="Spawns" unique_id=1113864544 instance=ExtResource("15_r2tw4")]
 position = Vector2(4200, 2048)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -1643,35 +1099,22 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko30" unique_id=458981404 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko30" unique_id=458981404 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, -1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko30" unique_id=609211157 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko30" unique_id=609211157 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko31" type="Area2D" parent="Spawns" unique_id=1294770535 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko31" parent="Spawns" unique_id=1294770535 instance=ExtResource("15_r2tw4")]
 position = Vector2(4200, 2160)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -1680,35 +1123,22 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko31" unique_id=1895644001 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko31" unique_id=1895644001 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, -1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko31" unique_id=1552910850 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko31" unique_id=1552910850 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko32" type="Area2D" parent="Spawns" unique_id=862384118 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko32" parent="Spawns" unique_id=862384118 instance=ExtResource("15_r2tw4")]
 position = Vector2(3336, 2080)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -1717,21 +1147,13 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko32" unique_id=1055604493 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko32" unique_id=1055604493 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko32" unique_id=1031831983 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko32" unique_id=1031831983 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 direction = Vector2(-4.371139e-08, -1)
@@ -1739,13 +1161,8 @@ snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko33" type="Area2D" parent="Spawns" unique_id=1398455245 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko33" parent="Spawns" unique_id=1398455245 instance=ExtResource("15_r2tw4")]
 position = Vector2(3432, 2008)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -1754,35 +1171,22 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko33" unique_id=1268503125 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko33" unique_id=1268503125 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, 1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko33" unique_id=79798681 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko33" unique_id=79798681 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko34" type="Area2D" parent="Spawns" unique_id=1766793376 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko34" parent="Spawns" unique_id=1766793376 instance=ExtResource("15_r2tw4")]
 position = Vector2(3544, 2080)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -1791,22 +1195,14 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko34" unique_id=1737568168 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko34" unique_id=1737568168 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-1, 8.742278e-08)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko34" unique_id=1890304813 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko34" unique_id=1890304813 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 direction = Vector2(-4.371139e-08, 1)
@@ -1814,13 +1210,8 @@ snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko35" type="Area2D" parent="Spawns" unique_id=537790892 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko35" parent="Spawns" unique_id=537790892 instance=ExtResource("15_r2tw4")]
 position = Vector2(3848, 2064)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -1829,21 +1220,13 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko35" unique_id=265583026 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko35" unique_id=265583026 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko35" unique_id=492763743 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko35" unique_id=492763743 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 direction = Vector2(-4.371139e-08, -1)
@@ -1851,13 +1234,8 @@ snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko36" type="Area2D" parent="Spawns" unique_id=596949832 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko36" parent="Spawns" unique_id=596949832 instance=ExtResource("15_r2tw4")]
 position = Vector2(4200, 2016)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -1866,35 +1244,22 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko36" unique_id=1945943889 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko36" unique_id=1945943889 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, 1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko36" unique_id=125084363 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko36" unique_id=125084363 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko37" type="Area2D" parent="Spawns" unique_id=572756472 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko37" parent="Spawns" unique_id=572756472 instance=ExtResource("15_r2tw4")]
 position = Vector2(4056, 2048)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -1903,22 +1268,14 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko37" unique_id=1898315055 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko37" unique_id=1898315055 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-1, -8.742278e-08)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko37" unique_id=2065680833 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko37" unique_id=2065680833 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 direction = Vector2(-4.371139e-08, 1)
@@ -1926,13 +1283,8 @@ snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko38" type="Area2D" parent="Spawns" unique_id=1229216318 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko38" parent="Spawns" unique_id=1229216318 instance=ExtResource("15_r2tw4")]
 position = Vector2(4104, 2016)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -1941,21 +1293,13 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko38" unique_id=1136234271 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko38" unique_id=1136234271 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko38" unique_id=44900745 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko38" unique_id=44900745 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 direction = Vector2(-4.371139e-08, 1)
@@ -1963,13 +1307,8 @@ snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko39" type="Area2D" parent="Spawns" unique_id=822266936 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko39" parent="Spawns" unique_id=822266936 instance=ExtResource("15_r2tw4")]
 position = Vector2(4312, 2016)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -1978,22 +1317,14 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko39" unique_id=169390718 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko39" unique_id=169390718 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-1, -8.742278e-08)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko39" unique_id=1560772602 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko39" unique_id=1560772602 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 direction = Vector2(-4.371139e-08, 1)
@@ -2001,13 +1332,8 @@ snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko40" type="Area2D" parent="Spawns" unique_id=2076621226 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko40" parent="Spawns" unique_id=2076621226 instance=ExtResource("15_r2tw4")]
 position = Vector2(3592, 2048)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -2016,21 +1342,13 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko40" unique_id=130534381 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko40" unique_id=130534381 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko40" unique_id=1197520933 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko40" unique_id=1197520933 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 direction = Vector2(-4.371139e-08, 1)
@@ -2038,13 +1356,8 @@ snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko41" type="Area2D" parent="Spawns" unique_id=1289910682 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko41" parent="Spawns" unique_id=1289910682 instance=ExtResource("15_r2tw4")]
 position = Vector2(3800, 2048)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -2053,22 +1366,14 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko41" unique_id=654160841 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko41" unique_id=654160841 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-1, -8.742278e-08)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko41" unique_id=1960632654 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko41" unique_id=1960632654 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 direction = Vector2(-4.371139e-08, 1)
@@ -2076,13 +1381,8 @@ snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko42" type="Area2D" parent="Spawns" unique_id=2074559655 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko42" parent="Spawns" unique_id=2074559655 instance=ExtResource("15_r2tw4")]
 position = Vector2(3704, 2016)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -2091,35 +1391,22 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko42" unique_id=1794710110 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko42" unique_id=1794710110 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, 1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko42" unique_id=702589471 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko42" unique_id=702589471 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko43" type="Area2D" parent="Spawns" unique_id=647723751 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko43" parent="Spawns" unique_id=647723751 instance=ExtResource("15_r2tw4")]
 position = Vector2(3080, 1840)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -2128,35 +1415,22 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko43" unique_id=1425860128 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko43" unique_id=1425860128 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, 1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko43" unique_id=1730150980 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko43" unique_id=1730150980 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko44" type="Area2D" parent="Spawns" unique_id=155567345 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko44" parent="Spawns" unique_id=155567345 instance=ExtResource("15_r2tw4")]
 position = Vector2(3080, 1984)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -2165,35 +1439,22 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko44" unique_id=329360416 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko44" unique_id=329360416 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, -1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko44" unique_id=1457820247 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko44" unique_id=1457820247 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko45" type="Area2D" parent="Spawns" unique_id=751596012 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko45" parent="Spawns" unique_id=751596012 instance=ExtResource("15_r2tw4")]
 position = Vector2(2968, 1920)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -2202,21 +1463,13 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko45" unique_id=836358121 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko45" unique_id=836358121 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko45" unique_id=1166015901 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko45" unique_id=1166015901 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 direction = Vector2(-4.371139e-08, 1)
@@ -2224,13 +1477,8 @@ snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko46" type="Area2D" parent="Spawns" unique_id=1212104541 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko46" parent="Spawns" unique_id=1212104541 instance=ExtResource("15_r2tw4")]
 position = Vector2(3176, 1904)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -2239,22 +1487,14 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko46" unique_id=1303561796 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko46" unique_id=1303561796 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-1, -8.742278e-08)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko46" unique_id=1004144037 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko46" unique_id=1004144037 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 direction = Vector2(-4.371139e-08, 1)
@@ -2262,13 +1502,8 @@ snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko47" type="Area2D" parent="Spawns" unique_id=1432360577 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko47" parent="Spawns" unique_id=1432360577 instance=ExtResource("15_r2tw4")]
 position = Vector2(3080, 2016)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -2277,35 +1512,22 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko47" unique_id=514683093 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko47" unique_id=514683093 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, 1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko47" unique_id=1481627718 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko47" unique_id=1481627718 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko48" type="Area2D" parent="Spawns" unique_id=1421988483 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko48" parent="Spawns" unique_id=1421988483 instance=ExtResource("15_r2tw4")]
 position = Vector2(3080, 2160)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -2314,35 +1536,22 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko48" unique_id=1781410506 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko48" unique_id=1781410506 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, -1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko48" unique_id=70587621 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko48" unique_id=70587621 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko49" type="Area2D" parent="Spawns" unique_id=2076365974 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko49" parent="Spawns" unique_id=2076365974 instance=ExtResource("15_r2tw4")]
 position = Vector2(2968, 2096)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -2351,21 +1560,13 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko49" unique_id=132369063 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko49" unique_id=132369063 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko49" unique_id=1229221557 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko49" unique_id=1229221557 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 direction = Vector2(-4.371139e-08, 1)
@@ -2373,13 +1574,8 @@ snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko50" type="Area2D" parent="Spawns" unique_id=1674982423 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko50" parent="Spawns" unique_id=1674982423 instance=ExtResource("15_r2tw4")]
 position = Vector2(3176, 2080)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -2388,22 +1584,14 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko50" unique_id=1191246305 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko50" unique_id=1191246305 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-1, -8.742278e-08)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko50" unique_id=1210521150 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko50" unique_id=1210521150 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 direction = Vector2(-4.371139e-08, 1)
@@ -2411,13 +1599,8 @@ snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Crusher" type="Area2D" parent="Spawns" unique_id=1604683098 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Crusher" parent="Spawns" unique_id=1604683098 instance=ExtResource("15_r2tw4")]
 position = Vector2(3136, 1928)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
 properties = {
 "crushing": [true, 1, ""],
@@ -2432,28 +1615,17 @@ properties = {
 overridden = Array[String](["id", "path_type", "travel_time"])
 properties_version = 1
 
-[node name="ToPoint" type="Area2D" parent="Spawns/Crusher" unique_id=1767683325 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_wg6ti")]
-physics_interpolation_mode = 2
+[node name="ToPoint" parent="Spawns/Crusher" unique_id=1767683325 instance=ExtResource("11_wg6ti")]
 position = Vector2(0, 40)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("14_whgv2")
 tag_name = "to_point"
 
-[node name="Shape" type="Node2D" parent="Spawns/Crusher" unique_id=688682803 groups=["Entities", "VURects", "VisualUtilities"] instance=ExtResource("17_s6w8v")]
-physics_interpolation_mode = 2
+[node name="Shape" parent="Spawns/Crusher" unique_id=688682803 instance=ExtResource("17_s6w8v")]
 visible = false
-script = ExtResource("18_s6w8v")
 tag_name = "shape_define"
 value = Rect2(-16, -32, 48, 64)
 
-[node name="Crusher1" type="Area2D" parent="Spawns" unique_id=994974550 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Crusher1" parent="Spawns" unique_id=994974550 instance=ExtResource("15_r2tw4")]
 position = Vector2(3008, 1928)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
 properties = {
 "crushing": [true, 1, ""],
@@ -2468,28 +1640,17 @@ properties = {
 overridden = Array[String](["id", "path_type"])
 properties_version = 1
 
-[node name="ToPoint" type="Area2D" parent="Spawns/Crusher1" unique_id=394545545 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_wg6ti")]
-physics_interpolation_mode = 2
+[node name="ToPoint" parent="Spawns/Crusher1" unique_id=394545545 instance=ExtResource("11_wg6ti")]
 position = Vector2(0, 48)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("14_whgv2")
 tag_name = "to_point"
 
-[node name="Shape" type="Node2D" parent="Spawns/Crusher1" unique_id=1499159503 groups=["Entities", "VURects", "VisualUtilities"] instance=ExtResource("17_s6w8v")]
-physics_interpolation_mode = 2
+[node name="Shape" parent="Spawns/Crusher1" unique_id=1499159503 instance=ExtResource("17_s6w8v")]
 visible = false
-script = ExtResource("18_s6w8v")
 tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
-[node name="Crusher2" type="Area2D" parent="Spawns" unique_id=100948472 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Crusher2" parent="Spawns" unique_id=100948472 instance=ExtResource("15_r2tw4")]
 position = Vector2(3384, 1856)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
 properties = {
 "crushing": [true, 1, ""],
@@ -2504,28 +1665,17 @@ properties = {
 overridden = Array[String](["id", "travel_time"])
 properties_version = 1
 
-[node name="ToPoint" type="Area2D" parent="Spawns/Crusher2" unique_id=87204357 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_wg6ti")]
-physics_interpolation_mode = 2
+[node name="ToPoint" parent="Spawns/Crusher2" unique_id=87204357 instance=ExtResource("11_wg6ti")]
 visible = false
 position = Vector2(0, 16)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("14_whgv2")
 tag_name = "to_point"
 
-[node name="Shape" type="Node2D" parent="Spawns/Crusher2" unique_id=1072941167 groups=["Entities", "VURects", "VisualUtilities"] instance=ExtResource("17_s6w8v")]
-physics_interpolation_mode = 2
-script = ExtResource("18_s6w8v")
+[node name="Shape" parent="Spawns/Crusher2" unique_id=1072941167 instance=ExtResource("17_s6w8v")]
 tag_name = "shape_define"
 value = Rect2(-8, 0, 144, 88)
 
-[node name="Crusher3" type="Area2D" parent="Spawns" unique_id=999454860 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Crusher3" parent="Spawns" unique_id=999454860 instance=ExtResource("15_r2tw4")]
 position = Vector2(3008, 1896)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Crusher.tscn"
 properties = {
 "crushing": [true, 1, ""],
@@ -2540,28 +1690,17 @@ properties = {
 overridden = Array[String](["id", "path_type", "travel_time"])
 properties_version = 1
 
-[node name="ToPoint" type="Area2D" parent="Spawns/Crusher3" unique_id=1903805235 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_wg6ti")]
-physics_interpolation_mode = 2
+[node name="ToPoint" parent="Spawns/Crusher3" unique_id=1903805235 instance=ExtResource("11_wg6ti")]
 position = Vector2(128, 0)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("14_whgv2")
 tag_name = "to_point"
 
-[node name="Shape" type="Node2D" parent="Spawns/Crusher3" unique_id=1421811662 groups=["Entities", "VURects", "VisualUtilities"] instance=ExtResource("17_s6w8v")]
-physics_interpolation_mode = 2
+[node name="Shape" parent="Spawns/Crusher3" unique_id=1421811662 instance=ExtResource("17_s6w8v")]
 visible = false
-script = ExtResource("18_s6w8v")
 tag_name = "shape_define"
 value = Rect2(-16, -16, 48, 48)
 
-[node name="Gecko51" type="Area2D" parent="Spawns" unique_id=277428093 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko51" parent="Spawns" unique_id=277428093 instance=ExtResource("15_r2tw4")]
 position = Vector2(3448, 1888)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -2570,35 +1709,22 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko51" unique_id=1293627832 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko51" unique_id=1293627832 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, -1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko51" unique_id=1278122928 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko51" unique_id=1278122928 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko52" type="Area2D" parent="Spawns" unique_id=1199277091 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko52" parent="Spawns" unique_id=1199277091 instance=ExtResource("15_r2tw4")]
 position = Vector2(3176, 2224)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -2607,22 +1733,14 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko52" unique_id=1618755913 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko52" unique_id=1618755913 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, -1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko52" unique_id=2126548652 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko52" unique_id=2126548652 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 direction = Vector2(-1, -8.742278e-08)
@@ -2630,13 +1748,8 @@ snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko53" type="Area2D" parent="Spawns" unique_id=1786404713 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko53" parent="Spawns" unique_id=1786404713 instance=ExtResource("15_r2tw4")]
 position = Vector2(3224, 2208)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -2645,22 +1758,14 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko53" unique_id=1015402410 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko53" unique_id=1015402410 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, 1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko53" unique_id=636995545 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko53" unique_id=636995545 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 direction = Vector2(-1, -8.742278e-08)
@@ -2668,13 +1773,8 @@ snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko62" type="Area2D" parent="Spawns" unique_id=568523715 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko62" parent="Spawns" unique_id=568523715 instance=ExtResource("15_r2tw4")]
 position = Vector2(3176, 2272)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -2683,22 +1783,14 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko62" unique_id=973530990 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko62" unique_id=973530990 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, -1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko62" unique_id=222253025 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko62" unique_id=222253025 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 direction = Vector2(-1, -8.742278e-08)
@@ -2706,13 +1798,8 @@ snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko63" type="Area2D" parent="Spawns" unique_id=1016208331 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko63" parent="Spawns" unique_id=1016208331 instance=ExtResource("15_r2tw4")]
 position = Vector2(3224, 2256)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -2721,22 +1808,14 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko63" unique_id=1758586098 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko63" unique_id=1758586098 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, 1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko63" unique_id=144615527 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko63" unique_id=144615527 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 direction = Vector2(-1, -8.742278e-08)
@@ -2744,13 +1823,8 @@ snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko64" type="Area2D" parent="Spawns" unique_id=212232316 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko64" parent="Spawns" unique_id=212232316 instance=ExtResource("15_r2tw4")]
 position = Vector2(3176, 2320)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -2759,22 +1833,14 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko64" unique_id=1923455257 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko64" unique_id=1923455257 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, -1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko64" unique_id=231795945 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko64" unique_id=231795945 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 direction = Vector2(-1, -8.742278e-08)
@@ -2782,13 +1848,8 @@ snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko65" type="Area2D" parent="Spawns" unique_id=272190081 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko65" parent="Spawns" unique_id=272190081 instance=ExtResource("15_r2tw4")]
 position = Vector2(3224, 2304)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -2797,22 +1858,14 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko65" unique_id=825341038 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko65" unique_id=825341038 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, 1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko65" unique_id=915392513 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko65" unique_id=915392513 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 direction = Vector2(-1, -8.742278e-08)
@@ -2820,13 +1873,8 @@ snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko66" type="Area2D" parent="Spawns" unique_id=1223751153 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko66" parent="Spawns" unique_id=1223751153 instance=ExtResource("15_r2tw4")]
 position = Vector2(3176, 2368)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -2835,22 +1883,14 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko66" unique_id=82667957 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko66" unique_id=82667957 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, -1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko66" unique_id=222068693 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko66" unique_id=222068693 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 direction = Vector2(-1, -8.742278e-08)
@@ -2858,13 +1898,8 @@ snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko67" type="Area2D" parent="Spawns" unique_id=982263056 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko67" parent="Spawns" unique_id=982263056 instance=ExtResource("15_r2tw4")]
 position = Vector2(3224, 2352)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -2873,22 +1908,14 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko67" unique_id=112170237 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko67" unique_id=112170237 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, 1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko67" unique_id=324539095 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko67" unique_id=324539095 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 direction = Vector2(-1, -8.742278e-08)
@@ -2896,13 +1923,8 @@ snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko68" type="Area2D" parent="Spawns" unique_id=166307924 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko68" parent="Spawns" unique_id=166307924 instance=ExtResource("15_r2tw4")]
 position = Vector2(2984, 2224)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -2911,35 +1933,22 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko68" unique_id=1268892735 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko68" unique_id=1268892735 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, -1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko68" unique_id=1685338584 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko68" unique_id=1685338584 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko69" type="Area2D" parent="Spawns" unique_id=837328215 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko69" parent="Spawns" unique_id=837328215 instance=ExtResource("15_r2tw4")]
 position = Vector2(2952, 2208)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -2948,35 +1957,22 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko69" unique_id=512896012 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko69" unique_id=512896012 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, 1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko69" unique_id=1076110171 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko69" unique_id=1076110171 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko70" type="Area2D" parent="Spawns" unique_id=2020440612 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko70" parent="Spawns" unique_id=2020440612 instance=ExtResource("15_r2tw4")]
 position = Vector2(2984, 2272)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -2985,35 +1981,22 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko70" unique_id=229212144 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko70" unique_id=229212144 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, -1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko70" unique_id=373871904 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko70" unique_id=373871904 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko71" type="Area2D" parent="Spawns" unique_id=2030001103 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko71" parent="Spawns" unique_id=2030001103 instance=ExtResource("15_r2tw4")]
 position = Vector2(2952, 2256)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -3022,35 +2005,22 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko71" unique_id=1415829150 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko71" unique_id=1415829150 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, 1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko71" unique_id=914715098 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko71" unique_id=914715098 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko72" type="Area2D" parent="Spawns" unique_id=1696651971 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko72" parent="Spawns" unique_id=1696651971 instance=ExtResource("15_r2tw4")]
 position = Vector2(2984, 2320)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -3059,35 +2029,22 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko72" unique_id=1089552189 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko72" unique_id=1089552189 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, -1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko72" unique_id=1460336848 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko72" unique_id=1460336848 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko73" type="Area2D" parent="Spawns" unique_id=795672677 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko73" parent="Spawns" unique_id=795672677 instance=ExtResource("15_r2tw4")]
 position = Vector2(2952, 2304)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -3096,35 +2053,22 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko73" unique_id=1060754297 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko73" unique_id=1060754297 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, 1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko73" unique_id=930847708 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko73" unique_id=930847708 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko74" type="Area2D" parent="Spawns" unique_id=663593063 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko74" parent="Spawns" unique_id=663593063 instance=ExtResource("15_r2tw4")]
 position = Vector2(2984, 2368)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -3133,35 +2077,22 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko74" unique_id=1698769472 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko74" unique_id=1698769472 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, -1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko74" unique_id=1504366519 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko74" unique_id=1504366519 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="Gecko75" type="Area2D" parent="Spawns" unique_id=1721890979 groups=["ActorSpawns", "Entities"] instance=ExtResource("15_r2tw4")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="Gecko75" parent="Spawns" unique_id=1721890979 instance=ExtResource("15_r2tw4")]
 position = Vector2(2952, 2352)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("16_r2tw4")
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
@@ -3170,35 +2101,22 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="NormalVector" type="Area2D" parent="Spawns/Gecko75" unique_id=1308551852 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="NormalVector" parent="Spawns/Gecko75" unique_id=1308551852 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "fly"
 direction = Vector2(-4.371139e-08, 1)
 movement_locked = true
 
-[node name="CrawlVector" type="Area2D" parent="Spawns/Gecko75" unique_id=597696450 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="CrawlVector" parent="Spawns/Gecko75" unique_id=597696450 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 arrow_length = 24.0
 tag_name = "crawl"
 snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
-[node name="PhysFanNoSwitch" type="Area2D" parent="Spawns" unique_id=1449282698 groups=["Entities", "PropSpawns"] instance=ExtResource("6_h0f0u")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="PhysFanNoSwitch" parent="Spawns" unique_id=1449282698 instance=ExtResource("6_h0f0u")]
 position = Vector2(3056, 2192)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("10_6rxio")
 prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
 properties = {
 "do_bubble": [false, 1, ""],
@@ -3210,33 +2128,20 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch" unique_id=323605530 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="WindVector" parent="Spawns/PhysFanNoSwitch" unique_id=323605530 instance=ExtResource("10_fo8jt")]
 position = Vector2(8, 8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "wind_dir"
 direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 90.0
 movement_locked = true
 
-[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch" unique_id=869845692 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_wg6ti")]
-physics_interpolation_mode = 2
+[node name="Distance" parent="Spawns/PhysFanNoSwitch" unique_id=869845692 instance=ExtResource("11_wg6ti")]
 position = Vector2(-264, 8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("14_whgv2")
 tag_name = "distance"
 lock_y = true
 
-[node name="PhysFanNoSwitch1" type="Area2D" parent="Spawns" unique_id=1753798579 groups=["Entities", "PropSpawns"] instance=ExtResource("6_h0f0u")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="PhysFanNoSwitch1" parent="Spawns" unique_id=1753798579 instance=ExtResource("6_h0f0u")]
 position = Vector2(3056, 2208)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("10_6rxio")
 prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
 properties = {
 "do_bubble": [false, 1, ""],
@@ -3248,33 +2153,20 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch1" unique_id=1504431673 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="WindVector" parent="Spawns/PhysFanNoSwitch1" unique_id=1504431673 instance=ExtResource("10_fo8jt")]
 position = Vector2(8, 8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "wind_dir"
 direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 90.0
 movement_locked = true
 
-[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch1" unique_id=1365270723 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_wg6ti")]
-physics_interpolation_mode = 2
+[node name="Distance" parent="Spawns/PhysFanNoSwitch1" unique_id=1365270723 instance=ExtResource("11_wg6ti")]
 position = Vector2(-264, 8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("14_whgv2")
 tag_name = "distance"
 lock_y = true
 
-[node name="PhysFanNoSwitch2" type="Area2D" parent="Spawns" unique_id=848382754 groups=["Entities", "PropSpawns"] instance=ExtResource("6_h0f0u")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="PhysFanNoSwitch2" parent="Spawns" unique_id=848382754 instance=ExtResource("6_h0f0u")]
 position = Vector2(3056, 2240)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("10_6rxio")
 prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
 properties = {
 "do_bubble": [false, 1, ""],
@@ -3286,33 +2178,20 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch2" unique_id=1217798521 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="WindVector" parent="Spawns/PhysFanNoSwitch2" unique_id=1217798521 instance=ExtResource("10_fo8jt")]
 position = Vector2(8, 8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "wind_dir"
 direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 90.0
 movement_locked = true
 
-[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch2" unique_id=1154098351 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_wg6ti")]
-physics_interpolation_mode = 2
+[node name="Distance" parent="Spawns/PhysFanNoSwitch2" unique_id=1154098351 instance=ExtResource("11_wg6ti")]
 position = Vector2(-264, 8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("14_whgv2")
 tag_name = "distance"
 lock_y = true
 
-[node name="PhysFanNoSwitch3" type="Area2D" parent="Spawns" unique_id=1931087550 groups=["Entities", "PropSpawns"] instance=ExtResource("6_h0f0u")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="PhysFanNoSwitch3" parent="Spawns" unique_id=1931087550 instance=ExtResource("6_h0f0u")]
 position = Vector2(3056, 2256)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("10_6rxio")
 prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
 properties = {
 "do_bubble": [false, 1, ""],
@@ -3324,33 +2203,20 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch3" unique_id=1869923012 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="WindVector" parent="Spawns/PhysFanNoSwitch3" unique_id=1869923012 instance=ExtResource("10_fo8jt")]
 position = Vector2(8, 8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "wind_dir"
 direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 90.0
 movement_locked = true
 
-[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch3" unique_id=1038256996 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_wg6ti")]
-physics_interpolation_mode = 2
+[node name="Distance" parent="Spawns/PhysFanNoSwitch3" unique_id=1038256996 instance=ExtResource("11_wg6ti")]
 position = Vector2(-264, 8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("14_whgv2")
 tag_name = "distance"
 lock_y = true
 
-[node name="PhysFanNoSwitch4" type="Area2D" parent="Spawns" unique_id=455981737 groups=["Entities", "PropSpawns"] instance=ExtResource("6_h0f0u")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="PhysFanNoSwitch4" parent="Spawns" unique_id=455981737 instance=ExtResource("6_h0f0u")]
 position = Vector2(3056, 2288)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("10_6rxio")
 prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
 properties = {
 "do_bubble": [false, 1, ""],
@@ -3362,33 +2228,20 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch4" unique_id=1948317804 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="WindVector" parent="Spawns/PhysFanNoSwitch4" unique_id=1948317804 instance=ExtResource("10_fo8jt")]
 position = Vector2(8, 8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "wind_dir"
 direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 90.0
 movement_locked = true
 
-[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch4" unique_id=1687767412 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_wg6ti")]
-physics_interpolation_mode = 2
+[node name="Distance" parent="Spawns/PhysFanNoSwitch4" unique_id=1687767412 instance=ExtResource("11_wg6ti")]
 position = Vector2(-264, 8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("14_whgv2")
 tag_name = "distance"
 lock_y = true
 
-[node name="PhysFanNoSwitch5" type="Area2D" parent="Spawns" unique_id=1365703655 groups=["Entities", "PropSpawns"] instance=ExtResource("6_h0f0u")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="PhysFanNoSwitch5" parent="Spawns" unique_id=1365703655 instance=ExtResource("6_h0f0u")]
 position = Vector2(3056, 2304)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("10_6rxio")
 prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
 properties = {
 "do_bubble": [false, 1, ""],
@@ -3400,33 +2253,20 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch5" unique_id=560654917 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="WindVector" parent="Spawns/PhysFanNoSwitch5" unique_id=560654917 instance=ExtResource("10_fo8jt")]
 position = Vector2(8, 8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "wind_dir"
 direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 90.0
 movement_locked = true
 
-[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch5" unique_id=1859380764 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_wg6ti")]
-physics_interpolation_mode = 2
+[node name="Distance" parent="Spawns/PhysFanNoSwitch5" unique_id=1859380764 instance=ExtResource("11_wg6ti")]
 position = Vector2(-264, 8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("14_whgv2")
 tag_name = "distance"
 lock_y = true
 
-[node name="PhysFanNoSwitch6" type="Area2D" parent="Spawns" unique_id=67788819 groups=["Entities", "PropSpawns"] instance=ExtResource("6_h0f0u")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="PhysFanNoSwitch6" parent="Spawns" unique_id=67788819 instance=ExtResource("6_h0f0u")]
 position = Vector2(3056, 2336)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("10_6rxio")
 prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
 properties = {
 "do_bubble": [false, 1, ""],
@@ -3438,33 +2278,20 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch6" unique_id=533602986 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="WindVector" parent="Spawns/PhysFanNoSwitch6" unique_id=533602986 instance=ExtResource("10_fo8jt")]
 position = Vector2(8, 8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "wind_dir"
 direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 90.0
 movement_locked = true
 
-[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch6" unique_id=1186140783 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_wg6ti")]
-physics_interpolation_mode = 2
+[node name="Distance" parent="Spawns/PhysFanNoSwitch6" unique_id=1186140783 instance=ExtResource("11_wg6ti")]
 position = Vector2(-264, 8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("14_whgv2")
 tag_name = "distance"
 lock_y = true
 
-[node name="PhysFanNoSwitch7" type="Area2D" parent="Spawns" unique_id=31524228 groups=["Entities", "PropSpawns"] instance=ExtResource("6_h0f0u")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="PhysFanNoSwitch7" parent="Spawns" unique_id=31524228 instance=ExtResource("6_h0f0u")]
 position = Vector2(3056, 2352)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("10_6rxio")
 prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
 properties = {
 "do_bubble": [false, 1, ""],
@@ -3476,33 +2303,20 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch7" unique_id=368131129 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="WindVector" parent="Spawns/PhysFanNoSwitch7" unique_id=368131129 instance=ExtResource("10_fo8jt")]
 position = Vector2(8, 8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "wind_dir"
 direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 90.0
 movement_locked = true
 
-[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch7" unique_id=511107550 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_wg6ti")]
-physics_interpolation_mode = 2
+[node name="Distance" parent="Spawns/PhysFanNoSwitch7" unique_id=511107550 instance=ExtResource("11_wg6ti")]
 position = Vector2(-264, 8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("14_whgv2")
 tag_name = "distance"
 lock_y = true
 
-[node name="PhysFanNoSwitch8" type="Area2D" parent="Spawns" unique_id=19759490 groups=["Entities", "PropSpawns"] instance=ExtResource("6_h0f0u")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="PhysFanNoSwitch8" parent="Spawns" unique_id=19759490 instance=ExtResource("6_h0f0u")]
 position = Vector2(3072, 2192)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("10_6rxio")
 prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
 properties = {
 "do_bubble": [false, 1, ""],
@@ -3514,32 +2328,19 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch8" unique_id=497290156 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="WindVector" parent="Spawns/PhysFanNoSwitch8" unique_id=497290156 instance=ExtResource("10_fo8jt")]
 position = Vector2(8, 8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "wind_dir"
 snap_degrees = 90.0
 movement_locked = true
 
-[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch8" unique_id=1352478966 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_wg6ti")]
-physics_interpolation_mode = 2
+[node name="Distance" parent="Spawns/PhysFanNoSwitch8" unique_id=1352478966 instance=ExtResource("11_wg6ti")]
 position = Vector2(296.2318, 8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("14_whgv2")
 tag_name = "distance"
 lock_y = true
 
-[node name="PhysFanNoSwitch9" type="Area2D" parent="Spawns" unique_id=1106811548 groups=["Entities", "PropSpawns"] instance=ExtResource("6_h0f0u")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="PhysFanNoSwitch9" parent="Spawns" unique_id=1106811548 instance=ExtResource("6_h0f0u")]
 position = Vector2(3072, 2208)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("10_6rxio")
 prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
 properties = {
 "do_bubble": [false, 1, ""],
@@ -3551,32 +2352,19 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch9" unique_id=716134697 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="WindVector" parent="Spawns/PhysFanNoSwitch9" unique_id=716134697 instance=ExtResource("10_fo8jt")]
 position = Vector2(8, 8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "wind_dir"
 snap_degrees = 90.0
 movement_locked = true
 
-[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch9" unique_id=965480819 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_wg6ti")]
-physics_interpolation_mode = 2
+[node name="Distance" parent="Spawns/PhysFanNoSwitch9" unique_id=965480819 instance=ExtResource("11_wg6ti")]
 position = Vector2(296.2318, 8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("14_whgv2")
 tag_name = "distance"
 lock_y = true
 
-[node name="PhysFanNoSwitch10" type="Area2D" parent="Spawns" unique_id=1924025575 groups=["Entities", "PropSpawns"] instance=ExtResource("6_h0f0u")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="PhysFanNoSwitch10" parent="Spawns" unique_id=1924025575 instance=ExtResource("6_h0f0u")]
 position = Vector2(3072, 2240)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("10_6rxio")
 prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
 properties = {
 "do_bubble": [false, 1, ""],
@@ -3588,32 +2376,19 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch10" unique_id=240001864 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="WindVector" parent="Spawns/PhysFanNoSwitch10" unique_id=240001864 instance=ExtResource("10_fo8jt")]
 position = Vector2(8, 8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "wind_dir"
 snap_degrees = 90.0
 movement_locked = true
 
-[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch10" unique_id=25285270 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_wg6ti")]
-physics_interpolation_mode = 2
+[node name="Distance" parent="Spawns/PhysFanNoSwitch10" unique_id=25285270 instance=ExtResource("11_wg6ti")]
 position = Vector2(296.2318, 8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("14_whgv2")
 tag_name = "distance"
 lock_y = true
 
-[node name="PhysFanNoSwitch11" type="Area2D" parent="Spawns" unique_id=1657343562 groups=["Entities", "PropSpawns"] instance=ExtResource("6_h0f0u")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="PhysFanNoSwitch11" parent="Spawns" unique_id=1657343562 instance=ExtResource("6_h0f0u")]
 position = Vector2(3072, 2256)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("10_6rxio")
 prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
 properties = {
 "do_bubble": [false, 1, ""],
@@ -3625,32 +2400,19 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch11" unique_id=790330997 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="WindVector" parent="Spawns/PhysFanNoSwitch11" unique_id=790330997 instance=ExtResource("10_fo8jt")]
 position = Vector2(8, 8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "wind_dir"
 snap_degrees = 90.0
 movement_locked = true
 
-[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch11" unique_id=913182064 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_wg6ti")]
-physics_interpolation_mode = 2
+[node name="Distance" parent="Spawns/PhysFanNoSwitch11" unique_id=913182064 instance=ExtResource("11_wg6ti")]
 position = Vector2(296.2318, 8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("14_whgv2")
 tag_name = "distance"
 lock_y = true
 
-[node name="PhysFanNoSwitch12" type="Area2D" parent="Spawns" unique_id=942982675 groups=["Entities", "PropSpawns"] instance=ExtResource("6_h0f0u")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="PhysFanNoSwitch12" parent="Spawns" unique_id=942982675 instance=ExtResource("6_h0f0u")]
 position = Vector2(3072, 2288)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("10_6rxio")
 prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
 properties = {
 "do_bubble": [false, 1, ""],
@@ -3662,32 +2424,19 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch12" unique_id=1879348485 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="WindVector" parent="Spawns/PhysFanNoSwitch12" unique_id=1879348485 instance=ExtResource("10_fo8jt")]
 position = Vector2(8, 8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "wind_dir"
 snap_degrees = 90.0
 movement_locked = true
 
-[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch12" unique_id=821919934 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_wg6ti")]
-physics_interpolation_mode = 2
+[node name="Distance" parent="Spawns/PhysFanNoSwitch12" unique_id=821919934 instance=ExtResource("11_wg6ti")]
 position = Vector2(296.2318, 8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("14_whgv2")
 tag_name = "distance"
 lock_y = true
 
-[node name="PhysFanNoSwitch13" type="Area2D" parent="Spawns" unique_id=1876268978 groups=["Entities", "PropSpawns"] instance=ExtResource("6_h0f0u")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="PhysFanNoSwitch13" parent="Spawns" unique_id=1876268978 instance=ExtResource("6_h0f0u")]
 position = Vector2(3072, 2304)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("10_6rxio")
 prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
 properties = {
 "do_bubble": [false, 1, ""],
@@ -3699,32 +2448,19 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch13" unique_id=438828240 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="WindVector" parent="Spawns/PhysFanNoSwitch13" unique_id=438828240 instance=ExtResource("10_fo8jt")]
 position = Vector2(8, 8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "wind_dir"
 snap_degrees = 90.0
 movement_locked = true
 
-[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch13" unique_id=1313585394 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_wg6ti")]
-physics_interpolation_mode = 2
+[node name="Distance" parent="Spawns/PhysFanNoSwitch13" unique_id=1313585394 instance=ExtResource("11_wg6ti")]
 position = Vector2(296.2318, 8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("14_whgv2")
 tag_name = "distance"
 lock_y = true
 
-[node name="PhysFanNoSwitch14" type="Area2D" parent="Spawns" unique_id=1448988768 groups=["Entities", "PropSpawns"] instance=ExtResource("6_h0f0u")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="PhysFanNoSwitch14" parent="Spawns" unique_id=1448988768 instance=ExtResource("6_h0f0u")]
 position = Vector2(3072, 2336)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("10_6rxio")
 prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
 properties = {
 "do_bubble": [false, 1, ""],
@@ -3736,32 +2472,19 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch14" unique_id=1919992711 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="WindVector" parent="Spawns/PhysFanNoSwitch14" unique_id=1919992711 instance=ExtResource("10_fo8jt")]
 position = Vector2(8, 8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "wind_dir"
 snap_degrees = 90.0
 movement_locked = true
 
-[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch14" unique_id=1042243942 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_wg6ti")]
-physics_interpolation_mode = 2
+[node name="Distance" parent="Spawns/PhysFanNoSwitch14" unique_id=1042243942 instance=ExtResource("11_wg6ti")]
 position = Vector2(296.2318, 8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("14_whgv2")
 tag_name = "distance"
 lock_y = true
 
-[node name="PhysFanNoSwitch15" type="Area2D" parent="Spawns" unique_id=1347693830 groups=["Entities", "PropSpawns"] instance=ExtResource("6_h0f0u")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="PhysFanNoSwitch15" parent="Spawns" unique_id=1347693830 instance=ExtResource("6_h0f0u")]
 position = Vector2(3072, 2352)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("10_6rxio")
 prop_path = "res://src/Prop/PhysFanNoSwitch.tscn"
 properties = {
 "do_bubble": [false, 1, ""],
@@ -3773,40 +2496,28 @@ properties = {
 overridden = Array[String](["id"])
 properties_version = 1
 
-[node name="WindVector" type="Area2D" parent="Spawns/PhysFanNoSwitch15" unique_id=1498888171 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("10_fo8jt")]
-physics_interpolation_mode = 2
+[node name="WindVector" parent="Spawns/PhysFanNoSwitch15" unique_id=1498888171 instance=ExtResource("10_fo8jt")]
 position = Vector2(8, 8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("12_jaqln")
 tag_name = "wind_dir"
 snap_degrees = 90.0
 movement_locked = true
 
-[node name="Distance" type="Area2D" parent="Spawns/PhysFanNoSwitch15" unique_id=1461224809 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("11_wg6ti")]
-physics_interpolation_mode = 2
+[node name="Distance" parent="Spawns/PhysFanNoSwitch15" unique_id=1461224809 instance=ExtResource("11_wg6ti")]
 position = Vector2(296.2318, 8)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("14_whgv2")
 tag_name = "distance"
 lock_y = true
 
-[node name="ConveyorSegment" type="MarginContainer" parent="Spawns" unique_id=1919856884 groups=["TriggerSpawns"] instance=ExtResource("9_l3pvj")]
-z_index = 999
-custom_minimum_size = Vector2(8, 8)
+[node name="ConveyorSegment" parent="Spawns" unique_id=1919856884 instance=ExtResource("9_l3pvj")]
 offset_left = 3088.0
 offset_top = 2272.0
 offset_right = 3408.0
 offset_bottom = 2288.0
-mouse_filter = 2
-script = ExtResource("8_wg6ti")
 trigger_path = "res://src/Trigger/Conveyor.tscn"
 properties = {
 "editor_hidden": [false, 1, ""],
 "id": ["ConveyorSegment", 4, ""],
 "move_dir": [Vector2(1, 0), 5, ""],
-"speed": [30.0, 3, ""],
+"speed": [70.0, 3, ""],
 "switch_reverses": [false, 1, ""],
 "toggled": [true, 1, ""]
 }
@@ -3814,21 +2525,35 @@ overridden = Array[String](["id", "move_dir", "speed"])
 properties_version = 1
 size_is_default = false
 
-[node name="ConveyorSegment3" type="MarginContainer" parent="Spawns" unique_id=858650412 groups=["TriggerSpawns"] instance=ExtResource("9_l3pvj")]
-z_index = 999
-custom_minimum_size = Vector2(8, 8)
+[node name="ConveyorSegment4" parent="Spawns" unique_id=495258771 instance=ExtResource("9_l3pvj")]
+offset_left = 2704.0
+offset_top = 2272.0
+offset_right = 3056.0
+offset_bottom = 2288.0
+trigger_path = "res://src/Trigger/Conveyor.tscn"
+properties = {
+"editor_hidden": [false, 1, ""],
+"id": ["ConveyorSegment1", 4, ""],
+"move_dir": [Vector2(-1, 0), 5, ""],
+"speed": [70.0, 3, ""],
+"switch_reverses": [false, 1, ""],
+"toggled": [true, 1, ""]
+}
+overridden = Array[String](["id", "speed"])
+properties_version = 1
+size_is_default = false
+
+[node name="ConveyorSegment2" parent="Spawns" unique_id=514578964 instance=ExtResource("9_l3pvj")]
 offset_left = 3088.0
 offset_top = 2368.0
 offset_right = 3408.0
 offset_bottom = 2384.0
-mouse_filter = 2
-script = ExtResource("8_wg6ti")
 trigger_path = "res://src/Trigger/Conveyor.tscn"
 properties = {
 "editor_hidden": [false, 1, ""],
 "id": ["ConveyorSegment", 4, ""],
 "move_dir": [Vector2(1, 0), 5, ""],
-"speed": [30.0, 3, ""],
+"speed": [70.0, 3, ""],
 "switch_reverses": [false, 1, ""],
 "toggled": [true, 1, ""]
 }
@@ -3836,43 +2561,17 @@ overridden = Array[String](["id", "move_dir", "speed"])
 properties_version = 1
 size_is_default = false
 
-[node name="ConveyorSegment4" type="MarginContainer" parent="Spawns" unique_id=495258771 groups=["TriggerSpawns"] instance=ExtResource("9_l3pvj")]
-z_index = 999
-custom_minimum_size = Vector2(8, 8)
-offset_left = 2704.0
-offset_top = 2272.0
-offset_right = 3056.0
-offset_bottom = 2288.0
-mouse_filter = 2
-script = ExtResource("8_wg6ti")
-trigger_path = "res://src/Trigger/Conveyor.tscn"
-properties = {
-"editor_hidden": [false, 1, ""],
-"id": ["ConveyorSegment1", 4, ""],
-"move_dir": [Vector2(-1, 0), 5, ""],
-"speed": [30.0, 3, ""],
-"switch_reverses": [false, 1, ""],
-"toggled": [true, 1, ""]
-}
-overridden = Array[String](["id", "speed"])
-properties_version = 1
-size_is_default = false
-
-[node name="ConveyorSegment5" type="MarginContainer" parent="Spawns" unique_id=1353522458 groups=["TriggerSpawns"] instance=ExtResource("9_l3pvj")]
-z_index = 999
-custom_minimum_size = Vector2(8, 8)
+[node name="ConveyorSegment5" parent="Spawns" unique_id=1173509003 instance=ExtResource("9_l3pvj")]
 offset_left = 2704.0
 offset_top = 2368.0
 offset_right = 3056.0
 offset_bottom = 2384.0
-mouse_filter = 2
-script = ExtResource("8_wg6ti")
 trigger_path = "res://src/Trigger/Conveyor.tscn"
 properties = {
 "editor_hidden": [false, 1, ""],
 "id": ["ConveyorSegment1", 4, ""],
 "move_dir": [Vector2(-1, 0), 5, ""],
-"speed": [30.0, 3, ""],
+"speed": [70.0, 3, ""],
 "switch_reverses": [false, 1, ""],
 "toggled": [true, 1, ""]
 }
@@ -3880,15 +2579,11 @@ overridden = Array[String](["id", "speed"])
 properties_version = 1
 size_is_default = false
 
-[node name="Water2" type="MarginContainer" parent="Spawns" unique_id=522270678 groups=["TriggerSpawns"] instance=ExtResource("9_l3pvj")]
-z_index = 999
-custom_minimum_size = Vector2(8, 8)
+[node name="Water2" parent="Spawns" unique_id=522270678 instance=ExtResource("9_l3pvj")]
 offset_left = 2704.0
 offset_top = 2288.0
 offset_right = 3408.0
 offset_bottom = 2384.0
-mouse_filter = 2
-script = ExtResource("8_wg6ti")
 trigger_path = "res://src/Trigger/Water.tscn"
 properties = {
 "editor_hidden": [false, 1, ""],
@@ -3903,135 +2598,12 @@ size_is_default = false
 
 [node name="Notes" type="Node2D" parent="." unique_id=1486197576]
 
-[node name="VanishingPoint" type="Area2D" parent="." unique_id=1745666426 groups=["VanishingPoints"] instance=ExtResource("12_6rxio")]
-physics_interpolation_mode = 2
-z_index = 999
+[node name="VanishingPoint" parent="." unique_id=1745666426 instance=ExtResource("12_6rxio")]
 position = Vector2(3008, 1856)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("20_rabni")
 
-[node name="SpawnPoint" type="Area2D" parent="." unique_id=1710023778 groups=["SpawnPoints"] instance=ExtResource("13_jaqln")]
-physics_interpolation_mode = 2
+[node name="SpawnPoint" parent="." unique_id=1710023778 instance=ExtResource("13_jaqln")]
 position = Vector2(3256, 1984)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("22_racfq")
 
-[node name="TitlePreview" type="Area2D" parent="." unique_id=2052223351 groups=["TitlePreviews"] instance=ExtResource("14_8m7p0")]
-z_index = 999
+[node name="TitlePreview" parent="." unique_id=2052223351 instance=ExtResource("14_8m7p0")]
 position = Vector2(1952, 2184)
-collision_layer = 16384
-collision_mask = 0
-script = ExtResource("20_rabni")
 zoom = 2.0
-
-[connection signal="body_entered" from="Triggers/KillBoundaryU" to="Triggers/KillBoundaryU" method="_on_body_entered"]
-[connection signal="body_entered" from="Triggers/KillBoundaryD" to="Triggers/KillBoundaryD" method="_on_body_entered"]
-[connection signal="body_entered" from="Triggers/KillBoundaryL" to="Triggers/KillBoundaryL" method="_on_body_entered"]
-[connection signal="body_entered" from="Triggers/KillBoundaryR" to="Triggers/KillBoundaryR" method="_on_body_entered"]
-[connection signal="gui_input" from="Spawns/Water" to="Spawns/Water" method="_on_gui_input"]
-[connection signal="gui_input" from="Spawns/Water1" to="Spawns/Water1" method="_on_gui_input"]
-[connection signal="input_event" from="Spawns/PhysFan" to="Spawns/PhysFan" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/PhysFan1" to="Spawns/PhysFan1" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/PhysFan2" to="Spawns/PhysFan2" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/PhysFan3" to="Spawns/PhysFan3" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/PhysFan4" to="Spawns/PhysFan4" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/PhysFan5" to="Spawns/PhysFan5" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/PhysFan6" to="Spawns/PhysFan6" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/PhysFan7" to="Spawns/PhysFan7" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/PhysFan8" to="Spawns/PhysFan8" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/PhysFan9" to="Spawns/PhysFan9" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko" to="Spawns/Gecko" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko1" to="Spawns/Gecko1" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko2" to="Spawns/Gecko2" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko3" to="Spawns/Gecko3" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko4" to="Spawns/Gecko4" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko5" to="Spawns/Gecko5" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko6" to="Spawns/Gecko6" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko7" to="Spawns/Gecko7" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko8" to="Spawns/Gecko8" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko9" to="Spawns/Gecko9" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko10" to="Spawns/Gecko10" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko11" to="Spawns/Gecko11" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko12" to="Spawns/Gecko12" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko13" to="Spawns/Gecko13" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko14" to="Spawns/Gecko14" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko15" to="Spawns/Gecko15" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko16" to="Spawns/Gecko16" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko17" to="Spawns/Gecko17" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko18" to="Spawns/Gecko18" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko19" to="Spawns/Gecko19" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko20" to="Spawns/Gecko20" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko21" to="Spawns/Gecko21" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko22" to="Spawns/Gecko22" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko23" to="Spawns/Gecko23" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko24" to="Spawns/Gecko24" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko25" to="Spawns/Gecko25" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko26" to="Spawns/Gecko26" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko27" to="Spawns/Gecko27" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko28" to="Spawns/Gecko28" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko29" to="Spawns/Gecko29" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko30" to="Spawns/Gecko30" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko31" to="Spawns/Gecko31" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko32" to="Spawns/Gecko32" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko33" to="Spawns/Gecko33" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko34" to="Spawns/Gecko34" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko35" to="Spawns/Gecko35" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko36" to="Spawns/Gecko36" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko37" to="Spawns/Gecko37" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko38" to="Spawns/Gecko38" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko39" to="Spawns/Gecko39" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko40" to="Spawns/Gecko40" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko41" to="Spawns/Gecko41" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko42" to="Spawns/Gecko42" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko43" to="Spawns/Gecko43" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko44" to="Spawns/Gecko44" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko45" to="Spawns/Gecko45" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko46" to="Spawns/Gecko46" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko47" to="Spawns/Gecko47" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko48" to="Spawns/Gecko48" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko49" to="Spawns/Gecko49" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko50" to="Spawns/Gecko50" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Crusher" to="Spawns/Crusher" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Crusher1" to="Spawns/Crusher1" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Crusher2" to="Spawns/Crusher2" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Crusher3" to="Spawns/Crusher3" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko51" to="Spawns/Gecko51" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko52" to="Spawns/Gecko52" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko53" to="Spawns/Gecko53" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko62" to="Spawns/Gecko62" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko63" to="Spawns/Gecko63" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko64" to="Spawns/Gecko64" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko65" to="Spawns/Gecko65" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko66" to="Spawns/Gecko66" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko67" to="Spawns/Gecko67" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko68" to="Spawns/Gecko68" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko69" to="Spawns/Gecko69" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko70" to="Spawns/Gecko70" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko71" to="Spawns/Gecko71" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko72" to="Spawns/Gecko72" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko73" to="Spawns/Gecko73" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko74" to="Spawns/Gecko74" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Gecko75" to="Spawns/Gecko75" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/PhysFanNoSwitch" to="Spawns/PhysFanNoSwitch" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/PhysFanNoSwitch1" to="Spawns/PhysFanNoSwitch1" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/PhysFanNoSwitch2" to="Spawns/PhysFanNoSwitch2" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/PhysFanNoSwitch3" to="Spawns/PhysFanNoSwitch3" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/PhysFanNoSwitch4" to="Spawns/PhysFanNoSwitch4" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/PhysFanNoSwitch5" to="Spawns/PhysFanNoSwitch5" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/PhysFanNoSwitch6" to="Spawns/PhysFanNoSwitch6" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/PhysFanNoSwitch7" to="Spawns/PhysFanNoSwitch7" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/PhysFanNoSwitch8" to="Spawns/PhysFanNoSwitch8" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/PhysFanNoSwitch9" to="Spawns/PhysFanNoSwitch9" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/PhysFanNoSwitch10" to="Spawns/PhysFanNoSwitch10" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/PhysFanNoSwitch11" to="Spawns/PhysFanNoSwitch11" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/PhysFanNoSwitch12" to="Spawns/PhysFanNoSwitch12" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/PhysFanNoSwitch13" to="Spawns/PhysFanNoSwitch13" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/PhysFanNoSwitch14" to="Spawns/PhysFanNoSwitch14" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/PhysFanNoSwitch15" to="Spawns/PhysFanNoSwitch15" method="_on_input_event"]
-[connection signal="gui_input" from="Spawns/ConveyorSegment" to="Spawns/ConveyorSegment" method="_on_gui_input"]
-[connection signal="gui_input" from="Spawns/ConveyorSegment3" to="Spawns/ConveyorSegment3" method="_on_gui_input"]
-[connection signal="gui_input" from="Spawns/ConveyorSegment4" to="Spawns/ConveyorSegment4" method="_on_gui_input"]
-[connection signal="gui_input" from="Spawns/ConveyorSegment5" to="Spawns/ConveyorSegment5" method="_on_gui_input"]
-[connection signal="gui_input" from="Spawns/Water2" to="Spawns/Water2" method="_on_gui_input"]
