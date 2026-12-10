@@ -219,20 +219,20 @@ func animate(delta):
 
 	var conditions = {
 		"edge":
-			(!absolute_left && !edge_left && absolute_right && look_left && !left_walkable_positive_slope && !left_edge_is_world) || \
+			((!absolute_left && !edge_left && absolute_right && look_left && !left_walkable_positive_slope && !left_edge_is_world) || \
 			(absolute_left && !edge_right && !absolute_right && look_right && !right_walkable_negative_slope && !right_edge_is_world) || \
 			(!left_edge_is_world && right_walkable_negative_slope && look_left) || \
-			(left_walkable_positive_slope && !right_edge_is_world && look_right),
+			(left_walkable_positive_slope && !right_edge_is_world && look_right)) && !pc.is_crouching,
 		"edge_front":
 			((absolute_left && !edge_right && !absolute_right && look_left && !right_walkable_negative_slope && !right_edge_is_world) || \
 			(!absolute_left && !edge_left && absolute_right && look_right && !left_walkable_positive_slope && !left_edge_is_world) || \
 			(left_walkable_positive_slope && !right_edge_is_world && look_left) || \
-			(!left_edge_is_world && right_walkable_negative_slope && look_right)) && !do_edge_turn,
+			(!left_edge_is_world && right_walkable_negative_slope && look_right)) && !do_edge_turn && !pc.is_crouching,
 		"edge_turn":
 			((absolute_left && !edge_right && !absolute_right && look_left && !right_walkable_negative_slope && !right_edge_is_world) || \
 			(!absolute_left && !edge_left && absolute_right && look_right && !left_walkable_positive_slope && !left_edge_is_world) || \
 			(left_walkable_positive_slope && !right_edge_is_world && look_left) || \
-			(!left_edge_is_world && right_walkable_negative_slope && look_right)) && do_edge_turn,
+			(!left_edge_is_world && right_walkable_negative_slope && look_right)) && do_edge_turn && !pc.is_crouching,
 		"stand":
 			(stand_close_left && edge_left && edge_right && stand_close_right && !pc.is_crouching),
 		"crouch":
@@ -379,29 +379,25 @@ func animate(delta):
 
 	match ap.current_animation: #do not use elif here
 		"edge":
-			next_animations = check_and_append_animations(["edge", "edge_front", "edge_turn", "stand_close", "up_slope", "down_slope", "slight_up_slope", "slight_down_slope"], conditions, next_animations)
+			next_animations = check_and_append_animations(["edge", "edge_front", "edge_turn", "crouch", "stand_close", "up_slope", "down_slope", "slight_up_slope", "slight_down_slope"], conditions, next_animations)
 			if pc.move_dir.x != 0.0 and next_animations == []: #last case
 				next_animations = check_and_append_moving_animations(next_animations)
 
 		"edge_front":
-			next_animations = check_and_append_animations(["edge", "stand_close", "stand_close_reverse", "up_slope", "down_slope", "slight_up_slope", "slight_down_slope"], conditions, next_animations)
+			next_animations = check_and_append_animations(["edge", "crouch", "stand_close", "stand_close_reverse", "up_slope", "down_slope", "slight_up_slope", "slight_down_slope"], conditions, next_animations)
 			if conditions["edge_turn"] or conditions["edge_front"]:
 				next_animations.append("edge_front")
 			if stand_close_left and stand_close_right and !pc.is_crouching: #exception to condition
 				next_animations.append("stand")
-			if stand_close_left and stand_close_right and pc.is_crouching: #exception to condition
-				next_animations.append("crouch")
 			if pc.move_dir.x != 0.0 and next_animations == []: #last case
 				next_animations = check_and_append_moving_animations(next_animations)
 
 		"edge_turn":
-			next_animations = check_and_append_animations(["edge", "stand_close", "stand_close_reverse", "up_slope", "down_slope", "slight_up_slope", "slight_down_slope"], conditions, next_animations)
+			next_animations = check_and_append_animations(["edge", "crouch", "stand_close", "stand_close_reverse", "up_slope", "down_slope", "slight_up_slope", "slight_down_slope"], conditions, next_animations)
 			if conditions["edge_turn"] or conditions["edge_front"]:
 				next_animations.append("edge_turn")
 			if stand_close_left and stand_close_right and !pc.is_crouching: #exception to condition
 				next_animations.append("stand")
-			if stand_close_left and stand_close_right and pc.is_crouching: #exception to condition
-				next_animations.append("crouch")
 			if pc.move_dir.x != 0.0 and next_animations == []: #last case
 				next_animations = check_and_append_moving_animations(next_animations)
 
