@@ -2,6 +2,8 @@ extends Node #TODO: this script needs major cleanup
 
 const INVENTORY_ICON = preload("res://src/UI/Inventory/InventoryIcon.tscn")
 const GUN_SHOP = preload("res://src/UI/Shop/GunShop.tscn")
+const FACE_DIR = "res://assets/Face/"
+const DEFAULT_EXPRESSION = "Neutral"
 
 @onready var w = get_tree().get_root().get_node("World")
 @onready var pc = f.pc()
@@ -22,8 +24,8 @@ func parse_command(string, command_is_first):
 	#print("argument: ", argument)
 
 	match await function:
-		#/face, (sprite_name)
-		#changes face_sprite to the specified file
+		#/face, (face), (optional expression)
+		#changes face_sprite to assets/Face/<face>/<expression>.png, Neutral if no expression is given
 		"face":
 			await face(argument, command_is_first)
 		#/flipface, (string: direction)
@@ -41,9 +43,12 @@ func parse_command(string, command_is_first):
 		"hideface":
 			db.hide_name()
 			await hide_face()
-		"newchar": #/newchar, (face), (name)
+		"newchar": #/newchar, (face), (name), (optional expression)
 			var a = string.split(",")
-			face(a[1].to_lower(), command_is_first)
+			if a.size() < 3:
+				printerr("COMMAND ERROR: /newchar needs a face and a name: ", string)
+				return
+			face(a[1] + ("," + a[3] if a.size() > 3 else ""), command_is_first)
 			db.display_name(a[2].to_lower())
 			var npc_path = "res://src/Actor/NPC/%s.tscn" % a[1].capitalize()
 			if ResourceLoader.exists(npc_path):
@@ -211,15 +216,11 @@ func face(string, command_is_first):
 		printerr("COMMAND ERROR: no npc given for /face")
 		return
 	var n_face = string.split(",", true, 1)
-	var id =  n_face[0]
-	var expression = 0
-	if n_face.size() > 1:
-		expression = int(n_face[1])
+	var id = n_face[0].strip_edges()
+	var expression = n_face[1].strip_edges() if n_face.size() > 1 else ""
 
 	face_node.visible = true
-	face_sprite.texture = load("res://assets/Face/%s.png" % id.capitalize())
-	face_sprite.hframes = face_sprite.texture.get_width() / 48
-	face_sprite.frame = expression
+	face_sprite.texture = load_face_texture(id, expression)
 	if !command_is_first: #run the full version if it's not the first command
 		var change_was_needed = db.change_background(db.get_node("NPC"))
 		db.dl.text = ""
@@ -231,6 +232,34 @@ func face(string, command_is_first):
 		await db.get_node("AnimationPlayer").animation_finished
 
 
+
+
+#Faces are folders with one 48x48 png per expression: assets/Face/<Face>/<Expression>.png.
+#Names match case-insensitively. No expression, or one the face doesn't have, uses Neutral.
+func load_face_texture(id: String, expression: String) -> Texture2D:
+	var folder = find_resource_name(FACE_DIR, id + "/")
+	if folder == "":
+		printerr("COMMAND ERROR: no face folder %s%s" % [FACE_DIR, id])
+		return null
+	var path = FACE_DIR + folder
+	if expression == "":
+		expression = DEFAULT_EXPRESSION
+	var file = find_resource_name(path, expression + ".png")
+	if file == "" and expression.nocasecmp_to(DEFAULT_EXPRESSION) != 0:
+		printerr("COMMAND ERROR: face %s has no expression %s, using %s" % [folder, expression, DEFAULT_EXPRESSION])
+		file = find_resource_name(path, DEFAULT_EXPRESSION + ".png")
+	if file == "":
+		printerr("COMMAND ERROR: face %s has no %s.png" % [folder, DEFAULT_EXPRESSION])
+		return null
+	return load(path + file)
+
+#The entry of dir named wanted (case-insensitive), as list_directory spells it; folders end in "/". "" if none.
+#list_directory rather than DirAccess so it also works in exported builds, where pngs are remapped.
+func find_resource_name(dir: String, wanted: String) -> String:
+	for n in ResourceLoader.list_directory(dir):
+		if n.nocasecmp_to(wanted) == 0:
+			return n
+	return ""
 
 
 func flip_face(argument):

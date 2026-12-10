@@ -26,6 +26,9 @@ metadata/_snap_count = 12
 [node name="NTest" type="Node2D" unique_id=1165197377]
 script = ExtResource("1_4q70l")
 level_name = "NTest"
+dialog_json = "res://src/Dialog/NTest.json"
+mission_level_update = "res://src/Mission/NTest.json"
+debug_main_mission_stage_name = "dialog_system_demo_start"
 controller_color_gradient = SubResource("Gradient_iuj41")
 
 [node name="LevelLimiter" type="MarginContainer" parent="." unique_id=10937438 instance=ExtResource("2_l4x61")]
@@ -95,26 +98,33 @@ collision_mask = 0
 script = ExtResource("8_nhtl7")
 actor_path = "res://src/Actor/NPC/Lucille.tscn"
 properties = {
-"avoid_distance": [64.0, 3, ""],
-"flee_distance": [128.0, 3, ""],
-"flee_startle_time": [0.4, 3, ""],
-"follow_catch_up_distance": [96.0, 3, ""],
-"follow_distance": [32.0, 3, ""],
-"follow_start_distance": [56.0, 3, ""],
 "id": ["Lucille", 4, ""],
-"jump_chance": [0.5, 3, ""],
-"jump_height": [16.0, 3, ""],
-"near_distance": [64.0, 3, ""],
-"near_leave_distance": [160.0, 3, ""],
-"near_trigger_distance": [64.0, 3, ""],
-"reaction_time": [0.3, 3, ""],
 "run_speed": [Vector2(100, 50), 5, ""],
 "running": [false, 1, ""],
-"starting_state": ["wander_platform_jump", 4, "idle,wander_platform,wander_platform_jump,wander_waypoint,wander_waypoint_jump,patrol,patrol_constant,face_player,follow_player,avoid_player,flee_player,away"],
+"starting_state": ["face_player", 4, "idle,wander_platform,wander_platform_jump,wander_waypoint,wander_waypoint_jump,patrol,patrol_constant,face_player,follow_player,avoid_player,flee_player,away"],
 "walk_speed": [Vector2(50, 50), 5, ""],
-"when_player_near": ["flee", 4, "none,follow,avoid,flee"]
+"when_player_near": ["none", 4, "none,follow,avoid,flee"]
 }
 overridden = Array[String](["starting_state", "id", "when_player_near"])
+properties_version = 1
+
+[node name="Ben" type="Area2D" parent="Spawns" unique_id=931836808 groups=["ActorSpawns", "Entities"] instance=ExtResource("7_rh8u6")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(2168, 2208)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_nhtl7")
+actor_path = "res://src/Actor/NPC/Ben.tscn"
+properties = {
+"id": ["Ben", 4, ""],
+"run_speed": [Vector2(100, 50), 5, ""],
+"running": [false, 1, ""],
+"starting_state": ["idle", 4, "idle,wander_platform,wander_platform_jump,wander_waypoint,wander_waypoint_jump,patrol,patrol_constant,face_player,follow_player,avoid_player,flee_player,away"],
+"walk_speed": [Vector2(50, 50), 5, ""],
+"when_player_near": ["none", 4, "none,follow,avoid,flee"]
+}
+overridden = Array[String](["id"])
 properties_version = 1
 
 [node name="Waypoints" type="Node2D" parent="." unique_id=1140943479]

@@ -1,0 +1,33 @@
+{
+	"ben_intro":
+	"
+	/newchar,ben,Ben,talk Oh, hey! You're here for the dialog system demo, right?
+	/face,ben,think Hmm, I've been waiting all day for someone to show up.
+	/face,ben,sad ...Okay, maybe not ALL day. But a good chunk of it.
+	/face,ben Go say hi to Lucille too. She knows more about this stuff than I do.
+	",
+
+	"ben_repeat":
+	"
+	/newchar,ben,Ben Have you talked to Lucille yet?
+	She's just over there. You can't miss her.
+	",
+
+
+
+	"lucille_intro":
+	"
+	/newchar,lucille,Lucille Hello there. Ben sent you over, didn't he?
+	This place is where we try out new ways of talking to people.
+	/options,What's_new?,Nothing,Bye What would you like to know?
+	/db,0 Faces can change expression mid-conversation now. Ask Ben, he's very expressive. /udb
+	/db,1 Fair enough. Not everyone is curious. /udb
+	/db,2 Take care, then. /eb
+	/m Come back whenever you like.
+	",
+
+	"lucille_repeat":
+	"
+	/newchar,lucille,Lucille Still here? There's more to see once the demo gets going.
+	",
+}
