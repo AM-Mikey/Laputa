@@ -11,7 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://bdy1084g0hduo" path="res://assets/UI/Options/IconReturn.png" id="9_21f88"]
 
 [node name="KeyGuide" type="MarginContainer" unique_id=221245866]
-offset_right = 512.0
+offset_right = 784.0
 offset_bottom = 288.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -122,6 +122,12 @@ theme_override_colors/font_color = Color(0.9529412, 0.69411767, 0.19215687, 1)
 theme_override_fonts/font = ExtResource("4_ebs2p")
 text = "Level Up / Down"
 
+[node name="Name11" type="Label" parent="Margin/HBox/VBox/Scroll/HBox/VBox" unique_id=858150979]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9529412, 0.69411767, 0.19215687, 1)
+theme_override_fonts/font = ExtResource("4_ebs2p")
+text = "Restore Ammo / HP"
+
 [node name="Control" type="Control" parent="Margin/HBox/VBox/Scroll/HBox" unique_id=696369607]
 custom_minimum_size = Vector2(8, 0)
 layout_mode = 2
@@ -174,6 +180,11 @@ text = "F1 / F2"
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_ebs2p")
 text = "PageUp / PageDown"
+
+[node name="Key11" type="Label" parent="Margin/HBox/VBox/Scroll/HBox/VBox2" unique_id=449504557]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_ebs2p")
+text = "Home / End"
 
 [node name="Return" type="Button" parent="Margin/HBox" unique_id=292136336]
 unique_name_in_owner = true

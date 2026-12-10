@@ -11,7 +11,8 @@ extends Node
 
 func state_process(_delta):
 	pc.move_dir.x = sign(mm.move_target.x - pc.position.x) #get direction to move
-	pc.look_dir.x = pc.move_dir.x
+	if pc.move_dir.x != 0.0: #already at the target: keep the current facing
+		pc.look_dir.x = pc.move_dir.x
 	pc.velocity = calc_velocity()
 	pc.move_and_slide()
 	var new_velocity = pc.velocity

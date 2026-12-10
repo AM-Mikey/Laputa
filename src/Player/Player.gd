@@ -4,6 +4,7 @@ class_name Player
 
 #const POPUP = preload("res://src/UI/PopupText.tscn")
 const EXPLOSION = preload("res://src/Effect/Explosion.tscn")
+const WATER_PIXEL_SNAP = preload("res://src/Utility/WaterPixelSnap.gd")
 const DEATH_CAMERA = preload("res://src/UI/DeathScreen/DeathCamera.tscn")
 const EXPERIENCE_GET = preload("res://src/Effect/ExperienceGet.tscn")
 const HEART_GET = preload("res://src/Effect/HeartGet.tscn")
@@ -39,7 +40,10 @@ var enemies_touching: Array = []
 var is_on_ssp: bool = false
 var is_crouching: bool = false
 var forbid_crouching: bool = false
-var is_in_water: bool = false
+var is_in_water: bool = false:
+	set(val):
+		is_in_water = val
+		WATER_PIXEL_SNAP.set_active(self, val) #keeps the sprite crisp under the water distortion
 var is_in_coyote: bool = false
 var load_zones_inside: Array = []
 var wind_areas_inside: Array = []
@@ -49,7 +53,9 @@ var do_bubbles: bool = true
 
 
 var item_array: Array[Item]
-var topic_array: Array[Topic] #[load("res://src/Dialog/Topic/Dinero.tres")]
+var topic_array: Array[Topic] #known topics in the order they were learned; follows known_topics, change it with learn_topic()
+var known_topics: Dictionary = {} #{topic_id: [paragraph_id, ...]} what the book knows about each topic, saved with player data
+var read_conversations: Dictionary = {} #{level_name: {conversation_name: true}} conversations the player has finished, saved with player data
 var inspect_target: Node = null
 var experience_number: Node = null
 var damage_number: Node = null
@@ -198,8 +204,43 @@ func hit_again(): #TODO: prioritize this for all forms of damage, not just enemi
 	hit(toughtest_damage, knockback_direction, toughest_enemy.get_node("Hitbox"))
 
 
+func revive():
+	if not dead or not mm.has_grounded_position:
+		return false
+
+	global_position = mm.last_grounded_position
+
+	velocity = Vector2.ZERO
+	move_dir = Vector2.ZERO
+	mm.knockback_velocity = Vector2.ZERO
+
+
+	# not sure if these are needed actually,
+	# but these are sort of edge cases with collision that can occur
+	# if the player dies while jumping or crouching
+	mm.disable_collision_shapes([$JumpCollision, $CrouchingCollision])
+	mm.enable_collision_shapes([$CollisionShape2D])
+
+
+	# Show the player and their guns again
+	show()
+	guns.show()
+
+	# Restore the flags
+	hp = max_hp
+	dead = false
+	inp.can_act = true
+	mm.change_state("run", false)
+	do_iframes()
+
+	return true
+
+
+
 func die(via_kill_box = false):
 	if !dead:
+		# if mm.has_grounded_position:
+		# 	print("Last grounded position: ", mm.last_grounded_position)
 		inp.can_act = false
 		dead = true
 		mm.get_node("States/Death").die_via_kill_box = via_kill_box
@@ -235,9 +276,10 @@ func die(via_kill_box = false):
 
 func _on_IframeTimer_timeout() -> void:
 	if dead: return
+	$EffectPlayer.stop()
+	if mm.current_state == mm.states["fly"]: return
 	invincible = false
 	emit_signal("invincibility_end")
-	$EffectPlayer.stop()
 	if !enemies_touching.is_empty():
 		hit_again()
 
@@ -346,10 +388,62 @@ func setup_hud():
 	emit_signal("guns_updated", guns.get_children(), "set_up")
 	emit_signal("money_updated", money)
 
+#Entries are topic ids ("topic", "Topic" works too), optionally with a paragraph: "topic:paragraph"
 func setup_topics(topic_string_array):
 	for t in topic_string_array:
-		var topic = load("res://src/Dialog/Topic/%s.tres" % t)
+		var parts = t.split(":")
+		learn_topic(parts[0], parts[1] if parts.size() > 1 else "basic")
+
+
+func learn_topic(topic_id: String, paragraph := "basic") -> bool:
+	topic_id = topic_id.strip_edges().to_snake_case()
+	var topic = Topic.load_by_id(topic_id)
+	if topic == null:
+		return false
+	if paragraph != "basic" and !topic.has_paragraph(paragraph):
+		printerr("ERROR: topic %s has no paragraph %s, teaching only basic" % [topic_id, paragraph])
+		paragraph = "basic"
+	var is_new = false
+	if !known_topics.has(topic_id):
+		known_topics[topic_id] = []
 		topic_array.append(topic)
+		is_new = true
+	for p in ["basic", paragraph]:
+		if !known_topics[topic_id].has(p):
+			known_topics[topic_id].append(p)
+			is_new = true
+	return is_new
+
+func knows_topic(topic_id: String) -> bool:
+	return known_topics.has(topic_id.to_snake_case())
+
+func get_known_topic(topic_id: String) -> Topic:
+	topic_id = topic_id.to_snake_case()
+	for t in topic_array:
+		if t.get_id() == topic_id:
+			return t
+	return null
+
+func get_known_paragraphs(topic_id: String) -> Array:
+	return known_topics.get(topic_id.to_snake_case(), [])
+
+func set_known_topics(saved: Dictionary):
+	known_topics = {}
+	topic_array.clear()
+	for topic_id in saved:
+		var topic = Topic.load_by_id(topic_id)
+		if topic == null:
+			continue
+		known_topics[topic_id] = Array(saved[topic_id]).duplicate()
+		topic_array.append(topic)
+
+func mark_conversation_read(level_name: String, conversation_name: String):
+	if !read_conversations.has(level_name):
+		read_conversations[level_name] = {}
+	read_conversations[level_name][conversation_name] = true
+
+func has_read_conversation(level_name: String, conversation_name: String) -> bool:
+	return read_conversations.has(level_name) and read_conversations[level_name].has(conversation_name)
 
 func setup_items(item_string_array):
 	for i in item_string_array:

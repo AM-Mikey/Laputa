@@ -79,6 +79,7 @@ SaveSystem="*res://src/Utility/SaveSystem.gd"
 f="*res://src/Utility/Finder.gd"
 vs="*res://src/Utility/ViewportScaler.gd"
 inp="*res://src/Utility/InputSystem.gd"
+TextInputGuard="*res://src/Utility/TextInputGuard.gd"
 RenderAlign="*res://src/RenderAlign/RenderAlign.tscn"
 ms="*res://src/Mission/MissionSystem.gd"
 oup="*res://src/Utility/OutputSystem.gd"
@@ -91,6 +92,10 @@ window/size/viewport_width=960
 window/size/viewport_height=540
 window/size/window_width_override=1280
 window/size/window_height_override=720
+
+[dotnet]
+
+project/assembly_name="Laputa"
 
 [editor]
 
@@ -328,6 +333,16 @@ debug_triggers={
 debug_quit={
 "deadzone": 0.5,
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":4194313,"physical_keycode":0,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+debug_ammo_restore={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":4194317,"physical_keycode":0,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+debug_heal={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":4194318,"physical_keycode":0,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
 ]
 }
 debug_editor={

@@ -1,20 +1,48 @@
 [gd_scene format=3 uid="uid://blt3yjc2ltvwv"]
 
 [ext_resource type="Script" uid="uid://bks7sfy37mf1" path="res://src/Effect/WindFan.gd" id="1_34ngb"]
-[ext_resource type="Texture2D" uid="uid://clac11f28uoj8" path="res://assets/Effect/Droplet.png" id="2_1mbxl"]
+[ext_resource type="Texture2D" uid="uid://brbjufe836t78" path="res://assets/Effect/Wind.png" id="3_1mbxl"]
+[ext_resource type="Shader" uid="uid://s4gstnappndp" path="res://src/Effect/WindFanParticle.gdshader" id="3_wfshd"]
 
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_vt20v"]
-particles_animation = true
-particles_anim_h_frames = 7
-particles_anim_v_frames = 1
-particles_anim_loop = false
+[sub_resource type="Gradient" id="Gradient_gust"]
+offsets = PackedFloat32Array(0, 0.3, 0.55, 1)
+colors = PackedColorArray(0, 1, 1, 0, 0, 1, 1, 0.6, 0.25, 1, 1, 1, 1, 1, 1, 1)
 
-[sub_resource type="Gradient" id="Gradient_34ngb"]
-offsets = PackedFloat32Array(0, 0.2199211, 0.6499014, 1)
-colors = PackedColorArray(1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_gust"]
+gradient = SubResource("Gradient_gust")
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_34ngb"]
-gradient = SubResource("Gradient_34ngb")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_windfan"]
+shader = ExtResource("3_wfshd")
+shader_parameter/particles_anim_h_frames = 7
+shader_parameter/particles_anim_v_frames = 1
+shader_parameter/particles_anim_loop = false
+shader_parameter/column_rect = Vector4(0, 0, 0, 0)
+shader_parameter/column_axis = Vector2(1, 0)
+shader_parameter/column_dir = Vector2(1, 0)
+shader_parameter/side_fade = 3.0
+shader_parameter/end_fade = 2.0
+shader_parameter/start_fade = 6.0
+shader_parameter/far_fade = 12.0
+shader_parameter/use_color_ramp = false
+shader_parameter/use_gusts = true
+shader_parameter/gust_ramp = SubResource("GradientTexture1D_gust")
+shader_parameter/gust_length = 80.0
+shader_parameter/gust_contrast = 1.0
+shader_parameter/gust_bias = 0.0
+shader_parameter/gust_detail = 0.12
+shader_parameter/gust_clock = 0.0
+shader_parameter/gust_seed = 0.0
+shader_parameter/particle_speed = 100.0
+shader_parameter/particle_lifetime = 1.0
+shader_parameter/wobble_amplitude = 4.0
+shader_parameter/wobble_strength_min = 0.5
+shader_parameter/wobble_wavelength = 56.0
+shader_parameter/wobble_wavelength_jitter = 0.15
+shader_parameter/wobble_phase = 0.0
+shader_parameter/wobble_phase_randomness = 1.0
+shader_parameter/wobble_grow = 0.5
+shader_parameter/fade_additive = 0.7
+shader_parameter/dither_fade = false
 
 [sub_resource type="Curve" id="Curve_1mbxl"]
 _limits = [-1.0, 1.0, 0.0, 1.0]
@@ -34,12 +62,11 @@ gravity = Vector3(0, 0, 0)
 tangential_accel_min = 400.0
 tangential_accel_max = 400.0
 tangential_accel_curve = SubResource("CurveTexture_1mbxl")
-color_ramp = SubResource("GradientTexture1D_34ngb")
+color = Color(1, 1, 1, 0.5019608)
+hue_variation_min = -2.2351742e-08
+hue_variation_max = -2.2351742e-08
 anim_speed_min = 1.0
 anim_speed_max = 1.0
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_mxmsw"]
-gradient = SubResource("Gradient_34ngb")
 
 [sub_resource type="Curve" id="Curve_34ngb"]
 _limits = [-1.0, 1.0, 0.0, 1.0]
@@ -59,26 +86,31 @@ gravity = Vector3(0, 0, 0)
 tangential_accel_min = 400.0
 tangential_accel_max = 400.0
 tangential_accel_curve = SubResource("CurveTexture_xo7v3")
-color_ramp = SubResource("GradientTexture1D_mxmsw")
+color = Color(1, 1, 1, 0.5019608)
+hue_variation_min = -2.2351742e-08
+hue_variation_max = -2.2351742e-08
 anim_speed_min = 1.0
 anim_speed_max = 1.0
 
 [node name="WindFan" type="Node2D" unique_id=1938051302]
 script = ExtResource("1_34ngb")
+wobble_amplitude = 5.0
+wobble_phase_randomness = 0.1
+spread_end_offset = 3.5
 
-[node name="Left" type="GPUParticles2D" parent="." unique_id=1101893503]
-material = SubResource("CanvasItemMaterial_vt20v")
+[node name="Left" type="GPUParticles2D" parent="." unique_id=1627259063]
+material = SubResource("ShaderMaterial_windfan")
 amount = 32
-texture = ExtResource("2_1mbxl")
+texture = ExtResource("3_1mbxl")
 lifetime = 3.0
 fixed_fps = 0
 draw_order = 0
 process_material = SubResource("ParticleProcessMaterial_vt20v")
 
-[node name="Right" type="GPUParticles2D" parent="." unique_id=1344108504]
-material = SubResource("CanvasItemMaterial_vt20v")
+[node name="Right" type="GPUParticles2D" parent="." unique_id=1814613523]
+material = SubResource("ShaderMaterial_windfan")
 amount = 32
-texture = ExtResource("2_1mbxl")
+texture = ExtResource("3_1mbxl")
 lifetime = 3.0
 fixed_fps = 0
 draw_order = 0

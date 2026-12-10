@@ -205,6 +205,7 @@ func exit():
 		f.pc().get_node("PlayerCamera").enabled = true
 		f.pc().get_node("PlayerCamera").make_current()
 		f.pc().get_node("PlayerCamera").reset()
+		f.pc().setup_hud()
 	#set_entities_pickable(false)
 	await w.spawn_entities()
 	w.setup_missions(false, "code")
@@ -707,6 +708,7 @@ func set_actor_spawn(actor_path, pos):
 	actor_spawn.initialize()
 	if actor_spawn.properties.has("difficulty") && active_button:
 		actor_spawn.properties["difficulty"] = [active_button.enemy_difficulty, TYPE_INT, ""]
+		SpawnProperties.mark_overridden(actor_spawn, "difficulty")
 		actor_spawn.get_node("Sprite2D").texture = actor.get("TX_%s" %active_button.enemy_difficulty)
 	actor.free()
 	inspector.on_selected(actor_spawn, "actor_spawn", true)
@@ -874,10 +876,12 @@ func paste_actor_spawn(pos):
 	var original = inspector.copied_entity
 	var actor_spawn = original.duplicate()
 	actor_spawn.properties = original.properties.duplicate(true)
+	actor_spawn.overridden = original.overridden.duplicate()
 	spawn_collection.add_child(actor_spawn)
 	set_pasted_owner(actor_spawn)
 	actor_spawn.global_position = (pos * 16) + Vector2i(8, 16)
 	actor_spawn.properties["id"] = [actor_spawn.name, TYPE_STRING, ""]
+	SpawnProperties.mark_overridden(actor_spawn, "id")
 	var actor = load(actor_spawn.actor_path).instantiate()
 	actor_spawn.setup_vus(actor)
 	actor.free()
@@ -893,10 +897,12 @@ func paste_prop_spawn(pos):
 	var original = inspector.copied_entity
 	var prop_spawn = original.duplicate()
 	prop_spawn.properties = original.properties.duplicate(true)
+	prop_spawn.overridden = original.overridden.duplicate()
 	spawn_collection.add_child(prop_spawn, true)
 	set_pasted_owner(prop_spawn)
 	prop_spawn.global_position = (pos * 16)
 	prop_spawn.properties["id"] = [prop_spawn.name, TYPE_STRING, ""]
+	SpawnProperties.mark_overridden(prop_spawn, "id")
 	var prop = load(prop_spawn.prop_path).instantiate()
 	prop_spawn.setup_vus(prop)
 	prop.free()
@@ -912,10 +918,12 @@ func paste_trigger_spawn(pos):
 	var original = inspector.copied_entity
 	var trigger_spawn = original.duplicate()
 	trigger_spawn.properties = original.properties.duplicate(true)
+	trigger_spawn.overridden = original.overridden.duplicate()
 	spawn_collection.add_child(trigger_spawn)
 	set_pasted_owner(trigger_spawn)
 	trigger_spawn.global_position = (pos * 16)
 	trigger_spawn.properties["id"] = [trigger_spawn.name, TYPE_STRING, ""]
+	SpawnProperties.mark_overridden(trigger_spawn, "id")
 	var trigger = load(trigger_spawn.trigger_path).instantiate()
 	trigger_spawn.setup_vus(trigger)
 	trigger.free()

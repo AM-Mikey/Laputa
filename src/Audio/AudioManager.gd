@@ -319,7 +319,8 @@ func clear_player_by_node(player_node):
 		if s[0] == player_node:
 			sfx_queue.erase(s)
 	pos_actors.erase(player_node)
-	player_node.queue_free()
+	if is_instance_valid(player_node): #may already be freed, e.g. evicted by the sfx_player_max cap
+		player_node.queue_free()
 
 #change the volume of a playing sfx (same 0-1 scale as play()'s volume)
 func set_player_volume(player, volume: float):

@@ -7,7 +7,7 @@ var end_time = 1.0
 var state = "normal"
 
 func _ready():
-	gravity = 100
+	#gravity = 100
 	home = global_position
 	is_wind_affected = true
 	speed = Vector2(10, 10)

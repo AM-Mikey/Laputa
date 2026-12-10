@@ -81,6 +81,8 @@ tile_set = ExtResource("5_x5hxt")
 [node name="Spawns" type="Node2D" parent="." unique_id=751148410]
 
 [node name="Water" parent="Spawns" unique_id=841179443 instance=ExtResource("9_wm2il")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 offset_left = 2224.0
 offset_top = 1840.0
@@ -96,6 +98,8 @@ properties = {
 size_is_default = false
 
 [node name="Shield" parent="Spawns" unique_id=1199277091 instance=ExtResource("9_130do")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3400, 1984)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -115,6 +119,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield1" parent="Spawns" unique_id=504304344 instance=ExtResource("9_130do")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3656, 1872)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -134,6 +140,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield2" parent="Spawns" unique_id=2024909787 instance=ExtResource("9_130do")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3944, 1984)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -153,6 +161,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield3" parent="Spawns" unique_id=187616689 instance=ExtResource("9_130do")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3704, 1984)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -172,6 +182,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield4" parent="Spawns" unique_id=1290214771 instance=ExtResource("9_130do")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3944, 1872)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -191,6 +203,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield5" parent="Spawns" unique_id=124374788 instance=ExtResource("9_130do")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(4200, 1872)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -210,6 +224,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield6" parent="Spawns" unique_id=852689807 instance=ExtResource("9_130do")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(4216, 1984)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -229,6 +245,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield7" parent="Spawns" unique_id=2080698449 instance=ExtResource("9_130do")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(3704, 2048)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -248,6 +266,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield8" parent="Spawns" unique_id=316160635 instance=ExtResource("9_130do")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(3688, 2160)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -267,6 +287,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield9" parent="Spawns" unique_id=1837851451 instance=ExtResource("9_130do")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(3944, 2048)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -286,6 +308,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield10" parent="Spawns" unique_id=823426077 instance=ExtResource("9_130do")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(3944, 2160)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -305,6 +329,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield11" parent="Spawns" unique_id=2015313309 instance=ExtResource("9_130do")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(4216, 2048)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -324,6 +350,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield12" parent="Spawns" unique_id=395356580 instance=ExtResource("9_130do")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(4216, 2160)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -343,6 +371,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield13" parent="Spawns" unique_id=1419962284 instance=ExtResource("9_130do")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2872, 1944)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -362,6 +392,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield14" parent="Spawns" unique_id=1432578500 instance=ExtResource("9_130do")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2760, 1872)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -381,6 +413,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield15" parent="Spawns" unique_id=799183115 instance=ExtResource("9_130do")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2760, 2048)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -400,6 +434,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield16" parent="Spawns" unique_id=2087196616 instance=ExtResource("9_130do")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2760, 2224)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -419,6 +455,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield17" parent="Spawns" unique_id=1369712816 instance=ExtResource("9_130do")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2664, 1920)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -438,6 +476,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield18" parent="Spawns" unique_id=73887387 instance=ExtResource("9_130do")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2648, 1984)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -457,6 +497,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield19" parent="Spawns" unique_id=465925072 instance=ExtResource("9_130do")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2584, 1984)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -476,6 +518,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield20" parent="Spawns" unique_id=200490478 instance=ExtResource("9_130do")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2504, 1984)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -495,6 +539,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield21" parent="Spawns" unique_id=809798289 instance=ExtResource("9_130do")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2456, 1984)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -514,6 +560,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield22" parent="Spawns" unique_id=574879109 instance=ExtResource("9_130do")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2472, 1936)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -533,6 +581,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield23" parent="Spawns" unique_id=1108322925 instance=ExtResource("9_130do")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2408, 1936)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -552,6 +602,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield24" parent="Spawns" unique_id=1604423096 instance=ExtResource("9_130do")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(2648, 2160)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -571,6 +623,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield25" parent="Spawns" unique_id=147968462 instance=ExtResource("9_130do")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(2584, 2160)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -590,6 +644,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield26" parent="Spawns" unique_id=540796896 instance=ExtResource("9_130do")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(2504, 2160)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -609,6 +665,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield27" parent="Spawns" unique_id=852927641 instance=ExtResource("9_130do")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(2456, 2160)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -628,6 +686,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield28" parent="Spawns" unique_id=354313528 instance=ExtResource("9_130do")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(2408, 2112)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -647,6 +707,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield29" parent="Spawns" unique_id=1346776850 instance=ExtResource("9_130do")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(2648, 2336)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -666,6 +728,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield30" parent="Spawns" unique_id=1006904011 instance=ExtResource("9_130do")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(2584, 2336)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -685,6 +749,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield31" parent="Spawns" unique_id=1909742030 instance=ExtResource("9_130do")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(2504, 2336)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -704,6 +770,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield32" parent="Spawns" unique_id=300788670 instance=ExtResource("9_130do")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(2456, 2336)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -723,6 +791,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield33" parent="Spawns" unique_id=1877918787 instance=ExtResource("9_130do")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(2408, 2288)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -742,6 +812,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield34" parent="Spawns" unique_id=1168710785 instance=ExtResource("9_130do")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2552, 1936)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -761,6 +833,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield35" parent="Spawns" unique_id=557568597 instance=ExtResource("9_130do")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(2664, 2096)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -780,6 +854,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield36" parent="Spawns" unique_id=1573689075 instance=ExtResource("9_130do")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(2472, 2112)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -799,6 +875,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield37" parent="Spawns" unique_id=2048099605 instance=ExtResource("9_130do")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(2552, 2112)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -818,6 +896,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield38" parent="Spawns" unique_id=546746631 instance=ExtResource("9_130do")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(2664, 2272)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -837,6 +917,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield39" parent="Spawns" unique_id=391240961 instance=ExtResource("9_130do")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(2472, 2288)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -856,6 +938,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield40" parent="Spawns" unique_id=764509117 instance=ExtResource("9_130do")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(2552, 2288)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -875,6 +959,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield41" parent="Spawns" unique_id=64388184 instance=ExtResource("9_130do")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(2872, 2120)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -894,6 +980,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield42" parent="Spawns" unique_id=1287550304 instance=ExtResource("9_130do")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3000, 1888)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -913,6 +1001,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield43" parent="Spawns" unique_id=737658782 instance=ExtResource("9_130do")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(3048, 2064)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -932,6 +1022,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield44" parent="Spawns" unique_id=1224156179 instance=ExtResource("9_130do")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3480, 1984)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -950,6 +1042,8 @@ tag_name = "move_dir"
 snap_degrees = 180.0
 
 [node name="Shield45" parent="Spawns" unique_id=80952013 instance=ExtResource("9_130do")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(3400, 2160)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -969,6 +1063,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield46" parent="Spawns" unique_id=910192165 instance=ExtResource("9_130do")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(3480, 2160)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -987,6 +1083,8 @@ tag_name = "move_dir"
 snap_degrees = 180.0
 
 [node name="Shield47" parent="Spawns" unique_id=1320968108 instance=ExtResource("9_130do")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(3704, 2224)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -1006,6 +1104,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield48" parent="Spawns" unique_id=2063073981 instance=ExtResource("9_130do")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(3688, 2336)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -1024,6 +1124,8 @@ tag_name = "move_dir"
 snap_degrees = 180.0
 
 [node name="Shield49" parent="Spawns" unique_id=2080712223 instance=ExtResource("9_130do")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(3944, 2224)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -1043,6 +1145,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield50" parent="Spawns" unique_id=1959416624 instance=ExtResource("9_130do")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(3944, 2336)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -1062,6 +1166,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield51" parent="Spawns" unique_id=1650218064 instance=ExtResource("9_130do")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(4216, 2224)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -1081,6 +1187,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield52" parent="Spawns" unique_id=607487489 instance=ExtResource("9_130do")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(4216, 2336)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -1100,6 +1208,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield53" parent="Spawns" unique_id=2055288059 instance=ExtResource("9_130do")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(2872, 2296)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -1119,6 +1229,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield54" parent="Spawns" unique_id=1976034361 instance=ExtResource("9_130do")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(3048, 2240)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -1138,6 +1250,8 @@ direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield55" parent="Spawns" unique_id=1282642277 instance=ExtResource("9_130do")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(3400, 2336)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -1157,6 +1271,8 @@ direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Shield56" parent="Spawns" unique_id=2040123338 instance=ExtResource("9_130do")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(3480, 2336)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -1175,6 +1291,8 @@ tag_name = "move_dir"
 snap_degrees = 180.0
 
 [node name="Shield57" parent="Spawns" unique_id=96613581 instance=ExtResource("9_130do")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(3088, 2408)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -1193,6 +1311,8 @@ tag_name = "move_dir"
 snap_degrees = 180.0
 
 [node name="BreakBlock" parent="Spawns" unique_id=1449282698 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3040, 1968)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1206,6 +1326,8 @@ properties = {
 }
 
 [node name="BreakBlock1" parent="Spawns" unique_id=375456734 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3040, 1952)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1219,6 +1341,8 @@ properties = {
 }
 
 [node name="BreakBlock2" parent="Spawns" unique_id=989886399 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3056, 1936)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1232,6 +1356,8 @@ properties = {
 }
 
 [node name="BreakBlock3" parent="Spawns" unique_id=1102930524 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3056, 1952)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1245,6 +1371,8 @@ properties = {
 }
 
 [node name="BreakBlock4" parent="Spawns" unique_id=238037495 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3056, 1968)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1258,6 +1386,8 @@ properties = {
 }
 
 [node name="BreakBlock5" parent="Spawns" unique_id=609985970 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3072, 1952)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1271,6 +1401,8 @@ properties = {
 }
 
 [node name="BreakBlock6" parent="Spawns" unique_id=2117037151 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3072, 1936)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1284,6 +1416,8 @@ properties = {
 }
 
 [node name="BreakBlock7" parent="Spawns" unique_id=2085424265 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3072, 1920)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1297,6 +1431,8 @@ properties = {
 }
 
 [node name="BreakBlock8" parent="Spawns" unique_id=84122522 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3072, 1968)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1310,6 +1446,8 @@ properties = {
 }
 
 [node name="BreakBlock9" parent="Spawns" unique_id=1453800311 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3056, 2080)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1323,6 +1461,8 @@ properties = {
 }
 
 [node name="BreakBlock10" parent="Spawns" unique_id=27449168 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3040, 2096)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1336,6 +1476,8 @@ properties = {
 }
 
 [node name="BreakBlock11" parent="Spawns" unique_id=1736981838 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3056, 2096)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1349,6 +1491,8 @@ properties = {
 }
 
 [node name="BreakBlock12" parent="Spawns" unique_id=762736594 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3072, 2096)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1362,6 +1506,8 @@ properties = {
 }
 
 [node name="BreakBlock13" parent="Spawns" unique_id=693321421 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3072, 2080)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1375,6 +1521,8 @@ properties = {
 }
 
 [node name="BreakBlock14" parent="Spawns" unique_id=423094556 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3040, 2112)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1388,6 +1536,8 @@ properties = {
 }
 
 [node name="BreakBlock15" parent="Spawns" unique_id=1247720564 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3056, 2112)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1401,6 +1551,8 @@ properties = {
 }
 
 [node name="BreakBlock16" parent="Spawns" unique_id=2032392615 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3072, 2112)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1414,6 +1566,8 @@ properties = {
 }
 
 [node name="BreakBlock17" parent="Spawns" unique_id=1647760691 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3056, 2128)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1427,6 +1581,8 @@ properties = {
 }
 
 [node name="BreakBlock18" parent="Spawns" unique_id=1812219449 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3040, 2128)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1440,6 +1596,8 @@ properties = {
 }
 
 [node name="BreakBlock19" parent="Spawns" unique_id=2010466274 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3072, 2128)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1453,6 +1611,8 @@ properties = {
 }
 
 [node name="BreakBlock20" parent="Spawns" unique_id=391921928 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3072, 2144)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1466,6 +1626,8 @@ properties = {
 }
 
 [node name="BreakBlock21" parent="Spawns" unique_id=320484380 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3056, 2144)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1479,6 +1641,8 @@ properties = {
 }
 
 [node name="BreakBlock22" parent="Spawns" unique_id=2129716492 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3040, 2144)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1492,6 +1656,8 @@ properties = {
 }
 
 [node name="BreakBlock23" parent="Spawns" unique_id=1776283879 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3072, 2256)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1505,6 +1671,8 @@ properties = {
 }
 
 [node name="BreakBlock24" parent="Spawns" unique_id=524726689 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3056, 2272)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1518,6 +1686,8 @@ properties = {
 }
 
 [node name="BreakBlock25" parent="Spawns" unique_id=1813731387 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3072, 2272)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1531,6 +1701,8 @@ properties = {
 }
 
 [node name="BreakBlock26" parent="Spawns" unique_id=1212839623 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3088, 2256)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1544,6 +1716,8 @@ properties = {
 }
 
 [node name="BreakBlock27" parent="Spawns" unique_id=949237025 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3088, 2272)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1557,6 +1731,8 @@ properties = {
 }
 
 [node name="BreakBlock28" parent="Spawns" unique_id=66250614 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3056, 2288)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1570,6 +1746,8 @@ properties = {
 }
 
 [node name="BreakBlock29" parent="Spawns" unique_id=1300407595 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3072, 2288)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1583,6 +1761,8 @@ properties = {
 }
 
 [node name="BreakBlock30" parent="Spawns" unique_id=1670321628 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3088, 2288)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1596,6 +1776,8 @@ properties = {
 }
 
 [node name="BreakBlock31" parent="Spawns" unique_id=1687435923 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3088, 2304)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1609,6 +1791,8 @@ properties = {
 }
 
 [node name="BreakBlock32" parent="Spawns" unique_id=1622344033 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3072, 2304)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1622,6 +1806,8 @@ properties = {
 }
 
 [node name="BreakBlock33" parent="Spawns" unique_id=1403076764 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3056, 2304)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1635,6 +1821,8 @@ properties = {
 }
 
 [node name="BreakBlock34" parent="Spawns" unique_id=1278308844 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3056, 2320)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1648,6 +1836,8 @@ properties = {
 }
 
 [node name="BreakBlock35" parent="Spawns" unique_id=1530074872 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3072, 2320)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1661,6 +1851,8 @@ properties = {
 }
 
 [node name="BreakBlock36" parent="Spawns" unique_id=1855278759 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3088, 2320)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1674,6 +1866,8 @@ properties = {
 }
 
 [node name="Shield58" parent="Spawns" unique_id=1010035446 instance=ExtResource("9_130do")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3000, 1984)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -1692,6 +1886,8 @@ tag_name = "move_dir"
 snap_degrees = 180.0
 
 [node name="Shield59" parent="Spawns" unique_id=1788123544 instance=ExtResource("9_130do")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(2984, 2160)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -1710,6 +1906,8 @@ tag_name = "move_dir"
 snap_degrees = 180.0
 
 [node name="Shield60" parent="Spawns" unique_id=546835533 instance=ExtResource("9_130do")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(2984, 2336)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -1728,6 +1926,8 @@ tag_name = "move_dir"
 snap_degrees = 180.0
 
 [node name="BreakBlock37" parent="Spawns" unique_id=1056631949 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3424, 2432)
 prop_path = "res://src/Prop/BreakBlock.tscn"
 properties = {
@@ -1741,6 +1941,8 @@ properties = {
 }
 
 [node name="ChestItem" parent="Spawns" unique_id=155510835 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3312, 2432)
 prop_path = "res://src/Prop/ChestItem.tscn"
 properties = {
@@ -1751,6 +1953,8 @@ properties = {
 }
 
 [node name="Fan" parent="Spawns" unique_id=2104320654 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3344, 2432)
 prop_path = "res://src/Prop/Fan.tscn"
 properties = {
@@ -1761,6 +1965,8 @@ properties = {
 }
 
 [node name="HealthRefill" parent="Spawns" unique_id=1539753176 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3360, 2432)
 prop_path = "res://src/Prop/HealthRefill.tscn"
 properties = {
@@ -1770,6 +1976,8 @@ properties = {
 }
 
 [node name="HealthUpgrade" parent="Spawns" unique_id=1241791646 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3392, 2432)
 prop_path = "res://src/Prop/HealthUpgrade.tscn"
 properties = {
@@ -1779,6 +1987,8 @@ properties = {
 }
 
 [node name="AmmoRefill" parent="Spawns" unique_id=1171805527 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["editor_hidden", "id"])
+properties_version = 1
 position = Vector2(3248, 2432)
 prop_path = "res://src/Prop/AmmoRefill.tscn"
 properties = {
@@ -1788,6 +1998,8 @@ properties = {
 }
 
 [node name="Shield61" parent="Spawns" unique_id=1822478165 instance=ExtResource("9_130do")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(3240, 2448)
 actor_path = "res://src/Actor/Enemy/Shield.tscn"
 properties = {
@@ -1806,6 +2018,8 @@ tag_name = "move_dir"
 snap_degrees = 180.0
 
 [node name="PhysFan" parent="Spawns" unique_id=199809303 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3472, 2416)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {
@@ -1829,6 +2043,8 @@ tag_name = "distance"
 lock_x = true
 
 [node name="PhysFan1" parent="Spawns" unique_id=1192458136 instance=ExtResource("13_w2pfh")]
+overridden = Array[String](["id", "toggled"])
+properties_version = 1
 position = Vector2(3472, 2432)
 prop_path = "res://src/Prop/PhysFan.tscn"
 properties = {

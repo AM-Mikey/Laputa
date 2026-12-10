@@ -54,7 +54,21 @@ func _input(event):
 			await f.db().exit()
 		reload_level()
 
+	if event.is_action_pressed("debug_heal") && !w.ml.has_node("Title") && !w.ml.has_node("PauseMenu"):
+		if f.pc():
+			var pc = f.pc()
+			if pc.hp > 0:
+				pc.hp = pc.max_hp
+				pc.hp_updated.emit(pc.hp, pc.max_hp, "debug_heal")
 
+	if event.is_action_pressed("debug_ammo_restore") && !w.ml.has_node("Title") && !w.ml.has_node("PauseMenu"):
+		if f.pc():
+			var pc = f.pc()
+			if pc.guns.get_child_count() > 0:
+				var gun = pc.guns.get_child(0)
+				if gun.max_ammo > 0 and gun.ammo < gun.max_ammo:
+					gun.ammo = gun.max_ammo
+					pc.guns_updated.emit(pc.guns.get_children(), "get_ammo")
 	#if event.is_action_pressed("debug_triggers") && !w.ml.has_node("Title") && !w.ml.has_node("PauseMenu"):
 		#w.set_debug_visible()
 
@@ -78,7 +92,7 @@ func _input(event):
 			SaveSystem.write_mission_data_to_save()
 			SaveSystem.write_player_data_to_save(w.current_level)
 			SaveSystem.write_level_data_to_temp(w.current_level)
-			SaveSystem.copy_level_and_dialog_data_from_temp_to_save()
+			SaveSystem.copy_level_data_from_temp_to_save()
 			SaveSystem.write_other_data_to_save()
 			SaveSystem.write_save_slot_pointer()
 			SaveSystem.has_save = true
@@ -91,8 +105,7 @@ func _input(event):
 			w.ui.add_child(popup)
 			SaveSystem.read_player_data_from_save()
 			SaveSystem.read_level_data_from_save(w.current_level)
-			SaveSystem.read_dialog_data_from_save(w.current_level)
-			SaveSystem.copy_level_and_dialog_data_from_save_to_temp()
+			SaveSystem.copy_level_data_from_save_to_temp()
 			SaveSystem.read_mission_data_from_save()
 			SaveSystem.read_other_data_from_save()
 
@@ -142,8 +155,8 @@ func debug_wind():
 	else:
 		w.dl.get_node("WindVisual").queue_free()
 
-func reload_level():
+func reload_level(spawn_position = null, revive_iframes := false):
 	print("reloading level")
-	w.change_level_via_code(w.current_level.scene_file_path, false)
+	w.change_level_via_code(w.current_level.scene_file_path, false, spawn_position, revive_iframes)
 	current_time_scale_index = 6
 	Engine.time_scale = time_scales[current_time_scale_index]

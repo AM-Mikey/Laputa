@@ -25,6 +25,7 @@ func _physics_process(_delta):
 	$VBox/General/Screen.text = str(get_window().get_size().x) + "x" + str(get_window().get_size().y)
 
 	update_audio_players()
+	update_side_missions()
 
 	if (f.pc()):
 		var pc = f.pc()
@@ -39,12 +40,16 @@ func _physics_process(_delta):
 		$VBox/C1/A/XP.text = str("%2.f" % active_gun.xp) + "/" + str("%2.f" % active_gun.max_xp)
 		$VBox/C1/A/WeaponCooldown.text = str("%2.2f" % active_gun.cd.time_left) if active_gun != null else "-"
 
-		$VBox/C1/A/Velocity.text = str("%4.f" % pc.velocity.x) + "," + str("%4.f" % pc.velocity.y)
-		$VBox/C1/A/Speed.text = str("%4.f" % mm.speed.x) + "," + str("%4.f" % mm.speed.y)
-		$VBox/C1/A/Gravity.text = str("%.f" % pc.mm.gravity)
-		$VBox/C1/A/Pos.text = str("%4.2f" % pc.global_position.x) + "," + str("%4.2f" % pc.global_position.y)
-		$VBox/C1/A/Animation.text = str(pc.get_node("AnimationPlayer").current_animation)
-		$VBox/C1/A/State.text = str(pc.get_node("MovementManager").current_state.name)
+		$VBox/HBox/C1/A/Velocity.text = str("%4.f" % pc.velocity.x) + "," + str("%4.f" % pc.velocity.y)
+		$VBox/HBox/C1/A/Speed.text = str("%4.f" % mm.speed.x) + "," + str("%4.f" % mm.speed.y)
+		var fan_vel: Vector2 = mm.get_applied_wind()
+		$VBox/HBox/C1/A/FanVelocity.text = str("%4.f" % fan_vel.x) + "," + str("%4.f" % fan_vel.y)
+		var total_vel: Vector2 = pc.get_real_velocity() #what the player actually moved at last tick: own + fan, after collisions
+		$VBox/HBox/C1/A/TotalVelocity.text = str("%4.f" % total_vel.x) + "," + str("%4.f" % total_vel.y)
+		$VBox/HBox/C1/A/Gravity.text = str("%.f" % pc.mm.gravity)
+		$VBox/HBox/C1/A/Pos.text = str("%4.2f" % pc.global_position.x) + "," + str("%4.2f" % pc.global_position.y)
+		$VBox/HBox/C1/A/Animation.text = str(pc.get_node("AnimationPlayer").current_animation)
+		$VBox/HBox/C1/A/State.text = str(pc.get_node("MovementManager").current_state.name)
 
 		$VBox/C1/A/MoveDir.text = str("%4.1f" % pc.move_dir.x) + "," + str("%4.1f" % pc.move_dir.y)
 		$VBox/C1/A/LookDir.text = str("%4d" % pc.look_dir.x) + "," + str("%4d" % pc.look_dir.y)
@@ -99,6 +104,16 @@ func update_audio_players():
 		var label = Label.new()
 		label.text = p[1] #music name
 		music_array.add_child(label)
+
+
+
+func update_side_missions():
+	var side_mission_array = $VBox/General/Arrays/SideMissions
+	_clear_array(side_mission_array)
+	for m in ms.side_missions:
+		var label = Label.new()
+		label.text = m.resource_path.get_file().trim_suffix(".tres") + ": " + m.current_stage #mission name as used in mission json: current stage
+		side_mission_array.add_child(label)
 
 
 

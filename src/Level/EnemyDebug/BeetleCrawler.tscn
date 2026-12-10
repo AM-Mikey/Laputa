@@ -87,6 +87,8 @@ tile_set = ExtResource("5_t778v")
 position = Vector2(3008, 1856)
 
 [node name="HealthRefill" parent="Spawns" unique_id=1449282698 instance=ExtResource("8_1supn")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3104, 2000)
 prop_path = "res://src/Prop/HealthRefill.tscn"
 properties = {
@@ -96,6 +98,8 @@ properties = {
 }
 
 [node name="AmmoRefill" parent="Spawns" unique_id=408566141 instance=ExtResource("8_1supn")]
+overridden = Array[String](["editor_hidden", "id"])
+properties_version = 1
 position = Vector2(3088, 2000)
 prop_path = "res://src/Prop/AmmoRefill.tscn"
 properties = {
@@ -105,6 +109,8 @@ properties = {
 }
 
 [node name="BeetleCrawler" parent="Spawns" unique_id=1199277091 instance=ExtResource("11_1supn")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3000, 1968)
 actor_path = "res://src/Actor/Enemy/BeetleCrawler.tscn"
 properties = {
@@ -134,6 +140,8 @@ movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
 [node name="BeetleCrawler1" parent="Spawns" unique_id=1663777614 instance=ExtResource("11_1supn")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3128, 1968)
 actor_path = "res://src/Actor/Enemy/BeetleCrawler.tscn"
 properties = {
@@ -162,6 +170,8 @@ movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
 [node name="BeetleCrawler2" parent="Spawns" unique_id=1453548838 instance=ExtResource("11_1supn")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(2928, 1880)
 actor_path = "res://src/Actor/Enemy/BeetleCrawler.tscn"
 properties = {
@@ -190,6 +200,8 @@ movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
 [node name="BeetleCrawler3" parent="Spawns" unique_id=1228755015 instance=ExtResource("11_1supn")]
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 position = Vector2(3136, 1904)
 actor_path = "res://src/Actor/Enemy/BeetleCrawler.tscn"
 properties = {
@@ -219,6 +231,8 @@ movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
 [node name="BeetleCrawler4" parent="Spawns" unique_id=658052935 instance=ExtResource("11_1supn")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3064, 1968)
 actor_path = "res://src/Actor/Enemy/BeetleCrawler.tscn"
 properties = {
@@ -247,6 +261,8 @@ movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
 [node name="BeetleCrawler5" parent="Spawns" unique_id=720065508 instance=ExtResource("11_1supn")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2936, 1960)
 actor_path = "res://src/Actor/Enemy/BeetleCrawler.tscn"
 properties = {
@@ -275,6 +291,8 @@ movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
 [node name="BeetleCrawler6" parent="Spawns" unique_id=487640672 instance=ExtResource("11_1supn")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3032, 1840)
 actor_path = "res://src/Actor/Enemy/BeetleCrawler.tscn"
 properties = {
@@ -304,6 +322,8 @@ movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
 [node name="BeetleCrawler7" parent="Spawns" unique_id=1946042109 instance=ExtResource("11_1supn")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2984, 1816)
 actor_path = "res://src/Actor/Enemy/BeetleCrawler.tscn"
 properties = {
@@ -332,6 +352,8 @@ movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
 [node name="BeetleCrawler8" parent="Spawns" unique_id=1528934368 instance=ExtResource("11_1supn")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3104, 1824)
 actor_path = "res://src/Actor/Enemy/BeetleCrawler.tscn"
 properties = {
@@ -361,6 +383,8 @@ movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
 [node name="BeetleCrawler9" parent="Spawns" unique_id=743671020 instance=ExtResource("11_1supn")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(2960, 1840)
 actor_path = "res://src/Actor/Enemy/BeetleCrawler.tscn"
 properties = {
@@ -389,6 +413,8 @@ movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
 [node name="BeetleCrawler10" parent="Spawns" unique_id=609048934 instance=ExtResource("11_1supn")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(3080, 1840)
 actor_path = "res://src/Actor/Enemy/BeetleCrawler.tscn"
 properties = {

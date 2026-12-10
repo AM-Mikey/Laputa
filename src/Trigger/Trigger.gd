@@ -6,6 +6,9 @@ class_name Trigger
 @export var color = Color(1, 0, 0)
 @export var id: String
 
+func get_editor_hidden_properties() -> Array:
+	return ["color"]
+
 var active_pc = null
 var active_bodies = []
 var trigger_type = ""

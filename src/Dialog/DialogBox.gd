@@ -18,6 +18,9 @@ var subprint_conversation
 var auto_input = false
 var active = false #actively printing
 var print_session := 0 #increments every time we start printing
+var tracked_conversation := "" #conversation being shown, recorded as read when it finishes
+var mission_menu_choices: Array = [] #options shown by /mission_menu: the choices from NPC.get_talk_choices(), or a Topics submenu's choices
+var pending_mission_menu := false #insert /mission_menu into the next conversation that starts printing
 var current_dialog_json
 var current_text_array
 var text_stripped_of_commands
@@ -71,15 +74,19 @@ func start_printing(dialog_json, conversation: String, next_state = "inspect", s
 		return
 	else:
 		current_text_array = split_text(dialog[conversation]) #contains array of: command, newline as blank string, text string
+		if pending_mission_menu:
+			pending_mission_menu = false
+			insert_command_on_last_line("/mission_menu")
 		text_stripped_of_commands = get_text_stripped_of_commands(0)
 
-	if get_text_array_starts_with_face():
-		$NPC.visible = true
-		dl = $NPC/DialogNPC
-	else:
-		$Flat.visible = true
-		dl = $Flat/DialogFlat
+	#a conversation chained in an open box (after a menu choice, subprint) swaps backgrounds instead of showing both
+	var box = $NPC if get_text_array_starts_with_face() else $Flat
+	if !change_background(box):
+		box.visible = true
+	dl = $NPC/DialogNPC if box == $NPC else $Flat/DialogFlat
 	dl.text = ""
+	dl.scroll_to_line(0) #don't keep the previous conversation's scroll
+	last_pushed_line = -1
 
 	if !skip_align: align_box()
 	pc.mm.cached_state = pc.mm.current_state
@@ -87,6 +94,51 @@ func start_printing(dialog_json, conversation: String, next_state = "inspect", s
 	dl.text = text_stripped_of_commands
 	dl.visible_characters = 0
 	run_text_array(current_text_array, print_session)
+
+
+#dialog_json = "" plays from the level's dialog json; NPC menu prompts and topic replies come from the NPC's own json
+func start_npc_conversation(conversation: String, skip_align = false, dialog_json = ""):
+	tracked_conversation = conversation
+	start_printing(get_dialog_json_or_level(dialog_json), conversation, "inspect", skip_align)
+
+
+func get_dialog_json_or_level(dialog_json: String) -> String:
+	return dialog_json if dialog_json != "" else w.current_level.dialog_json
+
+
+#Plays a level-enter conversation as a cutscene; it is recorded as read when it finishes, so it plays once.
+func start_level_enter_conversation(conversation: String):
+	tracked_conversation = conversation
+	start_printing(w.current_level.dialog_json, conversation, "cutscene")
+
+
+#Plays the NPC's menu prompt conversation, then an options menu with one option per choice (plus Never Mind).
+#The prompt is never recorded as read; the chosen conversation is once it finishes.
+func start_npc_menu(prompt_conversation: String, choices: Array, dialog_json = "", skip_align = false):
+	mission_menu_choices = choices
+	pending_mission_menu = true
+	tracked_conversation = ""
+	start_printing(get_dialog_json_or_level(dialog_json), prompt_conversation, "inspect", skip_align)
+
+
+#Plays one of NPC.get_talk_choices(): a conversation, or a submenu (Topics) with its own prompt and choices
+func play_npc_choice(choice: Dictionary, skip_align = false):
+	if choice.has("submenu"):
+		start_npc_menu(choice["submenu_prompt"], choice["submenu"], choice.get("dialog_json", ""), skip_align)
+	else:
+		start_npc_conversation(choice["conversation"], skip_align, choice.get("dialog_json", ""))
+
+
+#Called by Options when the player picks a mission menu option (Never Mind is handled by Options itself).
+func on_mission_menu_selected(index: int):
+	if index < 0 or index >= mission_menu_choices.size():
+		printerr("ERROR: mission menu option out of range: ", index)
+		exit()
+		return
+	var choice = mission_menu_choices[index]
+	mission_menu_choices = []
+	reset_for_new_conversation()
+	play_npc_choice(choice, true)
 
 
 func start_printing_sign(text: String):
@@ -218,6 +270,8 @@ func run_text_array(text_array, saved_print_session, from_input := false): #step
 			setup_subprint_conversation()
 			return
 		active = false
+		if $Options.is_entering or $Options.is_displaying: #a prompt that ends in a menu: the options are the input, no end caret
+			return
 		if !is_sign:
 			flash_type = FLASH_END
 			flash_original_text = dl.text
@@ -336,10 +390,11 @@ func prepare_auto_input():
 
 func progress_text():
 	if step == current_text_array.size() || do_force_end:
+		mark_tracked_conversation_read()
 		if end_via_subprint:
 			setup_subprint_conversation()
 		else:
-			setup_next_conversation()
+			exit() #one talk = one conversation; chain further content inside it with /subprint
 		return
 	do_delay = true
 	active = true
@@ -349,60 +404,32 @@ func progress_text():
 	dl.text = flash_original_text
 	run_text_array(current_text_array, print_session, true)
 
-func setup_next_conversation():
-	var npc: Node
-	for n in get_tree().get_nodes_in_group("NPCs"):
-		if n.dialog_box == self:
-			npc = n
-	if npc:
-		# Find first uncompleted index in each queue, or last index as fallback
-		var main_next = get_next_conversation_index(npc.conversation_queue) if npc.conversation_queue.size() > 0 else -1
-		var side_next = get_next_conversation_index(npc.side_conversation_queue) if npc.side_conversation_queue.size() > 0 else -1
+#Records the tracked conversation that just finished in the player's read conversations.
+#Not called when the box is closed early (level change, death), so an interrupted conversation stays unread.
+func mark_tracked_conversation_read():
+	if tracked_conversation == "":
+		return
+	var pc_node = f.pc()
+	if pc_node != null and is_instance_valid(w.current_level):
+		pc_node.mark_conversation_read(w.current_level.level_name, tracked_conversation)
+	tracked_conversation = ""
 
-		var main_exhausted = npc.conversation_queue.size() == 0 || (main_next == npc.conversation_queue.size() - 1 && npc.conversation_queue[main_next][4])
-		var side_exhausted = npc.side_conversation_queue.size() == 0 || (side_next == npc.side_conversation_queue.size() - 1 && npc.side_conversation_queue[side_next][4])
 
-		#print("logic_time")
-		if !main_exhausted:
-			npc.next_conversation_queue_name = "conversation_queue"
-			npc.next_conversation_index = main_next
-			print("progressing to next main convo")
-		elif !side_exhausted:
-			npc.next_conversation_queue_name = "side_conversation_queue"
-			npc.next_conversation_index = side_next
-			print("progressing to next side convo")
-		else:
-			# All conversations completed, check if final entries are repeatable
-			var main_repeatable = npc.conversation_queue.size() > 0 && npc.conversation_queue[main_next][3]
-			var side_repeatable = npc.side_conversation_queue.size() > 0 && npc.side_conversation_queue[side_next][3]
-
-			if side_repeatable:
-				npc.next_conversation_queue_name = "side_conversation_queue"
-				npc.next_conversation_index = side_next
-				print("repeating last side convo")
-			elif main_repeatable:
-				npc.next_conversation_queue_name = "conversation_queue"
-				npc.next_conversation_index = main_next
-				print("repeating last main convo")
-			else:
-				exit()
-				return
-
-		var stored_next_convo = npc.get(npc.next_conversation_queue_name)[npc.next_conversation_index]
-		if stored_next_convo && stored_next_convo[2] && !stored_next_convo[4]: # forced and not yet completed
-			print("forcing next convo")
-			$FlashTimer.stop()
-			flash_step = 0
-			dl.text = ""
-			dl.visible_characters = 0
-			step = 0
-			npc.get(npc.next_conversation_queue_name)[npc.next_conversation_index][4] = true #completed
-			SaveSystem.write_dialog_data_to_temp(w.current_level, npc)
-			start_printing(npc.dialog_json, stored_next_convo[0])
-		else:
-			exit()
-	else:
-		exit()
+func reset_for_new_conversation():
+	do_delay = true #choosing an option speeds the prompt up, the next conversation types normally again
+	flash_type = FLASH_NONE
+	last_pushed_line = -1
+	do_force_end = false
+	end_via_subprint = false
+	awaiting_merge = false
+	$FlashTimer.stop()
+	flash_step = 0
+	dl.text = ""
+	dl.visible_characters = 0
+	character_shown_count = 0
+	character_is_newline_count = 0
+	character_is_bbcode_count = 0
+	step = 0
 
 func request_subprint(json_path: String, conversation: String): #NOTE: provides no protection against interrupted commands
 	subprint_json = json_path
@@ -413,17 +440,7 @@ func request_subprint(json_path: String, conversation: String): #NOTE: provides 
 
 func setup_subprint_conversation():
 	print("starting subprint conversation")
-	do_force_end = false
-	end_via_subprint = false
-	$FlashTimer.stop()
-	flash_step = 0
-	dl.text = ""
-	dl.visible_characters = 0
-
-	character_shown_count = 0
-	character_is_newline_count = 0
-	character_is_bbcode_count = 0
-	step = 0
+	reset_for_new_conversation()
 
 	var dialog_json
 	if subprint_json != null:
@@ -432,12 +449,6 @@ func setup_subprint_conversation():
 		dialog_json = current_dialog_json
 	start_printing(dialog_json, subprint_conversation, "inspect", true)
 
-
-func get_next_conversation_index(queue: Array) -> int:
-	for i in queue.size():
-		if !queue[i][4]:
-			return i
-	return queue.size() - 1 # all completed, return last as fallback
 
 func exit():
 	if is_exiting: return
@@ -573,6 +584,18 @@ func get_text_array_starts_with_face() -> bool:
 		return true
 	else:
 		return false
+
+#Inserts a command at the start of the conversation's last line, after any commands already there
+#(e.g. /newchar), so it runs where a writer would put /yn or /options.
+func insert_command_on_last_line(command: String):
+	var insert_at = 0
+	for i in current_text_array.size():
+		var t = current_text_array[i]
+		if t == "\n" or t == "\r\n" or t == "":
+			insert_at = i + 1
+	while insert_at < current_text_array.size() and current_text_array[insert_at].begins_with("/"):
+		insert_at += 1
+	current_text_array.insert(insert_at, command)
 
 func get_raw_index(extra := 0) -> int:
 	return character_shown_count + character_is_newline_count + character_is_bbcode_count + extra

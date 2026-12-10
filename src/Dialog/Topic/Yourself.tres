@@ -1,16 +1,40 @@
 [gd_resource type="Resource" script_class="Topic" format=3 uid="uid://kk5v3611fqdt"]
 
 [ext_resource type="Script" uid="uid://dgc1kvoblef0o" path="res://src/Dialog/Topic/Topic.gd" id="1_nyivw"]
+[ext_resource type="Script" path="res://src/Dialog/Topic/TopicParagraph.gd" id="1_vc4po"]
+
+[sub_resource type="Resource" id="Resource_fpcwb"]
+script = ExtResource("1_vc4po")
+text = "Level 1 knowledge"
+
+[sub_resource type="Resource" id="Resource_erkhr"]
+script = ExtResource("1_vc4po")
+id = "second"
+text = "Level 2 knowledge"
+
+[sub_resource type="Resource" id="Resource_6b6p8"]
+script = ExtResource("1_vc4po")
+id = "third"
+text = "Level 3 knowledge"
+
+[sub_resource type="Resource" id="Resource_1gixx"]
+script = ExtResource("1_vc4po")
+id = "fourth"
+text = "Level 4 knowledge"
+
+[sub_resource type="Resource" id="Resource_7cxbb"]
+script = ExtResource("1_vc4po")
+id = "fifth"
+text = "Level 5 knowledge"
+
+[sub_resource type="Resource" id="Resource_3y507"]
+script = ExtResource("1_vc4po")
+id = "sixth"
+text = "Level 6 knowledge"
 
 [resource]
 resource_local_to_scene = true
 script = ExtResource("1_nyivw")
 topic_name = "Yourself"
-topic_stages = Array[int]([0, 1, 3, 4])
-d0 = "Level 1 knowledge"
-d1 = "Level 2 knowledge"
-d2 = "Level 3 knowledge"
-d3 = "Level 4 knowledge"
-d4 = "Level 5 knowledge"
-d5 = "Level 6 knowledge"
+paragraphs = Array[ExtResource("1_vc4po")]([SubResource("Resource_fpcwb"), SubResource("Resource_erkhr"), SubResource("Resource_6b6p8"), SubResource("Resource_1gixx"), SubResource("Resource_7cxbb"), SubResource("Resource_3y507")])
 metadata/_custom_type_script = "uid://dgc1kvoblef0o"

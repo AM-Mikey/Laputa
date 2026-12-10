@@ -11,6 +11,7 @@ func _ready():
 	oup.vibrate_impulse_light(0.1)
 
 	position.y -=16
+	reset_physics_interpolation()
 	$Left.direction = normal.rotated(deg_to_rad(90))
 	$Right.direction = normal.rotated(deg_to_rad(-90))
 

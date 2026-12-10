@@ -50,6 +50,10 @@ var _shapes_flipped := false
 
 
 
+#see Actor.get_editor_hidden_properties()
+func get_editor_hidden_properties() -> Array:
+	return super() + ["charge_impulse_curve"]
+
 func setup():
 	self_knockback = true
 	match difficulty:

@@ -12,7 +12,7 @@ const TOOLTIPS = [
 var can_flap = false
 
 var waypoints = {}
-@export var start_waypoint := 0.0
+@export var start_waypoint_id := 0
 var aggro_waypoint = null
 var current_waypoint := 0
 var target_tolerance = 2
@@ -47,7 +47,7 @@ func find_waypoints():
 		if wp.owner_id.nocasecmp_to(id) == 0 and wp.index != -1: #dont include the aggro waypoint
 			waypoints[wp.index] = wp
 	if not waypoints.is_empty():
-		set_target(start_waypoint)
+		set_target(start_waypoint_id)
 
 
 func set_target(index: int):
@@ -73,15 +73,14 @@ func _on_physics_process(_delta):
 		$RayCast2D.target_position = player_from_self
 
 		if $RayCast2D.get_collider() == null:
-			if aggro_waypoint:
-				aggro_waypoint.queue_free()
-				aggro_waypoint = null
-			var waypoint = WAYPOINT.instantiate()
-			waypoint.position = position + player_from_self #world pos of raycast
-			waypoint.owner_id = id
-			waypoint.index = -1
-			w.current_level.add_child(waypoint)
-			aggro_waypoint = waypoint
+			var spot = position + player_from_self #world pos of raycast
+			if !is_instance_valid(aggro_waypoint):
+				aggro_waypoint = WAYPOINT.instantiate()
+				aggro_waypoint.position = spot
+				aggro_waypoint.owner_id = id
+				aggro_waypoint.index = -1
+				w.current_level.add_child(aggro_waypoint)
+			aggro_waypoint.position = spot
 			set_target(-1)
 
 
@@ -97,7 +96,7 @@ func get_next_index(last_index) -> int:
 	if last_index == -1:
 		aggro_waypoint.queue_free()
 		aggro_waypoint = null
-		next_index = start_waypoint
+		next_index = start_waypoint_id
 
 	else: #normal
 		var indexes = waypoints.keys()

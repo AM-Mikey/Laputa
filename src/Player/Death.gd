@@ -24,6 +24,16 @@ var bounces := 0
 var landed := false
 var death_screen_displayed = false
 var bailing = false
+var previous_z_index: int
+var slowdown_tween: Tween
+var bail_timer: Timer
+
+func _ready():
+	bail_timer = Timer.new()
+	bail_timer.one_shot = true
+	add_child(bail_timer)
+	bail_timer.timeout.connect(_on_bail_timer_timeout)
+
 
 func state_process(_delta):
 	if bailing: return
@@ -61,7 +71,6 @@ func state_process(_delta):
 func wipe():
 	if death_screen_displayed: return
 	pc.z_index = 999
-	w.clear_spawn_layers()
 	death_transition()
 
 func death_transition():
@@ -72,12 +81,18 @@ func death_transition():
 
 func slowdown():
 	if death_screen_displayed: return
-	var tween = create_tween()
-	tween.set_process_mode(Tween.TWEEN_PROCESS_IDLE)
-	tween.set_ignore_time_scale(true)
-	tween.tween_property(Engine, "time_scale", 0.001, SLOWDOWN_DURATION)
+	slowdown_tween = create_tween()
+	slowdown_tween.set_process_mode(Tween.TWEEN_PROCESS_IDLE)
+	slowdown_tween.set_ignore_time_scale(true)
+	slowdown_tween.tween_property(Engine, "time_scale", 0.001, SLOWDOWN_DURATION)
 	#await tween.finished
 	#get_tree().paused = true #don't do this. stuff on process_mode = always will stop too
+
+func stop_slowdown():
+	if slowdown_tween:
+		slowdown_tween.kill()
+		slowdown_tween = null
+	Engine.time_scale = 1.0
 
 func bail(do_explosion = true):
 	bailing = true
@@ -88,11 +103,15 @@ func bail(do_explosion = true):
 		explosion.position = pc.global_position
 		w.middle_front.add_child(explosion)
 		await get_tree().create_timer(0.2).timeout #Make sure we still get to see the explosion
-		w.clear_spawn_layers()
 		death_transition()
 	death_screen_displayed = true
 	w.ui.add_child(load("res://src/UI/DeathScreen/DeathScreen.tscn").instantiate())
 
+func reset_death_state():
+	bailing = false
+	death_screen_displayed = false
+	landed = false
+	bounces = 0
 
 func set_move_dir():
 	var move_dir = Vector2.ZERO
@@ -171,6 +190,8 @@ func get_launch_velocity() -> Vector2:
 ### STATE ###
 
 func enter(_prev_state: String):
+	previous_z_index = pc.z_index
+	reset_death_state() # Note: this is used for debug revival
 	if die_via_kill_box:
 		bail(false)
 		return
@@ -196,10 +217,14 @@ func enter(_prev_state: String):
 	pc.velocity = mm.knockback_velocity
 	facing = "front" if sign(pc.velocity.x) == sign(pc.look_dir.x) or pc.velocity.x == 0.0 else "back"
 
-	await get_tree().create_timer(BAIL_TIME).timeout
-	if !death_screen_displayed:
-		bail()
-
+	bail_timer.start(BAIL_TIME)
 
 func exit(_next_state: String):
-	pass
+	bail_timer.stop()
+	pc.z_index = previous_z_index
+
+### SIGNALS ###
+
+func _on_bail_timer_timeout() -> void:
+	if not death_screen_displayed:
+		bail()

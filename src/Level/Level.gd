@@ -10,7 +10,6 @@ enum LevelType {NORMAL, PLAYERLESS_CUTSCENE}
 @export var music: String
 var ignore_music_for_title: bool = false
 @export_file("*.json") var dialog_json: String
-var conversation_on_enter: String
 @export_file("*.json") var mission_level_update: String
 @export var debug_main_mission_stage_name: String
 @export var side_missions_on_enter: Array[String]
@@ -130,22 +129,23 @@ func merge_one_way_ssp_tile():
 		static_body.add_child(polygon_node)
 
 
-func do_conversation_on_enter(_hide_player = false): #TODO: implement the player hidden + switch camera option
+#conversation comes from MissionSystem.get_level_enter_conversation()
+func do_conversation_on_enter(conversation: String, _hide_player = false): #TODO: implement the player hidden + switch camera option
 	await get_tree().process_frame
-	if f.db(): #clear old dialog box if there is one
-		f.db().exit()
+	if f.db(): #clear old dialog box if there is one, and wait for it to close so only one box exists
+		await f.db().exit()
 
 	var dialog_box = DB.instantiate()
 	dialog_box.connect("dialog_finished", Callable(self, "on_dialog_finished"))
 	w.dll.add_child(dialog_box)
-	dialog_box.start_printing(dialog_json, conversation_on_enter, "cutscene")
+	dialog_box.start_level_enter_conversation(conversation)
 
 
 func setup_kill_box():
 	var ll = get_node("LevelLimiter")
 	var forgiveness_bottom = 64
-	var forgiveness_top = 64
-	var forgiveness_side = 64
+	var forgiveness_top = 128
+	var forgiveness_side = 128
 	var box_thickness = 5.0
 	var level_rect = ll.get_level_rect()
 

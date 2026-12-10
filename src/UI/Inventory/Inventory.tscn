@@ -699,7 +699,6 @@ autowrap_mode = 3
 
 [node name="Book" type="MarginContainer" parent="VBox/Background" unique_id=2118501264]
 unique_name_in_owner = true
-visible = false
 custom_minimum_size = Vector2(288, 232)
 layout_mode = 0
 offset_right = 288.0

@@ -105,15 +105,18 @@ func parse_command(string, command_is_first):
 			options(argument)
 		"topics":
 			topics(argument)
-		"t":
+		"mission_menu": #DONT USE. inserted automatically at the start of the last line of an NPC's menu prompt (DialogBox.start_npc_menu)
+			var labels = []
+			for c in db.mission_menu_choices:
+				labels.append(c["label"])
+			db.get_node("Options").options = labels
+			show_response_options("mission_menu", true) #true = allow "Never Mind" answer
+		"t": #/t,(topic_id) or /t,(topic_id),(paragraph_id)
 			db.dl.text = db.dl.text.insert(db.get_raw_index(), "[b][color=#f3b131]") #bright gold
 			db.character_is_bbcode_count += 18
-			var already_has_topic = false
-			for t in pc.topic_array:
-				if argument.to_pascal_case() == t.resource_path.get_file().trim_suffix(".tres"):
-					already_has_topic = true
-			if !already_has_topic:
-				pc.topic_array.append(load("res://src/Dialog/Topic/%s.tres" %argument.to_pascal_case()))
+			var t_args = argument.split(",")
+			var paragraph = t_args[1].strip_edges() if t_args.size() > 1 else "basic"
+			if pc.learn_topic(t_args[0], paragraph):
 				ms.mission_progress_check()
 				var inventory_icon = INVENTORY_ICON.instantiate()
 				inventory_icon.type = "Book"
@@ -132,19 +135,13 @@ func parse_command(string, command_is_first):
 		### Missions
 		"progress_main_mission": #/progress_main_mission
 			ms.progress_main_mission()
-		"seek_main_mission": #/seek_main_mission, (string: seek_value)
-			ms.seek_main_mission(argument)
+		"seek_main_mission", "seek_side_mission": #not implemented: MissionSystem's seek functions are commented out
+			printerr("COMMAND ERROR: /%s is not implemented" % function)
 		"start_side_mission": #/start_side_mission, (string: mission_name(filename))
 			ms.start_side_mission(argument)
 		"progress_side_mission": #/progress_side_mission, (string: mission_name(filename))
 			ms.progress_side_mission(argument)
-		"seek_side_mission": #/seek_side_mission, (string: mission_name(filename)), (string: seek_value)
-			var a = string.split(",")
-			ms.seek_side_misssion(a[0], a[1])
 		"end_side_mission":#/end_side_mission, (string: mission_name(filename))
-			for n in get_tree().get_nodes_in_group("NPCs"):
-				if n.dialog_box == db:
-					n.side_conversation_queue[-1][3] = false #set repeatable = false so we clean up the side mission dialog
 			ms.end_side_mission(argument)
 
 
@@ -393,33 +390,23 @@ func options(string):
 
 func topics(argument):
 	var npc_topics = argument.split(",")
-
-	var cap_pc_topics = []
-	for pc_topic in pc.topic_array:
-		cap_pc_topics.append(pc_topic.topic_name)
-
-	var cap_npc_topics = []
-	for npc_topic_name in npc_topics:
-		cap_npc_topics.append(npc_topic_name.capitalize())
-
-	var final_topics = []
-	var final_ids = []
-	for npc_topic in cap_npc_topics:
-		for pc_topic in cap_pc_topics:
-			if npc_topic == pc_topic:
-				final_topics.append(npc_topic)
+	var final_topics = [] #labels of the topics the player knows, in the order given
+	var final_ids = [] #their branch: /db,<index in the command>
+	for i in npc_topics.size():
+		var topic = pc.get_known_topic(npc_topics[i].strip_edges())
+		if topic != null:
+			final_topics.append(topic.topic_name)
+			final_ids.append(i)
 	if final_topics.size() == 0:
 		printerr("ERROR: NO TOPICS FOR /TOPICS")
 	else:
-		for topic in final_topics:
-			final_ids.append(cap_npc_topics.find(topic))
 
 		db.get_node("Options").options = final_topics
 		db.get_node("Options").ids = final_ids
-		show_response_options("topics", true) #true = offer a "Never Mind" bail-out option
+		show_response_options("topics", true) #true = use "Never Mind" answer
 
 
-#shared by yn/options/topics: swaps the dialog box over to the Response box and shows the option list, without letting /db,/m etc. leak into the prompt text or desync visible_characters
+#used by yn/options/topics/mission_menu
 func show_response_options(action: String, add_never_mind := false):
 	var options_node = db.get_node("Options")
 	if add_never_mind:
@@ -434,6 +421,10 @@ func show_response_options(action: String, add_never_mind := false):
 	db.dl = db.get_node("Response/DialogResponse")
 	db.dl.text = new_text
 	db.dl.visible_characters = new_visible_characters
+	db.character_shown_count = new_visible_characters
+	db.character_is_newline_count = 0
+	db.character_is_bbcode_count = 0 #/t highlights aren't in the stripped text
+	db.last_pushed_line = -1
 	options_node.exit_action = action
 
 

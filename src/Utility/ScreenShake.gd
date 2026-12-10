@@ -1,4 +1,4 @@
-extends Node
+extends RefCounted
 class_name ScreenShake
 
 var amplitude: float

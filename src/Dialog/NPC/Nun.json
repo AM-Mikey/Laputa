@@ -1,0 +1,31 @@
+{
+	"menu":
+	"
+	/newchar,nun,NPC_D What is it, dear?
+	",
+
+	"menu_2":
+	"
+	/newchar,nun,NPC_D Need something, dear?
+	",
+
+	"topics_prompt":
+	"
+	/newchar,nun,NPC_D What would you like to know?
+	",
+
+	"topic_yourself":
+	"
+	/newchar,nun,NPC_D Me? I've looked after this place for forty years.
+	",
+
+	"topic_davey":
+	"
+	/newchar,nun,NPC_D Davey? I haven't seen that boy in weeks.
+	",
+
+	"topic_davey@talk_npc_c":
+	"
+	/newchar,nun,NPC_D Davey? After what that boy did, I'd rather not talk about him.
+	",
+}

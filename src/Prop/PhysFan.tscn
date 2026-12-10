@@ -118,4 +118,4 @@ movement_locked = true
 [node name="Distance" parent="." unique_id=1432238783 instance=ExtResource("4_igokt")]
 position = Vector2(-264, 8)
 tag_name = "distance"
-lock_x = true
+lock_y = true

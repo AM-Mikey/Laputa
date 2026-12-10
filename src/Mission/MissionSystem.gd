@@ -31,6 +31,14 @@ const MAIN_MISSION = [ #[name, trigger_type, trigger_value, description]
 	"camera related dialog commands demo"],
 	["shop_test", "", "",
 	"test of shopping features"],
+	["findkids_a", "", "",
+	"PLACEHOLDER: Find Kid A"],
+	["findkids_b", "", "",
+	"PLACEHOLDER: Find Kid B"],
+	["findkids_c", "", "",
+	"PLACEHOLDER: Find Kid C"],
+	["findkids_done", "", "",
+	"PLACEHOLDER: All kids found"],
 	#region BossTest
 	["boss_test", "", "",
 	"Boss Test"],
@@ -55,30 +63,56 @@ var mission_progress_history: Array = [["Main", MAIN_MISSION[0][0]]] #[[MissionN
 
 @onready var w = get_tree().get_root().get_node("World")
 
-func progress_main_mission(): #no protection for index > # of stages
+#Back to the start of the game: first main stage, no side missions, history holding only the first main stage.
+#Used when a level is entered without save data (new game, level select, debug reload).
+func reset_missions():
+	main_mission_stage = MAIN_MISSION[0]
+	side_missions = []
+	mission_progress_history = [["Main", MAIN_MISSION[0][0]]]
+	print("missions reset")
+
+
+#Side missions are loaded as fresh copies: a normal load() returns the cached resource, which keeps whatever
+#current_stage it was last set to, so a restarted side mission would resume at its old stage.
+func load_side_mission(path: String) -> SideMission:
+	return ResourceLoader.load(path, "", ResourceLoader.CACHE_MODE_IGNORE)
+
+
+func progress_main_mission():
 	var current_index = MAIN_MISSION.find(main_mission_stage)
+	if current_index == -1 or current_index + 1 >= MAIN_MISSION.size():
+		printerr("ERROR: cannot progress main mission past stage: ", main_mission_stage[0])
+		return
 	main_mission_stage = MAIN_MISSION[current_index + 1]
 	mission_progress_history.append(["Main", main_mission_stage[0]])
 	print("Main mission progress, new stage: " + main_mission_stage[0])
 	update_level_via_mission()
+	rebuild_npc_conversations()
 
 #func seek_main_mission(seek_value): #no protection for correct seek_value #TODO: needs to iterate through all middle stages for this to work
 	#main_mission_stage = seek_value
 	#print("Main mission seek, new stage: " + main_mission_stage[0])
 	#update_level_via_mission()
 
-func progress_side_mission(mission_name): #no protection for index > # of stages
+func progress_side_mission(mission_name):
 	var mission = mission_name_to_mission(mission_name)
-	var current_index: int
+	if mission == null:
+		printerr("ERROR: cannot progress side mission that hasn't started: ", mission_name)
+		return
+	var current_index := -1
 	var index := 0
 	for s in mission.stages:
 		if s[0] == mission.current_stage:
 			current_index = index
 		index += 1
+	if current_index == -1 or current_index + 1 >= mission.stages.size():
+		printerr("ERROR: cannot progress side mission %s past stage: " % mission_name, mission.current_stage)
+		return
 	mission.current_stage = mission.stages[current_index + 1][0]
-	mission_progress_history.append([mission.resource_path.get_file().trim_suffix(".tres"), mission.current_stage[0]])
+	mission_progress_history.append([mission.resource_path.get_file().trim_suffix(".tres"), mission.current_stage])
 	print("Side mission %s progress, new stage: " %mission_name + mission.current_stage)
 	update_level_via_mission(mission_name)
+	rebuild_npc_conversations()
 	mission_progress_check()
 
 func start_side_mission(mission_name):
@@ -87,10 +121,11 @@ func start_side_mission(mission_name):
 		if m.resource_path.get_file().trim_suffix(".tres") == mission_name:
 			is_duplicate = true
 	if !is_duplicate:
-		side_missions.append(load("res://src/Mission/%s.tres" %mission_name))
+		side_missions.append(load_side_mission("res://src/Mission/%s.tres" %mission_name))
 		var mission = mission_name_to_mission(mission_name)
-		mission_progress_history.append([mission.resource_path.get_file().trim_suffix(".tres"), mission.current_stage[0]])
+		mission_progress_history.append([mission.resource_path.get_file().trim_suffix(".tres"), mission.current_stage])
 		update_level_via_mission(mission_name)
+		rebuild_npc_conversations()
 		mission_progress_check()
 		var inventory_icon = INVENTORY_ICON.instantiate()
 		inventory_icon.type = "Mission"
@@ -105,10 +140,14 @@ func start_side_mission(mission_name):
 
 func end_side_mission(mission_name):
 	var mission = mission_name_to_mission(mission_name)
+	if mission == null:
+		printerr("ERROR: cannot end side mission that hasn't started: ", mission_name)
+		return
 	mission.current_stage = "complete"
 	print("Side mission %s completed" %mission_name)
 
 	update_level_via_mission(mission_name)
+	rebuild_npc_conversations()
 
 
 func mission_progress_check(passed_variable = null):
@@ -135,9 +174,8 @@ func _progress_from_check(type: String, mission, stage, passed_variable):
 					if stage[2].to_pascal_case() == g.name:
 						do_progress = true
 			"topic": #search topic array for topic
-				for t in f.pc().topic_array:
-					if stage[2].to_pascal_case() == t.topic_name:
-						do_progress = true
+				if f.pc().knows_topic(stage[2]): #topic id, as in /t
+					do_progress = true
 			"level_enter": #check if we entered the level with the given name
 				if stage[2].to_pascal_case() ==  w.current_level.name:
 					do_progress = true
@@ -154,24 +192,27 @@ func _progress_from_check(type: String, mission, stage, passed_variable):
 
 
 
-func setup_level_from_array(array, update_conversations, is_entering):
-	print("from array: ", array)
+func setup_level_from_array(array, is_entering):
 	for i in array:
 		var mission_name = i[0]
 		var mission_stage = i[1]
-		update_level_via_mission(mission_name, mission_stage, update_conversations, is_entering) #don't update conversations, instead we load them from save
+		update_level_via_mission(mission_name, mission_stage, is_entering)
 
 func setup_level_from_mission_progress_history():
 	print("from history: ", mission_progress_history)
 	for i in mission_progress_history:
 		var mission_name = i[0]
 		var mission_stage = i[1]
-		update_level_via_mission(mission_name, mission_stage, true, true)  #don't update conversations, instead we load them from save
+		update_level_via_mission(mission_name, mission_stage, true)
 
 
-func update_level_via_mission(mission_name = "Main", mission_stage = "current", update_conversations = true, is_entering = false):
-	var json = load(w.current_level.mission_level_update)
-	var data = json.get_data()
+#Replays one mission stage onto the level (spawns, positions, camera).
+#Conversations are not part of this replay: rebuild_npc_conversations() and get_level_enter_conversation()
+#work them out from the current stages only.
+func update_level_via_mission(mission_name = "Main", mission_stage = "current", is_entering = false):
+	var data = get_mission_level_data()
+	if data.is_empty():
+		return
 	if mission_stage == "current":
 		if mission_name == "Main":
 			mission_stage = main_mission_stage[0]
@@ -283,30 +324,164 @@ func update_level_via_mission(mission_name = "Main", mission_stage = "current", 
 						for a in data["camera_control_add"][mission_name][stage]:
 							f.pc().get_node("PlayerCamera").control_add(a)
 
-	if update_conversations:
-		#npc_set_main_conversation_queue
-		var npc_set_main_conversation_queue = get_matching_entities_values(data, mission_name, mission_stage, "npc_set_main_conversation_queue", "NPCs", false)
-		for k in npc_set_main_conversation_queue.keys():
-			var queue_to_add = get_conversation_queue_from_mixed_or_partial(npc_set_main_conversation_queue[k])
-			var first_added_conversation_index = k.conversation_queue.size()
-			for i in k.conversation_queue.size(): #this doesnt actually set, just sets all previous convo to already_read
-				k.conversation_queue[i][4] = true
-			for c in queue_to_add:
-				k.conversation_queue.append(c)
-			k.next_conversation_queue_name = "conversation_queue"
-			k.next_conversation_index = first_added_conversation_index
+#camera_control_add
+	if !is_entering:
+		if data.has("camera_control_add"):
+			if data["camera_control_add"].has(mission_name):
+				for stage in data["camera_control_add"][mission_name]:
+					if stage == mission_stage:
+						#inp.can_act = false
+						for a in data["camera_control_add"][mission_name][stage]:
+							f.pc().get_node("PlayerCamera").control_add(a)
 
-		#npc_append_conversation_queue
-		var npc_append_conversation_queue_dict = get_matching_entities_values(data, mission_name, mission_stage, "npc_append_conversation_queue", "NPCs", false)
-		for k in npc_append_conversation_queue_dict.keys():
-			var convo_queue = get_conversation_queue_from_mixed_or_partial(npc_append_conversation_queue_dict[k])
-			for a in convo_queue:
-				match a[1]:
-					"main": k.conversation_queue.append(a)
-					"side": k.side_conversation_queue.append(a)
-				SaveSystem.write_dialog_data_to_temp(w.current_level, k)
+### CONVERSATIONS ###
+
+#The conversation to play as the player enters the current level, or "" for none.
+#"level_conversation_on_enter" is {mission_name: {stage: conversation_name}}; an entry only applies while its own
+#stage is current ("any" applies to every stage). Candidates are Main's current stage, then each started side
+#mission's current stage in start order; the first one the player hasn't finished yet plays. Each plays once,
+#being recorded in Player.read_conversations when it finishes.
+func get_level_enter_conversation() -> String:
+	var data = get_mission_level_data()
+	if data.is_empty() or !data.has("level_conversation_on_enter"):
+		return ""
+	var pc = f.pc()
+	var candidates = [["Main", main_mission_stage[0]]]
+	for m in side_missions:
+		candidates.append([m.resource_path.get_file().trim_suffix(".tres"), m.current_stage])
+	for c in candidates:
+		if !data["level_conversation_on_enter"].has(c[0]):
+			continue
+		var stages = data["level_conversation_on_enter"][c[0]]
+		var conversation = ""
+		if stages.has(c[1]):
+			conversation = str(stages[c[1]])
+		elif stages.has("any"):
+			conversation = str(stages["any"])
+		if conversation == "":
+			continue
+		if pc != null and pc.has_read_conversation(w.current_level.level_name, conversation):
+			continue
+		return conversation
+	return ""
+
+
+#Sets every NPC's conversation_slots from the *current* stage of each mission. Nothing is carried over from
+#earlier stages, and which conversations have been read lives on the player (Player.read_conversations).
+#Main's slot comes from "npc_main_conversations" under "Main"; each started side mission's slot comes from
+#"npc_side_conversations" under that side mission's own name. Slots are ordered Main first, then side
+#missions in the order they were started. Menu prompts and topics come from the NPC's own npc_dialog_json.
+#Called on every mission change for the NPCs already in the level. NPCs that appear later (spawned by a mission,
+#which adds them deferred) call setup_npc_conversations() themselves when they enter the tree.
+func rebuild_npc_conversations():
+	var data = get_mission_level_data()
+	for npc in get_tree().get_nodes_in_group("NPCs"):
+		_apply_npc_conversations(npc, data)
+
+
+#Sets one NPC's conversations from the current mission state. Called by NPC.setup() when it enters the tree.
+func setup_npc_conversations(npc: Node):
+	_apply_npc_conversations(npc, get_mission_level_data())
+
+
+func _apply_npc_conversations(npc: Node, data: Dictionary):
+	npc.conversation_slots = []
+	if data.is_empty():
+		return
+
+	_add_conversation_slot(npc, data, "npc_main_conversations", "Main", main_mission_stage[0], "Main")
+	for m in side_missions:
+		_add_conversation_slot(npc, data, "npc_side_conversations", m.resource_path.get_file().trim_suffix(".tres"), m.current_stage, m.display_name)
+
+
+func _add_conversation_slot(npc: Node, data: Dictionary, data_key: String, mission_name: String, mission_stage: String, default_label: String):
+	var value = get_npc_stage_value(data, data_key, mission_name, mission_stage, npc)
+	if value == null:
+		return
+	var slot = get_conversation_slot(value, mission_name, default_label)
+	if !slot["conversations"].is_empty():
+		npc.conversation_slots.append(slot)
+
+
+#data[data_key][npc id], matching the id case-insensitively. null if there is none.
+func get_npc_value(data: Dictionary, data_key: String, npc: Node):
+	if !data.has(data_key):
+		return null
+	for id in data[data_key]:
+		if npc.id.nocasecmp_to(id) == 0:
+			return data[data_key][id]
+	return null
+
+
+#data[data_key][mission_name][npc id][stage], falling back to the "any" stage. null if there is none.
+func get_npc_stage_value(data: Dictionary, data_key: String, mission_name: String, mission_stage: String, npc: Node):
+	if !data.has(data_key) or !data[data_key].has(mission_name):
+		return null
+	for id in data[data_key][mission_name]:
+		if npc.id.nocasecmp_to(id) == 0:
+			var stages = data[data_key][mission_name][id]
+			if stages.has(mission_stage):
+				return stages[mission_stage]
+			if stages.has("any"):
+				return stages["any"]
+	return null
+
+
+#Builds one NPC slot: {"mission": String, "label": String, "conversations": [[conversation_name, is_important], ...]}
+#The JSON value is either a conversation list, or {"label": "...", "conversations": <conversation list>}.
+#A conversation list is "name" or an array whose entries are each "name", [name] or [name, is_important].
+#Conversations are important unless marked false. Always builds new arrays, so the cached JSON is never modified.
+func get_conversation_slot(value, mission_name: String, default_label: String) -> Dictionary:
+	var label = default_label
+	var conversation_list = value
+	if value is Dictionary:
+		label = str(value.get("label", default_label))
+		conversation_list = value.get("conversations", [])
+
+	var conversations = []
+	if conversation_list is String:
+		conversation_list = [conversation_list]
+	if !(conversation_list is Array):
+		printerr("ERROR: conversations for %s must be a string or an array, got: " % mission_name, conversation_list)
+		conversation_list = []
+	for a in conversation_list:
+		if a is String:
+			a = [a]
+		if !(a is Array) or a.is_empty() or str(a[0]) == "":
+			printerr("ERROR: invalid conversation entry in %s: " % mission_name, a)
+			continue
+		var is_important = true
+		if a.size() > 1:
+			if a[1] is bool:
+				is_important = a[1]
+			else:
+				printerr("ERROR: conversation entry's second value must be true/false (is_important) in %s: " % mission_name, a)
+		if a.size() > 2:
+			printerr("ERROR: too many values in conversation entry in %s (format is [name, is_important]): " % mission_name, a)
+		conversations.append([str(a[0]), is_important])
+
+	return {"mission": mission_name, "label": label, "conversations": conversations}
+
 
 ### HELPER ###
+
+func get_mission_level_data() -> Dictionary:
+	if !is_instance_valid(w.current_level) or !w.current_level.mission_level_update:
+		return {}
+	var json = load(w.current_level.mission_level_update)
+	if json == null:
+		printerr("ERROR: cannot load mission level update: ", w.current_level.mission_level_update)
+		return {}
+	return json.get_data()
+
+
+#Index of a main mission stage in MAIN_MISSION, -1 if there is no stage with that name
+func get_main_stage_index(stage_name: String) -> int:
+	for i in MAIN_MISSION.size():
+		if MAIN_MISSION[i][0] == stage_name:
+			return i
+	return -1
+
 
 func get_matching_entities_values(data, mission_name, mission_stage, data_key, group, is_spawn) -> Dictionary:
 	var out = {} #node, value
@@ -359,30 +534,4 @@ func mission_name_to_mission(mission_name) -> SideMission:
 	for m in side_missions:
 		if m.resource_path.get_file().trim_suffix(".tres") == mission_name:
 			out = m
-	return out
-
-func get_conversation_queue_from_mixed_or_partial(mixed_or_partial) -> Array:
-	var out = []
-	if mixed_or_partial is String:
-		out = [[mixed_or_partial, "main", false, true, false]]
-	elif mixed_or_partial is Array:
-		#if mixed_or_partial == [] or mixed_or_partial == [[]]: Don't clear like this anymore. probably just set repeating to false instead?
-			#out = [[]]
-			#return out
-		match mixed_or_partial[0].size(): #if array, how abbreviated is it? take the first as an example
-			1:
-				for a in mixed_or_partial:
-					out.append([a[0], "main", false, true, false])
-			2:
-				for a in mixed_or_partial:
-					out.append([a[0], a[1], false, true, false])
-			3:
-				for a in mixed_or_partial:
-					out.append([a[0], a[1], a[2], true, false])
-			4:
-				for a in mixed_or_partial:
-					out.append([a[0], a[1], a[2], a[3], false])
-			5:
-				out = mixed_or_partial
-			_: printerr("ERROR: Too many indices in conversation_queue array")
 	return out

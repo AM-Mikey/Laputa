@@ -2,6 +2,8 @@ extends Area2D
 
 @export_file var prop_path
 @export var properties = {}
+@export var overridden: Array[String] = [] #names in properties set on the prop, see SpawnProperties
+@export var properties_version := 0
 
 @export var allow_spawn := true
 var spawning: = false
@@ -29,6 +31,8 @@ func draw_arrow(pos: Vector2, dir: Vector2, arrow_length: float, arrow_angle: fl
 	draw_line(pos, pos - dir.rotated(-arrow_angle) * arrow_length, color, width)
 
 func _ready():
+	if !input_event.is_connected(_on_input_event):
+		input_event.connect(_on_input_event)
 	if prop_path == null:
 		printerr("ERROR: no prop chosen in PropSpawn")
 		return
@@ -67,12 +71,15 @@ func _ready():
 		visible = false
 		input_pickable = false
 
+	sync_fan_distance_lock()
+
 func initialize(): #first time set up properties
 	var prop = load(prop_path).instantiate()
-	for p in prop.get_property_list():
-		if p["usage"] == 4102 || p["usage"] == 69638: #exported properties
-			properties[p["name"]] = [prop.get(p["name"]), p["type"], p["hint_string"] if p["hint"] == PROPERTY_HINT_ENUM else ""]
+	overridden = []
+	properties_version = SpawnProperties.VERSION
+	properties = SpawnProperties.rebuild({}, [], prop, SpawnProperties.is_exported_prop)
 	properties["id"] = [name, TYPE_STRING, ""]
+	SpawnProperties.mark_overridden(self, "id")
 
 	setup_vus(prop)
 	prop.free()
@@ -80,21 +87,15 @@ func initialize(): #first time set up properties
 		on_property_changed(p, properties[p][0])
 
 
-func reinitialize(): #makes sure properties are up to date and in the right order without deleting old values
-	var old_properties = properties
-	properties = {}
+func reinitialize(): #makes sure properties are up to date and in the right order: overridden values are kept, the rest come from the scene
 	var prop = load(prop_path).instantiate()
-	for p in prop.get_property_list():
-		if p["usage"] == 4102 || p["usage"] == 69638: #exported properties
-			if old_properties.has(p["name"]):
-				properties[p["name"]] = old_properties[p["name"]]
-			else:
-				properties[p["name"]] = [prop.get(p["name"]), p["type"], p["hint_string"] if p["hint"] == PROPERTY_HINT_ENUM else ""]
+	SpawnProperties.refresh(self, prop, SpawnProperties.is_exported_prop)
 
 	setup_vus(prop)
 	prop.free()
 	for p in properties: # init all special interaction when changing property
 		on_property_changed(p, properties[p][0])
+
 
 func spawn():
 	if !allow_spawn:
@@ -121,7 +122,7 @@ func _deferred_spawn():
 		return
 
 	var prop = load(prop_path).instantiate()
-	for p in properties:
+	for p in SpawnProperties.get_applied(properties, overridden, properties_version, prop):
 		prop.set(p, properties[p][0])
 	prop.name = name
 	if prop.is_in_group("PhysicsProps"):
@@ -160,6 +161,23 @@ func setup_vus(prop):
 		if j.is_in_group("VisualUtilities"):
 			if j.has_signal("value_changed") && !j.value_changed.is_connected(on_vu_value_changed):
 				j.value_changed.connect(on_vu_value_changed)
+	sync_fan_distance_lock()
+
+#fixes vu handles for fans
+func sync_fan_distance_lock():
+	match get_prop_name():
+		"PhysFan", "PhysFanNoSwitch":
+			var wind_vu: Node = null
+			var distance_vu: Node = null
+			for c in get_children():
+				if c.is_in_group("VUVectors") && c.tag_name == "wind_dir":
+					wind_vu = c
+				elif c.is_in_group("WaypointLocals") && c.tag_name == "distance":
+					distance_vu = c
+			if wind_vu && distance_vu:
+				var is_dir_vertical = wind_vu.direction.snappedf(1.0) in [Vector2.UP, Vector2.DOWN]
+				distance_vu.lock_x = is_dir_vertical
+				distance_vu.lock_y = !is_dir_vertical
 
 
 

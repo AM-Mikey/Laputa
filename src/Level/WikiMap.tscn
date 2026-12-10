@@ -86,6 +86,8 @@ tile_set = ExtResource("5_5uu0q")
 [node name="Spawns" type="Node2D" parent="." unique_id=1116492951]
 
 [node name="Door" parent="Spawns" unique_id=1797776311 instance=ExtResource("11_1n8rj")]
+overridden = Array[String](["level", "same_level", "same_level_next_index"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 offset_left = 32.0
 offset_top = 256.0
@@ -105,6 +107,8 @@ properties = {
 size_is_default = false
 
 [node name="Aikka" parent="Spawns" unique_id=1199277091 instance=ExtResource("9_cowyq")]
+overridden = Array[String]([])
+properties_version = 1
 position = Vector2(104, 240)
 actor_path = "res://src/Actor/NPC/Aikka.tscn"
 properties = {
@@ -122,6 +126,8 @@ properties = {
 }
 
 [node name="Basil" parent="Spawns" unique_id=1274148112 instance=ExtResource("9_cowyq")]
+overridden = Array[String]([])
+properties_version = 1
 position = Vector2(200, 240)
 actor_path = "res://src/Actor/NPC/Basil.tscn"
 properties = {
@@ -139,6 +145,8 @@ properties = {
 }
 
 [node name="Ben" parent="Spawns" unique_id=844841359 instance=ExtResource("9_cowyq")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(104, 200)
 actor_path = "res://src/Actor/NPC/Ben.tscn"
 properties = {
@@ -156,6 +164,8 @@ properties = {
 }
 
 [node name="Child" parent="Spawns" unique_id=1120650293 instance=ExtResource("9_cowyq")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(200, 200)
 actor_path = "res://src/Actor/NPC/Child.tscn"
 properties = {
@@ -173,6 +183,8 @@ properties = {
 }
 
 [node name="Dola" parent="Spawns" unique_id=1750972848 instance=ExtResource("9_cowyq")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(296, 248)
 actor_path = "res://src/Actor/NPC/Dola.tscn"
 properties = {
@@ -190,6 +202,8 @@ properties = {
 }
 
 [node name="Fuuka" parent="Spawns" unique_id=503623607 instance=ExtResource("9_cowyq")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(304, 208)
 actor_path = "res://src/Actor/NPC/Fuuka.tscn"
 properties = {
@@ -207,6 +221,8 @@ properties = {
 }
 
 [node name="Gote" parent="Spawns" unique_id=1768550464 instance=ExtResource("9_cowyq")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(392, 200)
 actor_path = "res://src/Actor/NPC/Gote.tscn"
 properties = {
@@ -224,6 +240,8 @@ properties = {
 }
 
 [node name="Grandma" parent="Spawns" unique_id=1853839356 instance=ExtResource("9_cowyq")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(392, 248)
 actor_path = "res://src/Actor/NPC/Grandma.tscn"
 properties = {
@@ -241,6 +259,8 @@ properties = {
 }
 
 [node name="Hermit" parent="Spawns" unique_id=1824199142 instance=ExtResource("9_cowyq")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(104, 144)
 actor_path = "res://src/Actor/NPC/Hermit.tscn"
 properties = {
@@ -258,6 +278,8 @@ properties = {
 }
 
 [node name="Jackal" parent="Spawns" unique_id=1721627652 instance=ExtResource("9_cowyq")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(200, 144)
 actor_path = "res://src/Actor/NPC/Jackal.tscn"
 properties = {
@@ -275,6 +297,8 @@ properties = {
 }
 
 [node name="Lucille" parent="Spawns" unique_id=1476943517 instance=ExtResource("9_cowyq")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(296, 160)
 actor_path = "res://src/Actor/NPC/Lucille.tscn"
 properties = {
@@ -292,6 +316,8 @@ properties = {
 }
 
 [node name="Mink" parent="Spawns" unique_id=406948610 instance=ExtResource("9_cowyq")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(392, 144)
 actor_path = "res://src/Actor/NPC/Mink.tscn"
 properties = {
@@ -309,6 +335,8 @@ properties = {
 }
 
 [node name="Nun" parent="Spawns" unique_id=165022813 instance=ExtResource("9_cowyq")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(104, 96)
 actor_path = "res://src/Actor/NPC/Nun.tscn"
 properties = {
@@ -317,7 +345,7 @@ properties = {
 "editor_hidden": [false, 1, ""],
 "id": [&"Nun", 4, ""],
 "speed": [Vector2(150, 350), 5, ""],
-"starting_state": ["walk", 4, ""],
+"starting_state": ["wander_platform", 4, ""],
 "voice_delay": [0.06, 3, ""],
 "voice_sfx": ["npc_voice_high", 4, ""],
 "voiced": [true, 1, ""],
@@ -326,6 +354,8 @@ properties = {
 }
 
 [node name="Quincy" parent="Spawns" unique_id=1304566032 instance=ExtResource("9_cowyq")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(200, 96)
 actor_path = "res://src/Actor/NPC/Quincy.tscn"
 properties = {
@@ -343,6 +373,8 @@ properties = {
 }
 
 [node name="Sage" parent="Spawns" unique_id=1593077351 instance=ExtResource("9_cowyq")]
+overridden = Array[String]([])
+properties_version = 1
 position = Vector2(296, 96)
 actor_path = "res://src/Actor/NPC/Sage.tscn"
 properties = {
@@ -360,6 +392,8 @@ properties = {
 }
 
 [node name="Sasuke" parent="Spawns" unique_id=602425215 instance=ExtResource("9_cowyq")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(392, 96)
 actor_path = "res://src/Actor/NPC/Sasuke.tscn"
 properties = {
@@ -377,6 +411,8 @@ properties = {
 }
 
 [node name="Tabith" parent="Spawns" unique_id=835460141 instance=ExtResource("9_cowyq")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(488, 288)
 actor_path = "res://src/Actor/NPC/Tabith.tscn"
 properties = {
@@ -385,7 +421,7 @@ properties = {
 "editor_hidden": [false, 1, ""],
 "id": [&"Tabith", 4, ""],
 "speed": [Vector2(150, 350), 5, ""],
-"starting_state": ["walk", 4, ""],
+"starting_state": ["wander_platform", 4, ""],
 "voice_delay": [0.03, 3, ""],
 "voice_sfx": ["npc_voice_normal", 4, ""],
 "voiced": [true, 1, ""],
@@ -394,6 +430,8 @@ properties = {
 }
 
 [node name="Door1" parent="Spawns" unique_id=1800792368 instance=ExtResource("11_1n8rj")]
+overridden = Array[String](["door_index", "id", "same_level"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 offset_left = 992.0
 offset_top = 48.0
@@ -413,6 +451,8 @@ properties = {
 size_is_default = false
 
 [node name="Sign" parent="Spawns" unique_id=788296705 instance=ExtResource("11_1n8rj")]
+overridden = Array[String](["id", "text"])
+properties_version = 1
 offset_left = 192.0
 offset_top = 272.0
 offset_right = 208.0
@@ -429,6 +469,8 @@ But I can only print three!", 4, ""]
 size_is_default = false
 
 [node name="FlavorText" parent="Spawns" unique_id=690933644 instance=ExtResource("11_1n8rj")]
+overridden = Array[String](["id", "text"])
+properties_version = 1
 offset_left = 288.0
 offset_top = 272.0
 offset_right = 304.0
@@ -446,6 +488,8 @@ A forth?", 4, ""]
 size_is_default = false
 
 [node name="Aikka1" parent="Spawns" unique_id=1959399737 instance=ExtResource("9_cowyq")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(152, 288)
 actor_path = "res://src/Actor/NPC/Aikka.tscn"
 properties = {
@@ -463,6 +507,8 @@ properties = {
 }
 
 [node name="Aikka2" parent="Spawns" unique_id=483181597 instance=ExtResource("9_cowyq")]
+overridden = Array[String](["id"])
+properties_version = 1
 position = Vector2(264, 288)
 actor_path = "res://src/Actor/NPC/Aikka.tscn"
 properties = {
@@ -480,6 +526,8 @@ properties = {
 }
 
 [node name="AmmoRefill" parent="Spawns" unique_id=1449282698 instance=ExtResource("13_516th")]
+overridden = Array[String](["editor_hidden", "id"])
+properties_version = 1
 position = Vector2(136, 216)
 prop_path = "res://src/Prop/AmmoRefill.tscn"
 properties = {
@@ -489,6 +537,8 @@ properties = {
 }
 
 [node name="Basil1" parent="Spawns" unique_id=385201492 instance=ExtResource("9_cowyq")]
+overridden = Array[String](["id", "walk_speed"])
+properties_version = 1
 position = Vector2(264, 48)
 actor_path = "res://src/Actor/NPC/Basil.tscn"
 properties = {

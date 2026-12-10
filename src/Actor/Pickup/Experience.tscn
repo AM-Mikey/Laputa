@@ -950,9 +950,10 @@ _data = {
 
 [node name="Experience" type="CharacterBody2D" unique_id=1025099832 groups=["Actors", "Entities", "ExperiencePickups", "Pickups"]]
 collision_layer = 0
-collision_mask = 8
+collision_mask = 524808
 floor_stop_on_slope = false
 script = ExtResource("1")
+do_bubbles = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1114732822]
 shape = SubResource("RectangleShape2D_cd5ih")

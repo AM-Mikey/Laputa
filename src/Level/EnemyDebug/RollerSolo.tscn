@@ -86,6 +86,8 @@ tile_set = ExtResource("5_3ouy4")
 [node name="Spawns" type="Node2D" parent="." unique_id=751148410]
 
 [node name="SpawnHole" parent="Spawns" unique_id=2078279651 instance=ExtResource("6_v3qif")]
+overridden = Array[String](["always_active", "id", "launch_force", "spawn_limit"])
+properties_version = 1
 position = Vector2(4240, 2032)
 prop_path = "res://src/Prop/SpawnHole.tscn"
 properties = {
@@ -100,6 +102,8 @@ properties = {
 }
 
 [node name="VUActor" parent="Spawns/SpawnHole" unique_id=477002984 instance=ExtResource("8_1elff")]
+overridden = Array[String](["do_bubbles"])
+properties_version = 1
 position = Vector2(24, 0)
 actor_path = "uid://c7yhu5je8w1pf"
 filter_team = 1
@@ -123,6 +127,8 @@ tag_name = "player_detection"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="SpawnHole1" parent="Spawns" unique_id=1449282698 instance=ExtResource("6_v3qif")]
+overridden = Array[String](["always_active", "id", "launch_force", "spawn_limit"])
+properties_version = 1
 position = Vector2(4240, 1856)
 prop_path = "res://src/Prop/SpawnHole.tscn"
 properties = {
@@ -137,6 +143,8 @@ properties = {
 }
 
 [node name="VUActor" parent="Spawns/SpawnHole1" unique_id=1199277091 instance=ExtResource("8_1elff")]
+overridden = Array[String](["do_bubbles"])
+properties_version = 1
 position = Vector2(24, 0)
 actor_path = "uid://c7yhu5je8w1pf"
 filter_team = 1
@@ -160,6 +168,8 @@ tag_name = "player_detection"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="SpawnHole2" parent="Spawns" unique_id=1047281262 instance=ExtResource("6_v3qif")]
+overridden = Array[String](["id", "launch_force", "spawn_limit"])
+properties_version = 1
 position = Vector2(3088, 2192)
 prop_path = "res://src/Prop/SpawnHole.tscn"
 properties = {
@@ -174,6 +184,8 @@ properties = {
 }
 
 [node name="VUActor" parent="Spawns/SpawnHole2" unique_id=148440105 instance=ExtResource("8_1elff")]
+overridden = Array[String](["do_bubbles"])
+properties_version = 1
 position = Vector2(24, 0)
 actor_path = "uid://c7yhu5je8w1pf"
 filter_team = 1
@@ -198,6 +210,8 @@ tag_name = "player_detection"
 value = Rect2(-16, -16, 112, 48)
 
 [node name="SpawnHole3" parent="Spawns" unique_id=1282827777 instance=ExtResource("6_v3qif")]
+overridden = Array[String](["id", "launch_force", "spawn_limit"])
+properties_version = 1
 position = Vector2(3040, 2192)
 prop_path = "res://src/Prop/SpawnHole.tscn"
 properties = {
@@ -212,6 +226,8 @@ properties = {
 }
 
 [node name="VUActor" parent="Spawns/SpawnHole3" unique_id=995136187 instance=ExtResource("8_1elff")]
+overridden = Array[String](["do_bubbles"])
+properties_version = 1
 position = Vector2(24, 0)
 actor_path = "uid://c7yhu5je8w1pf"
 filter_team = 1
@@ -235,6 +251,8 @@ tag_name = "player_detection"
 value = Rect2(-16, -16, 48, 48)
 
 [node name="Water" parent="Spawns" unique_id=1800792368 instance=ExtResource("9_vq0j0")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 offset_left = 2704.0
 offset_top = 2000.0
@@ -250,6 +268,8 @@ properties = {
 size_is_default = false
 
 [node name="Water1" parent="Spawns" unique_id=841179443 instance=ExtResource("9_vq0j0")]
+overridden = Array[String](["id"])
+properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 offset_left = 2224.0
 offset_top = 1840.0
