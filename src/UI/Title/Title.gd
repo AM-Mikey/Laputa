@@ -16,9 +16,6 @@ func _ready():
 	else:
 		$VersionLabel.text = "Internal Version: " + w.development_stage + "-" + w.internal_version
 	#
-	if !SaveSystem.has_save:
-		$VBox/Continue.free()
-		$VBox/Load.free()
 	am.play_music("title")
 	do_focus()
 	vs.connect("scale_changed", Callable(self, "_resolution_scale_changed"))
@@ -26,7 +23,10 @@ func _ready():
 
 
 func do_focus():
-	if $VBox.has_node("Continue"):
+	#check every time the title gets focus back since saves can be deleted from the file select screen
+	$VBox/Continue.visible = SaveSystem.has_save
+	$VBox/Load.visible = SaveSystem.has_save
+	if SaveSystem.has_save:
 		$VBox/Continue.grab_focus()
 	else:
 		$VBox/New.grab_focus()
