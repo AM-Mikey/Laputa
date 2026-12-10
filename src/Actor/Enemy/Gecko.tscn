@@ -8,10 +8,6 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7vcwk"]
 size = Vector2(16, 4)
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qsmhk"]
-radius = 7.0
-height = 14.0
-
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mvj52"]
 radius = 2.0
 height = 16.0
@@ -164,13 +160,6 @@ position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_7vcwk")
 debug_color = Color(0, 0.588235, 0.705882, 0.235294)
 
-[node name="Fall" type="CollisionShape2D" parent="." unique_id=1435893146]
-position = Vector2(0, -7)
-rotation = -1.57079
-shape = SubResource("CapsuleShape2D_qsmhk")
-disabled = true
-debug_color = Color(0, 0.588235, 0.705882, 0.235294)
-
 [node name="PhysicsLayerBody" parent="." unique_id=307469918 instance=ExtResource("2_bkm1i")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PhysicsLayerBody" unique_id=107790619]
@@ -227,15 +216,15 @@ libraries/ = SubResource("AnimationLibrary_hpx8l")
 
 [node name="LeftCast" type="RayCast2D" parent="." unique_id=795130591]
 unique_name_in_owner = true
-position = Vector2(-8, -4)
-target_position = Vector2(-9, 0)
+position = Vector2(-7, -1)
+target_position = Vector2(-3.5, 0)
 collision_mask = 8
 hit_from_inside = true
 
 [node name="RightCast" type="RayCast2D" parent="." unique_id=1114197483]
 unique_name_in_owner = true
-position = Vector2(8, -4)
-target_position = Vector2(9, 0)
+position = Vector2(7, -1)
+target_position = Vector2(3.5, 0)
 collision_mask = 8
 hit_from_inside = true
 

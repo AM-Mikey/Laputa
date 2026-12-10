@@ -97,6 +97,7 @@ func _on_physics_process(_delta):
 
 
 func enter_idle(_last_state):
+	$FleeTimer.stop()
 	$AnimationPlayer.play("Idle")
 	speed = Vector2.ZERO
 	$IdleTimer.start(randf_range(idle_min_time, idle_max_time))
@@ -117,6 +118,7 @@ func exit_idle(_next_state):
 
 
 func enter_crawl(_last_state):
+	$FleeTimer.stop()
 	$AnimationPlayer.play("Crawl")
 	speed = crawl_speed
 	$AnimationPlayer.speed_scale = 0.75
@@ -153,6 +155,7 @@ func exit_crawl(_next_state):
 
 
 func enter_stuck(_prev_state):
+	$FleeTimer.stop()
 	speed = Vector2.ZERO
 	stop_all_timers()
 	$WallCheckMercy.start()
@@ -176,11 +179,11 @@ func enter_flee(_last_state):
 	$AnimationPlayer.speed_scale = 2.0
 	speed = flee_speed
 	$FleeTimer.start(randf_range(flee_min_time, flee_max_time))
-	if flee_keep_dir: #already turned around, don't flip back into it
-		flee_keep_dir = false
-	else:
-		move_dir *= -1.0
-		update_facing()
+	#if flee_keep_dir: #already turned around, don't flip back into it
+		#flee_keep_dir = false
+	#else:
+		#move_dir *= -1.0
+		#update_facing()
 
 func do_flee(_delta):
 	# Prevent pixel gaps between the beetle and the terrain by making the beetle stick closer to the wall
@@ -196,7 +199,7 @@ func do_flee(_delta):
 			drift = Vector2(-sign(wall_dir.x), 0.0)
 		fall_land_dir = drift
 		fall_drift_dir = drift
-		stop_all_timers()
+		#stop_all_timers()
 		change_state("fall")
 		return
 	elif is_heading_into_wall(): #At wall
@@ -206,7 +209,7 @@ func do_flee(_delta):
 			var away = get_wall_hit_away_dir()
 			fall_land_dir = away
 			fall_drift_dir = away
-			stop_all_timers()
+			#stop_all_timers()
 			change_state("fall")
 			return
 
@@ -216,7 +219,6 @@ func do_flee(_delta):
 
 
 func exit_flee(_next_state):
-	$FleeTimer.stop()
 	$NotNearOtherMercy.stop()
 	$AnimationPlayer.speed_scale = 1.0
 	if (!$FlipCooldown.is_stopped()):
@@ -245,7 +247,10 @@ func do_fall(delta):
 		var collision_normal: Vector2 = collision.get_normal()
 		if is_on_wall() and collision_normal.dot(Vector2.UP) > 0.9:
 			#global_position.y = round(global_position.y) #snap to the exact pixel height
-			change_state("land")
+			if $FleeTimer.time_left > 0.0:
+				change_state("flee")
+			else:
+				change_state("land")
 
 func exit_fall(_next_state):
 	update_gravity()
@@ -268,6 +273,7 @@ func exit_land(_next_state):
 
 
 func enter_avoid(_last_state):
+	$FleeTimer.stop()
 	$AnimationPlayer.play("Crawl")
 	$AnimationPlayer.speed_scale = 0.75
 	speed = avoid_speed
@@ -303,7 +309,6 @@ func do_avoid(delta):
 		speed = Vector2.ZERO
 		$AnimationPlayer.play("Idle")
 		if avoid_cooldown_left > 0.0 || player_in_detector: #cornered quickly (or player still near)
-			flee_keep_dir = true #already turned around, enter_flee must not flip again
 			change_state("flee")
 			return
 		else:
@@ -378,7 +383,7 @@ func is_heading_off_edge() -> bool:
 	return (!%FloorCastL.is_colliding() && local_x < 0.0) || (!%FloorCastR.is_colliding() && local_x > 0.0)
 
 func is_stuck() -> bool:
-	return !%FloorCastL.is_colliding() && !%FloorCastR.is_colliding()
+	return (!%FloorCastL.is_colliding() || %LeftCast.is_colliding()) && (!%FloorCastR.is_colliding() || %RightCast.is_colliding())
 
 func flip_if_blocked():
 	if !(is_heading_off_edge() || is_heading_into_wall()): return
