@@ -157,13 +157,24 @@ func on_crush_body_exited(body):
 		nearby_bodies.erase(body)
 
 func crush_check():
-	if moving_direction == Vector2.ZERO: return
+	if moving_direction == Vector2.ZERO || nearby_bodies.is_empty(): return
 
 	var crush_rect_size = $Standable/Crush/CollisionShape2D.shape.size
 	var crush_rect := Rect2($Standable/Crush/CollisionShape2D.global_position - crush_rect_size / 2.0, crush_rect_size)
 	var crush_rect_center := crush_rect.get_center()
 
 	var physics_space = get_world_2d().direct_space_state
+	var standable_rid: RID = $Standable.get_rid()
+	var block_ray := PhysicsRayQueryParameters2D.new()
+	block_ray.collision_mask = 8 + 1 + 2
+	block_ray.hit_from_inside = true
+	block_ray.collide_with_bodies = true
+	block_ray.collide_with_areas = false
+	var world_ray := PhysicsRayQueryParameters2D.new()
+	world_ray.collision_mask = 8
+	world_ray.hit_from_inside = true
+	world_ray.collide_with_bodies = true
+	world_ray.collide_with_areas = false
 
 	for body in nearby_bodies:
 		if body.get_collision_layer_value(1):
@@ -172,17 +183,14 @@ func crush_check():
 		var body_is_breakable_prop = body.get_collision_layer_value(5)
 
 		if body_is_breakable_prop:
-			var raycheck_param: PhysicsRayQueryParameters2D = PhysicsRayQueryParameters2D.new()
-			raycheck_param.collision_mask = 8 + 1 + 2
-			raycheck_param.hit_from_inside = true
-			raycheck_param.collide_with_bodies = true
-			raycheck_param.collide_with_areas = false
+			var raycheck_param := block_ray
 
 			var move_dir_check_list := []
 			if moving_direction.x != 0.0: move_dir_check_list.append(Vector2(moving_direction.x, 0.0))
 			if moving_direction.y != 0.0: move_dir_check_list.append(Vector2(0.0, moving_direction.y))
 
 			for curr_move_direction in move_dir_check_list:
+				var check_directions := [Vector2.ZERO, curr_move_direction.rotated(-PI / 2.0), curr_move_direction.rotated(PI / 2.0)]
 				var checked_bodies := []
 				var body_queue := [body]
 				var success := false
@@ -197,13 +205,13 @@ func crush_check():
 
 					var curr_body_size = curr_body_rect.size
 					var root_check_position = curr_body_rect.position + curr_body_size * 0.5 + curr_move_direction * curr_body_size * 0.5
-					for check_direction in [Vector2.ZERO, curr_move_direction.rotated(-PI / 2.0), curr_move_direction.rotated(PI / 2.0)]:
+					var exclude_list = [curr_body.get_rid(), check_body.get_rid(), standable_rid]
+					for b in checked_bodies:
+						exclude_list.append(b.get_rid())
+					raycheck_param.exclude = exclude_list
+					for check_direction in check_directions:
 						raycheck_param.from = root_check_position + check_direction * (curr_body_size - Vector2.ONE) * 0.5
 						raycheck_param.to = raycheck_param.from + curr_move_direction * 0.5
-						var exclude_list = [curr_body.get_rid(), check_body.get_rid(), $Standable.get_rid()]
-						for b in checked_bodies:
-							exclude_list.append(b.get_rid())
-						raycheck_param.exclude = exclude_list
 						var collision = physics_space.intersect_ray(raycheck_param)
 						if collision:
 							var collider = collision["collider"]
@@ -279,14 +287,10 @@ func crush_check():
 
 				var collide_with_world := false
 				for i in range(0, raycheck_position.size()):
-					var raycheck_param := PhysicsRayQueryParameters2D.new()
+					var raycheck_param := world_ray
 					raycheck_param.from = raycheck_position[i]
 					raycheck_param.to = raycheck_position[i] + check_direction
-					raycheck_param.exclude = [body.get_rid(), $Standable.get_rid()]
-					raycheck_param.collision_mask = 8
-					raycheck_param.hit_from_inside = true
-					raycheck_param.collide_with_bodies = true
-					raycheck_param.collide_with_areas = false
+					raycheck_param.exclude = [body.get_rid(), standable_rid]
 
 					var collision = physics_space.intersect_ray(raycheck_param)
 					while !collision.is_empty():
