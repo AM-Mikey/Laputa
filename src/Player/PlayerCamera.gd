@@ -71,7 +71,7 @@ func _process(delta):
 
 		if h_tween:
 			if h_tween.is_running():
-				h_tween.set_speed_scale(max(abs(pc.velocity.x)/mm.speed.x, h_pan_min_speed))
+				h_tween.set_speed_scale(max(abs(pc.get_real_velocity().x)/mm.speed.x, h_pan_min_speed)) #uses wind velocity
 
 
 		process_shake(delta)

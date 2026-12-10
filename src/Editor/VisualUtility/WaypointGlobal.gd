@@ -1,17 +1,25 @@
 extends Area2D
 
+const BASE_COLOR := Color(1, 1, 1)
+const JUMP_COLOR := Color(0.55, 0.85, 1.0)
+const SELECTED_COLOR := Color.RED
+const ACTIVE_COLORS = [Color.RED, Color.DARK_RED, Color.DARK_MAGENTA, Color.DARK_BLUE] #by how many actors target it, more = black
+
 @export var owner_id: String
-@export var tag_name: String
+@export var tag_name: String: set = set_tag_name
 @export var index : int = 0
 @export var lock_x: bool = false
 @export var lock_y: bool = false
 var uses_spawn := false
 var active_count = 0
+var selected := false
 
 @onready var w = get_tree().get_root().get_node("World")
 
 func _ready():
 	visible = w.debug_visible or w.el.get_child_count() > 0
+	modulate = Color(1, 1, 1) #levels saved before colors moved to the sprite stored them here
+	update_color()
 
 #name
 	var name_index = 0
@@ -26,28 +34,35 @@ func _ready():
 
 func activate():
 	active_count += 1
-	set_color()
+	update_color()
 
 func deactivate():
 	active_count -= 1
-	set_color()
+	update_color()
 
-func set_color():
-	match active_count:
-		0: modulate = Color(1,1,1)
-		1: modulate = Color.RED
-		2: modulate = Color.DARK_RED
-		3: modulate = Color.DARK_MAGENTA
-		4: modulate = Color.DARK_BLUE
-		_: modulate = Color.BLACK
+func set_tag_name(value: String):
+	tag_name = value
+	update_color()
+
+func update_color():
+	if !is_node_ready():
+		return
+	var color = JUMP_COLOR if tag_name == "jump" else BASE_COLOR
+	if active_count > 0:
+		color = ACTIVE_COLORS[active_count - 1] if active_count <= ACTIVE_COLORS.size() else Color.BLACK
+	if selected:
+		color = SELECTED_COLOR
+	$Sprite2D.modulate = color
 
 ### SIGNALS
 
 func on_editor_select():
-	$Sprite2D.modulate = Color.RED
+	selected = true
+	update_color()
 
 func on_editor_deselect():
-	$Sprite2D.modulate = Color(1,1,1)
+	selected = false
+	update_color()
 
 func _input_event(_viewport, event, _shape_idx): #selecting in editor
 	var editor = w.get_node("EditorLayer/Editor")

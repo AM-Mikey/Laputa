@@ -54,7 +54,21 @@ func _input(event):
 			await f.db().exit()
 		reload_level()
 
+	if event.is_action_pressed("debug_heal") && !w.ml.has_node("Title") && !w.ml.has_node("PauseMenu"):
+		if f.pc():
+			var pc = f.pc()
+			if pc.hp > 0:
+				pc.hp = pc.max_hp
+				pc.hp_updated.emit(pc.hp, pc.max_hp, "debug_heal")
 
+	if event.is_action_pressed("debug_ammo_restore") && !w.ml.has_node("Title") && !w.ml.has_node("PauseMenu"):
+		if f.pc():
+			var pc = f.pc()
+			if pc.guns.get_child_count() > 0:
+				var gun = pc.guns.get_child(0)
+				if gun.max_ammo > 0 and gun.ammo < gun.max_ammo:
+					gun.ammo = gun.max_ammo
+					pc.guns_updated.emit(pc.guns.get_children(), "get_ammo")
 	#if event.is_action_pressed("debug_triggers") && !w.ml.has_node("Title") && !w.ml.has_node("PauseMenu"):
 		#w.set_debug_visible()
 

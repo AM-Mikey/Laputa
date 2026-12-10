@@ -40,7 +40,7 @@ func state_process(delta):
 		pc.velocity.x = min(pc.velocity.x, 0.0)
 	else: push_right_wall = false
 
-	pc.move_and_slide()
+	mm.move_and_slide_with_wind()
 	animate(delta)
 
 	if not pc.is_on_floor() and not pc.is_in_coyote:

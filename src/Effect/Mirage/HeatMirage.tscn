@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://yb0y76ticsiq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mirage"]
+
+[node name="HeatMirage" type="Node2D" unique_id=542695384]
+
+[node name="World" type="ColorRect" parent="." unique_id=981054787]
+material = SubResource("ShaderMaterial_mirage")
+mouse_filter = 2
+
+[node name="Background" type="ColorRect" parent="." unique_id=1111996338]
+material = SubResource("ShaderMaterial_mirage")
+mouse_filter = 2

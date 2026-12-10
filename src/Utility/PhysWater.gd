@@ -1,5 +1,6 @@
 extends Node2D
 
+const WATER_MIRAGE_SHADER = preload("res://src/Effect//Mirage/WaterMirage.gdshader")
 
 var water_size: Vector2
 @export var surface_pos_y := 0.5
@@ -27,6 +28,9 @@ var segment_count: int #coarse segments
 @export var surface_color := Color.AQUA
 @export var water_fill_color := Color.STEEL_BLUE
 
+@export var distortion_enabled := true
+@export var distortion_activity_scale := 0.35 #counts as active past this threshold
+
 var xs := PackedFloat32Array()
 var heights := PackedFloat32Array()
 var velocities := PackedFloat32Array()
@@ -52,6 +56,9 @@ var surface_line: Line2D
 var fill: Node2D #drawn as an explicit triangle strip, see _draw_fill()
 var fill_points := PackedVector2Array()
 var fill_indices := PackedInt32Array()
+var fill_colors := PackedColorArray() #r = surface activity above that point, for the distortion
+var fill_uvs := PackedVector2Array() #y = px below the surface, for the distortion
+var bg_fill: Node2D
 
 func _ready():
 	_initiate_water()
@@ -79,6 +86,8 @@ func _initiate_water():
 	fill.show_behind_parent = true
 	fill.draw.connect(_draw_fill)
 	surface_line.add_child(fill)
+	if distortion_enabled:
+		_setup_distortion()
 
 	#area: a band around the surface, so bodies moving around underwater (or between overlapping waters) don't splash
 	%SplashDetector/CollisionShape2D.shape.size = Vector2(water_size.x, splash_band_height)
@@ -277,15 +286,63 @@ func update_visuals() -> void:
 			fill_indices[k + 3] = i + 1
 			fill_indices[k + 4] = n + i + 1
 			fill_indices[k + 5] = n + i
+	if distortion_enabled:
+		fill_colors.resize(n * 2)
+		fill_uvs.resize(n * 2)
+		for i in n:
+			var activity := clampf((absf(heights[i] - surface_pos_y) + absf(velocities[i])) * distortion_activity_scale, 0.0, 1.0)
+			var c := Color(activity, 0.0, 0.0, 1.0)
+			fill_colors[i] = c
+			fill_colors[n + i] = c
+			fill_uvs[i] = Vector2(0.0, 0.0)
+			fill_uvs[n + i] = Vector2(0.0, bottom_y - heights[i])
+		if is_instance_valid(bg_fill):
+			bg_fill.global_position = global_position
+			bg_fill.queue_redraw()
 	fill.queue_redraw()
 
 func _draw_fill():
 	if fill_indices.is_empty(): return
-	RenderingServer.canvas_item_add_triangle_array(fill.get_canvas_item(), fill_indices, fill_points, PackedColorArray([water_fill_color]))
+	if distortion_enabled:
+		RenderingServer.canvas_item_add_triangle_array(fill.get_canvas_item(), fill_indices, fill_points, fill_colors, fill_uvs)
+	else:
+		RenderingServer.canvas_item_add_triangle_array(fill.get_canvas_item(), fill_indices, fill_points, PackedColorArray([water_fill_color]))
+
+func _draw_bg_fill():
+	if fill_indices.is_empty(): return
+	RenderingServer.canvas_item_add_triangle_array(bg_fill.get_canvas_item(), fill_indices, fill_points, fill_colors, fill_uvs)
+
+
+func _setup_distortion():
+	#fresh screen copy right before the fill
+	var bbc := BackBufferCopy.new()
+	bbc.copy_mode = BackBufferCopy.COPY_MODE_VIEWPORT
+	add_child(bbc)
+	move_child(bbc, surface_line.get_index()) #before the surface line (and its fill)
+
+	var m := ShaderMaterial.new()
+	m.shader = WATER_MIRAGE_SHADER
+	m.set_shader_parameter(&"skip_empty", true)
+	m.set_shader_parameter(&"apply_tint", true)
+	m.set_shader_parameter(&"tint", water_fill_color)
+	fill.material = m
+
+	bg_fill = Node2D.new()
+	bg_fill.name = "PhysWaterBackground"
+	bg_fill.visibility_layer = 1
+	var bm := ShaderMaterial.new()
+	bm.shader = WATER_MIRAGE_SHADER
+	bg_fill.material = bm
+	bg_fill.draw.connect(_draw_bg_fill)
+	get_tree().root.add_child.call_deferred(bg_fill)
+
+func _exit_tree():
+	if is_instance_valid(bg_fill):
+		bg_fill.queue_free()
 
 func splash(splash_pos: Vector2, splash_velocity: float):
 	if absf(splash_velocity) < rest_threshold: return
-	if !is_on_screen(): return #nobody would see it
+	if !is_on_screen(): return
 	var local_x := to_local(splash_pos).x
 	if absf(splash_velocity) >= refine_min_splash:
 		_refine_around(local_x)
@@ -304,7 +361,6 @@ func _impulse_at(local_x: float, splash_velocity: float):
 	recently_splashed = true
 	set_process(true)
 
-## Whether the surface (plus room for waves) overlaps what the main camera sees.
 func is_on_screen() -> bool:
 	var vp := get_viewport()
 	if vp == null: return false

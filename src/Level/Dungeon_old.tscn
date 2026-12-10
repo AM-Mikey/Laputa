@@ -111,7 +111,7 @@ properties = {
 "door_index": [1, 2, ""],
 "editor_hidden": [false, 1, ""],
 "id": [&"Door", 4, ""],
-"level": ["res://src/Level/DungeonBSide.tscn", 4, ""],
+"level": ["res://src/Level/DungeonBSide_old.tscn", 4, ""],
 "locked": [false, 1, ""],
 "same_level": [false, 1, ""],
 "same_level_next_index": [0, 2, ""]
@@ -136,7 +136,7 @@ properties = {
 "door_index": [2, 2, ""],
 "editor_hidden": [false, 1, ""],
 "id": [&"Door1", 4, ""],
-"level": ["res://src/Level/DungeonBSide.tscn", 4, ""],
+"level": ["res://src/Level/DungeonBSide_old.tscn", 4, ""],
 "locked": [false, 1, ""],
 "same_level": [false, 1, ""],
 "same_level_next_index": [0, 2, ""]
@@ -161,7 +161,7 @@ properties = {
 "door_index": [3, 2, ""],
 "editor_hidden": [false, 1, ""],
 "id": [&"Door2", 4, ""],
-"level": ["res://src/Level/DungeonBSide.tscn", 4, ""],
+"level": ["res://src/Level/DungeonBSide_old.tscn", 4, ""],
 "locked": [false, 1, ""],
 "same_level": [false, 1, ""],
 "same_level_next_index": [0, 2, ""]
@@ -487,7 +487,7 @@ properties = {
 "door_index": [0, 2, ""],
 "editor_hidden": [false, 1, ""],
 "id": [&"LoadZone", 4, ""],
-"level": ["res://src/Level/DungeonBSide.tscn", 4, ""]
+"level": ["res://src/Level/DungeonBSide_old.tscn", 4, ""]
 }
 size_is_default = false
 
@@ -1432,6 +1432,8 @@ value = Rect2(-136, -64, 152, 80)
 
 [node name="Waypoints" type="Node2D" parent="." unique_id=1416282546]
 
+[node name="Notes" type="Node2D" parent="." unique_id=577013388]
+
 [node name="VanishingPoint" type="Area2D" parent="." unique_id=9884164 groups=["VanishingPoints"] instance=ExtResource("9_d2u17")]
 z_index = 999
 position = Vector2(2264, 2072)
@@ -1449,53 +1451,3 @@ script = ExtResource("24_dymwx")
 [connection signal="body_entered" from="Triggers/KillBoundaryD" to="Triggers/KillBoundaryD" method="_on_body_entered"]
 [connection signal="body_entered" from="Triggers/KillBoundaryL" to="Triggers/KillBoundaryL" method="_on_body_entered"]
 [connection signal="body_entered" from="Triggers/KillBoundaryR" to="Triggers/KillBoundaryR" method="_on_body_entered"]
-[connection signal="gui_input" from="Spawns/Door" to="Spawns/Door" method="_on_gui_input"]
-[connection signal="gui_input" from="Spawns/Door1" to="Spawns/Door1" method="_on_gui_input"]
-[connection signal="gui_input" from="Spawns/Door2" to="Spawns/Door2" method="_on_gui_input"]
-[connection signal="gui_input" from="Spawns/Water" to="Spawns/Water" method="_on_gui_input"]
-[connection signal="gui_input" from="Spawns/Water1" to="Spawns/Water1" method="_on_gui_input"]
-[connection signal="input_event" from="Spawns/SaveDisk" to="Spawns/SaveDisk" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/AmmoRefill" to="Spawns/AmmoRefill" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/HealthRefill" to="Spawns/HealthRefill" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Lantern" to="Spawns/Lantern" method="_on_input_event"]
-[connection signal="gui_input" from="Spawns/Sign" to="Spawns/Sign" method="_on_gui_input"]
-[connection signal="input_event" from="Spawns/BeetleCrawler" to="Spawns/BeetleCrawler" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Lilypad" to="Spawns/Lilypad" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Lilypad1" to="Spawns/Lilypad1" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Fish" to="Spawns/Fish" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Fish1" to="Spawns/Fish1" method="_on_input_event"]
-[connection signal="gui_input" from="Spawns/LoadZone" to="Spawns/LoadZone" method="_on_gui_input"]
-[connection signal="input_event" from="Spawns/ChestItem" to="Spawns/ChestItem" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Lantern1" to="Spawns/Lantern1" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/ChestItem1" to="Spawns/ChestItem1" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/BreakBlock" to="Spawns/BreakBlock" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/BreakBlock1" to="Spawns/BreakBlock1" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/BreakBlock2" to="Spawns/BreakBlock2" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/BreakBlock3" to="Spawns/BreakBlock3" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/BreakBlock4" to="Spawns/BreakBlock4" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/BreakBlock5" to="Spawns/BreakBlock5" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/BreakBlock6" to="Spawns/BreakBlock6" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/BreakBlock7" to="Spawns/BreakBlock7" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/BreakBlock8" to="Spawns/BreakBlock8" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/BreakBlock9" to="Spawns/BreakBlock9" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/BreakBlock10" to="Spawns/BreakBlock10" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/BreakBlock11" to="Spawns/BreakBlock11" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/BeetleCrawler1" to="Spawns/BeetleCrawler1" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/BeetleCrawler2" to="Spawns/BeetleCrawler2" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/BeetleCrawler3" to="Spawns/BeetleCrawler3" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Frog" to="Spawns/Frog" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Frog1" to="Spawns/Frog1" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Frog2" to="Spawns/Frog2" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Frog3" to="Spawns/Frog3" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/BeetleCrawler4" to="Spawns/BeetleCrawler4" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/BeetleCrawler5" to="Spawns/BeetleCrawler5" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Lantern2" to="Spawns/Lantern2" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Larry" to="Spawns/Larry" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/AmmoRefill1" to="Spawns/AmmoRefill1" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Bat" to="Spawns/Bat" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Stalagtite" to="Spawns/Stalagtite" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Frog4" to="Spawns/Frog4" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Stalagtite1" to="Spawns/Stalagtite1" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Stalagtite2" to="Spawns/Stalagtite2" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/BeetleCrawler6" to="Spawns/BeetleCrawler6" method="_on_input_event"]
-[connection signal="input_event" from="Spawns/Frog5" to="Spawns/Frog5" method="_on_input_event"]

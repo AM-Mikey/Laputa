@@ -20,6 +20,9 @@ func _ready():
 	$DeleteConfirmation.confirmed.connect(_on_delete_confirmed)
 	$DeleteConfirmation.canceled.connect(_on_delete_canceled)
 	await load_files()
+	if %FilePreviews.get_child_count() == 0:
+		exit()
+		return
 	%FilePreviews.get_child(0).get_node("Button").grab_focus()
 
 
