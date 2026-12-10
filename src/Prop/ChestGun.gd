@@ -9,7 +9,6 @@ var gun
 
 
 func setup():
-	inspect_time = 4.0 #got item interrupt length
 	var gun_scene = load("res://src/Gun/%s" % gun_name.to_pascal_case() + ".tscn")
 	if gun_scene != null:
 			gun = gun_scene.instantiate()
@@ -33,8 +32,9 @@ func player_interact(p: Player):
 	var previous_look_dir = p.look_dir
 	p.mm.change_state("inspect")
 	p.inspect_target = $CollisionShape2D
-	activate(p)
-	await get_tree().create_timer(inspect_time, false, true).timeout
+	var popup = activate(p)
+	if popup:
+		await popup.tree_exited
 	p.mm.change_state("run")
 	p.look_dir = previous_look_dir
 
@@ -42,17 +42,19 @@ func player_interact(p: Player):
 func activate(player: Player):
 	am.play("chest_open")
 	am.play_interrupt("get_item")
-	var got_gun = GOT_GUN.instantiate()
-	got_gun.gun_name = gun.display_name
-	w.ui.add_child(got_gun)
 	$AnimationPlayer.play("Used")
 	spent = true
 	if gun:
-		var already_has_gun = false
+
+		# Check if player owns the gun
+		var owned_gun: Gun
 		for g in player.guns.get_children():
 			if g.name == gun.name:
-				already_has_gun = true
-		if !already_has_gun:
+				owned_gun = g
+				break
+
+		# if they don't, then add it to their gun list
+		if not owned_gun:
 			player.get_node("GunManager/Guns").add_child(gun)
 			player.get_node("GunManager/Guns").move_child(gun, 0)
 			player.emit_signal("guns_updated", player.guns.get_children(), "get_gun")
@@ -61,8 +63,17 @@ func activate(player: Player):
 			print("added gun '", gun_name, "' to guns")
 		else:
 			print("WARNING: Gun: ", gun_name, " already in guns, ignoring")
+
+		var popup_gun: Gun = gun
+		if owned_gun:
+			popup_gun = owned_gun
+		var got_gun = GOT_GUN.instantiate()
+		got_gun.assign_gun(popup_gun)
+		w.ui.add_child(got_gun)
+		return got_gun
 	else:
 		printerr("ERROR: INVALID GUN: ", gun_name)
+		return null
 
 
 

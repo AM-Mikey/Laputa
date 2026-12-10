@@ -173,10 +173,10 @@ func _on_BuildButton_pressed():
 	_update_money()
 	%BlueprintsPriceLabel.text = ""
 
-	am.play_interrupt("get_item")
-	var got_gun = GOT_GUN.instantiate()
-	got_gun.gun_name = gun.display_name
-	w.ui.add_child(got_gun)
+		am.play_interrupt("get_item")
+		var got_gun = GOT_GUN.instantiate()
+		got_gun.assign_gun(gun)
+		w.ui.add_child(got_gun)
 
 	shop.build_blueprint()
 	%BlueprintBox.grab_focus()
@@ -258,10 +258,10 @@ func _on_RebuildButton_pressed():
 	_update_money()
 	%RebuildPriceLabel.text = ""
 
-	am.play_interrupt("get_item")
-	var got_gun = GOT_GUN.instantiate()
-	got_gun.gun_name = gun.display_name
-	w.ui.add_child(got_gun)
+		am.play_interrupt("get_item")
+		var got_gun = GOT_GUN.instantiate()
+		got_gun.assign_gun(gun)
+		w.ui.add_child(got_gun)
 
 	shop.build_blueprint()
 	%BlueprintBox.grab_focus()
