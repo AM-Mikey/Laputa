@@ -1,9 +1,10 @@
 extends Control
 
-const KEY_GUIDE = preload("res://src/UI/KeyGuide.tscn")
-const LEVEL_SELECT = preload("res://src/UI/LevelSelect/LevelSelect.tscn")
 const FILE_SELECT = preload("res://src/UI/FileSelect/FileSelect.tscn")
 const OPTIONS = preload("res://src/UI/Options/Options.tscn")
+const KEY_GUIDE = preload("res://src/UI/KeyGuide.tscn")
+const LEVEL_SELECT = preload("res://src/UI/LevelSelect/LevelSelect.tscn")
+const CREDITS = preload("res://src/UI/Credits.tscn")
 
 @onready var w = get_tree().get_root().get_node("World")
 
@@ -70,9 +71,15 @@ func _on_load():
 func _on_options():
 	get_parent().add_child(OPTIONS.instantiate())
 
+func _on_keyguide():
+	get_parent().add_child(KEY_GUIDE.instantiate())
+
 func _on_level():
 	get_parent().add_child(LEVEL_SELECT.instantiate())
 
+func _on_credits():
+	get_parent().add_child(CREDITS.instantiate())
+	
 func _on_quit():
 	for kb in get_tree().get_nodes_in_group("KillBoxes"):
 		kb.forbid = true
@@ -81,8 +88,6 @@ func _on_quit():
 		DirAccess.remove_absolute(SaveSystem.temp_path)
 	get_tree().quit()
 
-func _on_keyguide():
-	get_parent().add_child(KEY_GUIDE.instantiate())
 
 func _resolution_scale_changed(_resolution_scale):
 	set_deferred("size", get_tree().get_root().size / vs.menu_resolution_scale)

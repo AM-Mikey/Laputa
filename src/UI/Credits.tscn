@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://k70sclreaw4n"]
+
+[ext_resource type="Theme" uid="uid://45e84j2sj7w0" path="res://src/UI/Theme/LaputaTheme.tres" id="1_51qf7"]
+[ext_resource type="Script" uid="uid://bnucn21piyrfc" path="res://src/UI/Credits.gd" id="2_51qf7"]
+[ext_resource type="StyleBox" uid="uid://byg47wg5teo1" path="res://src/UI/StyleBox/ChromeRimmed.tres" id="3_op8ei"]
+[ext_resource type="StyleBox" uid="uid://lk1bier0qaeg" path="res://src/UI/StyleBox/SteelBeveledDark.tres" id="5_q2te0"]
+[ext_resource type="StyleBox" uid="uid://dmed1456ischp" path="res://src/UI/StyleBox/SteelBeveledDarkInverted.tres" id="6_5iie5"]
+[ext_resource type="StyleBox" uid="uid://cyudviigyrkx2" path="res://src/UI/StyleBox/SteelBeveled.tres" id="7_mm0f5"]
+[ext_resource type="StyleBox" uid="uid://bwe3j6hcp3u7j" path="res://src/UI/StyleBox/SteelBeveledLight.tres" id="8_yd5t8"]
+[ext_resource type="Texture2D" uid="uid://bdy1084g0hduo" path="res://assets/UI/Options/IconReturn.png" id="9_vxje2"]
+
+[node name="Credits" type="MarginContainer" unique_id=221245866]
+offset_right = 784.0
+offset_bottom = 288.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("1_51qf7")
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+script = ExtResource("2_51qf7")
+
+[node name="Panel" type="Panel" parent="." unique_id=1265458296]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("3_op8ei")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=776892530]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="HBox" type="HBoxContainer" parent="Margin" unique_id=838940001]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="Margin/HBox" unique_id=2143541325]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Margin/HBox" unique_id=116040537]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CreditsTitle" type="Label" parent="Margin/HBox/VBox" unique_id=1427189148]
+layout_mode = 2
+text = "Credits"
+horizontal_alignment = 1
+
+[node name="Control" type="Control" parent="Margin/HBox/VBox" unique_id=818194424]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+
+[node name="Scroll" type="ScrollContainer" parent="Margin/HBox/VBox" unique_id=1056921579]
+layout_mode = 2
+size_flags_vertical = 3
+follow_focus = true
+
+[node name="CreditsVBox" type="VBoxContainer" parent="Margin/HBox/VBox/Scroll" unique_id=858725432]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="Label" type="Label" parent="Margin/HBox/VBox/Scroll/CreditsVBox" unique_id=2067597569]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9529412, 0.69411767, 0.19215687, 1)
+text = "LukaLop"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Margin/HBox/VBox/Scroll/CreditsVBox" unique_id=503454157]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = " Creator, Designer, Programmer, Artist, Writer, Etc."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Control" type="Control" parent="Margin/HBox/VBox/Scroll/CreditsVBox" unique_id=667915201]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="Margin/HBox/VBox/Scroll/CreditsVBox" unique_id=952897345]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9529412, 0.69411767, 0.19215687, 1)
+text = "Developers"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label4" type="Label" parent="Margin/HBox/VBox/Scroll/CreditsVBox" unique_id=1731163657]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "SanpoNeko"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label5" type="Label" parent="Margin/HBox/VBox/Scroll/CreditsVBox" unique_id=1836027839]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Daedily"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label6" type="Label" parent="Margin/HBox/VBox/Scroll/CreditsVBox" unique_id=552807265]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Neropatti"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Return" type="Button" parent="Margin/HBox" unique_id=292136336]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0.84313726, 0.68235296, 0.53333336, 1)
+theme_override_styles/normal = ExtResource("5_q2te0")
+theme_override_styles/pressed = ExtResource("6_5iie5")
+theme_override_styles/hover = ExtResource("7_mm0f5")
+theme_override_styles/hover_pressed = ExtResource("6_5iie5")
+theme_override_styles/focus = ExtResource("8_yd5t8")
+icon = ExtResource("9_vxje2")
+icon_alignment = 1
+
+[node name="ExitTimer" type="Timer" parent="." unique_id=1439649236]
+unique_name_in_owner = true
+one_shot = true
+
+[node name="ExitDecayTimer" type="Timer" parent="." unique_id=1713600282]
+unique_name_in_owner = true
+one_shot = true
+
+[connection signal="pressed" from="Margin/HBox/Return" to="." method="_on_return"]
+[connection signal="timeout" from="ExitTimer" to="." method="_on_return"]

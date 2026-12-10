@@ -67,6 +67,12 @@ layout_mode = 2
 size_flags_horizontal = 8
 text = "Level Select"
 
+[node name="Credits" parent="VBox" unique_id=1784564646 instance=ExtResource("4_n14jg")]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Credits
+"
+
 [node name="Quit" parent="VBox" unique_id=388169599 instance=ExtResource("4_n14jg")]
 layout_mode = 2
 size_flags_horizontal = 8
