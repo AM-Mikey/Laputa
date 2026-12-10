@@ -17,6 +17,11 @@ func setup():
 		printerr("ERROR: CAN'T FIND GUN WITH FILE PATH: res://src/Gun/%s" % gun_name.to_pascal_case() + ".tscn")
 	w.emit_signal("finished_spawn_entities_step")
 
+func _notification(what):
+	#add gun to the tree if the player takes it, free it otherwise
+	if what == NOTIFICATION_PREDELETE and is_instance_valid(gun) and !gun.is_inside_tree():
+		gun.free()
+
 func expend_prop(): #used when loading a spent prop
 	$AnimationPlayer.play("Used")
 

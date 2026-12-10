@@ -146,40 +146,41 @@ func _on_BuildButton_pressed():
 		return
 	var index = %BlueprintBox.get_selected_items()[0]
 	var blueprint = blueprint_resource_array[index]
-	var gun = load("res://src/Gun/%s.tscn" % blueprint.id).instantiate()
-
+	var gun_path = "res://src/Gun/%s.tscn" % blueprint.id
+	if !ResourceLoader.exists(gun_path):
+		printerr("ERROR: Can't find gun at: ", gun_path)
+		am.play("ui_deny")
+		return
+	if player.guns.has_node(blueprint.id):
+		print("WARNING: Gun: ", blueprint.id, " already in guns, ignoring")
+		am.play("ui_deny")
+		return
 	if !player.money >= selected_price:
 		am.play("ui_deny")
 		shop.deny_gun_price()
 		return
 	player.money -= selected_price
+	var gun = load(gun_path).instantiate()
 
-	var already_has_gun = false
-	for g in player.guns.get_children():
-		if g.name == gun.name:
-			already_has_gun = true
-	if !already_has_gun:
-		player.get_node("GunManager/Guns").add_child(gun)
-		player.get_node("GunManager/Guns").move_child(gun, 0)
-		player.emit_signal("guns_updated", player.guns.get_children(), "get_gun")
-		player.gm.set_guns_visible()
-		player.item_array.erase(blueprint)
-		_setup_upgrade_guns()
-		_setup_rebuild_guns()
-		_setup_blueprints()
-		_update_money()
-		%BlueprintsPriceLabel.text = ""
+	player.get_node("GunManager/Guns").add_child(gun)
+	player.get_node("GunManager/Guns").move_child(gun, 0)
+	player.emit_signal("guns_updated", player.guns.get_children(), "get_gun")
+	player.gm.set_guns_visible()
+	player.item_array.erase(blueprint)
+	_setup_upgrade_guns()
+	_setup_rebuild_guns()
+	_setup_blueprints()
+	_update_money()
+	%BlueprintsPriceLabel.text = ""
 
-		am.play_interrupt("get_item")
-		var got_gun = GOT_GUN.instantiate()
-		got_gun.gun_name = gun.display_name
-		w.ui.add_child(got_gun)
+	am.play_interrupt("get_item")
+	var got_gun = GOT_GUN.instantiate()
+	got_gun.gun_name = gun.display_name
+	w.ui.add_child(got_gun)
 
-		shop.build_blueprint()
-		%BlueprintBox.grab_focus()
-		print("added gun '", gun.name, "' to guns")
-	else:
-		print("WARNING: Gun: ", gun.name, " already in guns, ignoring")
+	shop.build_blueprint()
+	%BlueprintBox.grab_focus()
+	print("added gun '", gun.name, "' to guns")
 
 
 func _on_UpgradeButton_pressed():
@@ -225,44 +226,46 @@ func _on_RebuildButton_pressed():
 	if !can_rebuild:
 		am.play("ui_deny")
 		return
+	var mark_designation = str("M", old_gun_in_player.rebuild_count + 2)
+	var new_gun_name = gun_resource_name + mark_designation
+	var gun_path = "res://src/Gun/%s.tscn" % new_gun_name
+	if !ResourceLoader.exists(gun_path):
+		printerr("ERROR: Can't find gun at: ", gun_path)
+		am.play("ui_deny")
+		return
+	if player.guns.has_node(new_gun_name):
+		print("WARNING: Gun: ", new_gun_name, " already in guns, ignoring")
+		am.play("ui_deny")
+		return
 	if !player.money >= selected_price:
 		am.play("ui_deny")
 		shop.deny_gun_price()
 		return
 	player.money -= selected_price
-	var mark_designation = str("M", old_gun_in_player.rebuild_count + 2)
-	var gun = load("res://src/Gun/%s%s.tscn" % [gun_resource_name, mark_designation]).instantiate()
-	if gun == null:
-		printerr("ERROR: Can't find gun at: res://src/Gun/%s%s.tscn" % [gun_resource_name, mark_designation])
+	var gun = load(gun_path).instantiate()
 
-	var already_has_gun = false
-	for g in player.guns.get_children():
-		if g.name == gun.name:
-			already_has_gun = true
-	if !already_has_gun:
-		player.get_node("GunManager/Guns").add_child(gun)
-		player.get_node("GunManager/Guns").move_child(gun, 0)
-		old_gun_in_player.free()
-		var index_in_gun_order = player.get_node("GunManager").gun_order.find(old_gun_in_player)
+	player.get_node("GunManager/Guns").add_child(gun)
+	player.get_node("GunManager/Guns").move_child(gun, 0)
+	var index_in_gun_order = player.get_node("GunManager").gun_order.find(old_gun_in_player) #find before freeing
+	if index_in_gun_order != -1:
 		player.get_node("GunManager").gun_order[index_in_gun_order] = gun #replace old with new
-		player.emit_signal("guns_updated", player.guns.get_children(), "get_gun")
-		player.gm.set_guns_visible()
-		_setup_upgrade_guns()
-		_setup_rebuild_guns()
-		_setup_blueprints()
-		_update_money()
-		%RebuildPriceLabel.text = ""
+	old_gun_in_player.free()
+	player.emit_signal("guns_updated", player.guns.get_children(), "get_gun")
+	player.gm.set_guns_visible()
+	_setup_upgrade_guns()
+	_setup_rebuild_guns()
+	_setup_blueprints()
+	_update_money()
+	%RebuildPriceLabel.text = ""
 
-		am.play_interrupt("get_item")
-		var got_gun = GOT_GUN.instantiate()
-		got_gun.gun_name = gun.display_name
-		w.ui.add_child(got_gun)
+	am.play_interrupt("get_item")
+	var got_gun = GOT_GUN.instantiate()
+	got_gun.gun_name = gun.display_name
+	w.ui.add_child(got_gun)
 
-		shop.build_blueprint()
-		%BlueprintBox.grab_focus()
-		print("added gun '", gun.name, "' to guns")
-	else:
-		print("WARNING: Gun: ", gun.name, " already in guns, ignoring")
+	shop.build_blueprint()
+	%BlueprintBox.grab_focus()
+	print("added gun '", gun.name, "' to guns")
 
 
 
