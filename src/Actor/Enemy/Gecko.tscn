@@ -229,14 +229,14 @@ hit_from_inside = true
 
 [node name="FloorCastL" type="RayCast2D" parent="." unique_id=189306189]
 unique_name_in_owner = true
-position = Vector2(-8, 0)
+position = Vector2(-8.5, 0)
 target_position = Vector2(0, 2)
 collision_mask = 520
 hit_from_inside = true
 
 [node name="FloorCastR" type="RayCast2D" parent="." unique_id=1579239032]
 unique_name_in_owner = true
-position = Vector2(8, 0)
+position = Vector2(8.5, 0)
 target_position = Vector2(0, 2)
 collision_mask = 8
 hit_from_inside = true

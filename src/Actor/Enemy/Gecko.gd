@@ -126,7 +126,6 @@ func do_crawl(_delta):
 
 	flip_if_blocked()
 
-
 	if collision && is_stuck():
 		change_state("stuck")
 	elif !collision:
@@ -140,11 +139,16 @@ func exit_crawl(_next_state):
 
 func enter_stuck(_prev_state):
 	speed = Vector2.ZERO
+	stop_all_timers()
 	$WallCheckMercy.start()
+	$AnimationPlayer.play("Idle")
 
 func do_stuck(_delta):
-	if is_on_wall_surface() and !is_stuck():
-		change_state("crawl")
+	if is_on_wall_surface():
+		if player_in_detector:
+			change_state("avoid")
+		elif !is_stuck():
+			change_state("crawl")
 	elif !is_on_wall_surface():
 		change_state("fall")
 
@@ -350,6 +354,7 @@ func stop_all_timers():
 	$FleeTimer.stop()
 	$AvoidTimer.stop()
 	$LandTimer.stop()
+	$WallCheckMercy.stop()
 
 ### SIGNALS ###
 
