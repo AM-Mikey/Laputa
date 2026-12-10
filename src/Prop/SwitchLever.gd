@@ -57,7 +57,7 @@ func link():
 func get_switch_siblings() -> Array:
 	var out = []
 	for s in get_tree().get_nodes_in_group("Switches"):
-		if s != self && s.connected_entity_id == connected_entity_id && connected_entity_id != null:
+		if s != self && connected_entity_id != "" && s.connected_entity_id == connected_entity_id:
 			if s.is_in_group("SwitchPlates"):
 				printerr("ERROR: CANNOT USE MIXED PLATE + LEVER OR CRYSTAL AS SWITCH SIBLINGS")
 			if switch_type == SwitchType.TOGGLE:
