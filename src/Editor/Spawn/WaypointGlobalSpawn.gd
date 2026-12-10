@@ -3,8 +3,6 @@ extends Area2D
 const WAYPOINT_GLOBAL = preload("res://src/Editor/VisualUtility/WaypointGlobal.tscn")
 const WAYPOINT_GLOBAL_SCRIPT = preload("res://src/Editor/VisualUtility/WaypointGlobal.gd")
 
-#Colors go on $Sprite2D only, never this root node: levels don't save an instanced scene's children,
-#so the selection color doesn't end up stored in the level file.
 const BASE_COLOR := Color(0.0, 0.502, 1.0)
 const SELECTED_COLOR := Color.RED
 

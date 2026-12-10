@@ -1,9 +1,7 @@
 extends Area2D
 
-#Colors go on $Sprite2D only, never this root node: levels don't save an instanced scene's children,
-#so neither selection nor the gameplay target colors end up stored in the level file.
 const BASE_COLOR := Color(1, 1, 1)
-const JUMP_COLOR := Color(0.55, 0.85, 1.0) #tag_name "jump", also used by WaypointGlobalSpawn
+const JUMP_COLOR := Color(0.55, 0.85, 1.0)
 const SELECTED_COLOR := Color.RED
 const ACTIVE_COLORS = [Color.RED, Color.DARK_RED, Color.DARK_MAGENTA, Color.DARK_BLUE] #by how many actors target it, more = black
 
@@ -46,7 +44,6 @@ func set_tag_name(value: String):
 	tag_name = value
 	update_color()
 
-#Selected beats targeted, targeted beats the tag color
 func update_color():
 	if !is_node_ready():
 		return

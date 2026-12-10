@@ -1,11 +1,11 @@
 @icon("res://assets/Icon/NPCIcon.png") #TODO: redo all these scenes as basenpc
 extends Actor
 class_name NPC
-
+#TODO: cleanup state and function order
 const DB = preload("res://src/Dialog/DialogBox.tscn")
 const STATE_LABEL = preload("res://src/Utility/StateLabel.tscn")
 
-var state: String #TODO: make npc states, player states and enemy states work the same
+var state: String
 var cached_state: String
 var predialog_state: String
 
@@ -14,45 +14,34 @@ var dialog_box: Node
 var disabled = false
 var move_dir = Vector2.LEFT
 
-var waypoints = {} #index -> WaypointGlobal, untagged waypoints only
+var waypoints = {} #untagged waypoints
 var jump_groups = {} #index -> [WaypointGlobal], "jump" tagged; same index = connected
-#x limits for follow/avoid/flee, from "area_left" / "area_right" tagged waypoints
 var area_min_x := -INF
 var area_max_x := INF
-var waypoint_order = [] #sorted waypoint indexes
+var waypoint_order = [] #sorted
 var target_tolerance = 1
 var target_waypoint: Node
 var target_pos = null
 var bail_time = 6.0
 
-#String enum so the in-game editor shows a dropdown and levels store the name
 @export_enum("idle", "wander_platform", "wander_platform_jump", "wander_waypoint", "wander_waypoint_jump", "patrol", "patrol_constant", "face_player", "follow_player", "avoid_player", "flee_player", "away") var starting_state: String = "idle"
 @export var walk_speed = Vector2(50, 50)
 @export var run_speed = Vector2(100, 50)
-#Run animation and run_speed instead of Walk and walk_speed
 @export var running := false: set = set_running
-#face_player: x distance that counts as near (see watch_player)
 @export var near_distance := 64.0
-#wander jump states: chance to take a jump waypoint when passing it
 @export var jump_chance := 0.5
-#jump arc height above the higher end
 @export var jump_height := 16.0
-@export var follow_distance := 32.0 #x gap kept behind the player
-@export var follow_start_distance := 56.0 #sets off once the player is farther than this
-@export var follow_catch_up_distance := 96.0 #runs while the player is farther than this
-@export var reaction_time := 0.3 #follow / avoid: delay before setting off
-@export var avoid_distance := 64.0 #x gap avoid_player keeps
-@export var flee_distance := 128.0 #x gap flee_player runs to
-@export var flee_startle_time := 0.4
-#Reaction state entered when the player comes within near_trigger_distance, left (back to the previous state)
-#past near_leave_distance
+@export var follow_distance := 32.0
+@export var follow_start_distance := 56.0 #walk after this dist
+@export var follow_catch_up_distance := 96.0 #run after this dist
+@export var reaction_time := 0.3 #follow / avoid delay
+@export var avoid_distance := 64.0
+@export var flee_distance := 128.0
+@export var flee_startle_time := 0.4 #state when player enters near dist
 @export_enum("none", "follow", "avoid", "flee") var when_player_near: String = "none"
 @export var near_trigger_distance := 64.0
-@export var near_leave_distance := 160.0 #at least near_trigger_distance + NEAR_LEAVE_MARGIN
-#group name -> animations that keep their playhead when switching between each other
+@export var near_leave_distance := 160.0
 @export var anim_sync_groups: Dictionary[String, PackedStringArray] = {}
-#Set by MissionSystem.rebuild_npc_conversations(), one slot per mission with content for this NPC at its current stage:
-#[{"mission": String, "label": String, "conversations": [[conversation_name, is_important], ...]}]
 var conversation_slots: Array = []
 #This NPC's own dialog, shared by every level it appears in (see get_npc_dialog()):
 #  "menu", "menu_2", ...         prompts before the options menu, one picked at random
@@ -83,7 +72,7 @@ func setup():
 	setup_slopes()
 	#NPCs spawned by a mission are added deferred, set their own conversations to avoid timing conflict
 	ms.setup_npc_conversations(self)
-	if starting_state == "away": #hide before link() so it never shows
+	if starting_state == "away":
 		change_state("away")
 	w.emit_signal("finished_spawn_entities_step")
 
@@ -112,8 +101,6 @@ func _physics_process(_delta):
 	apply_wind()
 
 
-#Animations in the same anim_sync_groups group keep the playhead when switched between (should share a length)
-#TODO: random start: seek(rng.randf_range(0, length), true) after play()
 func change_animation(animation: String):
 	var ap: AnimationPlayer = $AnimationPlayer
 	if animation == ap.current_animation:
@@ -174,15 +161,12 @@ func enter_idle(_prev_state):
 	change_animation("Idle")
 
 
-#Stands still, tracking the player with animations. LookLeft/LookRight are named for the unflipped sprite:
-#LookLeft = ahead, LookRight = over the shoulder.
 func enter_face_player(_last_state):
 	speed = Vector2.ZERO
 
 func do_face_player():
 	watch_player(f.pc())
 
-#Interact range: Notice. Ahead: Idle near, LookLeft far. Behind: LookRight near, turns around far.
 func watch_player(pc):
 	if pc == null:
 		change_animation("Idle")
@@ -206,7 +190,6 @@ func watch_player(pc):
 		change_animation("LookLeft")
 
 ### PLAYER NEAR
-#An NPC that starts in a reaction state has no return state and stays in it
 const NEAR_LEAVE_MARGIN = 32.0
 const NEAR_REACTION_STATES = {"follow": "follow_player", "avoid": "avoid_player", "flee": "flee_player"}
 const NEAR_TRIGGER_STATES = ["idle", "wait", "wander_platform", "wander_platform_jump", "wander_waypoint",
@@ -238,8 +221,6 @@ func end_near_reaction():
 
 
 ### FOLLOW PLAYER
-#Keeps follow_distance behind the player along the ground, stopping at ledges, walls and area limits.
-#Takes a jump toward the player when they can't be reached on foot.
 const FOLLOW_ARRIVE_DISTANCE = 2.0
 var follow_moving := false
 var follow_running := false
@@ -321,8 +302,7 @@ func get_dir_to_x(x: float) -> float:
 		return 0.0
 	return sign(to_x)
 
-#When the player isn't reachable on foot: of the jump waypoints the NPC can walk to, picks the one whose connected
-#waypoint lands closest to the player (and closer than the takeoff). Only re-planned while both are on the ground.
+
 func update_follow_jump_plan(pc):
 	follow_plan_time -= get_physics_process_delta_time()
 	if follow_plan_time > 0.0 or !pc.is_on_floor() or !is_on_floor():
@@ -359,7 +339,7 @@ func update_follow_jump_plan(pc):
 					follow_jump_from = from
 					follow_jump_to = to
 
-#Probes the ground toward x with the ledge / wall rules. Returns the ground y at x, or NAN if the way is blocked.
+
 func get_walk_ground_y(x: float) -> float:
 	const STEP = 8.0
 	const HALF_WIDTH = 6.0
@@ -388,8 +368,7 @@ func stop_following_move():
 
 ### AVOID / FLEE PLAYER
 #avoid_player: walks to keep avoid_distance. Cornered, jumps away if it can, else faces the player (Stare).
-#flee_player: startles, then runs to flee_distance, taking jumps that land farther away. Cornered, jumps or dashes
-#past the player; Angry only with no way out.
+#flee_player: startles, then runs to flee_distance, taking jumps that land farther away. Cornered, jumps or dashes past the player; Angry only with no way out.
 #Neither moves while the player can't reach it on foot, and neither can be talked to while moving.
 const AVOID_SLACK = 16.0 #moves again once the player is this much closer than the kept distance
 var avoid_moving := false
@@ -588,7 +567,7 @@ func is_in_interact_range(pc) -> bool:
 	return inspect != null and inspect.overlaps_body(self)
 
 
-#Outside the level (through a door, or not entered yet): invisible, intangible, frozen
+
 func enter_away(_last_state):
 	speed = Vector2.ZERO
 	velocity = Vector2.ZERO
@@ -606,9 +585,6 @@ func set_tangible(tangible: bool):
 	if has_node("PlayerDetector"):
 		$PlayerDetector.set_deferred("monitoring", tangible)
 
-#func do_idle():
-	#if target_waypoint:
-		#change_state("walkto")
 
 
 func do_walkto():
@@ -624,7 +600,7 @@ func do_walkto():
 		return
 
 
-#Walks its waypoints in index order and loops, waiting a random time at each. A wall skips to the next one.
+#PATROL
 var patrol_waiting := false
 
 func enter_patrol(_last_state):
@@ -638,7 +614,7 @@ func enter_patrol(_last_state):
 func do_patrol():
 	patrol_step(true)
 
-#patrol without the waits
+#PATROL CONSTANT
 func enter_patrol_constant(last_state):
 	enter_patrol(last_state)
 
@@ -679,8 +655,7 @@ func has_waypoints_or_idle() -> bool:
 	return true
 
 
-#Walks toward a random waypoint (not the last one) in random stretches, waiting on arrival. Blocked, it picks a
-#waypoint behind it. Doesn't stop at ledges.
+#WANDER
 func enter_wander_waypoint(last_state):
 	if !has_waypoints_or_idle():
 		return
@@ -692,7 +667,6 @@ func enter_wander_waypoint(last_state):
 func do_wander_waypoint():
 	wander_waypoint_step(false)
 
-#Returns true while walking
 func wander_waypoint_step(stop_at_ledges: bool) -> bool:
 	if patrol_waiting:
 		if !$StateTimer.is_stopped():
@@ -730,7 +704,7 @@ func start_wander_walk():
 	$StateTimer.start(get_random_walk_time())
 
 
-#wander_waypoint plus jump rolls (see try_jump_here). Stops at ledges, so gaps are crossed by jumping.
+#WANDER WAYPOINT JUMP
 func enter_wander_waypoint_jump(last_state):
 	enter_wander_waypoint(last_state)
 
@@ -754,12 +728,10 @@ func get_random_waypoint(exclude_current := true) -> Node:
 
 
 ### SLOPES, WALLS AND LEDGES
-#1:2 and 1:1 slopes are walkable; tall 2:1 slopes count as walls and ledges
-const MAX_WALK_SLOPE = 0.9424778 #54 degrees, between 1:1 (45) and 2:1 (63.4)
-const FLOOR_RAY_DEPTH = 16.0 #below the feet, deep enough for a 1:1 slope down
-const MAX_STEP_DOWN = 12.0 #a 1:1 slope 8 px ahead is ~10.5 px down
+const MAX_WALK_SLOPE = 0.9424778
+const FLOOR_RAY_DEPTH = 16.0
+const MAX_STEP_DOWN = 12.0
 
-#The scenes' Floor rays are too short for 1:1 slopes
 func setup_slopes():
 	for ray in [$FloorL, $FloorR]:
 		ray.target_position = Vector2(0, -ray.position.y + FLOOR_RAY_DEPTH)
@@ -807,7 +779,7 @@ func set_running(value: bool):
 		start_moving()
 
 
-#Walks for a random time, then waits, and repeats. Turns at ledges and walls.
+#WANDER PLATFORM
 func enter_wander_platform(_last_state):
 	var wander_state = state
 	start_moving()
@@ -856,7 +828,7 @@ func enter_wait(last_state):
 	return
 
 
-#wander_platform plus jump rolls. Place jump waypoints a little in from the ledge, or the NPC turns back first.
+#WANDER PLATFORM JUMP
 var last_jump_waypoint: Node = null #already rolled for
 var landed_jump_waypoint: Node = null #ignored until 16 px away, so it doesn't jump straight back
 
@@ -901,8 +873,6 @@ const JUMP_DETECT_X = 4.0 #more than a frame of running
 const JUMP_DETECT_Y = 16.0
 
 
-#Phases: windup (Jump), air (Aerial), land (Land), then back to the state that started it.
-#Missing animations are skipped.
 var jump_target: Node = null
 var jump_return_state := ""
 var jump_phase := ""
@@ -941,7 +911,7 @@ func set_jump_phase(phase: String, animation: String):
 	if $AnimationPlayer.has_animation(animation):
 		change_animation(animation)
 
-#Flight time is stepped frame by frame like _physics_process, so the landing x is exact
+
 func launch_jump():
 	var from = global_position
 	var to = get_landing_point(jump_target.global_position)
@@ -1163,7 +1133,7 @@ func calc_velocity(do_gravity = true) -> Vector2:
 	return out
 
 
-### NEW PATHFINDING
+###PATHFINDING
 
 func find_waypoints():
 	waypoints = {}
