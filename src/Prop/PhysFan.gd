@@ -22,6 +22,7 @@ var wind_down_from := 0.0
 func setup():
 	wind_dir = $WindVector.direction.snapped(Vector2(1, 1)) #remove VUVector imprecision
 	distance = ($Distance.position - Vector2(8.0, 8.0) - 8.0 * wind_dir).length()
+	$WorldCast.enabled = false
 	$WorldCast.target_position.x = -distance
 	match wind_dir:
 		Vector2.LEFT:
@@ -211,9 +212,11 @@ func _physics_process(_delta):
 
 	if is_instance_valid(phys_wind_column):
 		phys_wind_column.speed = speed * get_wind_strength()
-		phys_wind_column.fan_speed = speed
-		phys_wind_column.column_rect = get_column_rect()
-		phys_wind_column.update()
+		var rect := get_column_rect()
+		if rect != phys_wind_column.column_rect || speed != phys_wind_column.fan_speed:
+			phys_wind_column.fan_speed = speed
+			phys_wind_column.column_rect = rect
+			phys_wind_column.update()
 
 
 

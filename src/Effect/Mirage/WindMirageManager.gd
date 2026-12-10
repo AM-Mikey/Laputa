@@ -17,6 +17,8 @@ static var _instance: Node
 
 var _entries: Array[Dictionary] = []
 var _mirages: Array[Node] = []
+var _groups: Array = []
+var _groups_dirty := true #this grouping is O(n^2)
 
 
 static func register(column: Node):
@@ -33,6 +35,7 @@ static func register(column: Node):
 		"strength": 0.0,
 		"stopping": false,
 	})
+	m._groups_dirty = true
 
 
 ##The column is going: its distortion fades out from where it last was
@@ -65,7 +68,10 @@ func _exit_tree():
 
 func _process(delta):
 	_update_entries(delta)
-	var groups := _make_groups()
+	if _groups_dirty:
+		_groups = _make_groups()
+		_groups_dirty = false
+	var groups := _groups
 	while _mirages.size() < groups.size():
 		var mirage := WIND_MIRAGE.instantiate()
 		add_child(mirage)
@@ -90,13 +96,18 @@ func _process(delta):
 func _update_entries(delta: float):
 	for e in _entries:
 		if is_instance_valid(e.column):
+			if e.rect != e.column.column_rect or e.dir != e.column.wind_dir:
+				_groups_dirty = true
 			e.rect = e.column.column_rect
 			e.dir = e.column.wind_dir
 			e.speed = e.column.speed
 			e.effect = e.column.effect
 		var target := 0.0 if e.stopping else clampf(e.speed / FULL_STRENGTH_SPEED, 0.0, 1.0)
 		e.strength = move_toward(e.strength, target, delta / FADE_TIME)
+	var count := _entries.size()
 	_entries = _entries.filter(func(e): return !(e.stopping and e.strength <= 0.0))
+	if _entries.size() != count:
+		_groups_dirty = true
 
 
 #Union-find over the columns: same direction, sides touching, lengths overlapping

@@ -1,0 +1,215 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://src/Level/Level.gd" id="1_4q70l"]
+[ext_resource type="PackedScene" path="res://src/Background/LevelLimiter.tscn" id="2_l4x61"]
+[ext_resource type="Script" path="res://src/Background/LevelLimiter.gd" id="3_rh8u6"]
+[ext_resource type="Resource" path="res://src/Background/TiledPlains.tres" id="4_nhtl7"]
+[ext_resource type="Texture2D" path="res://assets/Background/TiledPlainsColor.png" id="5_6508i"]
+[ext_resource type="TileSet" path="res://src/Tile/Debug.tres" id="6_7kmko"]
+[ext_resource type="PackedScene" path="res://src/Editor/VanishingPoint.tscn" id="7_m8bva"]
+[ext_resource type="PackedScene" path="res://src/Editor/Spawn/ActorSpawn.tscn" id="7_rh8u6"]
+[ext_resource type="Script" path="res://src/Editor/Spawn/ActorSpawn.gd" id="8_nhtl7"]
+[ext_resource type="Script" path="res://src/Editor/VanishingPoint.gd" id="8_sm27d"]
+[ext_resource type="PackedScene" path="res://src/Editor/VisualUtility/WaypointGlobal.tscn" id="9_6508i"]
+[ext_resource type="PackedScene" path="res://src/Editor/SpawnPoint.tscn" id="9_arl88"]
+[ext_resource type="Script" path="res://src/Editor/SpawnPoint.gd" id="10_2q7tf"]
+[ext_resource type="Script" path="res://src/Editor/VisualUtility/WaypointGlobal.gd" id="10_7kmko"]
+[ext_resource type="PackedScene" path="res://src/Editor/TitlePreview.tscn" id="11_skgg0"]
+
+[sub_resource type="Gradient" id="Gradient_iuj41"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.25, 0.5, 0.75, 1)
+colors = PackedColorArray(0.76862746, 0.42745098, 1, 1, 0, 0.79607844, 0.93333334, 1, 0, 0.5294886, 0.89988226, 1, 0, 0.79607844, 0.93333334, 1, 0.76862746, 0.42745098, 1, 1)
+metadata/_snap_enabled = true
+metadata/_snap_count = 12
+
+[node name="NTest" type="Node2D" unique_id=1165197377]
+script = ExtResource("1_4q70l")
+level_name = "NTest"
+controller_color_gradient = SubResource("Gradient_iuj41")
+
+[node name="LevelLimiter" type="MarginContainer" parent="." unique_id=10937438 instance=ExtResource("2_l4x61")]
+offset_left = 2000.0
+offset_top = 2000.0
+offset_right = 2384.0
+offset_bottom = 2224.0
+mouse_filter = 2
+script = ExtResource("3_rh8u6")
+background_resource = ExtResource("4_nhtl7")
+texture = ExtResource("5_6508i")
+layers = 5
+layer_scales = {
+0: Vector2(0, 0),
+1: Vector2(0.4, 0.4),
+2: Vector2(0.5, 0.6),
+3: Vector2(0.7, 0.7),
+4: Vector2(0.9, 0.9)
+}
+layer_height_offsets = {
+0: 0.0,
+1: -100.0,
+2: -50.0,
+3: 0.0,
+4: 0.0
+}
+tile_mode = 1
+
+[node name="TileMap" type="Node2D" parent="." unique_id=1148391406]
+z_index = 1
+
+[node name="FarBack" type="TileMapLayer" parent="TileMap" unique_id=1394156717]
+z_index = -2
+use_parent_material = true
+tile_set = ExtResource("6_7kmko")
+
+[node name="Back" type="TileMapLayer" parent="TileMap" unique_id=387206527]
+z_index = -1
+use_parent_material = true
+tile_set = ExtResource("6_7kmko")
+
+[node name="Front" type="TileMapLayer" parent="TileMap" unique_id=2126912126]
+z_index = 1
+use_parent_material = true
+tile_map_data = PackedByteArray("AAB9AIoAAAAAAAgAAAB+AIoAAAAAAAgAAAB/AIoAAAAAAAgAAACAAIoAAAAAAAgAAACBAIoAAAAAAAgAAACCAIoAAAAAAAgAAACDAIoAAAAAAAgAAACEAIoAAAAAAAgAAACGAIoAAAAAAAgAAACHAIoAAAAAAAgAAACIAIoAAAAAAAgAAACFAIoAAAAAAAgAAACLAIoAAAAAAAgAAACNAIoAAAAAAAgAAACOAIoAAAAAAAgAAACPAIoAAAAAAAgAAACQAIoAAAAAAAgAAACRAIoAAAAAAAgAAACSAIoAAAAAAAgAAACTAIoAAAAAAAgAAACUAIoAAAAAAAgAAACMAIoAAAAAAAgAAAB8AIoAAAAAAAgAAAB8AH0AAAAAAAgAAAB8AH4AAAAAAAgAAAB8AH8AAAAAAAgAAAB8AIAAAAAAAAgAAAB8AIEAAAAAAAgAAAB8AIIAAAAAAAgAAAB8AIMAAAAAAAgAAAB8AIQAAAAAAAgAAAB8AIUAAAAAAAgAAAB8AIYAAAAAAAgAAAB8AIcAAAAAAAgAAAB8AIgAAAAAAAgAAAB8AIkAAAAAAAgAAACVAH0AAAAAAAgAAACVAH4AAAAAAAgAAACVAH8AAAAAAAgAAACVAIAAAAAAAAgAAACVAIEAAAAAAAgAAACVAIIAAAAAAAgAAACVAIMAAAAAAAgAAACVAIQAAAAAAAgAAACVAIUAAAAAAAgAAACVAIYAAAAAAAgAAACVAIcAAAAAAAgAAACVAIgAAAAAAAgAAACVAIkAAAAAAAgAAACVAIoAAAAAAAgAAACQAIcAAAAEAAgAAACRAIYAAAAEAAgAAACSAIUAAAAEAAgAAACTAIUAAAAAAAgAAACUAIUAAAAAAAgAAACPAIgAAAAAAAkAAAA=")
+tile_set = ExtResource("6_7kmko")
+
+[node name="FarFront" type="TileMapLayer" parent="TileMap" unique_id=1690667449]
+z_index = 2
+use_parent_material = true
+tile_set = ExtResource("6_7kmko")
+
+[node name="Props" type="Node2D" parent="." unique_id=96715822]
+
+[node name="Actors" type="Node2D" parent="." unique_id=1174921448]
+
+[node name="Triggers" type="Node2D" parent="." unique_id=135787628]
+
+[node name="Spawns" type="Node2D" parent="." unique_id=993935856]
+
+[node name="Lucille" type="Area2D" parent="Spawns" unique_id=1199277091 groups=["ActorSpawns", "Entities"] instance=ExtResource("7_rh8u6")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(2104, 2208)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_nhtl7")
+actor_path = "res://src/Actor/NPC/Lucille.tscn"
+properties = {
+"avoid_distance": [64.0, 3, ""],
+"flee_distance": [128.0, 3, ""],
+"flee_startle_time": [0.4, 3, ""],
+"follow_catch_up_distance": [96.0, 3, ""],
+"follow_distance": [32.0, 3, ""],
+"follow_start_distance": [56.0, 3, ""],
+"id": ["Lucille", 4, ""],
+"jump_chance": [0.5, 3, ""],
+"jump_height": [16.0, 3, ""],
+"near_distance": [64.0, 3, ""],
+"near_leave_distance": [160.0, 3, ""],
+"near_trigger_distance": [64.0, 3, ""],
+"reaction_time": [0.3, 3, ""],
+"run_speed": [Vector2(100, 50), 5, ""],
+"running": [false, 1, ""],
+"starting_state": ["wander_platform_jump", 4, "idle,wander_platform,wander_platform_jump,wander_waypoint,wander_waypoint_jump,patrol,patrol_constant,face_player,follow_player,avoid_player,flee_player,away"],
+"walk_speed": [Vector2(50, 50), 5, ""],
+"when_player_near": ["flee", 4, "none,follow,avoid,flee"]
+}
+overridden = Array[String](["starting_state", "id", "when_player_near"])
+properties_version = 1
+
+[node name="Waypoints" type="Node2D" parent="." unique_id=1140943479]
+
+[node name="WaypointGlobal" type="Area2D" parent="Waypoints" unique_id=725132106 groups=["Entities", "VisualUtilities", "WaypointGlobals", "Waypoints"] instance=ExtResource("9_6508i")]
+physics_interpolation_mode = 2
+position = Vector2(2152, 2200)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_7kmko")
+owner_id = "Lucille"
+
+[node name="WaypointGlobal1" type="Area2D" parent="Waypoints" unique_id=1670612863 groups=["Entities", "VisualUtilities", "WaypointGlobals", "Waypoints"] instance=ExtResource("9_6508i")]
+physics_interpolation_mode = 2
+position = Vector2(2008, 2200)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_7kmko")
+owner_id = "Lucille"
+index = 2
+
+[node name="WaypointGlobal2" type="Area2D" parent="Waypoints" unique_id=883620408 groups=["Entities", "VisualUtilities", "WaypointGlobals", "Waypoints"] instance=ExtResource("9_6508i")]
+physics_interpolation_mode = 2
+position = Vector2(2072, 2200)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_7kmko")
+owner_id = "Lucille"
+index = 3
+
+[node name="WaypointGlobal3" type="Area2D" parent="Waypoints" unique_id=1489384349 groups=["Entities", "VisualUtilities", "WaypointGlobals", "Waypoints"] instance=ExtResource("9_6508i")]
+physics_interpolation_mode = 2
+position = Vector2(2184, 2200)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_7kmko")
+owner_id = "Lucille"
+tag_name = "jump"
+
+[node name="WaypointGlobal4" type="Area2D" parent="Waypoints" unique_id=1702117342 groups=["Entities", "VisualUtilities", "WaypointGlobals", "Waypoints"] instance=ExtResource("9_6508i")]
+physics_interpolation_mode = 2
+position = Vector2(2232, 2200)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_7kmko")
+owner_id = "Lucille"
+tag_name = "jump"
+
+[node name="WaypointGlobal5" type="Area2D" parent="Waypoints" unique_id=1432238783 groups=["Entities", "VisualUtilities", "WaypointGlobals", "Waypoints"] instance=ExtResource("9_6508i")]
+physics_interpolation_mode = 2
+position = Vector2(2264, 2200)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_7kmko")
+owner_id = "Lucille"
+tag_name = "jump"
+index = 1
+
+[node name="WaypointGlobal6" type="Area2D" parent="Waypoints" unique_id=1595783290 groups=["Entities", "VisualUtilities", "WaypointGlobals", "Waypoints"] instance=ExtResource("9_6508i")]
+physics_interpolation_mode = 2
+position = Vector2(2296, 2168)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_7kmko")
+owner_id = "Lucille"
+tag_name = "jump"
+index = 1
+
+[node name="Notes" type="Node2D" parent="." unique_id=577013387]
+
+[node name="VanishingPoint" type="Area2D" parent="." unique_id=852042071 groups=["VanishingPoints"] instance=ExtResource("7_m8bva")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(2192, 2112)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_sm27d")
+
+[node name="SpawnPoint" type="Area2D" parent="." unique_id=1505342073 groups=["SpawnPoints"] instance=ExtResource("9_arl88")]
+physics_interpolation_mode = 2
+position = Vector2(2048, 2208)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_2q7tf")
+
+[node name="TitlePreview" type="Area2D" parent="." unique_id=2052223351 groups=["TitlePreviews"] instance=ExtResource("11_skgg0")]
+z_index = 999
+position = Vector2(2136, 2112)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_sm27d")
+zoom = 2.0
+
+[connection signal="body_entered" from="Triggers/KillBoundaryU" to="Triggers/KillBoundaryU" method="_on_body_entered"]
+[connection signal="body_entered" from="Triggers/KillBoundaryD" to="Triggers/KillBoundaryD" method="_on_body_entered"]
+[connection signal="body_entered" from="Triggers/KillBoundaryL" to="Triggers/KillBoundaryL" method="_on_body_entered"]
+[connection signal="body_entered" from="Triggers/KillBoundaryR" to="Triggers/KillBoundaryR" method="_on_body_entered"]
+[connection signal="input_event" from="Spawns/Lucille" to="Spawns/Lucille" method="_on_input_event"]

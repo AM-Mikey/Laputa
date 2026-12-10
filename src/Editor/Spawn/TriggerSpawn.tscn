@@ -135,5 +135,3 @@ text = "Trigger Name"
 horizontal_alignment = 2
 clip_text = true
 uppercase = true
-
-[connection signal="gui_input" from="." to="." method="_on_gui_input"]

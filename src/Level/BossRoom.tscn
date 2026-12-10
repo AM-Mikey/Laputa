@@ -1,0 +1,115 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://src/Level/Level.gd" id="1_wyudv"]
+[ext_resource type="PackedScene" path="res://src/Background/LevelLimiter.tscn" id="2_brywi"]
+[ext_resource type="Script" path="res://src/Background/LevelLimiter.gd" id="3_7nqkm"]
+[ext_resource type="Resource" path="res://src/Background/TiledPlains.tres" id="4_k3v3w"]
+[ext_resource type="Texture2D" path="res://assets/Background/TiledPlainsColor.png" id="5_y0px2"]
+[ext_resource type="TileSet" path="res://src/Tile/Debug.tres" id="6_36oxn"]
+[ext_resource type="PackedScene" path="res://src/Editor/VanishingPoint.tscn" id="7_qf3ef"]
+[ext_resource type="Script" path="res://src/Editor/VanishingPoint.gd" id="8_vr2e7"]
+[ext_resource type="PackedScene" path="res://src/Editor/SpawnPoint.tscn" id="9_jkprp"]
+[ext_resource type="Script" path="res://src/Editor/SpawnPoint.gd" id="10_6kkhd"]
+[ext_resource type="PackedScene" path="res://src/Editor/TitlePreview.tscn" id="11_wcf8w"]
+
+[sub_resource type="Gradient" id="Gradient_iuj41"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.25, 0.5, 0.75, 1)
+colors = PackedColorArray(0.76862746, 0.42745098, 1, 1, 0, 0.79607844, 0.93333334, 1, 0, 0.5294886, 0.89988226, 1, 0, 0.79607844, 0.93333334, 1, 0.76862746, 0.42745098, 1, 1)
+metadata/_snap_enabled = true
+metadata/_snap_count = 12
+
+[node name="BossRoom" type="Node2D" unique_id=1165197377]
+script = ExtResource("1_wyudv")
+level_name = "BossRoom"
+controller_color_gradient = SubResource("Gradient_iuj41")
+
+[node name="LevelLimiter" type="MarginContainer" parent="." unique_id=10937438 instance=ExtResource("2_brywi")]
+offset_left = 2000.0
+offset_top = 2000.0
+offset_right = 2384.0
+offset_bottom = 2224.0
+mouse_filter = 2
+script = ExtResource("3_7nqkm")
+background_resource = ExtResource("4_k3v3w")
+texture = ExtResource("5_y0px2")
+layers = 5
+layer_scales = {
+0: Vector2(0, 0),
+1: Vector2(0.4, 0.4),
+2: Vector2(0.5, 0.6),
+3: Vector2(0.7, 0.7),
+4: Vector2(0.9, 0.9)
+}
+layer_height_offsets = {
+0: 0.0,
+1: -100.0,
+2: -50.0,
+3: 0.0,
+4: 0.0
+}
+tile_mode = 1
+
+[node name="TileMap" type="Node2D" parent="." unique_id=1148391406]
+z_index = 1
+
+[node name="FarBack" type="TileMapLayer" parent="TileMap" unique_id=1394156717]
+z_index = -2
+use_parent_material = true
+tile_set = ExtResource("6_36oxn")
+
+[node name="Back" type="TileMapLayer" parent="TileMap" unique_id=387206527]
+z_index = -1
+use_parent_material = true
+tile_set = ExtResource("6_36oxn")
+
+[node name="Front" type="TileMapLayer" parent="TileMap" unique_id=2126912126]
+z_index = 1
+use_parent_material = true
+tile_map_data = PackedByteArray("AAB9AIoAAAAAAAgAAAB+AIoAAAAAAAgAAAB/AIoAAAAAAAgAAACAAIoAAAAAAAgAAACBAIoAAAAAAAgAAACCAIoAAAAAAAgAAACDAIoAAAAAAAgAAACEAIoAAAAAAAgAAACFAIoAAAAAAAgAAACGAIoAAAAAAAgAAACHAIoAAAAAAAgAAACIAIoAAAAAAAgAAACJAIoAAAAAAAgAAACKAIoAAAAAAAgAAACLAIoAAAAAAAgAAACMAIoAAAAAAAgAAACNAIoAAAAAAAgAAACOAIoAAAAAAAgAAACPAIoAAAAAAAgAAACQAIoAAAAAAAgAAACRAIoAAAAAAAgAAACSAIoAAAAAAAgAAACTAIoAAAAAAAgAAACUAIoAAAAAAAgAAACUAIkAAAAAAAgAAACUAIgAAAAAAAgAAACUAIcAAAAAAAgAAACUAIYAAAAAAAgAAACUAIUAAAAAAAgAAACUAIQAAAAAAAgAAACUAIMAAAAAAAgAAACUAIIAAAAAAAgAAACUAIEAAAAAAAgAAACUAIAAAAAAAAgAAACUAH8AAAAAAAgAAACUAH4AAAAAAAgAAACUAH0AAAAAAAgAAACTAH0AAAAAAAgAAACSAH0AAAAAAAgAAACRAH0AAAAAAAgAAACQAH0AAAAAAAgAAACPAH0AAAAAAAgAAACOAH0AAAAAAAgAAACNAH0AAAAAAAgAAACMAH0AAAAAAAgAAACLAH0AAAAAAAgAAACKAH0AAAAAAAgAAACJAH0AAAAAAAgAAACIAH0AAAAAAAgAAACHAH0AAAAAAAgAAACGAH0AAAAAAAgAAACFAH0AAAAAAAgAAACEAH0AAAAAAAgAAACDAH0AAAAAAAgAAACCAH0AAAAAAAgAAACBAH0AAAAAAAgAAACAAH0AAAAAAAgAAAB/AH0AAAAAAAgAAAB+AH0AAAAAAAgAAAB9AH0AAAAAAAgAAAB9AH4AAAAAAAgAAAB9AH8AAAAAAAgAAAB9AIAAAAAAAAgAAAB9AIEAAAAAAAgAAAB9AIIAAAAAAAgAAAB9AIMAAAAAAAgAAAB9AIQAAAAAAAgAAAB9AIUAAAAAAAgAAAB9AIYAAAAAAAgAAAB9AIcAAAAAAAgAAAB9AIgAAAAAAAgAAAB9AIkAAAAAAAgAAAB+AIkAAAAAAAgAAAB/AIkAAAAAAAgAAACAAIkAAAAAAAgAAACBAIkAAAAAAAgAAACCAIkAAAAAAAgAAACDAIkAAAAAAAgAAACEAIkAAAAAAAgAAACFAIkAAAAAAAgAAACGAIkAAAAAAAgAAACHAIkAAAAAAAgAAACIAIkAAAAAAAgAAACJAIkAAAAAAAgAAACKAIkAAAAAAAgAAACLAIkAAAAAAAgAAACMAIkAAAAAAAgAAACNAIkAAAAAAAgAAACOAIkAAAAAAAgAAACPAIkAAAAAAAgAAACQAIkAAAAAAAgAAACRAIkAAAAAAAgAAACSAIkAAAAAAAgAAACTAIkAAAAAAAgAAAA=")
+tile_set = ExtResource("6_36oxn")
+
+[node name="FarFront" type="TileMapLayer" parent="TileMap" unique_id=1690667449]
+z_index = 2
+use_parent_material = true
+tile_set = ExtResource("6_36oxn")
+
+[node name="Props" type="Node2D" parent="." unique_id=96715822]
+
+[node name="Actors" type="Node2D" parent="." unique_id=1174921448]
+
+[node name="Triggers" type="Node2D" parent="." unique_id=135787628]
+
+[node name="Spawns" type="Node2D" parent="." unique_id=993935856]
+
+[node name="Waypoints" type="Node2D" parent="." unique_id=1140943479]
+
+[node name="Notes" type="Node2D" parent="." unique_id=577013387]
+
+[node name="VanishingPoint" type="Area2D" parent="." unique_id=852042071 groups=["VanishingPoints"] instance=ExtResource("7_qf3ef")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(2192, 2112)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_vr2e7")
+
+[node name="SpawnPoint" type="Area2D" parent="." unique_id=1505342073 groups=["SpawnPoints"] instance=ExtResource("9_jkprp")]
+physics_interpolation_mode = 2
+position = Vector2(2056, 2192)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_6kkhd")
+
+[node name="TitlePreview" type="Area2D" parent="." unique_id=2052223351 groups=["TitlePreviews"] instance=ExtResource("11_wcf8w")]
+z_index = 999
+position = Vector2(2136, 2112)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_vr2e7")
+zoom = 2.0
+
+[connection signal="body_entered" from="Triggers/KillBoundaryU" to="Triggers/KillBoundaryU" method="_on_body_entered"]
+[connection signal="body_entered" from="Triggers/KillBoundaryD" to="Triggers/KillBoundaryD" method="_on_body_entered"]
+[connection signal="body_entered" from="Triggers/KillBoundaryL" to="Triggers/KillBoundaryL" method="_on_body_entered"]
+[connection signal="body_entered" from="Triggers/KillBoundaryR" to="Triggers/KillBoundaryR" method="_on_body_entered"]

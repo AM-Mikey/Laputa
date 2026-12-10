@@ -156,6 +156,8 @@ func on_deletesave():
 		if f.get_extension() == "dat" or f.get_extension() == "json":
 			dir.remove("user://%s" % f)
 			print("removed file: " + "user://%s" % f)
+	SaveSystem.has_save = false
+	SaveSystem.current_slot = -1
 
 	on_reset()
 	deletesave.text = "Done"
