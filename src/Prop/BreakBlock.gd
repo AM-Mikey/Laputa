@@ -23,6 +23,8 @@ func setup():
 		base_gravity_scale = 0.0
 		water_gravity_scale = 0.0
 		gravity_scale = 0.0
+	$GroundLeft.enabled = break_on_fall
+	$GroundRight.enabled = break_on_fall
 	w.emit_signal("finished_spawn_entities_step")
 
 func on_break(method = "cut"):
@@ -36,6 +38,10 @@ func on_break(method = "cut"):
 	explosion.global_position = global_position + Vector2(8.0, 8.0)
 	w.middle_front.add_child(explosion)
 
+	for ray in [$GroundLeft, $GroundRight]:
+		if !ray.enabled:
+			ray.enabled = true
+			ray.force_raycast_update()
 	if $GroundLeft.is_colliding() && $GroundRight.is_colliding() && !rests_on_minecart():
 		match method:
 			"cut":
