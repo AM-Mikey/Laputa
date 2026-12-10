@@ -2,7 +2,7 @@ extends Node2D
 
 const LAND: = preload("res://src/Effect/LandParticle.tscn")
 
-const FLOOR_NORMAL: = Vector2.UP
+const FLOOR_NORMAL = Vector2.UP
 const SNAP_DIRECTION = Vector2.DOWN
 
 var speed = Vector2(0, 0)
@@ -14,6 +14,12 @@ var air_cof = 0.02
 var gravity = 0.0
 var terminal_velocity = 500.0
 var did_ceiling_step = false
+
+# The last global position the player was standing before death
+var last_grounded_position = Vector2.ZERO
+var has_grounded_position = false
+
+
 @export var debug = true
 
 @export var base_speed = Vector2(90, 170)
@@ -91,6 +97,9 @@ func _physics_process(_delta):
 	_update_wind(_delta)
 	current_state.state_process(_delta)
 	_check_wind_lift()
+	if not pc.dead and pc.is_on_floor():
+		last_grounded_position = pc.global_position
+		has_grounded_position = true
 
 
 func _update_wind(delta: float):

@@ -56,7 +56,7 @@ _data = {
 collision_layer = 128
 collision_mask = 520
 script = ExtResource("1_m7ucc")
-starting_state = "walk"
+starting_state = "wander_platform"
 id = "tabith"
 editor_hidden = false
 

@@ -52,27 +52,27 @@ start_level_path = "res://src/Level/EnemyDebug/Gecko.tscn"
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=912648782]
 physics_interpolation_mode = 2
-scroll_offset = Vector2(-9279.999, -10419.999)
+scroll_offset = Vector2(-18596, -20616.998)
 
 [node name="InventoryLayer" type="CanvasLayer" parent="." unique_id=1283144760]
 physics_interpolation_mode = 2
-scale = Vector2(4, 4)
-transform = Transform2D(4, 0, 0, 4, 0, 0)
+scale = Vector2(8, 8)
+transform = Transform2D(8, 0, 0, 8, 0, 0)
 
 [node name="BlackoutLayer" type="CanvasLayer" parent="." unique_id=1856051554]
 process_mode = 3
 physics_interpolation_mode = 2
 layer = 2
 visible = false
-scale = Vector2(5, 5)
-transform = Transform2D(5, 0, 0, 5, 0, 0)
+scale = Vector2(10, 10)
+transform = Transform2D(10, 0, 0, 10, 0, 0)
 
 [node name="HUDLayer" type="CanvasLayer" parent="." unique_id=345291776]
 process_mode = 3
 physics_interpolation_mode = 2
 layer = 3
-scale = Vector2(5, 5)
-transform = Transform2D(5, 0, 0, 5, 0, 0)
+scale = Vector2(10, 10)
+transform = Transform2D(10, 0, 0, 10, 0, 0)
 
 [node name="HUDGroup" type="CanvasGroup" parent="HUDLayer" unique_id=37916589]
 
@@ -85,34 +85,34 @@ process_mode = 3
 physics_interpolation_mode = 2
 layer = 4
 visible = false
-scale = Vector2(5, 5)
-transform = Transform2D(5, 0, 0, 5, 0, 0)
+scale = Vector2(10, 10)
+transform = Transform2D(10, 0, 0, 10, 0, 0)
 
 [node name="DialogLayer" type="CanvasLayer" parent="." unique_id=396863006]
 process_mode = 3
 physics_interpolation_mode = 2
 layer = 5
-scale = Vector2(4, 4)
-transform = Transform2D(4, 0, 0, 4, 0, 0)
+scale = Vector2(10, 10)
+transform = Transform2D(10, 0, 0, 10, 0, 0)
 
 [node name="EditorLayer" type="CanvasLayer" parent="." unique_id=1207639602]
 physics_interpolation_mode = 2
 layer = 6
-scale = Vector2(2, 2)
-transform = Transform2D(2, 0, 0, 2, 0, 0)
+scale = Vector2(4, 4)
+transform = Transform2D(4, 0, 0, 4, 0, 0)
 
 [node name="DebugLayer" type="CanvasLayer" parent="." unique_id=1159031028]
 physics_interpolation_mode = 2
 layer = 7
-scale = Vector2(2, 2)
-transform = Transform2D(2, 0, 0, 2, 0, 0)
+scale = Vector2(4, 4)
+transform = Transform2D(4, 0, 0, 4, 0, 0)
 
 [node name="MenuLayer" type="CanvasLayer" parent="." unique_id=2033685382]
 process_mode = 3
 physics_interpolation_mode = 2
 layer = 8
-scale = Vector2(4, 4)
-transform = Transform2D(4, 0, 0, 4, 0, 0)
+scale = Vector2(8, 8)
+transform = Transform2D(8, 0, 0, 8, 0, 0)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=813508489]
 follow_viewport_enabled = true

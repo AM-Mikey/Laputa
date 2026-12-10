@@ -147,6 +147,7 @@ func hit(damage, blood_direction, hitbox, knockback_direction = Vector2.ZERO, kn
 	var blood = BLOOD.instantiate()
 	w.middle_front.add_child(blood)
 	blood.global_position = $Sprite2D.global_position #more accurate for visual
+	blood.reset_physics_interpolation()
 	blood.direction = blood_direction
 
 	if knockback_direction != Vector2.ZERO && self_knockback:
@@ -248,9 +249,6 @@ func do_death_drop():
 	if reward == 0: return
 	var drop_position := get_drop_position()
 
-	var heart = HEART.instantiate()
-	var ammo = AMMO.instantiate()
-
 	#ammo chance
 	var player_needs_ammo = false
 	if f.pc():
@@ -268,6 +266,7 @@ func do_death_drop():
 	var drop = rng.randf_range(0, total_chance)
 
 	if drop <= heart_chance: # drop hp
+		var heart = HEART.instantiate()
 		heart.position = drop_position
 		match reward:
 			1,2: heart.value = 2
@@ -297,6 +296,7 @@ func do_death_drop():
 			w.player_back.call_deferred("add_child", experience)
 
 	else: #drop ammo
+		var ammo = AMMO.instantiate()
 		ammo.position = drop_position
 		match reward:
 			1,2: ammo.value = 0.2

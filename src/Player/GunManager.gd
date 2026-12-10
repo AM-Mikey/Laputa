@@ -127,17 +127,22 @@ func level_up(debug):
 	var effect = LEVELUP.instantiate()
 	w.farthest_front.add_child(effect)
 	effect.position = pc.global_position
+	effect.reset_physics_interpolation()
 
 
 func level_down(debug):
 	var current_gun = $Guns.get_child(0)
 	current_gun.level -= 1
 	current_gun.xp = 0 if debug else current_gun.xp + current_gun.max_xp
+	if pc.dead:
+		return
+
 	get_parent().emit_signal("guns_updated", $Guns.get_children(), "level_down")
 
 	var effect = LEVELDOWN.instantiate()
 	w.farthest_front.add_child(effect)
 	effect.position = pc.global_position
+	effect.reset_physics_interpolation()
 
 
 

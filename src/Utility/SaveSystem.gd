@@ -391,6 +391,7 @@ func file_select_delete_save(deleted_index: int):
 	if indices.size() == 0:
 		dir.remove("save_slot_pointer.dat")
 		current_slot = -1
+		has_save = false
 		return
 
 	var new_pointed: int

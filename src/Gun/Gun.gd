@@ -103,6 +103,7 @@ func spawn_bullet(bullet_pos, shoot_dir, layer = w.player_front, index = 0) -> N
 	bullet.direction = shoot_dir
 	layer.add_child(bullet)
 	bullet.global_position = bullet_pos
+	bullet.reset_physics_interpolation()
 	bullet.origin = bullet_pos
 
 	if do_muzzle_flash:

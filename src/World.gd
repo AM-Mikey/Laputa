@@ -153,6 +153,21 @@ func setup_title_and_background():
 	setup_missions(false, "first_time")
 
 
+func ensure_hud():
+	if not f.hud():
+		get_node("HUDLayer/HUDGroup").add_child(HUD.instantiate())
+
+# Used for revival
+func restore_hud(pc):
+	# Reinstantiate the HUD and level music
+	ensure_hud()
+	pc.setup_hud()
+
+	am.stop_music()
+	if current_level.music != "":
+		am.play_music(current_level.music)
+
+
 func first_time_level_setup():
 	print("first time level setup")
 	SaveSystem.current_slot = SaveSystem.get_last_valid_slot()
@@ -164,7 +179,7 @@ func first_time_level_setup():
 	ui.visible = true
 	var pc = JUNIPER.instantiate()
 	add_child(pc)
-	get_node("HUDLayer/HUDGroup").add_child(HUD.instantiate())
+	ensure_hud()
 	current_level = load(start_level_path).instantiate()
 	add_child(current_level)
 	if current_level.debug_guns_on_enter != []:
@@ -199,7 +214,7 @@ func first_time_level_setup():
 	run_conversation_on_enter(current_level) #after setup_missions, which sets the mission state it depends on
 
 
-func change_level_via_code(level_path, use_save_data):
+func change_level_via_code(level_path, use_save_data, spawn_position = null, revive_iframes := false):
 	print("changing level via code")
 	inp.can_act = true
 	if ml.has_node("Title"): ml.get_node("Title").exit()
@@ -224,7 +239,7 @@ func change_level_via_code(level_path, use_save_data):
 	var pc = JUNIPER.instantiate()
 	add_child(pc)
 	pc.velocity = Vector2.ZERO
-	get_node("HUDLayer/HUDGroup").add_child(HUD.instantiate())
+	ensure_hud()
 	current_level = load(level_path).instantiate()
 	add_child(current_level)
 	if !use_save_data:
@@ -250,8 +265,13 @@ func change_level_via_code(level_path, use_save_data):
 
 	await spawn_entities()
 
-	$Juniper.global_position = get_spawn_point().global_position
+	var respawn_position = spawn_position
+	if respawn_position == null:
+		respawn_position = get_spawn_point().global_position
+	$Juniper.global_position = respawn_position
 	$Juniper/PlayerCamera.reset()
+	if revive_iframes:
+		pc.do_iframes()
 
 	#wipe would go here if we want one
 	display_level_text(current_level)
