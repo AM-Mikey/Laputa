@@ -1,4 +1,4 @@
-extends TextureProgressBar
+extends Control
 
 const LETTER_ATLAS := preload("res://assets/UI/BossBar/BossBarNameFont.png")
 const LETTER_ROWS := [" ABCDEFGHIJKLMN", "OPQRSTUVWXYZ"]
@@ -7,11 +7,14 @@ const LETTER_STEP = Vector2(7, 9)
 const NAME_BACK_MIN_LETTERS := 4
 const NAME_LETTER_SPACING := 8
 
-# Used for animating individual letters
 const ALPHABET := "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
-# 1/60 = around 0.0167
-const LETTER_FRAME_TIME := 0.016
+
+const FRAMES_PER_SPIN := 3  # 3 frames total for slot transition 1, slot transition 2, and then letter
+const SECRET_HOLD_FRAMES := 2 # the secret word appears for this amount of frames
+
+const SPINS_BETWEEN_REVEALS := 2 # spins between one letter revealing and the next
+
 
 const FILL_SOUND_COUNT := 20 # how many times the blip sounds will play while the hp bar is going up
 var last_sound_step := 0
@@ -21,6 +24,8 @@ const ANIM_LETTER_CHANGE_FRAME1 := Vector2(84, 9)
 const ANIM_LETTER_CHANGE_FRAME2 := Vector2(91, 9)
 
 @export var boss: Actor = null: set = set_boss
+@export var secret_word: String = "Laputa Team"
+@export var secret_frame: int = 24 # frame the secret appears on
 
 var in_show_animation: bool = false
 
@@ -40,20 +45,14 @@ var name_to_display: String = ""
 func set_boss(val: Actor):
 	if val:
 		if val is Boss:
-			max_value = val.max_hp
-			value = val.hp
 			name_to_display = val.display_name
 			if name_to_display.is_empty():
 				name_to_display = str(val.name)
 
 		elif val is Enemy:
-			max_value = val.hp
-			value = val.hp
 			name_to_display = str(val.name)
 	else:
 		name_to_display = ""
-		max_value = 10
-		value = 5
 	if boss:
 		if boss.hp_changed.is_connected(_on_hp_changed):
 			boss.hp_changed.disconnect(_on_hp_changed)
@@ -66,14 +65,16 @@ func set_boss(val: Actor):
 			val.tree_exiting.connect(queue_free)
 
 	boss = val
+	if is_node_ready():
+		_sync_boss_hp()
 
 func _ready():
-	step = 0.0
-	fill_bar.step = 0.0
 	visible = false
 	vs.scale_changed.connect(_on_viewport_scale_changed)
 	fill_bar.resized.connect(_update_fill)
 	update_ui()
+	if boss:
+		_sync_boss_hp()
 	_update_fill()
 
 
@@ -81,12 +82,12 @@ func show_ui():
 	prepare_boss_name_ui()
 	visible = true
 	animate_name(name_to_display)
-	in_show_animation = true
-	var hp_value = value
-	value = 0.0
+	var hp_value := fill_bar.value
+	fill_bar.value = 0.0
 	last_sound_step = 0
+	in_show_animation = true
 	var tween: Tween = create_tween()
-	tween.tween_property(self, "value", hp_value, 2.0)
+	tween.tween_property(fill_bar, "value", hp_value, 2.0)
 	await tween.finished
 	in_show_animation = false
 	anim_bar_filled_finished.emit()
@@ -98,8 +99,21 @@ func hide_ui():
 
 
 ### SIGNALS ###
+func _sync_boss_hp():
+	if boss is Boss:
+		fill_bar.max_value = boss.max_hp
+		fill_bar.value = boss.hp
+	elif boss is Enemy:
+		fill_bar.max_value = boss.hp
+		fill_bar.value = boss.hp
+	elif not boss:
+		fill_bar.max_value = 10
+		fill_bar.value = 5
+
+
 func _on_hp_changed():
-	value = boss.hp
+	if is_node_ready():
+		fill_bar.value = boss.hp
 
 func _on_value_changed(_value: float):
 	if is_node_ready():
@@ -115,7 +129,7 @@ func _on_viewport_scale_changed(rs_scale):
 
 # Make room for the boss letters and sets them all to blank!
 func prepare_boss_name_ui():
-	
+
 	# Remove all letters except the first one... maybe create a BossLetterNameClass so we can instantiate rather
 	# than doing this weird of preserving the first letter
 	for child in boss_bar_name_back.get_children():
@@ -140,7 +154,6 @@ func update_ui():
 	size = Vector2(get_tree().root.size) / vs.resolution_scale
 
 func _update_fill():
-	fill_bar.ratio = ratio
 	var fill_ratio := fill_bar.ratio
 	var cap_texture_size := fill_cap.texture.get_size()
 	fill_cap.size.x = fill_bar.size.y * cap_texture_size.x / cap_texture_size.y
@@ -149,34 +162,70 @@ func _update_fill():
 
 # Plays a blip each time the bar fills another 1/20th - do not play the blip every single frame!
 func _play_fill_sound():
-	var current_step := int(ratio * FILL_SOUND_COUNT)
+	var current_step := int(fill_bar.ratio * FILL_SOUND_COUNT)
 	if current_step == last_sound_step:
 		return
 
 	last_sound_step = current_step
 	am.play("npc_voice_normal")
 
-func animate_letter(letter_rect: TextureRect, letter: String):
-	var target := ALPHABET.find(letter.to_upper())
-	
-	if target < 0:
-		letter_rect.texture = letter_texture(" ")
-		return
 
-	for i in range(target + 1):
-		var frames := [
-			letter_texture_at(ANIM_LETTER_CHANGE_FRAME1),
-			letter_texture_at(ANIM_LETTER_CHANGE_FRAME2),
-			letter_texture(ALPHABET[i]),
-		]
-		for frame in frames:
-			letter_rect.texture = frame
-			await get_tree().create_timer(LETTER_FRAME_TIME).timeout
 
 func animate_name(display_name: String):
+	# Spins before the first letter is revealed (always after the secret)
+	var first_reveal_spins := ceili(secret_end_frame() / float(FRAMES_PER_SPIN))
 	for index in range(display_name.length()):
 		var letter_rect: TextureRect = boss_bar_name_back.get_child(index)
-		animate_letter(letter_rect, display_name[index])
+		# iterate through the display name and secret letter at the same time
+		var letter := display_name[index]
+		var secret_letter := secret_word[index] if index < secret_word.length() else " "
+		var spins := first_reveal_spins + (index * SPINS_BETWEEN_REVEALS)
+		animate_letter(letter_rect, letter, spins, secret_letter)
+
+func secret_end_frame() -> int:
+	return secret_frame + SECRET_HOLD_FRAMES
+
+func animate_letter(letter_rect: TextureRect, letter: String, spins: int, secret_letter: String):
+	var target = ALPHABET.find(letter.to_upper())
+	var can_roll = target >= 0 # false for spaces and letters not in ALPHABET
+
+	# The random offset here keeps letters from flipping in sync
+	var frame_offset := randi_range(0, FRAMES_PER_SPIN - 1)
+
+	var reveal_frame := (spins * FRAMES_PER_SPIN) + frame_offset
+
+	var last_frame := maxi(reveal_frame, secret_end_frame())
+
+	# For each frame, choose the correct texture!
+	for frame in last_frame + 1:
+		var is_secret_time = not secret_word.is_empty() and frame >= secret_frame and frame < secret_end_frame()
+		var has_revealed = frame >= reveal_frame
+
+		if is_secret_time:
+			letter_rect.texture = letter_texture(secret_letter)
+		elif not can_roll:
+			letter_rect.texture = letter_texture(" ")
+		elif has_revealed:
+			letter_rect.texture = letter_texture(letter)
+		else:
+			var rolling_frames := frame + FRAMES_PER_SPIN - frame_offset
+			letter_rect.texture = rolling_texture(rolling_frames, spins + 1, target)
+
+		await get_tree().process_frame
+
+# Picks texture for a letter mid-roll
+func rolling_texture(rolling_frames: int, spins: int, target: int):
+	var spin_number := rolling_frames / FRAMES_PER_SPIN
+	var spin_step := rolling_frames % FRAMES_PER_SPIN
+
+	match spin_step:
+		0: return letter_texture_at(ANIM_LETTER_CHANGE_FRAME1)
+		1: return letter_texture_at(ANIM_LETTER_CHANGE_FRAME2)
+		_: # Show a letter, counting backwards from the target
+			var spins_left := spins - 1 - spin_number
+			var alphabet_index := posmod(target - spins_left, ALPHABET.length())
+			var spin_letter := ALPHABET[alphabet_index]
+			return letter_texture(spin_letter)
 
 # Map the letter to the texture location on the AtlasTexture
 func letter_origin(letter: String):
@@ -187,15 +236,18 @@ func letter_origin(letter: String):
 			if column >= 0:
 				return Vector2(column, row) * LETTER_STEP
 
-	return Vector2.ZERO # For now... if it's invalid character just l
+	return Vector2.ZERO # For now... if it's invalid character just make it a space
 
+var texture_cache := {}
 # Grab the letter given the location
 func letter_texture_at(origin: Vector2) -> AtlasTexture:
-	var texture := AtlasTexture.new()
-	texture.atlas = LETTER_ATLAS
-	texture.region = Rect2(Vector2(origin), Vector2(LETTER_SIZE))
-	texture.filter_clip = true
-	return texture
+	if not texture_cache.has(origin):
+		var texture := AtlasTexture.new()
+		texture.atlas = LETTER_ATLAS
+		texture.region = Rect2(origin, LETTER_SIZE)
+		texture.filter_clip = true
+		texture_cache[origin] = texture
+	return texture_cache[origin]
 
 func letter_texture(letter: String) -> AtlasTexture:
 	return letter_texture_at(letter_origin(letter))

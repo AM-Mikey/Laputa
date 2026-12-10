@@ -19,28 +19,15 @@ atlas = ExtResource("5_cap")
 region = Rect2(1, 1, 4, 4)
 filter_clip = true
 
-[node name="Test" type="TextureProgressBar" unique_id=608156225]
+[node name="BossHealthBar" type="Control" unique_id=608156225]
+layout_mode = 3
+anchors_preset = 0
 offset_left = -4.0
 offset_top = -3.0
 offset_right = 956.0
 offset_bottom = 537.0
 mouse_filter = 2
 script = ExtResource("1_qm20l")
-
-[node name="BossHealthBar" type="MarginContainer" parent="." unique_id=99107034]
-visible = false
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -27.0
-grow_horizontal = 2
-grow_vertical = 0
-
-[node name="Bar" type="ProgressBar" parent="BossHealthBar" unique_id=33357467]
-layout_mode = 2
-mouse_filter = 2
 
 [node name="MainBar" type="TextureRect" parent="." unique_id=1656469545]
 layout_mode = 1
@@ -137,4 +124,19 @@ offset_bottom = 10.0
 mouse_filter = 2
 texture = ExtResource("6_bar_top")
 
-[connection signal="value_changed" from="." to="." method="_on_value_changed"]
+[node name="BossHealthBar" type="MarginContainer" parent="." unique_id=99107034]
+visible = false
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -27.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Bar" type="ProgressBar" parent="BossHealthBar" unique_id=33357467]
+layout_mode = 2
+mouse_filter = 2
+
+[connection signal="value_changed" from="MainBar/TextureProgressBar" to="." method="_on_value_changed"]
