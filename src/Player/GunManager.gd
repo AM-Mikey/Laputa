@@ -127,6 +127,7 @@ func level_up(debug):
 	var effect = LEVELUP.instantiate()
 	w.farthest_front.add_child(effect)
 	effect.position = pc.global_position
+	effect.reset_physics_interpolation()
 
 
 func level_down(debug):
@@ -141,6 +142,7 @@ func level_down(debug):
 	var effect = LEVELDOWN.instantiate()
 	w.farthest_front.add_child(effect)
 	effect.position = pc.global_position
+	effect.reset_physics_interpolation() 
 
 
 
