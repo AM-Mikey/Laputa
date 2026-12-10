@@ -150,6 +150,7 @@ _data = {
 [node name="Gecko" type="CharacterBody2D" unique_id=1359591718 groups=["Actors", "Enemies", "Entities"]]
 collision_layer = 2
 collision_mask = 8
+motion_mode = 1
 floor_max_angle = 0.17453292
 script = ExtResource("1_1jc3m")
 debug = true
@@ -215,26 +216,30 @@ libraries/ = SubResource("AnimationLibrary_hpx8l")
 [node name="LeftCast" type="RayCast2D" parent="." unique_id=795130591]
 unique_name_in_owner = true
 position = Vector2(-8, -4)
-target_position = Vector2(-2, 0)
+target_position = Vector2(-9, 0)
 collision_mask = 8
+hit_from_inside = true
 
 [node name="RightCast" type="RayCast2D" parent="." unique_id=1114197483]
 unique_name_in_owner = true
 position = Vector2(8, -4)
-target_position = Vector2(2, 0)
+target_position = Vector2(9, 0)
 collision_mask = 8
+hit_from_inside = true
 
 [node name="FloorCastL" type="RayCast2D" parent="." unique_id=189306189]
 unique_name_in_owner = true
 position = Vector2(-8, 0)
 target_position = Vector2(0, 2)
 collision_mask = 520
+hit_from_inside = true
 
 [node name="FloorCastR" type="RayCast2D" parent="." unique_id=1579239032]
 unique_name_in_owner = true
 position = Vector2(8, 0)
 target_position = Vector2(0, 2)
 collision_mask = 8
+hit_from_inside = true
 
 [node name="FlipCooldown" type="Timer" parent="." unique_id=1452385037]
 process_callback = 0
@@ -249,10 +254,21 @@ process_callback = 0
 one_shot = true
 
 [node name="FleeTimer" type="Timer" parent="." unique_id=49169317]
+process_callback = 0
+one_shot = true
 
 [node name="AvoidTimer" type="Timer" parent="." unique_id=1710949337]
+process_callback = 0
+one_shot = true
 
 [node name="LandTimer" type="Timer" parent="." unique_id=949327773]
+process_callback = 0
+one_shot = true
+
+[node name="WallCheckMercy" type="Timer" parent="." unique_id=401976301]
+process_callback = 0
+wait_time = 0.5
+one_shot = true
 
 [node name="NormalVector" parent="." unique_id=872564127 instance=ExtResource("4_fux8f")]
 visible = false

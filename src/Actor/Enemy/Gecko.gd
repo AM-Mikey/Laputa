@@ -52,7 +52,11 @@ func setup():
 	normal_dir = $NormalVector.direction.normalized()
 	wall_dir = normal_dir * -1
 	rotation = normal_dir.angle() + deg_to_rad(90)
-	gravity = 0.0
+	update_gravity()
+	if normal_dir.is_equal_approx(Vector2.DOWN):
+		global_position -= (normal_dir * BODY_CENTER_OFFSET) * 2.0
+	elif normal_dir.is_equal_approx(Vector2.LEFT) or normal_dir.is_equal_approx(Vector2.RIGHT):
+		global_position -= (normal_dir * BODY_CENTER_OFFSET)
 	var tangent = normal_dir.rotated(deg_to_rad(90))
 	var crawl_x = sign($CrawlVector.direction.dot(tangent))
 	if crawl_x == 0.0:
@@ -64,7 +68,18 @@ func setup():
 	hp = 2
 	damage_on_contact = 2
 	w.emit_signal("finished_spawn_entities_step")
+	change_state("idle")
 
+func set_is_in_water(val):
+	update_gravity()
+	is_in_water = val
+	WATER_PIXEL_SNAP.set_active(self, val) #keeps the sprite crisp under the water distortion
+
+func update_gravity():
+	if state == "fall":
+		gravity	= base_gravity if !is_in_water else water_gravity
+	else:
+		gravity = 0.0
 
 func link():
 	change_state("crawl")
@@ -72,17 +87,27 @@ func link():
 func _on_physics_process(_delta):
 	if disabled or dead or Engine.is_editor_hint(): return
 	if state == "fall":
-		velocity = calc_velocity(move_dir, true) #gravity + horizontal drift
+		velocity = calc_velocity(move_dir) #gravity + horizontal drift
 	else:
 		velocity = Vector2(move_dir.x * speed.x, move_dir.y * speed.y)
 	move_and_slide()
 
 
 
-func enter_idle(_delta):
+func enter_idle(_last_state):
 	$AnimationPlayer.play("Idle")
 	speed = Vector2.ZERO
 	$IdleTimer.start(randf_range(idle_min_time, idle_max_time))
+	$WallCheckMercy.start()
+
+func do_idle(_delta):
+	if is_on_wall_surface() && is_stuck():
+		change_state("stuck")
+	elif !is_on_wall_surface():
+		change_state("fall")
+
+func exit_idle(_next_state):
+	$WallCheckMercy.stop()
 
 
 func enter_crawl(_last_state):
@@ -97,15 +122,35 @@ func do_crawl(_delta):
 	# The first move_and_collide doesn't move the body, instead it tests if the body *would* collide if moved
 	if collision != null:
 		if collision.get_travel().length() > 0.0001:
-			move_and_collide(wall_dir * 5)
+			move_and_collide(wall_dir * 5.0)
 
 	flip_if_blocked()
+
+
+	if collision && is_stuck():
+		change_state("stuck")
+	elif !collision:
+		change_state("fall")
 
 func exit_crawl(_next_state):
 	$AnimationPlayer.speed_scale = 1.0
 	if (!$FlipCooldown.is_stopped()):
 		$FlipCooldown.stop()
 
+
+func enter_stuck(_prev_state):
+	speed = Vector2.ZERO
+	$WallCheckMercy.start()
+
+func do_stuck(_delta):
+	if is_on_wall_surface() and !is_stuck():
+		change_state("crawl")
+	elif !is_on_wall_surface():
+		change_state("fall")
+
+func exit_stuck(_next_state):
+	move_dir.x = 1.0 if randi() % 2 == 0 else -1.0
+	$WallCheckMercy.stop()
 
 func enter_flee(_last_state):
 	$AnimationPlayer.play("Crawl")
@@ -134,10 +179,9 @@ func do_flee(_delta):
 		fall_drift_dir = drift
 		stop_all_timers()
 		change_state("fall")
-	elif %LeftCast.is_colliding() || %RightCast.is_colliding(): #At wall
+	elif is_heading_into_wall(): #At wall
 		if is_on_floor_surface():
-			if is_heading_into_wall():
-				force_flip() #flip cooldown must not let us run into the wall
+			force_flip() #flip cooldown must not let us run into the wall
 		else:
 			var away = get_wall_hit_away_dir()
 			fall_land_dir = away
@@ -160,7 +204,7 @@ func enter_fall(_last_state):
 	normal_dir = Vector2.UP
 	wall_dir = Vector2.DOWN
 	rotation = 0.0
-	gravity = base_gravity #TODO: not accounting for water gravity
+	update_gravity() #TODO: not accounting for water gravity
 	velocity = Vector2.ZERO
 	move_dir = fall_drift_dir
 	update_facing() #sprite was flipped for the old orientation; face the drift direction in the new one
@@ -168,15 +212,20 @@ func enter_fall(_last_state):
 
 func do_fall(delta):
 	fall_time += delta
-	if is_on_floor():
-		#global_position.y = round(global_position.y) #snap to the exact pixel height
-		change_state("land")
+	var collision = get_last_slide_collision()
+	if collision:
+		var collision_normal: Vector2 = collision.get_normal()
+		if is_on_wall() and collision_normal.dot(Vector2.UP) > 0.9:
+			#global_position.y = round(global_position.y) #snap to the exact pixel height
+			change_state("land")
+
+func exit_fall(_next_state):
+	update_gravity()
 
 
 func enter_land(_last_state):
 	$AnimationPlayer.play("Land")
 	speed = Vector2.ZERO
-	move_dir = Vector2.ZERO
 	#velocity = Vector2.ZERO allow us to slide a bit
 	$LandTimer.start(land_time)
 
@@ -233,6 +282,15 @@ func _on_hit(_damage, _blood_direction, _hitbox):
 func is_on_floor_surface() -> bool:
 	return wall_dir.dot(Vector2.DOWN) > 0.9
 
+func is_on_wall_surface() -> bool:
+	if $WallCheckMercy.time_left > 0.0: return true
+	var collision = get_last_slide_collision()
+	if collision:
+		var collision_normal: Vector2 = collision.get_normal()
+		if is_on_wall() and collision_normal.dot(normal_dir) > 0.7:
+			return true
+	return false
+
 func flip_check():
 	if $FlipCooldown.is_stopped():
 		force_flip()
@@ -256,6 +314,9 @@ func is_heading_into_wall() -> bool:
 func is_heading_off_edge() -> bool:
 	var local_x = move_dir.rotated(-rotation).x
 	return (!%FloorCastL.is_colliding() && local_x < 0.0) || (!%FloorCastR.is_colliding() && local_x > 0.0)
+
+func is_stuck() -> bool:
+	return !%FloorCastL.is_colliding() && !%FloorCastR.is_colliding()
 
 func flip_if_blocked():
 	if !(is_heading_off_edge() || is_heading_into_wall()): return
