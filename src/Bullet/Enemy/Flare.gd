@@ -98,7 +98,7 @@ func do_death_drop():
 	var drop_chance: = randf()
 
 	if drop_chance < 0.7:
-		var reward = randi() % 3
+		var reward = 4 + randi() % 2
 		var values = [1]
 		match reward:
 			1: pass

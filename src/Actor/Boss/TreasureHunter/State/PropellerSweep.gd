@@ -10,7 +10,7 @@ enum SweepPhase { MOVING_TO_START, TELEGRAPH_SWEEPING, SWEEPING, LOOPING, END_LA
 @export var ground_approach_rate := 10.0
 @export var loop_duration := 1.3
 @export var flip_duration := 0.25
-@export var ground_clearance := 8.0
+@export var ground_clearance := 48.0
 
 var arena_rect := Rect2()
 var left_end_x := 0.0

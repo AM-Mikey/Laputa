@@ -17,7 +17,6 @@ const FIZZLE_ARMOR = preload("res://src/Effect/BulletFizzleArmor.tscn")
 @export var disabled = false
 var protected = false
 
-var display_name: String
 var hp: int:
 	set(val):
 		var old_val = hp
@@ -49,6 +48,7 @@ signal end_move_to
 
 @export var debug := false
 @export var id: String
+@export var display_name: String
 
 @onready var pc = f.pc()
 @onready var sm: StateMachine = $StateMachine

@@ -34,7 +34,6 @@ var phase_2_active := false
 var reloading: = false
 
 func setup():
-	display_name = "Artorias the Abysswalker" #todo: figure out name
 	hp = 80
 	max_hp = 80
 	w.emit_signal("finished_spawn_entities_step")
@@ -99,7 +98,7 @@ func get_opposite_arena_side() -> float:
 
 func get_hover_height() -> float:
 	var arena_rect = get_arena_rect()
-	return arena_rect.position.y + arena_rect.size.y * 0.6
+	return arena_rect.position.y + arena_rect.size.y * 0.45
 
 func fire(dir, prox_detect: = false):
 	var flare_shot = FLARE_BULLET.instantiate()

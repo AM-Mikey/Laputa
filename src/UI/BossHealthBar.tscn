@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bopnpt1we4pha"]
 
-[ext_resource type="Script" uid="uid://cx3t4bu5jj46x" path="res://src/UI/BossHealthBar.gd" id="1_qm20l"]
+[ext_resource type="Script" path="res://src/UI/BossHealthBar.gd" id="1_qm20l"]
 [ext_resource type="Texture2D" uid="uid://c0cvxrrh0rf6w" path="res://assets/UI/BossBar/BossBar.png" id="2_ia1sf"]
 [ext_resource type="Texture2D" uid="uid://qir1qos0nnsy" path="res://assets/UI/BossBar/BossBarProgressLost.png" id="3_3vpsn"]
 [ext_resource type="Texture2D" uid="uid://bkb72wfsoptor" path="res://assets/UI/BossBar/BossBarProgress.png" id="4_6xvhx"]
