@@ -6,7 +6,8 @@ extends Area2D
 @export var properties_version := 0
 @export var tag_name: String = ""
 
-var allow_spawn := true
+@export var allow_spawn := true
+var spawning: = false
 
 @onready var w = get_tree().get_root().get_node("World")
 
@@ -121,10 +122,16 @@ func _ready():
 		return
 
 	#groups
+	if actor_path.begins_with("uid://"):
+		actor_path = ResourceUID.uid_to_path(actor_path)
+
 	if actor_path.begins_with("res://src/Actor/NPC/"):
 		add_to_group("NPCSpawns")
 	elif actor_path.begins_with("res://src/Actor/Enemy/"):
 		add_to_group("EnemySpawns")
+	elif actor_path.begins_with("res://src/Actor/Boss/"):
+		add_to_group("EnemySpawns")
+		add_to_group("BossSpawns")
 
 	var actor = load(actor_path).instantiate()
 	#name
@@ -189,6 +196,21 @@ func spawn():
 		w.emit_signal.call_deferred("finished_spawn_entities_step")
 		return
 
+	# For the MissionSystem correctly spawn and despawn stuff based on mission stage
+	spawning = true
+	_deferred_spawn.call_deferred()
+
+func _deferred_spawn() -> void:
+	if !allow_spawn:
+		w.emit_signal.call_deferred("finished_spawn_entities_step")
+		spawning = false
+		return
+	if actor_path == "":
+		printerr("ERROR: no actor chosen in ActorSpawn")
+		w.emit_signal.call_deferred("finished_spawn_entities_step")
+		spawning = false
+		return
+
 	var actor = load(actor_path).instantiate()
 	for p in SpawnProperties.get_applied(properties, overridden, properties_version, actor):
 		actor.set(p, properties[p][0])
@@ -196,7 +218,7 @@ func spawn():
 	if properties["id"][0] == "": #no given id
 		actor.id = name
 	actor.global_position = global_position
-	w.current_level.get_node("Actors").call_deferred("add_child", actor)
+	w.current_level.get_node("Actors").add_child(actor)
 
 	for ac in actor.get_children(): #clear old from actor
 		if ac.is_in_group("VisualUtilities"):
@@ -207,21 +229,27 @@ func spawn():
 		if c.is_in_group("VisualUtilities") && !c.is_in_group("WaypointGlobalSpawns"):
 			var copy = c.duplicate()
 			actor.add_child(copy)
+	spawning = false
 
 ### HELPERS ###
 
 func set_sprite():
 	var actor = load(actor_path).instantiate()
 	actor.queue_free()
-	if "difficulty" in actor:
-		var texture_const_string = "TX_%s" % properties["difficulty"][0]
-		$Sprite2D.texture = actor.get(texture_const_string)
-	else:
-		$Sprite2D.texture = actor.get_node("Sprite2D").texture
-	$Sprite2D.hframes = actor.get_node("Sprite2D").hframes
-	$Sprite2D.vframes = actor.get_node("Sprite2D").vframes
-	$Sprite2D.frame = actor.get_node("Sprite2D").frame
-	$Sprite2D.position = actor.get_node("Sprite2D").position
+	var actor_sprite_node = actor.get_node("Sprite2D")
+	if actor_sprite_node is Sprite2D:
+		if "difficulty" in actor:
+			var texture_const_string = "TX_%s" % properties["difficulty"][0]
+			$Sprite2D.texture = actor.get(texture_const_string)
+		else:
+			$Sprite2D.texture = actor_sprite_node.texture
+		$Sprite2D.hframes = actor_sprite_node.hframes
+		$Sprite2D.vframes = actor_sprite_node.vframes
+		$Sprite2D.frame = actor_sprite_node.frame
+		$Sprite2D.position = actor_sprite_node.position
+	elif actor_sprite_node is AnimatedSprite2D:
+		$Sprite2D.texture = actor_sprite_node.sprite_frames.get_frame_texture("idle", 0)
+
 
 
 func setup_vus(actor):

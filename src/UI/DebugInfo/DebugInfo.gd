@@ -35,10 +35,10 @@ func _physics_process(_delta):
 			active_gun = pc.guns.get_child(0)
 
 
-		$VBox/HBox/C1/A/HP.text = str("%2.f" % pc.hp) + "/" + str("%2.f" % pc.max_hp)
-		$VBox/HBox/C1/A/Money.text = str(pc.money)
-		$VBox/HBox/C1/A/XP.text = str("%2.f" % active_gun.xp) + "/" + str("%2.f" % active_gun.max_xp)
-		$VBox/HBox/C1/A/WeaponCooldown.text = str("%2.2f" % active_gun.cd.time_left) if active_gun != null else "-"
+		$VBox/C1/A/HP.text = str("%2.f" % pc.hp) + "/" + str("%2.f" % pc.max_hp)
+		$VBox/C1/A/Money.text = str(pc.money)
+		$VBox/C1/A/XP.text = str("%2.f" % active_gun.xp) + "/" + str("%2.f" % active_gun.max_xp)
+		$VBox/C1/A/WeaponCooldown.text = str("%2.2f" % active_gun.cd.time_left) if active_gun != null else "-"
 
 		$VBox/HBox/C1/A/Velocity.text = str("%4.f" % pc.velocity.x) + "," + str("%4.f" % pc.velocity.y)
 		$VBox/HBox/C1/A/Speed.text = str("%4.f" % mm.speed.x) + "," + str("%4.f" % mm.speed.y)
@@ -51,34 +51,34 @@ func _physics_process(_delta):
 		$VBox/HBox/C1/A/Animation.text = str(pc.get_node("AnimationPlayer").current_animation)
 		$VBox/HBox/C1/A/State.text = str(pc.get_node("MovementManager").current_state.name)
 
-		$VBox/HBox/C1/A/MoveDir.text = str("%4.1f" % pc.move_dir.x) + "," + str("%4.1f" % pc.move_dir.y)
-		$VBox/HBox/C1/A/LookDir.text = str("%4d" % pc.look_dir.x) + "," + str("%4d" % pc.look_dir.y)
-		$VBox/HBox/C1/A/LockDir.text = str("%4d" % pc.direction_lock.x) + "," + str("%4d" % pc.direction_lock.y)
-		$VBox/HBox/C1/A/ShootDir.text = str("%4.1f" % pc.shoot_dir.x) + "," + str("%4.1f" % pc.shoot_dir.y)
+		$VBox/C1/A/MoveDir.text = str("%4.1f" % pc.move_dir.x) + "," + str("%4.1f" % pc.move_dir.y)
+		$VBox/C1/A/LookDir.text = str("%4d" % pc.look_dir.x) + "," + str("%4d" % pc.look_dir.y)
+		$VBox/C1/A/LockDir.text = str("%4d" % pc.direction_lock.x) + "," + str("%4d" % pc.direction_lock.y)
+		$VBox/C1/A/ShootDir.text = str("%4.1f" % pc.shoot_dir.x) + "," + str("%4.1f" % pc.shoot_dir.y)
 
 
-		$VBox/HBox/C2/A/CameraPos.text = str("%4.f" % pc.get_node("PlayerCamera").get_screen_center_position().x) + "," + str("%4.f" % pc.get_node("PlayerCamera").get_screen_center_position().y)
-		$VBox/HBox/C2/A/CameraOffset.text = str("%+0.2f" % pc.get_node("PlayerCamera").drag_horizontal_offset) + "," + str("%+0.2f" % pc.get_node("PlayerCamera").drag_vertical_offset)
+		$VBox/C2/A/CameraPos.text = str("%4.f" % pc.get_node("PlayerCamera").get_screen_center_position().x) + "," + str("%4.f" % pc.get_node("PlayerCamera").get_screen_center_position().y)
+		$VBox/C2/A/CameraOffset.text = str("%+0.2f" % pc.get_node("PlayerCamera").drag_horizontal_offset) + "," + str("%+0.2f" % pc.get_node("PlayerCamera").drag_vertical_offset)
 
-		$VBox/HBox/C2/A/Disabled.text = str(pc.disabled)
-		$VBox/HBox/C2/A/CanInput.text = str(inp.can_act)
-		$VBox/HBox/C2/A/Invincible.text = str(pc.invincible)
-		#$VBox/HBox/C2/A/Inspect.text = str(pc.inspecting)
-		$VBox/HBox/C2/A/Floor.text = str(pc.is_on_floor())
-		$VBox/HBox/C2/A/Wall.text = str(pc.is_on_wall())
-		$VBox/HBox/C2/A/Crouch.text = str(pc.is_crouching)
-		$VBox/HBox/C2/A/SSP.text = str(pc.is_on_ssp)
-		$VBox/HBox/C2/A/Water.text = str(pc.is_in_water)
-		$VBox/HBox/C2/A/Winds.text = str(pc.wind_areas_inside.size())
+		$VBox/C2/A/Disabled.text = str(pc.disabled)
+		$VBox/C2/A/CanInput.text = str(inp.can_act)
+		$VBox/C2/A/Invincible.text = str(pc.invincible)
+		#$VBox/C2/A/Inspect.text = str(pc.inspecting)
+		$VBox/C2/A/Floor.text = str(pc.is_on_floor())
+		$VBox/C2/A/Wall.text = str(pc.is_on_wall())
+		$VBox/C2/A/Crouch.text = str(pc.is_crouching)
+		$VBox/C2/A/SSP.text = str(pc.is_on_ssp)
+		$VBox/C2/A/Water.text = str(pc.is_in_water)
+		$VBox/C2/A/Winds.text = str(pc.wind_areas_inside.size())
 
-		$VBox/HBox/C2/A/FarthestFront.text = str(w.farthest_front.get_child_count())
-		$VBox/HBox/C2/A/MiddleFront.text = str(w.middle_front.get_child_count())
-		$VBox/HBox/C2/A/PlayerFront.text = str(w.player_front.get_child_count())
-		$VBox/HBox/C2/A/PlayerBack.text = str(w.player_back.get_child_count())
-		$VBox/HBox/C2/A/MiddleBack.text = str(w.middle_back.get_child_count())
-		$VBox/HBox/C2/A/FarthestBack.text = str(w.farthest_back.get_child_count())
+		$VBox/C2/A/FarthestFront.text = str(w.farthest_front.get_child_count())
+		$VBox/C2/A/MiddleFront.text = str(w.middle_front.get_child_count())
+		$VBox/C2/A/PlayerFront.text = str(w.player_front.get_child_count())
+		$VBox/C2/A/PlayerBack.text = str(w.player_back.get_child_count())
+		$VBox/C2/A/MiddleBack.text = str(w.middle_back.get_child_count())
+		$VBox/C2/A/FarthestBack.text = str(w.farthest_back.get_child_count())
 
-		$VBox/HBox/C2/A/Main.text = str(ms.main_mission_stage[0])
+		$VBox/C2/A/Main.text = str(ms.main_mission_stage[0])
 
 
 
