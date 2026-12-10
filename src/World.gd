@@ -14,7 +14,6 @@ const SPAWN_STEP_TIMEOUT_MS := 3000
 
 var current_level
 var is_in_transition := false
-var finished_spawning_entities: bool = false
 
 @export var development_stage: String = "Alpha"
 var internal_version: String = get_internal_version()
@@ -158,6 +157,8 @@ func setup_title_and_background():
 	ml.add_child(TITLE.instantiate())
 	add_child(TITLECAM.instantiate())
 	await spawn_entities()
+	#await get_tree().physics_frame
+	#await get_tree().physics_frame #wait for npcs to spawn #caused by camera reset time #TODO: is this actally needed without player camera?
 	setup_missions(false, "first_time")
 
 
@@ -368,6 +369,7 @@ func setup_missions(use_save_data: bool, type = "first_time"):
 		if type != "trigger": #Don't if we're moving thru a door or loadzone
 			if current_level.debug_main_mission_stage_name: #add all stages until we get to the one that matches.
 				var main_array = []
+				var main_array_completed = false
 				for s in ms.MAIN_MISSION:
 					if !main_array_completed:
 						main_array.append(["Main", s[0]])
@@ -381,6 +383,7 @@ func setup_missions(use_save_data: bool, type = "first_time"):
 				ms.update_level_via_mission("Main", "current", is_entering)
 		else: #trigger
 			var main_array = []
+			var main_array_completed = false
 			for s in ms.MAIN_MISSION:
 				if !main_array_completed:
 					main_array.append(["Main", s[0]])
@@ -395,6 +398,7 @@ func setup_missions(use_save_data: bool, type = "first_time"):
 			ms.start_side_mission(m) #Note: this does runtime updates for these missions
 
 		var side_array = []
+		var side_array_completed = false
 		for m in ms.side_missions:
 			if !side_array_completed:
 				for s in m.stages:
