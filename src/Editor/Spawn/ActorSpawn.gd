@@ -114,6 +114,8 @@ func draw_arrow(pos: Vector2, dir: Vector2, arrow_length: float, arrow_angle: fl
 	draw_line(pos, pos - dir.rotated(-arrow_angle) * arrow_length, color, width)
 
 func _ready():
+	if !input_event.is_connected(_on_input_event):
+		input_event.connect(_on_input_event)
 	if actor_path == "":
 		printerr("ERROR: no actor chosen in ActorSpawn")
 		return
