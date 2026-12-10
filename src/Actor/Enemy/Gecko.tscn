@@ -25,6 +25,9 @@ size = Vector2(16, 4)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1jc3m"]
 size = Vector2(128, 64)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bkm1i"]
+size = Vector2(19, 9)
+
 [sub_resource type="Animation" id="Animation_qsmhk"]
 resource_name = "Crawl"
 length = 0.4
@@ -147,7 +150,7 @@ _data = {
 &"Stuck": SubResource("Animation_mvj52")
 }
 
-[node name="Gecko" type="CharacterBody2D" unique_id=1359591718 groups=["Actors", "Enemies", "Entities"]]
+[node name="Gecko" type="CharacterBody2D" unique_id=1359591718 groups=["Actors", "Enemies", "Entities", "Geckos"]]
 collision_layer = 2
 collision_mask = 8
 motion_mode = 1
@@ -202,6 +205,15 @@ collision_layer = 0
 position = Vector2(0, -32)
 shape = SubResource("RectangleShape2D_1jc3m")
 debug_color = Color(0, 0.627451, 0.27450982, 0.078431375)
+
+[node name="NearbyGeckoDetector" type="Area2D" parent="." unique_id=1112363095]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NearbyGeckoDetector" unique_id=1418610068]
+position = Vector2(0.5, -4.5)
+shape = SubResource("RectangleShape2D_bkm1i")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=342499573]
 physics_interpolation_mode = 2
@@ -270,6 +282,9 @@ process_callback = 0
 wait_time = 0.5
 one_shot = true
 
+[node name="NotNearOtherMercy" type="Timer" parent="." unique_id=1737206372]
+one_shot = true
+
 [node name="NormalVector" parent="." unique_id=872564127 instance=ExtResource("4_fux8f")]
 visible = false
 position = Vector2(0, -8)
@@ -290,8 +305,11 @@ color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 [connection signal="area_exited" from="Hitbox" to="." method="_on_hitbox_area_exited"]
 [connection signal="body_entered" from="PlayerDetector" to="." method="_on_PlayerDetector_body_entered"]
 [connection signal="body_exited" from="PlayerDetector" to="." method="_on_PlayerDetector_body_exited"]
+[connection signal="body_entered" from="NearbyGeckoDetector" to="." method="_on_NearbyGeckoDetector_body_entered"]
+[connection signal="body_exited" from="NearbyGeckoDetector" to="." method="_on_NearbyGeckoDetector_body_exited"]
 [connection signal="timeout" from="IdleTimer" to="." method="_on_IdleTimer_timeout"]
 [connection signal="timeout" from="CrawlTimer" to="." method="_on_CrawlTimer_timeout"]
 [connection signal="timeout" from="FleeTimer" to="." method="_on_FleeTimer_timeout"]
 [connection signal="timeout" from="AvoidTimer" to="." method="_on_AvoidTimer_timeout"]
 [connection signal="timeout" from="LandTimer" to="." method="_on_LandTimer_timeout"]
+[connection signal="timeout" from="NotNearOtherMercy" to="." method="_on_NotNearOtherMercy_timeout"]

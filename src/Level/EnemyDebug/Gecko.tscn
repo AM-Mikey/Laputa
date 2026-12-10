@@ -375,7 +375,7 @@ properties_version = 1
 [node name="WindVector" parent="Spawns/PhysFan10" unique_id=298089654 instance=ExtResource("10_fo8jt")]
 position = Vector2(8, 8)
 tag_name = "wind_dir"
-direction = Vector2(-1, -8.742278e-08)
+direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 90.0
 movement_locked = true
 
@@ -420,7 +420,7 @@ properties_version = 1
 [node name="NormalVector" parent="Spawns/Gecko" unique_id=806055464 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
 tag_name = "fly"
-direction = Vector2(-1, 8.742278e-08)
+direction = Vector2(-1, -8.742278e-08)
 movement_locked = true
 
 [node name="CrawlVector" parent="Spawns/Gecko" unique_id=2126548652 instance=ExtResource("10_fo8jt")]
@@ -451,7 +451,7 @@ movement_locked = true
 position = Vector2(0, -8)
 arrow_length = 24.0
 tag_name = "crawl"
-direction = Vector2(-1, -8.742278e-08)
+direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
@@ -493,13 +493,14 @@ properties_version = 1
 [node name="NormalVector" parent="Spawns/Gecko3" unique_id=1170285321 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
 tag_name = "fly"
-direction = Vector2(-4.371139e-08, -1)
+direction = Vector2(-1, 8.742278e-08)
 movement_locked = true
 
 [node name="CrawlVector" parent="Spawns/Gecko3" unique_id=1248365051 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
 arrow_length = 24.0
 tag_name = "crawl"
+direction = Vector2(-4.371139e-08, -1)
 snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
@@ -524,7 +525,7 @@ movement_locked = true
 position = Vector2(0, -8)
 arrow_length = 24.0
 tag_name = "crawl"
-direction = Vector2(-1, 8.742278e-08)
+direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
@@ -758,7 +759,7 @@ properties_version = 1
 [node name="NormalVector" parent="Spawns/Gecko14" unique_id=1583548492 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
 tag_name = "fly"
-direction = Vector2(-1, 8.742278e-08)
+direction = Vector2(-1, -8.742278e-08)
 movement_locked = true
 
 [node name="CrawlVector" parent="Spawns/Gecko14" unique_id=1517872879 instance=ExtResource("10_fo8jt")]
@@ -831,7 +832,7 @@ properties_version = 1
 [node name="NormalVector" parent="Spawns/Gecko17" unique_id=882350186 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
 tag_name = "fly"
-direction = Vector2(-1, -8.742278e-08)
+direction = Vector2(-1, 8.742278e-08)
 movement_locked = true
 
 [node name="CrawlVector" parent="Spawns/Gecko17" unique_id=1500169726 instance=ExtResource("10_fo8jt")]
@@ -880,7 +881,7 @@ properties_version = 1
 [node name="NormalVector" parent="Spawns/Gecko19" unique_id=1831440629 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
 tag_name = "fly"
-direction = Vector2(-1, -8.742278e-08)
+direction = Vector2(-1, 8.742278e-08)
 movement_locked = true
 
 [node name="CrawlVector" parent="Spawns/Gecko19" unique_id=684566761 instance=ExtResource("10_fo8jt")]
@@ -929,7 +930,7 @@ properties_version = 1
 [node name="NormalVector" parent="Spawns/Gecko21" unique_id=1593597528 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
 tag_name = "fly"
-direction = Vector2(-1, -8.742278e-08)
+direction = Vector2(-1, 8.742278e-08)
 movement_locked = true
 
 [node name="CrawlVector" parent="Spawns/Gecko21" unique_id=1023301591 instance=ExtResource("10_fo8jt")]
@@ -985,7 +986,7 @@ movement_locked = true
 position = Vector2(0, -8)
 arrow_length = 24.0
 tag_name = "crawl"
-direction = Vector2(-1, -8.742278e-08)
+direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
@@ -1034,7 +1035,7 @@ movement_locked = true
 position = Vector2(0, -8)
 arrow_length = 24.0
 tag_name = "crawl"
-direction = Vector2(-1, 8.742278e-08)
+direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
@@ -1268,7 +1269,7 @@ properties_version = 1
 [node name="NormalVector" parent="Spawns/Gecko35" unique_id=1737568168 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
 tag_name = "fly"
-direction = Vector2(-1, 8.742278e-08)
+direction = Vector2(-1, -8.742278e-08)
 movement_locked = true
 
 [node name="CrawlVector" parent="Spawns/Gecko35" unique_id=1890304813 instance=ExtResource("10_fo8jt")]
@@ -1341,7 +1342,7 @@ properties_version = 1
 [node name="NormalVector" parent="Spawns/Gecko38" unique_id=1898315055 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
 tag_name = "fly"
-direction = Vector2(-1, -8.742278e-08)
+direction = Vector2(-1, 8.742278e-08)
 movement_locked = true
 
 [node name="CrawlVector" parent="Spawns/Gecko38" unique_id=2065680833 instance=ExtResource("10_fo8jt")]
@@ -1390,7 +1391,7 @@ properties_version = 1
 [node name="NormalVector" parent="Spawns/Gecko40" unique_id=169390718 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
 tag_name = "fly"
-direction = Vector2(-1, -8.742278e-08)
+direction = Vector2(-1, 8.742278e-08)
 movement_locked = true
 
 [node name="CrawlVector" parent="Spawns/Gecko40" unique_id=1560772602 instance=ExtResource("10_fo8jt")]
@@ -1439,7 +1440,7 @@ properties_version = 1
 [node name="NormalVector" parent="Spawns/Gecko42" unique_id=654160841 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
 tag_name = "fly"
-direction = Vector2(-1, -8.742278e-08)
+direction = Vector2(-1, 8.742278e-08)
 movement_locked = true
 
 [node name="CrawlVector" parent="Spawns/Gecko42" unique_id=1960632654 instance=ExtResource("10_fo8jt")]
@@ -1480,7 +1481,7 @@ position = Vector2(3080, 1840)
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
-"id": [&"Gecko44", 4, ""]
+"id": ["Gecko44", 4, ""]
 }
 overridden = Array[String](["id"])
 properties_version = 1
@@ -1504,7 +1505,7 @@ position = Vector2(3080, 1984)
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
-"id": [&"Gecko45", 4, ""]
+"id": ["Gecko45", 4, ""]
 }
 overridden = Array[String](["id"])
 properties_version = 1
@@ -1528,7 +1529,7 @@ position = Vector2(2968, 1920)
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
-"id": [&"Gecko46", 4, ""]
+"id": ["Gecko46", 4, ""]
 }
 overridden = Array[String](["id"])
 properties_version = 1
@@ -1552,7 +1553,7 @@ position = Vector2(3176, 1904)
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
-"id": [&"Gecko47", 4, ""]
+"id": ["Gecko47", 4, ""]
 }
 overridden = Array[String](["id"])
 properties_version = 1
@@ -1560,7 +1561,7 @@ properties_version = 1
 [node name="NormalVector" parent="Spawns/Gecko47" unique_id=1303561796 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
 tag_name = "fly"
-direction = Vector2(-1, -8.742278e-08)
+direction = Vector2(-1, 8.742278e-08)
 movement_locked = true
 
 [node name="CrawlVector" parent="Spawns/Gecko47" unique_id=1004144037 instance=ExtResource("10_fo8jt")]
@@ -1577,7 +1578,7 @@ position = Vector2(3080, 2016)
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
-"id": [&"Gecko44", 4, ""]
+"id": ["Gecko44", 4, ""]
 }
 overridden = Array[String](["id"])
 properties_version = 1
@@ -1601,7 +1602,7 @@ position = Vector2(3080, 2160)
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
-"id": [&"Gecko45", 4, ""]
+"id": ["Gecko45", 4, ""]
 }
 overridden = Array[String](["id"])
 properties_version = 1
@@ -1625,7 +1626,7 @@ position = Vector2(2968, 2096)
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
-"id": [&"Gecko46", 4, ""]
+"id": ["Gecko46", 4, ""]
 }
 overridden = Array[String](["id"])
 properties_version = 1
@@ -1649,7 +1650,7 @@ position = Vector2(3176, 2080)
 actor_path = "res://src/Actor/Enemy/Gecko.tscn"
 properties = {
 "debug": [true, 1, ""],
-"id": [&"Gecko47", 4, ""]
+"id": ["Gecko47", 4, ""]
 }
 overridden = Array[String](["id"])
 properties_version = 1
@@ -1657,7 +1658,7 @@ properties_version = 1
 [node name="NormalVector" parent="Spawns/Gecko51" unique_id=1191246305 instance=ExtResource("10_fo8jt")]
 position = Vector2(0, -8)
 tag_name = "fly"
-direction = Vector2(-1, -8.742278e-08)
+direction = Vector2(-1, 8.742278e-08)
 movement_locked = true
 
 [node name="CrawlVector" parent="Spawns/Gecko51" unique_id=1210521150 instance=ExtResource("10_fo8jt")]

@@ -45,6 +45,8 @@ var startup_flip_grace := 0.25
 const BODY_CENTER_OFFSET := 7.0 #fall shape centre is 7px off the surface (matches the (0, -7) shape positions)
 
 
+var nearby_comrade: = []
+
 #TODO: dust particles for when running (ala minecraft cats)
 
 
@@ -101,10 +103,14 @@ func enter_idle(_last_state):
 	$WallCheckMercy.start()
 
 func do_idle(_delta):
-	if is_on_wall_surface() && is_stuck():
+	if player_in_detector:
+		stop_all_timers()
+		change_state("avoid")
+	elif is_on_wall_surface() && is_stuck():
 		change_state("stuck")
 	elif !is_on_wall_surface():
 		change_state("fall")
+
 
 func exit_idle(_next_state):
 	$WallCheckMercy.stop()
@@ -126,12 +132,21 @@ func do_crawl(_delta):
 
 	flip_if_blocked()
 
-	if collision && is_stuck():
+
+
+	if player_in_detector:
+		stop_all_timers()
+		change_state("avoid")
+	elif collision && is_stuck():
 		change_state("stuck")
 	elif !collision:
 		change_state("fall")
+	elif $CrawlTimer.time_left <= 0.0:
+		if is_not_near_other_comrede():
+			change_state("idle")
 
 func exit_crawl(_next_state):
+	$NotNearOtherMercy.stop()
 	$AnimationPlayer.speed_scale = 1.0
 	if (!$FlipCooldown.is_stopped()):
 		$FlipCooldown.stop()
@@ -183,6 +198,7 @@ func do_flee(_delta):
 		fall_drift_dir = drift
 		stop_all_timers()
 		change_state("fall")
+		return
 	elif is_heading_into_wall(): #At wall
 		if is_on_floor_surface():
 			force_flip() #flip cooldown must not let us run into the wall
@@ -192,8 +208,16 @@ func do_flee(_delta):
 			fall_drift_dir = away
 			stop_all_timers()
 			change_state("fall")
+			return
+
+	if $FleeTimer.time_left <= 0.0:
+		if is_not_near_other_comrede():
+			change_state("crawl")
+
 
 func exit_flee(_next_state):
+	$FleeTimer.stop()
+	$NotNearOtherMercy.stop()
 	$AnimationPlayer.speed_scale = 1.0
 	if (!$FlipCooldown.is_stopped()):
 		$FlipCooldown.stop()
@@ -208,7 +232,7 @@ func enter_fall(_last_state):
 	normal_dir = Vector2.UP
 	wall_dir = Vector2.DOWN
 	rotation = 0.0
-	update_gravity() #TODO: not accounting for water gravity
+	update_gravity()
 	velocity = Vector2.ZERO
 	move_dir = fall_drift_dir
 	update_facing() #sprite was flipped for the old orientation; face the drift direction in the new one
@@ -230,9 +254,17 @@ func exit_fall(_next_state):
 func enter_land(_last_state):
 	$AnimationPlayer.play("Land")
 	speed = Vector2.ZERO
+	normal_dir = Vector2.UP
+	wall_dir = Vector2.DOWN
 	#velocity = Vector2.ZERO allow us to slide a bit
 	$LandTimer.start(land_time)
 
+func do_land(_delta):
+	if !is_on_wall_surface():
+		change_state("fall")
+
+func exit_land(_next_state):
+	$LandTimer.stop()
 
 
 func enter_avoid(_last_state):
@@ -255,21 +287,36 @@ func do_avoid(delta):
 
 	var local_dir_to_player = (active_player.global_position - global_position).rotated(-global_rotation)
 	var away_x = -sign(local_dir_to_player.x)
-	if away_x != 0.0:
-		move_dir = Vector2(away_x, 0.0).rotated(global_rotation)
-		update_facing()
+	if away_x == 0.0: away_x = 1.0
+	move_dir = Vector2(away_x, 0.0).rotated(global_rotation)
+	speed = avoid_speed
+	if $AnimationPlayer.current_animation != "Crawl":
+		$AnimationPlayer.play("Crawl")
+	update_facing()
 
 	if is_heading_off_edge() || is_heading_into_wall():
+		#if name == "Gecko14":
+			#print(%LeftCast.is_colliding(), " ", %RightCast.is_colliding())
+			#print("A: ", is_heading_off_edge(), " ", is_heading_into_wall())
 		force_flip() #ignore the flip cooldown
-		stop_all_timers()
+		#stop_all_timers()
+		speed = Vector2.ZERO
+		$AnimationPlayer.play("Idle")
 		if avoid_cooldown_left > 0.0 || player_in_detector: #cornered quickly (or player still near)
 			flee_keep_dir = true #already turned around, enter_flee must not flip again
 			change_state("flee")
+			return
 		else:
+			if is_not_near_other_comrede():
+				change_state("crawl")
+				return
+
+	if $AvoidTimer.time_left <= 0.0:
+		if is_not_near_other_comrede():
 			change_state("crawl")
 
-
 func exit_avoid(_next_state):
+	$NotNearOtherMercy.stop()
 	$AnimationPlayer.speed_scale = 1.0
 	if (!$FlipCooldown.is_stopped()):
 		$FlipCooldown.stop()
@@ -295,6 +342,12 @@ func is_on_wall_surface() -> bool:
 			return true
 	return false
 
+func is_not_near_other_comrede() -> bool:
+	if nearby_comrade.size() == 0:
+		return true
+	return nearby_comrade.any(func (ele): return global_position.distance_to(ele.global_position) <= 5.0)
+
+
 func flip_check():
 	if $FlipCooldown.is_stopped():
 		force_flip()
@@ -313,7 +366,12 @@ func update_facing():
 
 func is_heading_into_wall() -> bool:
 	var local_x = move_dir.rotated(-rotation).x
-	return (%LeftCast.is_colliding() && local_x < 0.0) || (%RightCast.is_colliding() && local_x > 0.0)
+	if abs(local_x) < 0.01: return false
+	if local_x < 0.0:
+		return %LeftCast.is_colliding()
+	else:
+		return %RightCast.is_colliding()
+	#return (%LeftCast.is_colliding() && local_x < 0.0) || (%RightCast.is_colliding() && local_x > 0.0)
 
 func is_heading_off_edge() -> bool:
 	var local_x = move_dir.rotated(-rotation).x
@@ -335,6 +393,9 @@ func refresh_casts():
 	for cast in [%LeftCast, %RightCast, %FloorCastL, %FloorCastR]:
 		cast.force_raycast_update()
 
+func start_not_near_other_timer():
+	$NotNearOtherMercy.start(randf_range(1.0, 2.0))
+
 func get_wall_hit_away_dir() -> Vector2:
 	var side := 0.0 #local x side of the hit: -1 = left cast, +1 = right cast
 	if %LeftCast.is_colliding(): side -= 1.0
@@ -355,6 +416,7 @@ func stop_all_timers():
 	$AvoidTimer.stop()
 	$LandTimer.stop()
 	$WallCheckMercy.stop()
+	$NotNearOtherMercy.stop()
 
 ### SIGNALS ###
 
@@ -365,19 +427,21 @@ func _on_IdleTimer_timeout():
 		change_state("crawl")
 
 func _on_CrawlTimer_timeout():
-	change_state("idle")
+	start_not_near_other_timer()
 
 func _on_FleeTimer_timeout():
 	if player_in_detector: #flee again
 		$FleeTimer.start(randf_range(flee_min_time, flee_max_time))
+		$NotNearOtherMercy.stop()
 	else:
-		change_state("crawl")
+		start_not_near_other_timer()
 
 func _on_AvoidTimer_timeout():
 	if player_in_detector: #avoid again
 		$AvoidTimer.start(randf_range(flee_min_time, flee_max_time))
+		$NotNearOtherMercy.stop()
 	else:
-		change_state("crawl")
+		start_not_near_other_timer()
 
 func _on_LandTimer_timeout():
 	if state != "land" or dead: return
@@ -391,13 +455,29 @@ func _on_LandTimer_timeout():
 	else:
 		change_state("crawl")
 
+func _on_NotNearOtherMercy_timeout() -> void:
+	match state:
+		"crawl":
+			change_state("idle")
+		"flee":
+			change_state("crawl")
+		"avoid":
+			change_state("crawl")
+
+
 func _on_PlayerDetector_body_entered(body: Node2D):
 	active_player = body.get_parent()
 	player_in_detector = true
-	if state in ["crawl", "idle"]:
-		stop_all_timers()
-		change_state("avoid")
 
 func _on_PlayerDetector_body_exited(body: Node2D):
 	if body.get_parent() == active_player:
 		player_in_detector = false
+
+
+func _on_NearbyGeckoDetector_body_entered(body: Node2D) -> void:
+	if body.is_in_group("Geckos"):
+		nearby_comrade.append(body)
+
+func _on_NearbyGeckoDetector_body_exited(body: Node2D) -> void:
+	if body.is_in_group("Geckos"):
+		nearby_comrade.erase(body)
