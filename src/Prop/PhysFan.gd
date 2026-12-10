@@ -22,6 +22,7 @@ var wind_down_from := 0.0
 func setup():
 	wind_dir = $WindVector.direction.snapped(Vector2(1, 1)) #remove VUVector imprecision
 	distance = ($Distance.position - Vector2(8.0, 8.0) - 8.0 * wind_dir).length()
+	$WorldCast.enabled = false
 	$WorldCast.target_position.x = -distance
 	match wind_dir:
 		Vector2.LEFT:
