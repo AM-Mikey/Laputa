@@ -1,0 +1,153 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://src/Level/Level.gd" id="1_d0l2e"]
+[ext_resource type="PackedScene" path="res://src/Background/LevelLimiter.tscn" id="2_w57gv"]
+[ext_resource type="Script" path="res://src/Background/LevelLimiter.gd" id="3_4e7ep"]
+[ext_resource type="Resource" path="res://src/Background/TiledPlains.tres" id="3_xy46o"]
+[ext_resource type="Texture2D" path="res://assets/Background/TiledPlainsColor.png" id="4_s2hg1"]
+[ext_resource type="TileSet" path="res://src/Tile/Debug.tres" id="5_kiuv2"]
+[ext_resource type="PackedScene" path="res://src/Editor/Spawn/TriggerSpawn.tscn" id="7_57mcx"]
+[ext_resource type="Script" path="res://src/Editor/VanishingPoint.gd" id="8_7b2c3"]
+[ext_resource type="Script" path="res://src/Editor/Spawn/TriggerSpawn.gd" id="8_spnvl"]
+[ext_resource type="PackedScene" path="res://src/Editor/VanishingPoint.tscn" id="9_d2u17"]
+[ext_resource type="Script" path="res://src/Editor/SpawnPoint.gd" id="10_57mcx"]
+[ext_resource type="PackedScene" path="res://src/Editor/SpawnPoint.tscn" id="10_mf36k"]
+
+[node name="DungeonCrawlSpace" type="Node2D" unique_id=734148647]
+script = ExtResource("1_d0l2e")
+level_name = "DungeonCrawlSpace"
+
+[node name="LevelLimiter" type="MarginContainer" parent="." unique_id=1355825292 instance=ExtResource("2_w57gv")]
+offset_left = 2576.0
+offset_top = 2336.0
+offset_right = 2912.0
+offset_bottom = 2528.0
+mouse_filter = 2
+script = ExtResource("3_4e7ep")
+background_resource = ExtResource("3_xy46o")
+texture = ExtResource("4_s2hg1")
+layers = 5
+layer_scales = {
+0: Vector2(0, 0),
+1: Vector2(0.4, 0.4),
+2: Vector2(0.5, 0.6),
+3: Vector2(0.7, 0.7),
+4: Vector2(0.9, 0.9)
+}
+layer_height_offsets = {
+0: 0.0,
+1: -100.0,
+2: -50.0,
+3: 0.0,
+4: 0.0
+}
+tile_mode = 1
+
+[node name="TileMap" type="Node2D" parent="." unique_id=1251495005]
+z_index = 1
+
+[node name="FarBack" type="TileMapLayer" parent="TileMap" unique_id=390810820]
+z_index = -1
+use_parent_material = true
+tile_set = ExtResource("5_kiuv2")
+
+[node name="Back" type="TileMapLayer" parent="TileMap" unique_id=54725277]
+z_index = -1
+use_parent_material = true
+tile_map_data = PackedByteArray("AAChAJcAAAAAAAQAAAChAJgAAAAAAAUAAAC1AJcAAAAAAAQAAAC1AJgAAAAAAAUAAAA=")
+tile_set = ExtResource("5_kiuv2")
+
+[node name="Front" type="TileMapLayer" parent="TileMap" unique_id=1369203978]
+z_index = 1
+use_parent_material = true
+tile_map_data = PackedByteArray("AACiAJQAAAAAAAgAAACjAJQAAAAAAAgAAACkAJQAAAAAAAgAAAClAJQAAAAAAAgAAACmAJQAAAAAAAgAAACnAJQAAAAAAAgAAACoAJQAAAAAAAgAAACiAJUAAAAAAAgAAACjAJUAAAAAAAgAAACkAJUAAAAAAAgAAAClAJUAAAAAAAgAAACmAJUAAAAAAAgAAACnAJUAAAAAAAgAAACoAJUAAAAAAAgAAACiAJYAAAAAAAgAAACjAJYAAAAAAAgAAACkAJYAAAAAAAgAAAClAJYAAAAAAAgAAACmAJYAAAAAAAgAAACnAJYAAAAAAAgAAACoAJYAAAAAAAgAAAChAJQAAAAAAAgAAACpAJQAAAAAAAgAAAChAJUAAAAAAAgAAACpAJUAAAAAAAgAAAChAJYAAAAAAAgAAACpAJYAAAAAAAgAAACqAJQAAAAAAAgAAACrAJQAAAAAAAgAAACsAJQAAAAAAAgAAACtAJQAAAAAAAgAAACuAJQAAAAAAAgAAACvAJQAAAAAAAgAAACwAJQAAAAAAAgAAACxAJQAAAAAAAgAAACyAJQAAAAAAAgAAACzAJQAAAAAAAgAAAC0AJQAAAAAAAgAAAC1AJQAAAAAAAgAAACqAJUAAAAAAAgAAACrAJUAAAAAAAgAAACsAJUAAAAAAAgAAACtAJUAAAAAAAgAAACuAJUAAAAAAAgAAACvAJUAAAAAAAgAAACwAJUAAAAAAAgAAACxAJUAAAAAAAgAAACyAJUAAAAAAAgAAACzAJUAAAAAAAgAAAC0AJUAAAAAAAgAAAC1AJUAAAAAAAgAAACqAJYAAAAAAAgAAACrAJYAAAAAAAgAAACsAJYAAAAAAAgAAACtAJYAAAAAAAgAAACuAJYAAAAAAAgAAACvAJYAAAAAAAgAAACwAJYAAAAAAAgAAACxAJYAAAAAAAgAAACyAJYAAAAAAAgAAACzAJYAAAAAAAgAAAC0AJYAAAAAAAgAAAC1AJYAAAAAAAgAAAChAJkAAAAAAAgAAACjAJoAAAAAAAgAAACkAJoAAAAAAAgAAACkAJkAAAAAAAgAAACjAJkAAAAAAAgAAACiAJkAAAAAAAgAAAClAJkAAAAAAAgAAACmAJkAAAAAAAgAAACnAJkAAAAAAAgAAACoAJkAAAAAAAgAAACpAJkAAAAAAAgAAACqAJkAAAAAAAgAAACrAJkAAAAAAAgAAACsAJkAAAAAAAgAAACtAJkAAAAAAAgAAACuAJkAAAAAAAgAAACvAJkAAAAAAAgAAACwAJkAAAAAAAgAAACxAJkAAAAAAAgAAACzAJkAAAAAAAgAAAC0AJkAAAAAAAgAAACyAJkAAAAAAAgAAAC1AJkAAAAAAAgAAAC0AJoAAAAAAAgAAAC0AJsAAAAAAAgAAAC1AJoAAAAAAAgAAAC1AJsAAAAAAAgAAACzAJsAAAAAAAgAAACyAJsAAAAAAAgAAACxAJsAAAAAAAgAAACwAJsAAAAAAAgAAACxAJoAAAAAAAgAAACyAJoAAAAAAAgAAACvAJsAAAAAAAgAAACuAJsAAAAAAAgAAACtAJoAAAAAAAgAAACsAJoAAAAAAAgAAACrAJoAAAAAAAgAAACqAJoAAAAAAAgAAACpAJoAAAAAAAgAAACoAJoAAAAAAAgAAACnAJoAAAAAAAgAAACmAJoAAAAAAAgAAACmAJsAAAAAAAgAAAClAJsAAAAAAAgAAACkAJsAAAAAAAgAAACiAJoAAAAAAAgAAAChAJoAAAAAAAgAAAChAJsAAAAAAAgAAACiAJsAAAAAAAgAAACjAJsAAAAAAAgAAAClAJoAAAAAAAgAAACnAJsAAAAAAAgAAACoAJsAAAAAAAgAAACpAJsAAAAAAAgAAACqAJsAAAAAAAgAAACrAJsAAAAAAAgAAACsAJsAAAAAAAgAAACtAJsAAAAAAAgAAACvAJoAAAAAAAgAAACwAJoAAAAAAAgAAACuAJoAAAAAAAgAAACzAJoAAAAAAAgAAAC2AJkAAAAAAAgAAAC2AJYAAAAAAAgAAAC3AJgAAAAAAAgAAAC3AJcAAAAAAAgAAACgAJYAAAAAAAgAAACfAJcAAAAAAAgAAACfAJgAAAAAAAgAAACgAJkAAAAAAAgAAAChAJwAAAAAAAgAAACiAJwAAAAAAAgAAACjAJwAAAAAAAgAAACkAJwAAAAAAAgAAAClAJwAAAAAAAgAAACmAJwAAAAAAAgAAACnAJwAAAAAAAgAAACoAJwAAAAAAAgAAACpAJwAAAAAAAgAAACqAJwAAAAAAAgAAACrAJwAAAAAAAgAAACsAJwAAAAAAAgAAACtAJwAAAAAAAgAAACuAJwAAAAAAAgAAACvAJwAAAAAAAgAAACwAJwAAAAAAAgAAACxAJwAAAAAAAgAAACyAJwAAAAAAAgAAACzAJwAAAAAAAgAAAC0AJwAAAAAAAgAAAC1AJwAAAAAAAgAAAChAJ0AAAAAAAgAAACiAJ0AAAAAAAgAAACjAJ0AAAAAAAgAAACkAJ0AAAAAAAgAAAClAJ0AAAAAAAgAAACmAJ0AAAAAAAgAAACnAJ0AAAAAAAgAAACoAJ0AAAAAAAgAAACpAJ0AAAAAAAgAAACqAJ0AAAAAAAgAAACrAJ0AAAAAAAgAAACsAJ0AAAAAAAgAAACtAJ0AAAAAAAgAAACuAJ0AAAAAAAgAAACvAJ0AAAAAAAgAAACwAJ0AAAAAAAgAAACxAJ0AAAAAAAgAAACyAJ0AAAAAAAgAAACzAJ0AAAAAAAgAAAC0AJ0AAAAAAAgAAAC1AJ0AAAAAAAgAAAChAJIAAAAAAAgAAACiAJIAAAAAAAgAAACjAJIAAAAAAAgAAACkAJIAAAAAAAgAAAClAJIAAAAAAAgAAACmAJIAAAAAAAgAAACnAJIAAAAAAAgAAACoAJIAAAAAAAgAAACpAJIAAAAAAAgAAACqAJIAAAAAAAgAAACrAJIAAAAAAAgAAACsAJIAAAAAAAgAAACtAJIAAAAAAAgAAACuAJIAAAAAAAgAAACvAJIAAAAAAAgAAACwAJIAAAAAAAgAAACxAJIAAAAAAAgAAACyAJIAAAAAAAgAAACzAJIAAAAAAAgAAAC0AJIAAAAAAAgAAAC1AJIAAAAAAAgAAAChAJMAAAAAAAgAAACiAJMAAAAAAAgAAACjAJMAAAAAAAgAAACkAJMAAAAAAAgAAAClAJMAAAAAAAgAAACmAJMAAAAAAAgAAACnAJMAAAAAAAgAAACoAJMAAAAAAAgAAACpAJMAAAAAAAgAAACqAJMAAAAAAAgAAACrAJMAAAAAAAgAAACsAJMAAAAAAAgAAACtAJMAAAAAAAgAAACuAJMAAAAAAAgAAACvAJMAAAAAAAgAAACwAJMAAAAAAAgAAACxAJMAAAAAAAgAAACyAJMAAAAAAAgAAACzAJMAAAAAAAgAAAC0AJMAAAAAAAgAAAC1AJMAAAAAAAgAAAA=")
+tile_set = ExtResource("5_kiuv2")
+
+[node name="FarFront" type="TileMapLayer" parent="TileMap" unique_id=444515251]
+z_index = 2
+use_parent_material = true
+tile_set = ExtResource("5_kiuv2")
+
+[node name="Props" type="Node2D" parent="." unique_id=319539188]
+
+[node name="Actors" type="Node2D" parent="." unique_id=681899524]
+
+[node name="Triggers" type="Node2D" parent="." unique_id=1134904630]
+
+[node name="Spawns" type="Node2D" parent="." unique_id=1116492951]
+
+[node name="Door" type="MarginContainer" parent="Spawns" unique_id=1800792368 groups=["TriggerSpawns"] instance=ExtResource("7_57mcx")]
+z_index = 999
+custom_minimum_size = Vector2(8, 8)
+offset_left = 2896.0
+offset_top = 2416.0
+offset_right = 2912.0
+offset_bottom = 2448.0
+mouse_filter = 2
+script = ExtResource("8_spnvl")
+trigger_path = "res://src/Trigger/Door.tscn"
+properties = {
+"door_index": [0, 2, ""],
+"eat_key": [true, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["Door", 4, ""],
+"key_id": ["", 4, ""],
+"level": ["", 4, ""],
+"locked": [false, 1, ""],
+"same_level": [false, 1, ""],
+"same_level_dont_reload": [false, 1, ""],
+"same_level_next_index": [0, 2, ""]
+}
+overridden = Array[String](["id"])
+properties_version = 1
+size_is_default = false
+
+[node name="Door1" type="MarginContainer" parent="Spawns" unique_id=1830519383 groups=["TriggerSpawns"] instance=ExtResource("7_57mcx")]
+z_index = 999
+custom_minimum_size = Vector2(8, 8)
+offset_left = 2576.0
+offset_top = 2416.0
+offset_right = 2592.0
+offset_bottom = 2448.0
+mouse_filter = 2
+script = ExtResource("8_spnvl")
+trigger_path = "res://src/Trigger/Door.tscn"
+properties = {
+"door_index": [22, 2, ""],
+"eat_key": [true, 1, ""],
+"editor_hidden": [false, 1, ""],
+"id": ["Door1", 4, ""],
+"key_id": ["", 4, ""],
+"level": ["res://src/Level/DungeonRef.tscn", 4, ""],
+"locked": [false, 1, ""],
+"same_level": [false, 1, ""],
+"same_level_dont_reload": [false, 1, ""],
+"same_level_next_index": [0, 2, ""]
+}
+overridden = Array[String](["id", "level", "door_index"])
+properties_version = 1
+size_is_default = false
+
+[node name="Waypoints" type="Node2D" parent="." unique_id=1416282546]
+
+[node name="Notes" type="Node2D" parent="." unique_id=577013388]
+
+[node name="VanishingPoint" type="Area2D" parent="." unique_id=9884164 groups=["VanishingPoints"] instance=ExtResource("9_d2u17")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(2264, 2072)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_7b2c3")
+
+[node name="SpawnPoint" type="Area2D" parent="." unique_id=422711910 groups=["SpawnPoints"] instance=ExtResource("10_mf36k")]
+physics_interpolation_mode = 2
+position = Vector2(2592, 2448)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_57mcx")
+
+[connection signal="body_entered" from="Triggers/KillBoundaryU" to="Triggers/KillBoundaryU" method="_on_body_entered"]
+[connection signal="body_entered" from="Triggers/KillBoundaryD" to="Triggers/KillBoundaryD" method="_on_body_entered"]
+[connection signal="body_entered" from="Triggers/KillBoundaryL" to="Triggers/KillBoundaryL" method="_on_body_entered"]
+[connection signal="body_entered" from="Triggers/KillBoundaryR" to="Triggers/KillBoundaryR" method="_on_body_entered"]
