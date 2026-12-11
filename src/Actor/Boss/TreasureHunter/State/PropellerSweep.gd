@@ -10,7 +10,7 @@ enum SweepPhase { MOVING_TO_START, TELEGRAPH_SWEEPING, SWEEPING, LOOPING, END_LA
 @export var ground_approach_rate := 10.0
 @export var loop_duration := 1.3
 @export var flip_duration := 0.25
-@export var ground_clearance := 48.0
+@export var ground_clearance := 0.0
 
 var arena_rect := Rect2()
 var left_end_x := 0.0
@@ -21,7 +21,7 @@ var sweep_end_x := 0.0
 var start_y := 0.0
 var loop_base_y := 0.0
 var loop_radius_x := 0.0
-var loop_height := 0.0
+var loop_height := 50.0
 var sweep_direction := 0.0
 var sweep_progress := 0.0
 var loop_progress := 0.0
@@ -46,7 +46,6 @@ func state_start(_prev_state: StringName):
 	loop_radius_x = 16.0
 	sweep_end_x = opposite_end_x - sweep_direction * loop_radius_x + sweep_direction * overshoot_distance
 	loop_base_y = arena_rect.end.y - ground_clearance
-	loop_height = 60.0
 	sweep_phase = SweepPhase.MOVING_TO_START
 	sweep_progress = 0.0
 	loop_progress = 0.0
@@ -113,7 +112,7 @@ func begin_sweep_telegraph():
 	sweep_phase = SweepPhase.TELEGRAPH_SWEEPING
 	propeller_sfx.volume_db = 15.0
 	var tween = main.create_tween()
-	tween.tween_property(propeller_sfx, "pitch_scale", 2.5, 1.2)
+	tween.tween_property(propeller_sfx, "pitch_scale", 2.5, 1.5)
 	await tween.finished
 	begin_sweep()
 	#$Telegraph.start()

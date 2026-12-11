@@ -33,10 +33,14 @@ var phase_2_active := false
 
 var reloading: = false
 
+var arena_rect: Rect2 = Rect2()
+
 func setup():
 	hp = 80
 	max_hp = 80
 	w.emit_signal("finished_spawn_entities_step")
+	await get_tree().physics_frame
+	arena_rect = $ArenaBoundary.get_global_value()
 
 func start_ai():
 	sm.change_state("ground")
@@ -87,7 +91,7 @@ func face_player():
 		look_dir = Vector2(direction, 0.0)
 
 func get_arena_rect() -> Rect2:
-	return w.current_level.get_node("LevelLimiter").get_level_rect()
+	return arena_rect
 
 func get_opposite_arena_side() -> float:
 	var arena_rect = get_arena_rect()
@@ -98,7 +102,7 @@ func get_opposite_arena_side() -> float:
 
 func get_hover_height() -> float:
 	var arena_rect = get_arena_rect()
-	return arena_rect.position.y + arena_rect.size.y * 0.45
+	return arena_rect.position.y + arena_rect.size.y * 0.5
 
 func fire(dir, prox_detect: = false):
 	var flare_shot = FLARE_BULLET.instantiate()
@@ -185,7 +189,7 @@ func is_at_x(target_x: float) -> bool:
 	return abs(global_position.x - target_x) <= 0.5
 
 func is_near_x(target_x: float) -> bool:
-	return abs(global_position.x - target_x) <= 20.0
+	return abs(global_position.x - target_x) <= 10.0
 
 ### SIGNALS ###
 func _on_player_killed():
@@ -206,7 +210,7 @@ func _on_SwingHitbox_area_entered(area: Area2D):
 		var player = area.get_parent()
 		#player.get_node("PlayerCamera").shake(10.0, 0.6, 16.0)
 		var knockback_direction = Vector2(look_dir.x * 100.0,-20.0)
-		player.hit(3.0, knockback_direction, $SwingHitbox)
+		player.hit(2.0, knockback_direction, $SwingHitbox)
 		#Engine.time_scale = 0.01
 		#await get_tree().create_timer(0.4, false, true, true).timeout
 		#Engine.time_scale = 1.0

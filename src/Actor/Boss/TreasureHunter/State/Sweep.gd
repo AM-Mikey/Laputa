@@ -87,7 +87,7 @@ func start_telephaph():
 
 	#var stationary_pos: Vector2 = main.global_position
 	var tween: Tween = main.create_tween()
-	tween.tween_property(propeller_sfx, "pitch_scale", 2.5, 1.2)
+	tween.tween_property(propeller_sfx, "pitch_scale", 2.5, 1.5)
 	#tween.set_trans(Tween.TRANS_CUBIC)
 	#tween.tween_property(main, "global_position", stationary_pos + Vector2(main.look_dir.x * -5.0, -5.0), 0.5)
 	#tween.tween_property(main, "global_position", stationary_pos + Vector2(0.0, -3.0), 0.3)

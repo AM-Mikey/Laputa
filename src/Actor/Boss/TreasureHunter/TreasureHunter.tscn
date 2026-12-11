@@ -19,6 +19,7 @@
 [ext_resource type="Script" uid="uid://dqwbc6igt6klg" path="res://src/Actor/Boss/TreasureHunter/State/PropellerSweep.gd" id="15_propeller_sweep"]
 [ext_resource type="AudioStream" uid="uid://dgfwmtereofk6" path="res://assets/SFX/TreasureHunterPropellerLoop.mp3" id="16_wmy4b"]
 [ext_resource type="AudioStream" uid="uid://dpa10btoljo1q" path="res://assets/SFX/TreasureHunterPropellerRevLoop.mp3" id="17_wmy4b"]
+[ext_resource type="PackedScene" uid="uid://b0hildwypv8q5" path="res://src/Editor/VisualUtility/VURect.tscn" id="20_8kthc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sy72i"]
 size = Vector2(10, 14)
@@ -1189,6 +1190,8 @@ max_distance = 600.0
 stream = ExtResource("17_wmy4b")
 volume_db = 15.0
 pitch_scale = 1.5
+
+[node name="ArenaBoundary" parent="." unique_id=688682803 instance=ExtResource("20_8kthc")]
 
 [connection signal="animation_finished" from="AnimationPlayer" to="StateMachine/TakeOff" method="_on_AnimationPlayer_animation_finished"]
 [connection signal="animation_finished" from="AnimationPlayer" to="StateMachine/Air" method="_on_AnimationPlayer_animation_finished"]

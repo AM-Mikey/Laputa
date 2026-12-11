@@ -100,6 +100,9 @@ func enter(): #Call this every time the level is changed or reloaded
 		f.hud().queue_free()
 	if w.dl.has_node("DebugInfo"):
 		w.dl.get_node("DebugInfo").queue_free()
+	if w.c.get_child_count() > 0:
+		for c in w.c.get_children():
+			c.queue_free()
 	w.ui.visible = false
 	w.bl.visible = false
 	w.clear_spawn_layers()

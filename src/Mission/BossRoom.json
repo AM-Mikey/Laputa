@@ -1,0 +1,24 @@
+{
+	"trigger_set_spawn": {
+		"Main": {
+			"boss_invis_wall": {
+				"boss_demo_talking": true,
+				"any": false
+			},
+			"boss_room": {
+				"boss_demo": true,
+				"any": false,
+			},
+		},
+	},
+
+	"enemy_set_spawn": {
+		"Main": {
+			"treasure_hunter": {
+				"boss_demo_talking": true,
+				"boss_demo_win": true,
+				"any": false
+			},
+		},
+	},
+}

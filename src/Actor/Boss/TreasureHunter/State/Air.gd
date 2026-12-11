@@ -1,6 +1,6 @@
 extends State
 
-@export var hover_duration := 7.0
+@export var hover_duration := 5.0
 @export var hover_horizontal_speed := 85.0
 @export var hover_vertical_amplitude := 10.0
 @export var flare_interval_min := 1.5
@@ -158,7 +158,7 @@ func state_physics_process(delta: float):
 		main.look_dir = Vector2(sign(cos(phase)), 0.0)
 
 	if phase_1_done_flying:
-		if main.is_at_x(phase_1_destination_x):
+		if main.is_near_x(phase_1_destination_x):
 			sm.change_state("propeller_sweep" if randi() % 2 == 0 else "sweep")
 
 func process_phase_2(delta: float):
@@ -253,7 +253,7 @@ func _on_DurationTimer_timeout():
 	arena_center_x = arena_rect.get_center().x
 	left_end_x = arena_rect.position.x + 24.0
 	right_end_x = arena_rect.end.x - 24.0
-	phase_1_destination_x = left_end_x if abs(main.global_position.x - left_end_x) < abs(main.global_position.x - right_end_x) else right_end_x
+	phase_1_destination_x = left_end_x if sign(cos(phase)) < 0.0 else right_end_x
 	phase_1_done_flying = true
 
 func _on_Phase2SmokeTimer_timeout():

@@ -39,6 +39,12 @@ const MAIN_MISSION = [ #[name, trigger_type, trigger_value, description]
 	"PLACEHOLDER: Find Kid C"],
 	["findkids_done", "", "",
 	"PLACEHOLDER: All kids found"],
+	["boss_demo", "", "",
+	"Treasure Hunter"],
+	["boss_demo_talking", "", "",
+	"Treasure Hunter talking"],
+	["boss_demo_win", "", "",
+	"Treasure Hunter Test Win"],
 	#region BossTest
 	["boss_test", "", "",
 	"Boss Test"],
