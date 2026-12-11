@@ -19,6 +19,8 @@ signal guns_updated(guns, cause, do_xp_flash)
 signal xp_updated(xp, max_xp, level, max_level, do_xp_flash, cause)
 signal money_updated(money)
 signal invincibility_end()
+signal end_move_to
+signal killed
 
 
 @export var hp: int = 16
@@ -65,15 +67,12 @@ var direction_lock := Vector2i.ZERO
 var shoot_dir := Vector2.LEFT
 
 
-
 enum SoundProfile {NORMAL, UNDERWATER}
 var sound_profile = SoundProfile.NORMAL:
 	set(val):
+		if val == sound_profile: return
 		sound_profile = val
-		if (sound_profile == SoundProfile.UNDERWATER):
-			am.underwater_attenuate(true)
-		else:
-			am.underwater_attenuate(false)
+		am.underwater_attenuate(sound_profile == SoundProfile.UNDERWATER)
 
 
 @onready var w = get_tree().get_root().get_node("World")
@@ -106,10 +105,13 @@ func enable():
 ### ACTIONS ###
 
 func move_to(pos):
+	mm.is_moving_to_target = true
 	mm.move_target = pos
 	mm.change_state("moveto")
-	return
 
+func cancel_move_to():
+	mm.is_moving_to_target = false
+	mm.change_state("run")
 
 func do_step(): #TODO: this is a failsafe, only works with run animations. for some reason it was playing twice on animation blend time
 	if $Sprite2D.frame_coords.x == 1 or $Sprite2D.frame_coords.x == 7:
@@ -248,6 +250,8 @@ func die(via_kill_box = false):
 
 		var dc = DEATH_CAMERA.instantiate()
 		w.add_child(dc)
+		killed.emit()
+
 		var explosion = EXPLOSION.instantiate()
 		explosion.position = global_position
 		explosion.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -260,8 +264,6 @@ func die(via_kill_box = false):
 		am.play("pc_die")
 		am.play_music("gameover")
 		oup.fade_to_gradient(controller_death_gradient, 0.1)
-
-
 
 		if f.hud():
 			f.hud().free()
@@ -372,7 +374,10 @@ func _on_ItemDetector_area_entered(area):
 func _on_Ear_area_entered(_area):
 	sound_profile = SoundProfile.UNDERWATER
 
-func _on_Ear_area_exited(_area):
+func _on_Ear_area_exited(area):
+	for a in $Ear.get_overlapping_areas():
+		if a != area && a.is_inside_tree():
+			return
 	sound_profile = SoundProfile.NORMAL
 
 

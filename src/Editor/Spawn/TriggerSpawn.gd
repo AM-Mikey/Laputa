@@ -6,7 +6,9 @@ extends MarginContainer
 @export var properties_version := 0
 @export var size_is_default = true
 
-var allow_spawn := true
+@export var allow_spawn := true
+var spawning: = false
+
 var state = "idle"
 var active_handle = null
 var drag_offset = Vector2.ZERO
@@ -76,9 +78,27 @@ func reinitialize():
 
 
 func spawn():
-	if !allow_spawn: return
+	if !allow_spawn:
+		w.emit_signal.call_deferred("finished_spawn_entities_step")
+		return
 	if trigger_path == null:
 		printerr("ERROR: no trigger chosen in TriggerSpawn")
+		w.emit_signal.call_deferred("finished_spawn_entities_step")
+		return
+
+	# For the MissionSystem correctly spawn and despawn stuff based on mission stage
+	spawning = true
+	_deferred_spawn.call_deferred()
+
+func _deferred_spawn():
+	if !allow_spawn:
+		w.emit_signal.call_deferred("finished_spawn_entities_step")
+		spawning = false
+		return
+	if trigger_path == null:
+		printerr("ERROR: no trigger chosen in TriggerSpawn")
+		w.emit_signal.call_deferred("finished_spawn_entities_step")
+		spawning = false
 		return
 
 	var trigger = load(trigger_path).instantiate()
@@ -101,7 +121,8 @@ func spawn():
 			var copy = c.duplicate()
 			trigger.add_child(copy)
 
-	w.current_level.get_node("Triggers").call_deferred("add_child", trigger)
+	w.current_level.get_node("Triggers").add_child(trigger)
+	spawning = false
 
 
 func _input(event):

@@ -117,6 +117,9 @@ transform = Transform2D(8, 0, 0, 8, 0, 0)
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=813508489]
 follow_viewport_enabled = true
 
+[node name="Cutscene" type="Node" parent="." unique_id=1220918963]
+script = ExtResource("2_x6ej7")
+
 [node name="FarthestBack" type="Node2D" parent="." unique_id=125280429]
 z_index = -1
 

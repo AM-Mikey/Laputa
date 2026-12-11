@@ -35,6 +35,7 @@ var internal_version: String = get_internal_version()
 @onready var ml = $MenuLayer
 @onready var il = $InventoryLayer
 @onready var dll = $DialogLayer
+@onready var c = $Cutscene
 
 @onready var farthest_back = $FarthestBack
 @onready var middle_back = $MiddleBack
@@ -116,9 +117,14 @@ func _input(event):
 		if !il.has_node("Inventory") && !get_tree().paused && !f.pc().disabled && inp.can_act && !dll.has_node("DialogBox"):
 			il.add_child(INVENTORY.instantiate())
 
-	if event.is_action_pressed("pause") && !ml.has_node("Title") && !el.has_node("Editor"):
-		if !ml.has_node("PauseMenu") && !get_tree().paused && !f.pc().dead:
-			ml.add_child(PAUSEMENU.instantiate())
+	var is_in_cutscene = c.get_child_count() > 0
+	var pausable: = true
+	if is_in_cutscene:
+		pausable = c.get_children().all(func (ele): return ele.pausable)
+	if pausable:
+		if event.is_action_pressed("pause") && !ml.has_node("Title") && !el.has_node("Editor"):
+			if !ml.has_node("PauseMenu") && !get_tree().paused && !f.pc().dead:
+				ml.add_child(PAUSEMENU.instantiate())
 
 	if event.is_action_pressed("window_maximize"):
 		if DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_MAXIMIZED:
@@ -139,7 +145,10 @@ func setup_title_and_background():
 	else:
 		SaveSystem.has_save = true
 		var data = SaveSystem.read_from_file(SaveSystem.save_path)
-		current_level = load(data["player_data"]["current_level"]).instantiate()
+		var preview_level = "res://src/Level/DefaultGodot4.tscn"
+		if data && data["player_data"]["current_level"]:
+			preview_level = data["player_data"]["current_level"]
+		current_level = load(preview_level).instantiate()
 
 	bl.visible = true #TODO: this is a bandaid solution to saving in editor causing world.gd to have some layers invisible. since it's only supposed to save the current level, I'm not sure why this is affecting the world node
 	ui.visible = true
@@ -229,6 +238,8 @@ func change_level_via_code(level_path, use_save_data, spawn_position = null, rev
 	if f.hud():
 		f.hud().free()
 	clear_spawn_layers()
+	for cut in c.get_children():
+		cut.queue_free()
 	for kb in get_tree().get_nodes_in_group("KillBoxes"):
 		kb.forbid = true
 	current_level.free()
@@ -292,6 +303,8 @@ func change_level_via_trigger(level_path, door_index):
 	if f.db(): await f.db().exit()
 	$HUDLayer/HUDAnimator.play("RESET")
 	clear_spawn_layers()
+	for cut in c.get_children():
+		cut.queue_free()
 	for kb in get_tree().get_nodes_in_group("KillBoxes"):
 		kb.forbid = true
 	var old_level_path = current_level.scene_file_path

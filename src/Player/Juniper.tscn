@@ -4049,7 +4049,7 @@ position = Vector2(-6, 0)
 polygon = PackedVector2Array(0, 0, 12, 0, 12, -1, 8, -15, 4, -15, 0, -1)
 disabled = true
 
-[node name="MinecartCollision" type="CollisionShape2D" parent="." unique_id=1866235437]
+[node name="MinecartCollision" type="CollisionShape2D" parent="." unique_id=498223546]
 visible = false
 z_index = 1
 position = Vector2(0, -11.5)
@@ -4399,7 +4399,7 @@ script = ExtResource("12_x1gsf")
 [node name="Death" type="Node" parent="MovementManager/States" unique_id=203505922]
 script = ExtResource("14_sat3f")
 
-[node name="Minecart" type="Node" parent="MovementManager/States" unique_id=2002586709]
+[node name="Minecart" type="Node" parent="MovementManager/States" unique_id=450952972]
 script = ExtResource("31_minecart")
 
 [node name="CoyoteTimer" type="Timer" parent="MovementManager" unique_id=852056551]
@@ -4525,6 +4525,7 @@ position = Vector2(0, -8)
 unique_name_in_owner = true
 process_callback = 0
 wait_time = 2.0
+one_shot = true
 
 [connection signal="timeout" from="MovementManager/CoyoteTimer" to="MovementManager" method="_on_CoyoteTimer_timeout"]
 [connection signal="area_entered" from="ItemDetector" to="." method="_on_ItemDetector_area_entered"]

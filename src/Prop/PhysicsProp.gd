@@ -77,12 +77,14 @@ var settle_friction := 1.0 #friction coefficient, (decel = gravity * this)
 var breakaway_speed := 0.0 #static friction, px/s, (0 = off)
 var _at_rest := false
 var _rest_x := 0.0
+var _settled := false
 
 const PLATFORM_SNAP := 4.0 #px a moving platform's surface may move in a frame and still carry a prop
 
 func settle_on_ground(state: PhysicsDirectBodyState2D, size := SUPPORT_SIZE, inset := 2.0):
 	var was_at_rest := _at_rest
 	_at_rest = false
+	_settled = false
 	if abs(state.linear_velocity.y) > 20.0: return #falling or launched, not resting
 	var origin := state.transform.origin
 	var bottom := origin.y + size.y
@@ -101,9 +103,10 @@ func settle_on_ground(state: PhysicsDirectBodyState2D, size := SUPPORT_SIZE, ins
 		#actors whose Standable reports its movement (e.g. Golem); others in the group (e.g. Crusher) aren't carried
 		var platform_velocity = hit.collider.get_parent().get("platform_velocity") if hit.collider.is_in_group("MovingPlatform") else null
 		var is_platform := platform_velocity is Vector2
-		if !is_platform && hit.position.y > bottom + 0.5: continue #only moving platforms get the extra reach
-		highest = min(highest, hit.position.y)
-		lowest = max(lowest, hit.position.y)
+		var hit_y: float = hit.position.y - _unsettled_sink(hit.collider)
+		if !is_platform && hit_y > bottom + 0.5: continue #only moving platforms get the extra reach
+		highest = min(highest, hit_y)
+		lowest = max(lowest, hit_y)
 		if is_platform: #riding an actor's Standable (an AnimatableBody2D, so checked before StaticBody2D)
 			floor_vy = platform_velocity.y
 			floor_vx = platform_velocity.x
@@ -122,6 +125,7 @@ func settle_on_ground(state: PhysicsDirectBodyState2D, size := SUPPORT_SIZE, ins
 	var xform := state.transform
 	xform.origin.y = highest - size.y
 	state.transform = xform
+	_settled = true
 	if on_platform:
 		state.linear_velocity.y = 0.0 #the snap above already follows the platform's bob; velocity would read as falling/launched
 	elif state.linear_velocity.y > floor_vy:
@@ -141,6 +145,10 @@ func settle_on_ground(state: PhysicsDirectBodyState2D, size := SUPPORT_SIZE, ins
 		if state.linear_velocity.x == 0.0:
 			_at_rest = true
 			_rest_x = xform.origin.x
+
+func _unsettled_sink(body: Object) -> float:
+	if !(body is PhysicsProp) || !body._settled: return 0.0
+	return PhysicsServer2D.body_get_state(body.get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM).origin.y - body.global_position.y
 
 func is_supported() -> bool:
 	return !get_supporters().is_empty()

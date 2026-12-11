@@ -5,7 +5,9 @@ extends Area2D
 @export var overridden: Array[String] = [] #names in properties set on the prop, see SpawnProperties
 @export var properties_version := 0
 
-var allow_spawn := true
+@export var allow_spawn := true
+var spawning: = false
+
 var physics_prop_spawn_distance = 0.001
 
 @onready var w = get_tree().get_root().get_node("World")
@@ -96,9 +98,27 @@ func reinitialize(): #makes sure properties are up to date and in the right orde
 
 
 func spawn():
-	if !allow_spawn: return
+	if !allow_spawn:
+		w.emit_signal.call_deferred("finished_spawn_entities_step")
+		return
 	if prop_path == null:
 		printerr("ERROR: no prop chosen in PropSpawn")
+		w.emit_signal.call_deferred("finished_spawn_entities_step")
+		return
+
+	# For the MissionSystem correctly spawn and despawn stuff based on mission stage
+	spawning = true
+	_deferred_spawn.call_deferred()
+
+func _deferred_spawn():
+	if !allow_spawn:
+		w.emit_signal.call_deferred("finished_spawn_entities_step")
+		spawning = false
+		return
+	if prop_path == null:
+		printerr("ERROR: no prop chosen in PropSpawn")
+		w.emit_signal.call_deferred("finished_spawn_entities_step")
+		spawning = false
 		return
 
 	var prop = load(prop_path).instantiate()
@@ -120,7 +140,9 @@ func spawn():
 			var copy = c.duplicate()
 			prop.add_child(copy)
 
-	w.current_level.get_node("Props").call_deferred("add_child", prop)
+	w.current_level.get_node("Props").add_child(prop)
+	spawning = false
+
 
 
 ### HELPERS

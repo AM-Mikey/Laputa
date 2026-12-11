@@ -8,6 +8,11 @@ const TITLE = preload("res://src/UI//Title/Title.tscn")
 @onready var w = get_tree().get_root().get_node("World")
 
 func _ready():
+	var all_cutscene = w.c.get_children()
+	var is_cutscene_skippable = false
+	if all_cutscene.size() > 0:
+		is_cutscene_skippable = all_cutscene.all(func (ele): return ele.skippable)
+	$VBoxContainer/VBoxContainer/Skip.visible = is_cutscene_skippable
 	do_focus()
 	vs.connect("scale_changed", Callable(self, "_resolution_scale_changed"))
 	_resolution_scale_changed(vs.resolution_scale)
@@ -64,6 +69,13 @@ func _on_Quit_pressed():
 	if not w.ml.has_node("Title"):
 		w.ml.add_child(title)
 	queue_free()
+
+func _on_Skip_pressed() -> void:
+	exit()
+	var all_cutscene = w.c.get_children()
+	var skippable_cutscene_idx = all_cutscene.find_custom(func (ele): return ele.skippable)
+	all_cutscene[skippable_cutscene_idx].skip()
+
 
 func _resolution_scale_changed(resolution_scale):
 	set_deferred("size", get_tree().get_root().size / vs.menu_resolution_scale)
