@@ -2,7 +2,7 @@ extends Trigger
 
 const TRANSITION = preload("res://src/Effect/Transition/TransitionWipe.tscn")
 
-signal level_change(level, door_index)
+signal level_change(level, door_index, trigger)
 
 enum Direction {LEFT, RIGHT, UP, DOWN}
 
@@ -60,4 +60,4 @@ func enter_load_zone(): #see if you need the inspect state
 	#if !FileAccess.file_exists(level_path):
 		#printerr("ERROR: No Level With Name: ", level)
 		#return
-	emit_signal("level_change", level, door_index)
+	emit_signal("level_change", level, door_index, self)

@@ -214,7 +214,15 @@ func first_time_level_setup():
 	run_conversation_on_enter(current_level) #after setup_missions, which sets the mission state it depends on
 
 
-func change_level_via_code(level_path, use_save_data, spawn_position = null, revive_iframes := false):
+func level_exists(level_path, from := "change_level_via_code") -> bool: #TRG-01: a blank or deleted level path plays "wrong" instead of crashing
+	if ResourceLoader.exists(level_path): return true
+	print("WARNING: %s leads to a missing level: '%s'" % [from, level_path]) #print, not push_warning: a running game's push_warning only shows in Debugger > Errors, not Output
+	am.play("wrong")
+	return false
+
+
+func change_level_via_code(level_path, use_save_data, spawn_position = null, revive_iframes := false) -> bool:
+	if !level_exists(level_path): return false
 	print("changing level via code")
 	inp.can_act = true
 	if ml.has_node("Title"): ml.get_node("Title").exit()
@@ -282,10 +290,19 @@ func change_level_via_code(level_path, use_save_data, spawn_position = null, rev
 	setup_missions(use_save_data, "code")
 	if !use_save_data: #new game, level select, debug reload; never when loading a save
 		run_conversation_on_enter(current_level) #after setup_missions, which sets the mission state it depends on
+	return true
 
 
 
-func change_level_via_trigger(level_path, door_index):
+func change_level_via_trigger(level_path, door_index, trigger: Node = null):
+	var from = "A trigger"
+	if trigger: #e.g. door 'Triggers/Door' in Frog.tscn at (3760, 1808) (door index 0)
+		from = "%s '%s' in %s at %s (door index %d)" % [trigger.trigger_type, current_level.get_path_to(trigger), current_level.scene_file_path.get_file(), Vector2i(trigger.global_position), door_index]
+	if !level_exists(level_path, from):
+		for t in ["TransitionIris", "TransitionWipe"]: #reopen the screen the door or load zone closed
+			if bl.has_node(t): bl.get_node(t).play_out_animation()
+		inp.can_act = true
+		return
 	print("changing level via trigger")
 	inp.can_act = true
 	SaveSystem.write_level_data_to_temp(current_level)

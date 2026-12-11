@@ -4,7 +4,7 @@ class_name Door
 const TRANSITION = preload("res://src/Effect/Transition/TransitionIris.tscn")
 const LOCKED = preload("res://src/Effect/Locked.tscn")
 
-signal level_change(level, door_index)
+signal level_change(level, door_index, trigger)
 
 @export var same_level := false
 @export_file("*.tscn") var level: String
@@ -101,13 +101,13 @@ func enter_door(p: Player):
 			am.play("door")
 			p.visible = true
 		else:
-			emit_signal("level_change", w.current_level.scene_file_path, same_level_next_index)
+			emit_signal("level_change", w.current_level.scene_file_path, same_level_next_index, self)
 	else:
 		#var level_path = str("res://src/Level/" + level + ".tscn")
 		#if !FileAccess.file_exists(l):
 			#printerr("ERROR: No Level With Name: ", level)
 			#return
-		emit_signal("level_change", level, door_index)
+		emit_signal("level_change", level, door_index, self)
 	await get_tree().create_timer(1.2).timeout
 	temporarily_locked = false
 

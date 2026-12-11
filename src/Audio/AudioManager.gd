@@ -12,6 +12,7 @@ signal music_fadeout_finished
 	"sound_test": preload("res://assets/SFX/Placeholder/snd_menu_move.ogg"),
 	"ui_accept": preload("res://assets/SFX/Placeholder/snd_menu_select.ogg"),
 	"ui_deny": preload("res://assets/SFX/Placeholder/snd_quote_bonkhead.ogg"),
+	"wrong": preload("res://assets/SFX/Placeholder/wrong.ogg"),
 	"ui_move": preload("res://assets/SFX/Placeholder/snd_menu_move.ogg"),
 
 	"door": preload("res://assets/SFX/Placeholder/snd_door.ogg"),

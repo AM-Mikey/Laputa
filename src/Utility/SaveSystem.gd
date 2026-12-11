@@ -181,7 +181,7 @@ func read_player_data_from_save():
 
 	#wait for the whole level change: it places the player at the spawn point after spawning entities (several frames),
 	#so the saved data must be applied afterwards, and to the new player rather than the one being replaced
-	await w.change_level_via_code(player_data["current_level"], true)
+	if !await w.change_level_via_code(player_data["current_level"], true): return #the saved level no longer exists
 
 	var pc = f.pc()
 	var guns = pc.guns
