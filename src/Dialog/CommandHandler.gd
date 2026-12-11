@@ -59,6 +59,12 @@ func parse_command(string, command_is_first):
 			set_visible(argument, false)
 		"unhide":
 			set_visible(argument, true)
+		#/dexit, (string: npc_id)															the npc goes out through a door where it stands: door sound, then away
+		"dexit":
+			door_exit(argument)
+		#/denter, (string: npc_id)															the npc comes in through a door where it stands: door sound, then back from away
+		"denter":
+			door_enter(argument)
 		"voice":
 			voice(argument)
 		"uvoice":
@@ -102,6 +108,14 @@ func parse_command(string, command_is_first):
 		#plays an animation on an npc, overriding its state's animations until reset or the dialog ends
 		"npcanim":
 			npc_anim(argument)
+		#/stage, (string: npc_id or "pc"/"player"), (int: stage waypoint index), (optional flags: jump, run, nowait, warp)
+		#walks an actor to the WaypointGlobal tagged "stage" with that index, then they go back to what they were doing.
+		#waits until they arrive unless nowait. jump: take jump waypoints when needed. run: npcs run (juniper always runs). warp: place instantly
+		"stage":
+			await stage(argument)
+		#/stagewait																		waits until every actor sent with /stage,...,nowait has arrived
+		"stagewait":
+			await wait_for_staging(staging_actors)
 
 
 		#"walk":#				/walk, (string: npc_id), (int: distance)				makes an npc walk a certain distance from their current pos
@@ -283,6 +297,34 @@ func hide_face():
 	await db.get_node("AnimationPlayer").animation_finished
 
 
+#NPCs matching id (any case); prints a COMMAND ERROR naming command if there are none
+func find_npcs(id, command: String) -> Array:
+	var out = []
+	if id == null or id.strip_edges() == "":
+		printerr("COMMAND ERROR: no npc given for /" + command)
+		return out
+	for n in get_tree().get_nodes_in_group("NPCs"):
+		if n.id.nocasecmp_to(id.strip_edges()) == 0:
+			out.append(n)
+	if out.is_empty():
+		printerr("COMMAND ERROR: could not find NPC with id: " + id)
+	return out
+
+func door_exit(id):
+	for n in find_npcs(id, "dexit"):
+		if n.state == "away":
+			continue
+		am.play("door", n)
+		n.change_state("away")
+
+func door_enter(id):
+	for n in find_npcs(id, "denter"):
+		if n.state != "away":
+			continue
+		am.play("door", n)
+		n.change_state(n.starting_state if n.starting_state != "away" else "idle")
+
+
 func set_visible(string, visible):
 	if string == "":
 		printerr("COMMAND ERROR: no npc given for /hide or /unhide")
@@ -355,6 +397,62 @@ func npc_anim(argument):
 			n.clear_override_animation()
 		elif !n.set_override_animation(animation):
 			printerr("COMMAND ERROR: NPC %s has no animation: %s" % [id, animation])
+
+
+var staging_actors = [] #actors sent with /stage, for /stagewait
+
+func stage(argument):
+	var a = argument.split(",") if argument != null else PackedStringArray()
+	if a.size() < 2 or !a[1].strip_edges().is_valid_int():
+		printerr("COMMAND ERROR: /stage needs an actor and a stage waypoint index: ", argument)
+		return
+	var actor_id = a[0].strip_edges()
+	var index = int(a[1])
+	var flags = []
+	for i in range(2, a.size()):
+		flags.append(a[i].strip_edges().to_lower())
+	var mark = JumpPlanner.get_stage_mark(get_tree(), index)
+	if mark == null:
+		printerr("COMMAND ERROR: no WaypointGlobal tagged stage with index %d" % index)
+		return
+
+	var actors = []
+	if actor_id.to_lower() in ["pc", "player"]:
+		actors.append(pc)
+	else:
+		for n in get_tree().get_nodes_in_group("NPCs"):
+			if n.id.nocasecmp_to(actor_id) == 0:
+				actors.append(n)
+		if actors.is_empty():
+			printerr("COMMAND ERROR: could not find NPC with id: " + actor_id)
+			return
+
+	for actor in actors:
+		if "warp" in flags:
+			actor.global_position = JumpPlanner.get_landing_point(actor, mark.global_position)
+			actor.velocity = Vector2.ZERO
+		elif actor == pc:
+			pc.mm.states["stage"].start(mark, "jump" in flags)
+		else:
+			actor.start_stage(mark, "jump" in flags, "run" in flags)
+		if !staging_actors.has(actor):
+			staging_actors.append(actor)
+	if !("nowait" in flags):
+		await wait_for_staging(actors)
+
+func is_staging(actor) -> bool:
+	if !is_instance_valid(actor):
+		return false
+	if actor == pc:
+		return pc.mm.states["stage"].is_moving()
+	return actor.is_staging()
+
+func wait_for_staging(actors: Array):
+	db.busy = true
+	while actors.any(is_staging):
+		await get_tree().physics_frame
+	staging_actors = staging_actors.filter(is_staging)
+	db.busy = false
 
 
 func waypoint(string):

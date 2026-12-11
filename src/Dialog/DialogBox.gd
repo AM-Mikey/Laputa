@@ -479,7 +479,8 @@ func set_npcs_talking(talking: bool):
 			n.set_talking(talking)
 
 func align_box():
-	var viewport_size = get_tree().get_root().size / vs.resolution_scale
+	var world_view_size = get_tree().get_root().size / vs.resolution_scale #the game world's view, for comparing world positions
+	var viewport_size = get_tree().get_root().size / vs.dialog_resolution_scale #the DialogLayer's space, which this box is placed in
 	var pc_pos = pc.global_position
 	var camera = get_viewport().get_camera_2d()
 	var camera_center = camera.get_screen_center_position()
@@ -487,7 +488,7 @@ func align_box():
 
 	var tween = create_tween()
 	var tween2 = create_tween()
-	if pc_pos.y < camera_center.y + (viewport_size.y / 6): #bottom
+	if pc_pos.y < camera_center.y + (world_view_size.y / 6): #bottom
 		position.y = viewport_size.y
 		tween.tween_property(self, "position", Vector2(position.x, viewport_size.y - (size.y + 16)), 0.2).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 		modulate = Color.TRANSPARENT
@@ -502,14 +503,15 @@ func align_box():
 			f.hud().visible = false
 
 func align_out():
-	var viewport_size = get_tree().get_root().size / vs.resolution_scale
+	var world_view_size = get_tree().get_root().size / vs.resolution_scale #the game world's view, for comparing world positions
+	var viewport_size = get_tree().get_root().size / vs.dialog_resolution_scale #the DialogLayer's space, which this box is placed in
 	var pc_pos = pc.global_position
 	var camera = get_viewport().get_camera_2d()
 	var camera_center = camera.get_screen_center_position()
 
 	var tween = create_tween()
 	var tween2 = create_tween()
-	if pc_pos.y < camera_center.y + (viewport_size.y / 6): #bottom
+	if pc_pos.y < camera_center.y + (world_view_size.y / 6): #bottom
 		position.y = viewport_size.y - (size.y + 16)
 		tween.tween_property(self, "position", Vector2(position.x, viewport_size.y), 0.2).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 		modulate = Color.WHITE

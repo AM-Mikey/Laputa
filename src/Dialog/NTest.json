@@ -75,4 +75,48 @@
 	/newchar,lucille,Lucille Back again? /npcanim,lucille_anim,headnod Good to see you.
 	/npcanim,lucille_anim See you around.
 	",
+
+
+
+	"lucille_stage_test":
+	"
+	/newchar,lucille,Lucille I'm the third Lucille. I'm in charge of stage directions.
+	Let me step over there. /stage,lucille_stage,0
+	Now you come stand over here. /stage,pc,1
+	Let's swap places, both at once. /stage,lucille_stage,1,nowait /stage,pc,0,nowait /stagewait
+	I'll hop across the gap. /stage,lucille_stage,3,jump,run
+	You take the high ground. That's two jumps. /stage,pc,2,jump
+	My twin can move too. /stage,lucille,0
+	And I can teleport back. /stage,lucille_stage,1,warp
+	There's no mark ninety-nine, so nothing should happen. /stage,lucille_stage,99
+	Nobody here goes by that name. /stage,nobody,0
+	That's the whole show.
+	",
+
+	"lucille_stage_test_repeat":
+	"
+	/newchar,lucille,Lucille Back to your spots, everyone. /stage,pc,0,jump,nowait /stage,lucille_stage,1,jump,nowait /stage,lucille,0,jump,nowait /stagewait
+	Places!
+	",
+
+
+
+	"lucille_doorenter_test":
+	"
+	/newchar,lucille,Lucille I'm heading inside. Watch the door.
+	See you on the other side. /stage,lucille_doorenter,5 /dexit,lucille_doorenter
+	/hideface ...
+	/newchar,lucille,Lucille /denter,lucille_doorexit /stage,lucille_doorexit,6 Ta-da! I came out up here.
+	Come up and say hi.
+	",
+
+	"lucille_doorexit_test":
+	"
+	/newchar,lucille,Lucille You made it up here. Neat trick, right?
+	",
+
+	"lucille_doorexit_test_repeat":
+	"
+	/newchar,lucille,Lucille I'm staying up here for now.
+	",
 }

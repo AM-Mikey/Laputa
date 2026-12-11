@@ -358,51 +358,14 @@ func update_follow_jump_plan(pc):
 	if !is_nan(ground_y) and abs(pc.global_position.y - ground_y) <= FOLLOW_SAME_LEVEL:
 		return
 
-	var best_distance = INF
-	var best_takeoff_distance = INF
-	for group in jump_groups.values():
-		for from in group:
-			var from_x = from.global_position.x
-			if from_x < area_min_x or from_x > area_max_x:
-				continue
-			var from_ground = get_landing_point(from.global_position)
-			var walk_y = get_walk_ground_y(from_x)
-			if is_nan(walk_y) or abs(walk_y - from_ground.y) > 4.0:
-				continue
-			var from_distance = from_ground.distance_to(pc.global_position)
-			var takeoff_distance = abs(from_x - global_position.x)
-			for to in group:
-				if to == from or to.global_position.x < area_min_x or to.global_position.x > area_max_x:
-					continue
-				var to_distance = get_landing_point(to.global_position).distance_to(pc.global_position)
-				if to_distance >= from_distance:
-					continue
-				if to_distance < best_distance or (to_distance == best_distance and takeoff_distance < best_takeoff_distance):
-					best_distance = to_distance
-					best_takeoff_distance = takeoff_distance
-					follow_jump_from = from
-					follow_jump_to = to
+	var hop = JumpPlanner.find_jump_hop(self, pc.global_position, jump_groups, area_min_x, area_max_x)
+	if !hop.is_empty():
+		follow_jump_from = hop[0]
+		follow_jump_to = hop[1]
 
 
 func get_walk_ground_y(x: float) -> float:
-	const STEP = 8.0
-	const HALF_WIDTH = 6.0
-	var space = get_world_2d().direct_space_state
-	var exclude = [get_rid()]
-	var dir = sign(x - global_position.x)
-	var cur = global_position
-	while dir != 0 and abs(x - cur.x) > 0.5:
-		var next_x = cur.x + dir * min(STEP, abs(x - cur.x))
-		var wall = space.intersect_ray(PhysicsRayQueryParameters2D.create(
-				Vector2(cur.x, cur.y - 7), Vector2(next_x + dir * HALF_WIDTH, cur.y - 7), collision_mask, exclude))
-		if !wall.is_empty() and is_too_steep(wall["normal"]):
-			return NAN
-		var ground = space.intersect_ray(PhysicsRayQueryParameters2D.create(
-				Vector2(next_x, cur.y - 16), Vector2(next_x, cur.y + FLOOR_RAY_DEPTH), collision_mask, exclude))
-		if ground.is_empty() or ground["position"].y - cur.y > MAX_STEP_DOWN or is_too_steep(ground["normal"]):
-			return NAN
-		cur = Vector2(next_x, ground["position"].y)
-	return cur.y
+	return JumpPlanner.get_walk_ground_y(self, x)
 
 func stop_following_move():
 	follow_moving = false
@@ -643,6 +606,65 @@ func do_walkto():
 		change_state(cached_state)
 		return
 
+
+
+#STAGE (the /stage dialog command): walks to a stage-tagged WaypointGlobal, then goes back to the state it was in.
+#With stage_use_jumps it takes jump waypoints when the mark can't be reached on foot.
+var stage_target: Node = null
+var stage_use_jumps := false
+var stage_running := false
+var stage_return_state := ""
+var stage_jump_from: Node = null
+var stage_jump_to: Node = null
+var stage_plan_time := 0.0
+
+func start_stage(mark: Node, use_jumps: bool, run: bool):
+	if !is_staging(): #a new direction mid-move keeps the state from before the first one
+		stage_return_state = state
+	stage_target = mark
+	stage_use_jumps = use_jumps
+	stage_running = run
+	change_state("stage")
+
+func is_staging() -> bool:
+	return stage_target != null and state in ["stage", "jump"]
+
+func enter_stage(_last_state):
+	stage_jump_from = null
+	stage_jump_to = null
+	stage_plan_time = 0.0
+	speed = Vector2.ZERO
+
+func do_stage():
+	if stage_use_jumps:
+		update_stage_jump_plan()
+	var goal_x = stage_jump_from.global_position.x if stage_jump_from != null else stage_target.global_position.x
+	var dir = get_dir_to_x(goal_x)
+	if dir == 0:
+		speed = Vector2.ZERO
+		if stage_jump_from != null: #at the takeoff
+			start_jump(stage_jump_to) #returns to "stage" once landed
+			return
+		stage_target = null
+		change_state(stage_return_state)
+		return
+	move_dir = Vector2(dir, 0)
+	$Sprite2D.flip_h = dir > 0
+	start_moving(stage_running)
+
+func update_stage_jump_plan():
+	stage_plan_time -= get_physics_process_delta_time()
+	if stage_plan_time > 0.0 or !is_on_floor():
+		return
+	stage_plan_time = FOLLOW_PLAN_INTERVAL
+	stage_jump_from = null
+	stage_jump_to = null
+	if JumpPlanner.can_walk_to(self, stage_target.global_position):
+		return
+	var hop = JumpPlanner.find_jump_hop(self, get_landing_point(stage_target.global_position), jump_groups)
+	if !hop.is_empty():
+		stage_jump_from = hop[0]
+		stage_jump_to = hop[1]
 
 #PATROL
 var patrol_waiting := false
@@ -957,35 +979,15 @@ func set_jump_phase(phase: String, animation: String):
 
 
 func launch_jump():
-	var from = global_position
-	var to = get_landing_point(jump_target.global_position)
-	var apex_y = min(from.y, to.y) - jump_height
-	var vy = -sqrt(2.0 * gravity * (from.y - apex_y))
-
-	var dt = get_physics_process_delta_time()
-	var y = from.y
-	var v = vy
-	var flight_time = 0.0
-	for frame in 600:
-		v += gravity * dt
-		y += v * dt
-		flight_time += dt
-		if v > 0.0 and y >= to.y:
-			break
-
-	var vx = (to.x - from.x) / flight_time
-	move_dir = Vector2(sign(vx), 0)
-	speed = Vector2(abs(vx), 0)
-	velocity.y = vy
+	var v = JumpPlanner.get_launch_velocity(global_position, get_landing_point(jump_target.global_position), gravity, jump_height, get_physics_process_delta_time())
+	move_dir = Vector2(sign(v.x), 0)
+	speed = Vector2(abs(v.x), 0)
+	velocity.y = v.y
 	set_jump_phase("air", "Aerial")
 
 #The floor under a waypoint (waypoints sit above it), or the waypoint itself with no floor within 2 tiles
 func get_landing_point(waypoint_pos: Vector2) -> Vector2:
-	var query = PhysicsRayQueryParameters2D.create(waypoint_pos + Vector2(0, -4), waypoint_pos + Vector2(0, 32), collision_mask, [get_rid()])
-	var hit = get_world_2d().direct_space_state.intersect_ray(query)
-	if hit.is_empty():
-		return waypoint_pos
-	return Vector2(waypoint_pos.x, hit["position"].y)
+	return JumpPlanner.get_landing_point(self, waypoint_pos)
 
 func get_animation_length(animation: String) -> float:
 	if $AnimationPlayer.has_animation(animation):
@@ -1184,14 +1186,11 @@ func find_waypoints():
 	jump_groups = {}
 	area_min_x = -INF
 	area_max_x = INF
+	jump_groups = JumpPlanner.get_jump_groups(get_tree()) #jump waypoints are shared by everyone, whatever their owner_id
 	for wp in get_tree().get_nodes_in_group("WaypointGlobals"):
-		if wp.owner_id.nocasecmp_to(id) != 0:
+		if wp.tag_name == "jump" or wp.owner_id.nocasecmp_to(id) != 0:
 			continue
 		match wp.tag_name:
-			"jump":
-				if !jump_groups.has(wp.index):
-					jump_groups[wp.index] = []
-				jump_groups[wp.index].append(wp)
 			"area_left", "follow_left":
 				area_min_x = wp.global_position.x
 			"area_right", "follow_right":
@@ -1228,4 +1227,6 @@ func walk_to_waypoint(index):
 	##set_target(get_next_waypoint())
 
 func on_dialog_finished():
+	if state == "away": #left through a door (/dexit) during the conversation: stay gone
+		return
 	change_state(predialog_state)

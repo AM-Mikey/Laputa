@@ -10,6 +10,15 @@
 			"lucille_anim": {
 				"dialog_system_demo_start": ["lucille_npcanim_test", "lucille_npcanim_test_repeat"],
 			},
+			"lucille_stage": {
+				"dialog_system_demo_start": ["lucille_stage_test", "lucille_stage_test_repeat"],
+			},
+			"lucille_doorenter": {
+				"dialog_system_demo_start": ["lucille_doorenter_test"],
+			},
+			"lucille_doorexit": {
+				"dialog_system_demo_start": ["lucille_doorexit_test", "lucille_doorexit_test_repeat"],
+			},
 		},
 	},
 }

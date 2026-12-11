@@ -52,6 +52,8 @@
 [ext_resource type="Texture2D" uid="uid://c68oatiasg4cl" path="res://assets/Player/DownSlopeToStand.png" id="53_l3dey"]
 [ext_resource type="Texture2D" uid="uid://bmongaecnluww" path="res://assets/Player/Peak.png" id="54_l3dey"]
 [ext_resource type="Texture2D" uid="uid://ctie48enj37yb" path="res://assets/Player/Valley.png" id="55_v6qwc"]
+[ext_resource type="Script" path="res://src/Player/Stage.gd" id="56_stage"]
+[ext_resource type="Script" path="res://src/Player/StageJump.gd" id="57_stagejump"]
 
 [sub_resource type="Gradient" id="Gradient_sat3f"]
 offsets = PackedFloat32Array(0, 0.5, 1)
@@ -4401,6 +4403,12 @@ script = ExtResource("14_sat3f")
 
 [node name="Minecart" type="Node" parent="MovementManager/States"]
 script = ExtResource("31_minecart")
+
+[node name="Stage" type="Node" parent="MovementManager/States" unique_id=1471210727]
+script = ExtResource("56_stage")
+
+[node name="StageJump" type="Node" parent="MovementManager/States" unique_id=1105099940]
+script = ExtResource("57_stagejump")
 
 [node name="CoyoteTimer" type="Timer" parent="MovementManager" unique_id=852056551]
 process_callback = 0

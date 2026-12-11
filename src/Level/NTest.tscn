@@ -32,7 +32,7 @@ debug_main_mission_stage_name = "dialog_system_demo_start"
 controller_color_gradient = SubResource("Gradient_iuj41")
 
 [node name="LevelLimiter" type="MarginContainer" parent="." unique_id=10937438 instance=ExtResource("2_l4x61")]
-offset_left = 2000.0
+offset_left = 1696.0
 offset_top = 2000.0
 offset_right = 2384.0
 offset_bottom = 2224.0
@@ -68,12 +68,13 @@ tile_set = ExtResource("6_7kmko")
 [node name="Back" type="TileMapLayer" parent="TileMap" unique_id=387206527]
 z_index = -1
 use_parent_material = true
+tile_map_data = PackedByteArray("AAB+AIQAAAAAAAQAAAB+AIUAAAAAAAUAAAB+AIAAAAAAAAQAAAB+AIEAAAAAAAUAAAA=")
 tile_set = ExtResource("6_7kmko")
 
 [node name="Front" type="TileMapLayer" parent="TileMap" unique_id=2126912126]
 z_index = 1
 use_parent_material = true
-tile_map_data = PackedByteArray("AAB9AIoAAAAAAAgAAAB+AIoAAAAAAAgAAAB/AIoAAAAAAAgAAACAAIoAAAAAAAgAAACBAIoAAAAAAAgAAACCAIoAAAAAAAgAAACDAIoAAAAAAAgAAACEAIoAAAAAAAgAAACGAIoAAAAAAAgAAACHAIoAAAAAAAgAAACIAIoAAAAAAAgAAACFAIoAAAAAAAgAAACLAIoAAAAAAAgAAACNAIoAAAAAAAgAAACOAIoAAAAAAAgAAACPAIoAAAAAAAgAAACQAIoAAAAAAAgAAACRAIoAAAAAAAgAAACSAIoAAAAAAAgAAACTAIoAAAAAAAgAAACUAIoAAAAAAAgAAACMAIoAAAAAAAgAAAB8AIoAAAAAAAgAAAB8AH0AAAAAAAgAAAB8AH4AAAAAAAgAAAB8AH8AAAAAAAgAAAB8AIAAAAAAAAgAAAB8AIEAAAAAAAgAAAB8AIIAAAAAAAgAAAB8AIMAAAAAAAgAAAB8AIQAAAAAAAgAAAB8AIUAAAAAAAgAAAB8AIYAAAAAAAgAAAB8AIcAAAAAAAgAAAB8AIgAAAAAAAgAAAB8AIkAAAAAAAgAAACVAH0AAAAAAAgAAACVAH4AAAAAAAgAAACVAH8AAAAAAAgAAACVAIAAAAAAAAgAAACVAIEAAAAAAAgAAACVAIIAAAAAAAgAAACVAIMAAAAAAAgAAACVAIQAAAAAAAgAAACVAIUAAAAAAAgAAACVAIYAAAAAAAgAAACVAIcAAAAAAAgAAACVAIgAAAAAAAgAAACVAIkAAAAAAAgAAACVAIoAAAAAAAgAAACQAIcAAAAEAAgAAACRAIYAAAAEAAgAAACSAIUAAAAEAAgAAACTAIUAAAAAAAgAAACUAIUAAAAAAAgAAACPAIgAAAAAAAkAAAA=")
+tile_map_data = PackedByteArray("AAB9AIoAAAAAAAgAAAB+AIoAAAAAAAgAAAB/AIoAAAAAAAgAAACAAIoAAAAAAAgAAACBAIoAAAAAAAgAAACCAIoAAAAAAAgAAACDAIoAAAAAAAgAAACEAIoAAAAAAAgAAACGAIoAAAAAAAgAAACHAIoAAAAAAAgAAACIAIoAAAAAAAgAAACFAIoAAAAAAAgAAACLAIoAAAAAAAgAAACNAIoAAAAAAAgAAACOAIoAAAAAAAgAAACPAIoAAAAAAAgAAACQAIoAAAAAAAgAAACRAIoAAAAAAAgAAACSAIoAAAAAAAgAAACTAIoAAAAAAAgAAACUAIoAAAAAAAgAAACMAIoAAAAAAAgAAAB8AIoAAAAAAAgAAAB8AH0AAAAAAAgAAAB8AH4AAAAAAAgAAAB8AH8AAAAAAAgAAAB8AIAAAAAAAAgAAAB8AIEAAAAAAAgAAAB8AIIAAAAAAAgAAAB8AIMAAAAAAAgAAAB8AIQAAAAAAAgAAAB8AIUAAAAAAAgAAAB8AIYAAAAAAAgAAAB8AIcAAAAAAAgAAAB8AIgAAAAAAAgAAAB8AIkAAAAAAAgAAACVAH0AAAAAAAgAAACVAH4AAAAAAAgAAACVAH8AAAAAAAgAAACVAIAAAAAAAAgAAACVAIEAAAAAAAgAAACVAIIAAAAAAAgAAACVAIMAAAAAAAgAAACVAIQAAAAAAAgAAACVAIUAAAAAAAgAAACVAIYAAAAAAAgAAACVAIcAAAAAAAgAAACVAIgAAAAAAAgAAACVAIkAAAAAAAgAAACVAIoAAAAAAAgAAACQAIcAAAAEAAgAAACRAIYAAAAEAAgAAACSAIUAAAAEAAgAAACTAIUAAAAAAAgAAACUAIUAAAAAAAgAAACPAIgAAAAAAAkAAAB9AIYAAAAAAAgAAAB+AIYAAAAAAAgAAAB/AIYAAAAAAAgAAACAAIYAAAAAAAgAAACBAIYAAAAAAAgAAAB9AIIAAAAAAAgAAAB+AIIAAAAAAAgAAAB/AIIAAAAAAAgAAACAAIIAAAAAAAgAAACBAIIAAAAAAAgAAAA=")
 tile_set = ExtResource("6_7kmko")
 
 [node name="FarFront" type="TileMapLayer" parent="TileMap" unique_id=1690667449]
@@ -92,7 +93,7 @@ tile_set = ExtResource("6_7kmko")
 [node name="Lucille" type="Area2D" parent="Spawns" unique_id=1199277091 groups=["ActorSpawns", "Entities"] instance=ExtResource("7_rh8u6")]
 physics_interpolation_mode = 2
 z_index = 999
-position = Vector2(2104, 2208)
+position = Vector2(2072, 2208)
 collision_layer = 16384
 collision_mask = 0
 script = ExtResource("8_nhtl7")
@@ -108,7 +109,7 @@ properties = {
 overridden = Array[String](["starting_state", "id", "when_player_near"])
 properties_version = 1
 
-[node name="LucilleAnim" type="Area2D" parent="Spawns" unique_id=1037013764 groups=["ActorSpawns", "Entities"] instance=ExtResource("7_rh8u6")]
+[node name="Lucille1" type="Area2D" parent="Spawns" unique_id=1037013764 groups=["ActorSpawns", "Entities"] instance=ExtResource("7_rh8u6")]
 physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2040, 2208)
@@ -118,6 +119,25 @@ script = ExtResource("8_nhtl7")
 actor_path = "res://src/Actor/NPC/Lucille.tscn"
 properties = {
 "id": ["lucille_anim", 4, ""],
+"run_speed": [Vector2(100, 50), 5, ""],
+"running": [false, 1, ""],
+"starting_state": ["idle", 4, "idle,wander_platform,wander_platform_jump,wander_waypoint,wander_waypoint_jump,patrol,patrol_constant,face_player,follow_player,avoid_player,flee_player,away"],
+"walk_speed": [Vector2(50, 50), 5, ""],
+"when_player_near": ["none", 4, "none,follow,avoid,flee"]
+}
+overridden = Array[String](["starting_state", "id", "when_player_near"])
+properties_version = 1
+
+[node name="Lucille2" type="Area2D" parent="Spawns" unique_id=562532867 groups=["ActorSpawns", "Entities"] instance=ExtResource("7_rh8u6")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(2008, 2208)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_nhtl7")
+actor_path = "res://src/Actor/NPC/Lucille.tscn"
+properties = {
+"id": ["lucille_stage", 4, ""],
 "run_speed": [Vector2(100, 50), 5, ""],
 "running": [false, 1, ""],
 "starting_state": ["idle", 4, "idle,wander_platform,wander_platform_jump,wander_waypoint,wander_waypoint_jump,patrol,patrol_constant,face_player,follow_player,avoid_player,flee_player,away"],
@@ -144,6 +164,44 @@ properties = {
 "when_player_near": ["none", 4, "none,follow,avoid,flee"]
 }
 overridden = Array[String](["id"])
+properties_version = 1
+
+[node name="Lucille3" type="Area2D" parent="Spawns" unique_id=912114412 groups=["ActorSpawns", "Entities"] instance=ExtResource("7_rh8u6")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(2056, 2144)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_nhtl7")
+actor_path = "res://src/Actor/NPC/Lucille.tscn"
+properties = {
+"id": ["lucille_doorenter", 4, ""],
+"run_speed": [Vector2(100, 50), 5, ""],
+"running": [false, 1, ""],
+"starting_state": ["idle", 4, "idle,wander_platform,wander_platform_jump,wander_waypoint,wander_waypoint_jump,patrol,patrol_constant,face_player,follow_player,avoid_player,flee_player,away"],
+"walk_speed": [Vector2(50, 50), 5, ""],
+"when_player_near": ["none", 4, "none,follow,avoid,flee"]
+}
+overridden = Array[String](["starting_state", "id", "when_player_near"])
+properties_version = 1
+
+[node name="Lucille4" type="Area2D" parent="Spawns" unique_id=1357778598 groups=["ActorSpawns", "Entities"] instance=ExtResource("7_rh8u6")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(2024, 2080)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_nhtl7")
+actor_path = "res://src/Actor/NPC/Lucille.tscn"
+properties = {
+"id": ["lucille_doorexit", 4, ""],
+"run_speed": [Vector2(100, 50), 5, ""],
+"running": [false, 1, ""],
+"starting_state": ["away", 4, "idle,wander_platform,wander_platform_jump,wander_waypoint,wander_waypoint_jump,patrol,patrol_constant,face_player,follow_player,avoid_player,flee_player,away"],
+"walk_speed": [Vector2(50, 50), 5, ""],
+"when_player_near": ["none", 4, "none,follow,avoid,flee"]
+}
+overridden = Array[String](["starting_state", "id", "when_player_near"])
 properties_version = 1
 
 [node name="Waypoints" type="Node2D" parent="." unique_id=1140943479]
@@ -211,6 +269,59 @@ script = ExtResource("10_7kmko")
 owner_id = "Lucille"
 tag_name = "jump"
 index = 1
+
+[node name="WaypointGlobal7" type="Area2D" parent="Waypoints" unique_id=560400184 groups=["Entities", "VisualUtilities", "WaypointGlobals", "Waypoints"] instance=ExtResource("9_6508i")]
+physics_interpolation_mode = 2
+position = Vector2(2120, 2200)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_7kmko")
+tag_name = "stage"
+
+[node name="WaypointGlobal8" type="Area2D" parent="Waypoints" unique_id=2001120788 groups=["Entities", "VisualUtilities", "WaypointGlobals", "Waypoints"] instance=ExtResource("9_6508i")]
+physics_interpolation_mode = 2
+position = Vector2(2024, 2200)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_7kmko")
+tag_name = "stage"
+index = 1
+
+[node name="WaypointGlobal9" type="Area2D" parent="Waypoints" unique_id=757031259 groups=["Entities", "VisualUtilities", "WaypointGlobals", "Waypoints"] instance=ExtResource("9_6508i")]
+physics_interpolation_mode = 2
+position = Vector2(2304, 2168)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_7kmko")
+tag_name = "stage"
+index = 2
+
+[node name="WaypointGlobal10" type="Area2D" parent="Waypoints" unique_id=1662112241 groups=["Entities", "VisualUtilities", "WaypointGlobals", "Waypoints"] instance=ExtResource("9_6508i")]
+physics_interpolation_mode = 2
+position = Vector2(2256, 2200)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_7kmko")
+tag_name = "stage"
+index = 3
+
+[node name="WaypointGlobal11" type="Area2D" parent="Waypoints" unique_id=196154117 groups=["Entities", "VisualUtilities", "WaypointGlobals", "Waypoints"] instance=ExtResource("9_6508i")]
+physics_interpolation_mode = 2
+position = Vector2(2024, 2136)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_7kmko")
+tag_name = "stage"
+index = 5
+
+[node name="WaypointGlobal12" type="Area2D" parent="Waypoints" unique_id=1850319309 groups=["Entities", "VisualUtilities", "WaypointGlobals", "Waypoints"] instance=ExtResource("9_6508i")]
+physics_interpolation_mode = 2
+position = Vector2(2056, 2072)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_7kmko")
+tag_name = "stage"
+index = 6
 
 [node name="Notes" type="Node2D" parent="." unique_id=577013387]
 

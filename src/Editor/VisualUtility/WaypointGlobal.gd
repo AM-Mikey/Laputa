@@ -2,6 +2,7 @@ extends Area2D
 
 const BASE_COLOR := Color(1, 1, 1)
 const JUMP_COLOR := Color(0.55, 0.85, 1.0)
+const STAGE_COLOR := Color(1.0, 0.5, 0.0) #dialog /stage marks: orange
 const SELECTED_COLOR := Color.RED
 const ACTIVE_COLORS = [Color.RED, Color.DARK_RED, Color.DARK_MAGENTA, Color.DARK_BLUE] #by how many actors target it, more = black
 
@@ -47,7 +48,10 @@ func set_tag_name(value: String):
 func update_color():
 	if !is_node_ready():
 		return
-	var color = JUMP_COLOR if tag_name == "jump" else BASE_COLOR
+	var color = BASE_COLOR
+	match tag_name:
+		"jump": color = JUMP_COLOR
+		"stage": color = STAGE_COLOR
 	if active_count > 0:
 		color = ACTIVE_COLORS[active_count - 1] if active_count <= ACTIVE_COLORS.size() else Color.BLACK
 	if selected:
