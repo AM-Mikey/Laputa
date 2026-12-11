@@ -68,7 +68,7 @@ config/icon="uid://b42so8fnnp3uq"
 
 [audio]
 
-buses/default_bus_layout="uid://ckhgope5x51xw"
+buses/default_bus_layout="uid://d4hnruomcaxe6"
 
 [autoload]
 
@@ -79,12 +79,12 @@ SaveSystem="*res://src/Utility/SaveSystem.gd"
 f="*res://src/Utility/Finder.gd"
 vs="*res://src/Utility/ViewportScaler.gd"
 inp="*res://src/Utility/InputSystem.gd"
+TextInputGuard="*res://src/Utility/TextInputGuard.gd"
 RenderAlign="*res://src/RenderAlign/RenderAlign.tscn"
 ms="*res://src/Mission/MissionSystem.gd"
 oup="*res://src/Utility/OutputSystem.gd"
 shop="*res://src/Utility/ShopMaster.gd"
 Uptime="*res://src/Utility/Uptime.gd"
-TextInputGuard="*res://src/Utility/TextInputGuard.gd"
 
 [display]
 
