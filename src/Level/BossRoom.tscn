@@ -1,17 +1,24 @@
-[gd_scene format=4 uid="uid://c5ebyd2rwu1or"]
+[gd_scene format=4]
 
-[ext_resource type="Script" uid="uid://ucr1waa8u8j1" path="res://src/Level/Level.gd" id="1_wyudv"]
-[ext_resource type="PackedScene" uid="uid://deyh6xyl8c6tr" path="res://src/Background/LevelLimiter.tscn" id="2_brywi"]
-[ext_resource type="Resource" uid="uid://551crugmnes0" path="res://src/Background/TiledPlains.tres" id="4_k3v3w"]
-[ext_resource type="Texture2D" uid="uid://bogxmmxvagqmt" path="res://assets/Background/TiledPlainsColor.png" id="5_y0px2"]
-[ext_resource type="TileSet" uid="uid://dct5q86qhnom8" path="res://src/Tile/Debug.tres" id="6_36oxn"]
-[ext_resource type="PackedScene" uid="uid://dovj8uq00xato" path="res://src/Editor/VanishingPoint.tscn" id="7_qf3ef"]
-[ext_resource type="PackedScene" uid="uid://ciahlvrcyq5yt" path="res://src/Editor/Spawn/TriggerSpawn.tscn" id="7_y0px2"]
-[ext_resource type="PackedScene" uid="uid://cs5m8mi2rih5f" path="res://src/Editor/Spawn/ActorSpawn.tscn" id="8_brywi"]
-[ext_resource type="PackedScene" uid="uid://dim3av368jfya" path="res://src/Editor/VisualUtility/WaypointGlobal.tscn" id="9_7nqkm"]
-[ext_resource type="PackedScene" uid="uid://cpkdlvdxe3pdh" path="res://src/Editor/SpawnPoint.tscn" id="9_jkprp"]
-[ext_resource type="PackedScene" uid="uid://b0hildwypv8q5" path="res://src/Editor/VisualUtility/VURect.tscn" id="9_qf3ef"]
-[ext_resource type="PackedScene" uid="uid://dhjqke0pgo21f" path="res://src/Editor/TitlePreview.tscn" id="11_wcf8w"]
+[ext_resource type="Script" path="res://src/Level/Level.gd" id="1_wyudv"]
+[ext_resource type="PackedScene" path="res://src/Background/LevelLimiter.tscn" id="2_brywi"]
+[ext_resource type="Script" path="res://src/Background/LevelLimiter.gd" id="3_jkprp"]
+[ext_resource type="Resource" path="res://src/Background/TiledPlains.tres" id="4_k3v3w"]
+[ext_resource type="Texture2D" path="res://assets/Background/TiledPlainsColor.png" id="5_y0px2"]
+[ext_resource type="TileSet" path="res://src/Tile/Debug.tres" id="6_36oxn"]
+[ext_resource type="PackedScene" path="res://src/Editor/VanishingPoint.tscn" id="7_qf3ef"]
+[ext_resource type="PackedScene" path="res://src/Editor/Spawn/TriggerSpawn.tscn" id="7_y0px2"]
+[ext_resource type="Script" path="res://src/Editor/Spawn/TriggerSpawn.gd" id="8_6kkhd"]
+[ext_resource type="PackedScene" path="res://src/Editor/Spawn/ActorSpawn.tscn" id="8_brywi"]
+[ext_resource type="PackedScene" path="res://src/Editor/VisualUtility/WaypointGlobal.tscn" id="9_7nqkm"]
+[ext_resource type="PackedScene" path="res://src/Editor/SpawnPoint.tscn" id="9_jkprp"]
+[ext_resource type="PackedScene" path="res://src/Editor/VisualUtility/VURect.tscn" id="9_qf3ef"]
+[ext_resource type="Script" path="res://src/Editor/VisualUtility/VURect.gd" id="10_wcf8w"]
+[ext_resource type="PackedScene" path="res://src/Editor/TitlePreview.tscn" id="11_wcf8w"]
+[ext_resource type="Script" path="res://src/Editor/Spawn/ActorSpawn.gd" id="12_4b8pa"]
+[ext_resource type="Script" path="res://src/Editor/VisualUtility/WaypointGlobal.gd" id="14_64xa2"]
+[ext_resource type="Script" path="res://src/Editor/VanishingPoint.gd" id="16_t6s33"]
+[ext_resource type="Script" path="res://src/Editor/SpawnPoint.gd" id="18_jhicp"]
 
 [sub_resource type="Gradient" id="Gradient_iuj41"]
 interpolation_mode = 2
@@ -28,11 +35,13 @@ debug_main_mission_stage_name = "boss_demo"
 debug_guns_on_enter = Array[String](["Revolver", "Speeder", "MPistol", "Blunderbuss", "GLauncher"])
 controller_color_gradient = SubResource("Gradient_iuj41")
 
-[node name="LevelLimiter" parent="." unique_id=10937438 instance=ExtResource("2_brywi")]
+[node name="LevelLimiter" type="MarginContainer" parent="." unique_id=10937438 instance=ExtResource("2_brywi")]
 offset_left = 1984.0
 offset_top = 2008.0
 offset_right = 2400.0
 offset_bottom = 2224.0
+mouse_filter = 2
+script = ExtResource("3_jkprp")
 background_resource = ExtResource("4_k3v3w")
 texture = ExtResource("5_y0px2")
 layers = 5
@@ -84,11 +93,15 @@ tile_set = ExtResource("6_36oxn")
 
 [node name="Spawns" type="Node2D" parent="." unique_id=993935856]
 
-[node name="BossCutsceneTrigger" parent="Spawns" unique_id=1800792368 instance=ExtResource("7_y0px2")]
+[node name="BossCutsceneTrigger" type="MarginContainer" parent="Spawns" unique_id=1800792368 groups=["TriggerSpawns"] instance=ExtResource("7_y0px2")]
+z_index = 999
+custom_minimum_size = Vector2(8, 8)
 offset_left = 1984.0
 offset_top = 2000.0
 offset_right = 2400.0
 offset_bottom = 2224.0
+mouse_filter = 2
+script = ExtResource("8_6kkhd")
 trigger_path = "uid://p542v8wbbm5s"
 properties = {
 "boss_id": ["treasure_hunter", 4, ""],
@@ -100,16 +113,22 @@ overridden = Array[String](["boss_id", "cutscene_path", "id"])
 properties_version = 1
 size_is_default = false
 
-[node name="ArenaBoundary" parent="Spawns/BossCutsceneTrigger" unique_id=688682803 instance=ExtResource("9_qf3ef")]
+[node name="ArenaBoundary" type="Node2D" parent="Spawns/BossCutsceneTrigger" unique_id=688682803 groups=["Entities", "VURects", "VisualUtilities"] instance=ExtResource("9_qf3ef")]
+physics_interpolation_mode = 2
+script = ExtResource("10_wcf8w")
 tag_name = "arena_boundary"
 editor_color = Color(1, 0, 0, 1)
 value = Rect2(0, 8, 416, 216)
 
-[node name="InvisWall" parent="Spawns" unique_id=2031714059 instance=ExtResource("7_y0px2")]
-offset_left = 1985.0
-offset_top = 2015.0
-offset_right = 2416.0
+[node name="InvisWall" type="MarginContainer" parent="Spawns" unique_id=2031714059 groups=["TriggerSpawns"] instance=ExtResource("7_y0px2")]
+z_index = 999
+custom_minimum_size = Vector2(8, 8)
+offset_left = 2000.0
+offset_top = 2008.0
+offset_right = 2383.0
 offset_bottom = 2224.0
+mouse_filter = 2
+script = ExtResource("8_6kkhd")
 trigger_path = "res://src/Trigger/InvisWall.tscn"
 properties = {
 "editor_hidden": [false, 1, ""],
@@ -124,8 +143,13 @@ properties_version = 1
 size_is_default = false
 allow_spawn = false
 
-[node name="TreasureHunter" parent="Spawns" unique_id=1199277091 instance=ExtResource("8_brywi")]
-position = Vector2(2456, 1904)
+[node name="TreasureHunter" type="Area2D" parent="Spawns" unique_id=1199277091 groups=["ActorSpawns", "Entities"] instance=ExtResource("8_brywi")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(2312, 2192)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_4b8pa")
 actor_path = "res://src/Actor/Boss/TreasureHunter/TreasureHunter.tscn"
 properties = {
 "debug": [false, 1, ""],
@@ -136,40 +160,75 @@ properties = {
 }
 overridden = Array[String](["gun_nozzle_position", "id"])
 properties_version = 1
-allow_spawn = false
 
-[node name="ArenaBoundary" parent="Spawns/TreasureHunter" unique_id=1058728572 instance=ExtResource("9_qf3ef")]
-value = Rect2(-456, 112, 384, 176)
+[node name="ArenaBoundary" type="Node2D" parent="Spawns/TreasureHunter" unique_id=1058728572 groups=["Entities", "VURects", "VisualUtilities"] instance=ExtResource("9_qf3ef")]
+physics_interpolation_mode = 2
+script = ExtResource("10_wcf8w")
+value = Rect2(-312, -176, 384, 176)
 
 [node name="Waypoints" type="Node2D" parent="." unique_id=1140943479]
 
-[node name="WaypointGlobal" parent="Waypoints" unique_id=1432238783 instance=ExtResource("9_7nqkm")]
+[node name="WaypointGlobal" type="Area2D" parent="Waypoints" unique_id=1432238783 groups=["Entities", "VisualUtilities", "WaypointGlobals", "Waypoints"] instance=ExtResource("9_7nqkm")]
+physics_interpolation_mode = 2
 position = Vector2(2200, 2128)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("14_64xa2")
 tag_name = "cutscene_camera_to_pos"
 index = 1
 
-[node name="WaypointGlobal1" parent="Waypoints" unique_id=1077783853 instance=ExtResource("9_7nqkm")]
+[node name="WaypointGlobal1" type="Area2D" parent="Waypoints" unique_id=1077783853 groups=["Entities", "VisualUtilities", "WaypointGlobals", "Waypoints"] instance=ExtResource("9_7nqkm")]
+physics_interpolation_mode = 2
 position = Vector2(2056, 2192)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("14_64xa2")
 tag_name = "cutscene_player_intro_pos"
 
-[node name="WaypointGlobal2" parent="Waypoints" unique_id=1276189917 instance=ExtResource("9_7nqkm")]
+[node name="WaypointGlobal2" type="Area2D" parent="Waypoints" unique_id=1276189917 groups=["Entities", "VisualUtilities", "WaypointGlobals", "Waypoints"] instance=ExtResource("9_7nqkm")]
+physics_interpolation_mode = 2
 position = Vector2(2312, 2080)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("14_64xa2")
 tag_name = "cutscene_boss_intro_pos"
 index = 2
 
-[node name="WaypointGlobal3" parent="Waypoints" unique_id=70548487 instance=ExtResource("9_7nqkm")]
+[node name="WaypointGlobal3" type="Area2D" parent="Waypoints" unique_id=70548487 groups=["Entities", "VisualUtilities", "WaypointGlobals", "Waypoints"] instance=ExtResource("9_7nqkm")]
+physics_interpolation_mode = 2
 position = Vector2(2440, 2024)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("14_64xa2")
 tag_name = "cutscene_boss_get_out"
 index = 3
 
 [node name="Notes" type="Node2D" parent="." unique_id=577013387]
 
-[node name="VanishingPoint" parent="." unique_id=852042071 instance=ExtResource("7_qf3ef")]
+[node name="VanishingPoint" type="Area2D" parent="." unique_id=852042071 groups=["VanishingPoints"] instance=ExtResource("7_qf3ef")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(2192, 2112)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("16_t6s33")
 
-[node name="SpawnPoint" parent="." unique_id=1505342073 instance=ExtResource("9_jkprp")]
+[node name="SpawnPoint" type="Area2D" parent="." unique_id=1505342073 groups=["SpawnPoints"] instance=ExtResource("9_jkprp")]
+physics_interpolation_mode = 2
 position = Vector2(2056, 2192)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("18_jhicp")
 
-[node name="TitlePreview" parent="." unique_id=2052223351 instance=ExtResource("11_wcf8w")]
+[node name="TitlePreview" type="Area2D" parent="." unique_id=2052223351 groups=["TitlePreviews"] instance=ExtResource("11_wcf8w")]
+z_index = 999
 position = Vector2(2136, 2112)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("16_t6s33")
 zoom = 2.0
+
+[connection signal="body_entered" from="Triggers/KillBoundaryU" to="Triggers/KillBoundaryU" method="_on_body_entered"]
+[connection signal="body_entered" from="Triggers/KillBoundaryD" to="Triggers/KillBoundaryD" method="_on_body_entered"]
+[connection signal="body_entered" from="Triggers/KillBoundaryL" to="Triggers/KillBoundaryL" method="_on_body_entered"]
+[connection signal="body_entered" from="Triggers/KillBoundaryR" to="Triggers/KillBoundaryR" method="_on_body_entered"]

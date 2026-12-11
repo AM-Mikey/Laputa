@@ -17,6 +17,7 @@
 			"treasure_hunter": {
 				"boss_demo_talking": true,
 				"boss_demo_win": true,
+				"boss_demo": true,
 				"any": false
 			},
 		},

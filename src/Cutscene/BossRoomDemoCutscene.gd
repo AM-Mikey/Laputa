@@ -13,7 +13,7 @@ func start():
 	var player_move_to_hotspot = get_waypoint_with_id("WaypointGlobals", "cutscene_player_intro_pos")
 	var camera_move_to_hotspot = get_waypoint_with_id("WaypointGlobals", "cutscene_camera_to_pos")
 	var player = f.pc()
-	await spawner_force_spawn("ActorSpawns", boss_id)
+	#await spawner_force_spawn("ActorSpawns", boss_id)
 	var boss = get_entity_with_id("Bosses", boss_id)
 	boss_original_propeller_volume = boss.get_node("PropellerLoop").volume_db
 
@@ -30,15 +30,8 @@ func start():
 	await get_tree().create_timer(0.5).timeout
 	if cutscene_step_skipped: return
 
-	# Boss approach
-	am.stop_music()
-	var boss_move_to_hotspot = get_waypoint_with_id("WaypointGlobals", "cutscene_boss_intro_pos")
-	boss.move_to(boss_move_to_hotspot.global_position, 60.0)
-
-	await boss.end_move_to
-	if cutscene_step_skipped: return
-
 	# Boss talking
+	am.stop_music()
 	var original_propeller_volume = boss.get_node("PropellerLoop").volume_db
 	boss.get_node("PropellerLoop").volume_db = 5.0
 	ms.progress_main_mission()
