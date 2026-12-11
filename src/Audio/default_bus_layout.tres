@@ -1,5 +1,3 @@
-[gd_resource type="AudioBusLayout" format=3 uid="uid://d4hnruomcaxe6"]
-
 [sub_resource type="AudioEffectReverb" id="AudioEffectReverb_j3pel"]
 resource_name = "Reverb"
 predelay_msec = 20.0

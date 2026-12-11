@@ -68,7 +68,7 @@ config/icon="uid://b42so8fnnp3uq"
 
 [audio]
 
-buses/default_bus_layout="uid://d4hnruomcaxe6"
+buses/default_bus_layout="res://src/Audio/default_bus_layout.tres"
 
 [autoload]
 
