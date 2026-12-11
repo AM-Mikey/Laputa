@@ -108,6 +108,25 @@ properties = {
 overridden = Array[String](["starting_state", "id", "when_player_near"])
 properties_version = 1
 
+[node name="LucilleAnim" type="Area2D" parent="Spawns" unique_id=1037013764 groups=["ActorSpawns", "Entities"] instance=ExtResource("7_rh8u6")]
+physics_interpolation_mode = 2
+z_index = 999
+position = Vector2(2040, 2208)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_nhtl7")
+actor_path = "res://src/Actor/NPC/Lucille.tscn"
+properties = {
+"id": ["lucille_anim", 4, ""],
+"run_speed": [Vector2(100, 50), 5, ""],
+"running": [false, 1, ""],
+"starting_state": ["idle", 4, "idle,wander_platform,wander_platform_jump,wander_waypoint,wander_waypoint_jump,patrol,patrol_constant,face_player,follow_player,avoid_player,flee_player,away"],
+"walk_speed": [Vector2(50, 50), 5, ""],
+"when_player_near": ["none", 4, "none,follow,avoid,flee"]
+}
+overridden = Array[String](["starting_state", "id", "when_player_near"])
+properties_version = 1
+
 [node name="Ben" type="Area2D" parent="Spawns" unique_id=931836808 groups=["ActorSpawns", "Entities"] instance=ExtResource("7_rh8u6")]
 physics_interpolation_mode = 2
 z_index = 999

@@ -270,6 +270,7 @@ func run_text_array(text_array, saved_print_session, from_input := false): #step
 			setup_subprint_conversation()
 			return
 		active = false
+		set_npcs_talking(false)
 		if $Options.is_entering or $Options.is_displaying: #a prompt that ends in a menu: the options are the input, no end caret
 			return
 		if !is_sign:
@@ -300,6 +301,7 @@ func run_text_array(text_array, saved_print_session, from_input := false): #step
 			run_text_array(text_array, saved_print_session)
 		else:
 			active = false #otherwise it sets active == false and ends the loop
+			set_npcs_talking(false)
 			if !is_sign:
 				flash_type = FLASH_NORMAL
 				flash_original_text = dl.text
@@ -318,6 +320,7 @@ func run_text_array(text_array, saved_print_session, from_input := false): #step
 
 func run_text_string(string, saved_print_session):
 	var current_character_string_index = 0
+	set_npcs_talking(true)
 	for character in string:
 		if saved_print_session != print_session: return #avoid printing if we start a newer session
 		var is_last_character = current_character_string_index == string.length() - 1
@@ -454,6 +457,8 @@ func exit():
 	if is_exiting: return
 	is_exiting = true
 	emit_signal("dialog_finished")
+	for n in get_tree().get_nodes_in_group("NPCs"): #drop any /npcanim pose the conversation didn't reset
+		if n.has_method("clear_override_animation"): n.clear_override_animation()
 	if is_instance_valid(pc):
 		pc.mm.change_state("run") #change to run so we don't continue a jump
 	for e in get_tree().get_nodes_in_group("Enemies"):
@@ -466,6 +471,12 @@ func exit():
 
 
 ### HELPERS
+
+#Talk while text reveals, TalkStop once it's done, for the NPC this conversation is with
+func set_npcs_talking(talking: bool):
+	for n in get_tree().get_nodes_in_group("NPCs"):
+		if n.get("state") == "talk" and n.has_method("set_talking"):
+			n.set_talking(talking)
 
 func align_box():
 	var viewport_size = get_tree().get_root().size / vs.resolution_scale

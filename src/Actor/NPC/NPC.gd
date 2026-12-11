@@ -56,6 +56,9 @@ var last_random_conversations = {} #saves the conversation picked last time, so 
 @export var voice_delay: float = 0.03
 @export var id: String
 
+var override_animation := "" #set by the /npcanim dialog command, see set_override_animation()
+var requested_animation := "" #what the state last asked change_animation() for while overridden
+
 
 var camera_forgiveness = 16
 
@@ -102,6 +105,9 @@ func _physics_process(_delta):
 
 
 func change_animation(animation: String):
+	if override_animation != "": #a dialog /npcanim pose wins; remember what the state wanted so reset can go back to it
+		requested_animation = animation
+		return
 	var ap: AnimationPlayer = $AnimationPlayer
 	if animation == ap.current_animation:
 		return
@@ -114,6 +120,44 @@ func change_animation(animation: String):
 	ap.play(animation)
 	if old != "" and is_anim_synced(old, animation):
 		ap.seek(fmod(old_pos, ap.current_animation_length), true)
+
+#Plays animation (any case) until clear_override_animation(), blocking the state's own animation changes. Used by /npcanim.
+#Looping animations loop, one-shots hold their last frame. Returns false if this NPC has no such animation.
+func set_override_animation(animation: String) -> bool:
+	var ap: AnimationPlayer = $AnimationPlayer
+	var found = ""
+	for a in ap.get_animation_list():
+		if String(a).nocasecmp_to(animation) == 0:
+			found = a
+			break
+	if found == "":
+		return false
+	if override_animation == "":
+		requested_animation = ap.assigned_animation
+	override_animation = found
+	ap.stop() #restart even if it's already the current animation
+	ap.play(found)
+	return true
+
+#Called by the DialogBox while this NPC is talking: Talk while text is revealing, TalkStop once it's done.
+#Only swaps between those two, so other poses (/npcanim, a state's own animation) are left alone.
+#While a /npcanim pose is up, the swap goes to the animation that reset will return to.
+func set_talking(talking: bool):
+	var from = "TalkStop" if talking else "Talk"
+	var to = "Talk" if talking else "TalkStop"
+	var current = requested_animation if override_animation != "" else String($AnimationPlayer.assigned_animation)
+	if current == from and $AnimationPlayer.has_animation(to):
+		change_animation(to)
+
+#Goes back to the animation the state wants now.
+func clear_override_animation():
+	if override_animation == "":
+		return
+	override_animation = ""
+	var back_to = requested_animation
+	requested_animation = ""
+	if back_to != "":
+		change_animation(back_to)
 
 func is_anim_synced(a: String, b: String) -> bool:
 	for group in anim_sync_groups.values():

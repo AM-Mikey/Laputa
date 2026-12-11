@@ -30,4 +30,49 @@
 	"
 	/newchar,lucille,Lucille Still here? There's more to see once the demo gets going.
 	",
+
+
+
+	"lucille_anim_test":
+	"
+	/newchar,lucille,Lucille Oh, you're here to try out the new pose command?
+	Let's see what you've got. Crouch down for me. /pcanim,crouch
+	Good. Now stand up straight. /pcanim,stand
+	/options,Edge,Jump,Fall_down,Run What should we try next?
+	/db,0 /pcanim,edge Careful, don't fall off! /udb
+	/db,1 /pcanim,aerial_top Wow, look at that hang time! /udb
+	/db,2 /pcanim,death_front ...Are you okay down there? /udb
+	/db,3 /pcanim,run Running in place. Very efficient. /udb
+	/m /pcanim Alright, you can relax.
+	This one isn't a real pose, so nothing should happen. /pcanim,not_a_real_anim
+	/pcanim,crouch One last crouch...
+	/pcanim,reset ...and back to normal. Nice work.
+	",
+
+	"lucille_anim_test_repeat":
+	"
+	/newchar,lucille,Lucille Back for more? /pcanim,crouch Crouch with me for a moment.
+	/pcanim Okay, that's enough.
+	",
+
+
+
+	"lucille_npcanim_test":
+	"
+	/newchar,lucille,Lucille I'm the other Lucille. I test how NPCs move during dialog.
+	/npcanim,lucille_anim,headnod Yes, I'm nodding at you.
+	/npcanim,lucille_anim,headshake No, now I'm shaking my head.
+	/npcanim,lucille_anim,angry Grr. This is my angry face.
+	/npcanim,lucille_anim,reset ...But I'm back to talking normally now.
+	Watch my twin over there. /npcanim,lucille,stare She's staring at you now.
+	This pose doesn't exist, so nothing should change. /npcanim,lucille_anim,not_a_real_anim
+	And nobody here is called that. /npcanim,nobody,idle
+	I'll leave her staring. She should stop once we're done talking.
+	",
+
+	"lucille_npcanim_test_repeat":
+	"
+	/newchar,lucille,Lucille Back again? /npcanim,lucille_anim,headnod Good to see you.
+	/npcanim,lucille_anim See you around.
+	",
 }

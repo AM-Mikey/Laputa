@@ -94,6 +94,14 @@ func parse_command(string, command_is_first):
 					pc.mm.knockback_direction = Vector2(x_dir, 0)
 			pc.mm.knockback_speed = Vector2(25, 40)
 			pc.mm.change_state("knockback")
+		#/pcanim, (string: animation) or /pcanim or /pcanim,reset
+		#plays one of Juniper's AnimationPlayer animations in place of her inspect pose until reset or the dialog ends
+		"pcanim":
+			pc_anim(argument)
+		#/npcanim, (string: npc_id), (string: animation) or /npcanim, (string: npc_id) or /npcanim, (string: npc_id), reset
+		#plays an animation on an npc, overriding its state's animations until reset or the dialog ends
+		"npcanim":
+			npc_anim(argument)
 
 
 		#"walk":#				/walk, (string: npc_id), (int: distance)				makes an npc walk a certain distance from their current pos
@@ -316,6 +324,38 @@ func voice(string):
 				#n.move_dir= Vector2.LEFT
 		#
 			#n.move_to_target_x()
+
+func pc_anim(argument):
+	var animation = argument.strip_edges() if argument != null else ""
+	if animation.nocasecmp_to("reset") == 0:
+		animation = ""
+	var inspect = pc.mm.states["inspect"]
+	if pc.mm.current_state != inspect: #dialog normally runs in inspect; any other state animates itself and would overwrite the pose
+		printerr("COMMAND ERROR: /pcanim needs Juniper in the inspect state, she is in: " + pc.mm.current_state.name)
+		return
+	inspect.set_override_animation(animation.to_lower())
+
+
+func npc_anim(argument):
+	if argument == null or argument.strip_edges() == "":
+		printerr("COMMAND ERROR: no npc given for /npcanim")
+		return
+	var a = argument.split(",")
+	var id = a[0].strip_edges()
+	var animation = a[1].strip_edges() if a.size() > 1 else ""
+	var found_npcs = []
+	for n in get_tree().get_nodes_in_group("NPCs"):
+		if n.id.nocasecmp_to(id) == 0:
+			found_npcs.append(n)
+	if found_npcs.is_empty():
+		printerr("COMMAND ERROR: could not find NPC with id: " + id)
+		return
+	for n in found_npcs:
+		if animation == "" or animation.nocasecmp_to("reset") == 0:
+			n.clear_override_animation()
+		elif !n.set_override_animation(animation):
+			printerr("COMMAND ERROR: NPC %s has no animation: %s" % [id, animation])
+
 
 func waypoint(string):
 	var a = string.split(",")

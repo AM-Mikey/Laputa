@@ -148,22 +148,22 @@
 	"
 	/newchar,sasuke,Sasuke Here's an example of some chatter that is overridden by side mission conversations
 	",
-	
+
 	"sasuke_side":
 	"
 	/newchar,sasuke,Sasuke This is the conversation that replaces the main conversation
 	",
-	
+
 	"fuuka_main":
 	"
 	/newchar,kido,Fuuka I'm actually saying something important. Please listen!
 	",
-	
+
 	"fuuka_side":
 	"
 	/newchar,kido,Fuuka This is my side mission dialog!
 	",
-	
+
 	"fuuka_side_sasuke":
 	"
 	/newchar,kido,Fuuka I can even talk about your ongoing side mission with Sasuke!

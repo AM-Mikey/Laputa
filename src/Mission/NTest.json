@@ -5,7 +5,10 @@
 				"dialog_system_demo_start": ["ben_intro", "ben_repeat"],
 			},
 			"lucille": {
-				"dialog_system_demo_start": ["lucille_intro", "lucille_repeat"],
+				"dialog_system_demo_start": ["lucille_anim_test", "lucille_anim_test_repeat"],
+			},
+			"lucille_anim": {
+				"dialog_system_demo_start": ["lucille_npcanim_test", "lucille_npcanim_test_repeat"],
 			},
 		},
 	},
