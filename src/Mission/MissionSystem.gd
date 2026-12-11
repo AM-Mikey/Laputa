@@ -303,22 +303,42 @@ func update_level_via_mission(mission_name = "Main", mission_stage = "current", 
 ### CONVERSATIONS ###
 
 #The conversation to play as the player enters the current level, or "" for none.
-#"level_conversation_on_enter" is {mission_name: {stage: conversation_name}}; an entry only applies while its own
-#stage is current ("any" applies to every stage). Candidates are Main's current stage, then each started side
-#mission's current stage in start order; the first one the player hasn't finished yet plays. Each plays once,
-#being recorded in Player.read_conversations when it finishes.
+#"level_conversation_on_enter" is {mission_name: {stage: conversation_name}}; see get_first_unread_conversation().
 func get_level_enter_conversation() -> String:
 	var data = get_mission_level_data()
 	if data.is_empty() or !data.has("level_conversation_on_enter"):
 		return ""
+	return get_first_unread_conversation(data["level_conversation_on_enter"])
+
+
+#The conversation a DialogCue trigger with this id plays as the player walks into it, or "" for none.
+#"dialog_cue_conversations" is {mission_name: {dialog_cue_id: {stage: conversation_name}}}, ids matched case-insensitively;
+#see get_first_unread_conversation().
+func get_dialog_cue_conversation(cue_id: String) -> String:
+	var data = get_mission_level_data()
+	if data.is_empty() or !data.has("dialog_cue_conversations"):
+		return ""
+	var stages_by_mission = {}
+	for mission_name in data["dialog_cue_conversations"]:
+		for id in data["dialog_cue_conversations"][mission_name]:
+			if id.nocasecmp_to(cue_id) == 0:
+				stages_by_mission[mission_name] = data["dialog_cue_conversations"][mission_name][id]
+	return get_first_unread_conversation(stages_by_mission)
+
+
+#stages_by_mission is {mission_name: {stage: conversation_name}}; an entry only applies while its own stage is
+#current ("any" applies to every stage). Candidates are Main's current stage, then each started side mission's
+#current stage in start order; the first one the player hasn't finished yet is returned, "" if none. Each plays
+#once, being recorded in Player.read_conversations when it finishes.
+func get_first_unread_conversation(stages_by_mission: Dictionary) -> String:
 	var pc = f.pc()
 	var candidates = [["Main", main_mission_stage[0]]]
 	for m in side_missions:
 		candidates.append([m.resource_path.get_file().trim_suffix(".tres"), m.current_stage])
 	for c in candidates:
-		if !data["level_conversation_on_enter"].has(c[0]):
+		if !stages_by_mission.has(c[0]):
 			continue
-		var stages = data["level_conversation_on_enter"][c[0]]
+		var stages = stages_by_mission[c[0]]
 		var conversation = ""
 		if stages.has(c[1]):
 			conversation = str(stages[c[1]])

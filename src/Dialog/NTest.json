@@ -119,4 +119,13 @@
 	"
 	/newchar,lucille,Lucille I'm staying up here for now.
 	",
+
+
+
+	"gap_cue_test":
+	"
+	/newchar,lucille,Lucille Hey, over here! You walked into a dialog cue.
+	/npcanim,lucille,headnod It only plays once. /pcanim,stand
+	/npcanim,lucille Walk back through and nothing will happen.
+	",
 }

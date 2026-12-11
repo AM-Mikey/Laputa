@@ -1,4 +1,11 @@
 {
+	"dialog_cue_conversations": {
+		"Main": {
+			"gap_cue": {
+				"dialog_system_demo_start": "gap_cue_test",
+			},
+		},
+	},
 	"npc_main_conversations": {
 		"Main": {
 			"ben": {

@@ -112,6 +112,13 @@ func start_level_enter_conversation(conversation: String):
 	start_printing(w.current_level.dialog_json, conversation, "cutscene")
 
 
+#Plays a DialogCue's conversation from the level's dialog json; recorded as read when it finishes, so it plays once.
+#Juniper is put in inspect, as in NPC conversations, so commands like /pcanim and /stage work.
+func start_dialog_cue_conversation(conversation: String):
+	tracked_conversation = conversation
+	start_printing(w.current_level.dialog_json, conversation, "inspect")
+
+
 #Plays the NPC's menu prompt conversation, then an options menu with one option per choice (plus Never Mind).
 #The prompt is never recorded as read; the chosen conversation is once it finishes.
 func start_npc_menu(prompt_conversation: String, choices: Array, dialog_json = "", skip_align = false):
