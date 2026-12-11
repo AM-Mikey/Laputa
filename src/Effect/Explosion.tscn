@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://bahi2ylohhlqn"]
 
 [ext_resource type="Script" uid="uid://bjuwnjgwgsfwq" path="res://src/Effect/Explosion.gd" id="1"]
-[ext_resource type="Texture2D" uid="uid://bvy565a64eprt" path="res://assets/Effect/0Explosion.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://bvp4lhsn0l1bj" path="res://assets/Effect/Smoke.png" id="1_yjbno"]
+[ext_resource type="Texture2D" uid="uid://cg8mbvc4vp0ha" path="res://assets/Effect/ExplosionFlash.png" id="3_dlmjr"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_yjbno"]
 particles_animation = true
@@ -9,26 +10,42 @@ particles_anim_h_frames = 8
 particles_anim_v_frames = 1
 particles_anim_loop = false
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_vsttr"]
+particles_animation = true
+particles_anim_h_frames = 2
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
 [node name="Explosion" type="CPUParticles2D" unique_id=2103415329]
 material = SubResource("CanvasItemMaterial_yjbno")
-texture = ExtResource("2")
-lifetime = 0.5
+amount = 5
+texture = ExtResource("1_yjbno")
+lifetime = 0.55
 explosiveness = 1.0
 emission_shape = 1
 emission_sphere_radius = 8.0
 direction = Vector2(0, 0)
 spread = 180.0
-gravity = Vector2(0, 0)
+gravity = Vector2(0, -50)
 initial_velocity_min = 16.0
 initial_velocity_max = 128.0
 damping_max = 16.0
-anim_speed_min = 1.0
-anim_speed_max = 1.6
+anim_speed_min = 0.5
+anim_speed_max = 1.0
+anim_offset_max = 0.3792
 script = ExtResource("1")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2037643713]
-visible = false
-texture = ExtResource("2")
-hframes = 8
+[node name="Flash" type="CPUParticles2D" parent="." unique_id=535389577]
+material = SubResource("CanvasItemMaterial_vsttr")
+emitting = false
+amount = 1
+texture = ExtResource("3_dlmjr")
+lifetime = 0.15000000000000002
+one_shot = true
+direction = Vector2(0, 0)
+spread = 0.0
+gravity = Vector2(0, 0)
+anim_speed_min = 1.0
+anim_speed_max = 1.0
 
 [connection signal="finished" from="." to="." method="_on_finished"]

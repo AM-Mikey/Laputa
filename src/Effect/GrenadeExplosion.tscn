@@ -2,12 +2,20 @@
 
 [ext_resource type="Script" uid="uid://b6o5dqskgpwin" path="res://src/Effect/GrenadeExplosion.gd" id="1"]
 [ext_resource type="AudioStream" uid="uid://88muarxd303c" path="res://assets/SFX/Placeholder/snd_big_crash.ogg" id="3"]
-[ext_resource type="Texture2D" uid="uid://clk1iars3y7nu" path="res://assets/Effect/GunSmoke.png" id="4_gumqu"]
+[ext_resource type="Texture2D" uid="uid://dv0k0ooneyste" path="res://assets/Effect/Puff.png" id="3_g2bwh"]
+[ext_resource type="Texture2D" uid="uid://chiemfbembmxs" path="res://assets/Effect/SmokeOrange.png" id="3_gumqu"]
+[ext_resource type="Texture2D" uid="uid://dloonjmx7021x" path="res://assets/Effect/SmokeGray.png" id="5_fupt2"]
 [ext_resource type="PackedScene" uid="uid://bahi2ylohhlqn" path="res://src/Effect/Explosion.tscn" id="5_l07kg"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_gumqu"]
+particles_animation = true
+particles_anim_h_frames = 12
+particles_anim_v_frames = 1
+particles_anim_loop = false
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_k5xv5"]
 particles_animation = true
-particles_anim_h_frames = 16
+particles_anim_h_frames = 8
 particles_anim_v_frames = 1
 particles_anim_loop = false
 
@@ -18,11 +26,29 @@ script = ExtResource("1")
 stream = ExtResource("3")
 bus = &"SFX"
 
+[node name="Puffs" type="CPUParticles2D" parent="." unique_id=745590609]
+material = SubResource("CanvasItemMaterial_gumqu")
+amount = 16
+texture = ExtResource("3_g2bwh")
+lifetime = 0.55
+explosiveness = 1.0
+direction = Vector2(1, 1)
+spread = 180.0
+gravity = Vector2(0, -100)
+initial_velocity_min = 20.0
+initial_velocity_max = 100.0
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[node name="Explosion" parent="." unique_id=2103415329 instance=ExtResource("5_l07kg")]
+amount = 6
+texture = ExtResource("5_fupt2")
+
 [node name="base" type="CPUParticles2D" parent="." unique_id=1927084081]
 material = SubResource("CanvasItemMaterial_k5xv5")
 amount = 1
-texture = ExtResource("4_gumqu")
-lifetime = 0.21000000000000002
+texture = ExtResource("3_gumqu")
+lifetime = 0.25
 speed_scale = 0.93
 explosiveness = 1.0
 direction = Vector2(0, 0)
@@ -30,7 +56,5 @@ spread = 0.0
 gravity = Vector2(0, 0)
 initial_velocity_min = 196.0
 initial_velocity_max = 196.0
-anim_speed_min = 1.1
-anim_speed_max = 1.1
-
-[node name="Explosion" parent="." unique_id=2103415329 instance=ExtResource("5_l07kg")]
+anim_speed_min = 1.0
+anim_speed_max = 1.0
