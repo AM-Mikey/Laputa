@@ -64,7 +64,7 @@ func setup():
 			damage_on_contact = normal_damage
 			enemy_damage_on_contact = 999
 			speed = walk_speed
-
+	$WallslamTime.wait_time = wallslam_time
 	is_wind_affected = false
 	move_dir = $VUVector.direction.snappedf(1.0)
 	$Sprite2D.flip_h = sign(move_dir.x) == 1 #face the starting direction
@@ -128,16 +128,30 @@ func do_charge(_delta):
 
 func enter_wallslam(_last_state):
 	$AnimationPlayer.play("WallSlam")
+	$HitboxStomp.set_deferred("monitoring", false)
+	$HitboxStomp.set_deferred("monitorable", false)
 	speed = Vector2(0, 0)
 	gravity_velocity = Vector2.ZERO
-	await get_tree().create_timer(wallslam_time, false, true).timeout
+	$WallslamTime.start()
+
+func do_wallslam(_delta):
+	calc_velocity(move_dir)
+	if !on_wall:
+		end_wallslam()
+
+func exit_wallslam(_next_state):
+	gravity_velocity = Vector2.ZERO
+	$HitboxStomp.set_deferred("monitoring", true)
+	$HitboxStomp.set_deferred("monitorable", true)
+	$WallslamTime.stop()
+
+func end_wallslam():
 	if has_floor_both_sides():
 		change_state("turn")
 	else:
 		move_dir.x = -move_dir.x
 		$Sprite2D.flip_h = sign(move_dir.x) == 1
 		change_state("fall")
-
 
 var _fall_id := 0 #tracks TurnFall waits
 
@@ -153,7 +167,7 @@ func enter_fall(last_state):
 	$AnimationPlayer.play("Fall")
 
 func do_fall(_delta):
-	if has_floor_both_sides():
+	if is_on_floor():
 		change_state("walk")
 		return
 	velocity = calc_velocity(move_dir)
@@ -180,6 +194,10 @@ func enter_turn(_last_state):
 	on_wall = false
 	$Sprite2D.flip_h = sign(move_dir.x) == 1
 	change_state("walk")
+
+func do_turn(_delta):
+	velocity = calc_velocity(move_dir)
+	move()
 
 ### SHAPES ###
 
@@ -288,6 +306,29 @@ func _on_hitbox_horn_area_exited(area):
 		_horn_player_areas.erase(area)
 		update_contact_damage()
 		area.get_parent().enemy_exited(self)
+
+func _on_HitboxStomp_area_entered(area: Area2D) -> void:
+	if area.global_position.y > global_position.y:
+		var crush_rect: Rect2 = Rect2($HitboxStomp/NormalShape.global_position - $HitboxStomp/NormalShape.shape.size / 2.0, $HitboxStomp/NormalShape.shape.size)
+		if area.get_collision_layer_value(17): #playerhurt
+			if area.global_position.x > crush_rect.position.x \
+				&& area.global_position.x <= crush_rect.end.x:
+					area.get_parent().enemy_entered(self)
+		elif area.get_collision_layer_value(18): #enemyhurt
+			var enemy = area.get_parent()
+			if !enemy.is_in_group("Golems"):
+				if area.global_position.x > crush_rect.position.x \
+					&& area.global_position.x <= crush_rect.end.x:
+					enemy.hit(999, Vector2(area.global_position - global_position).normalized(), $HitboxStomp)
+	if area.get_collision_layer_value(9): #Breakable
+		area.get_parent().on_break("cut")
+
+func _on_HitboxStomp_area_exited(area: Area2D) -> void:
+	if area.get_collision_layer_value(17): #playerhurt
+		area.get_parent().enemy_exited(self)
+
+func _on_WallslamTime_timeout() -> void:
+	end_wallslam()
 
 ### HELPERS ###
 
@@ -491,6 +532,7 @@ func calc_velocity(dir, _do_gravity = true, _do_acceleration = true, _do_frictio
 			(floor_normal_angle > -PI / 2.0 - floor_max_angle && floor_normal_angle < deg_to_rad(-100)):
 			var surface_speed := move_velocity.length()
 			move_velocity = move_velocity.slide(floor_normal).normalized() * surface_speed
+
 
 	out = move_velocity + gravity_velocity
 	return out

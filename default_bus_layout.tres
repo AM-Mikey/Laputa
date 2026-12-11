@@ -1,22 +1,40 @@
 [gd_resource type="AudioBusLayout" format=3 uid="uid://d4hnruomcaxe6"]
 
+[sub_resource type="AudioEffectReverb" id="AudioEffectReverb_j3pel"]
+resource_name = "Reverb"
+predelay_msec = 20.0
+predelay_feedback = 0.0
+room_size = 0.2
+damping = 1.0
+hipass = 0.025
+wet = 0.0
+
 [sub_resource type="AudioEffectLowPassFilter" id="AudioEffectLowPassFilter_j3pel"]
 resource_name = "LowPassFilter"
 cutoff_hz = 20500.0
+resonance = 0.7
+db = 1
 
-[sub_resource type="AudioEffectReverb" id="AudioEffectReverb_j3pel"]
+[sub_resource type="AudioEffectAmplify" id="AudioEffectAmplify_j3pel"]
+resource_name = "Amplify"
+
+[sub_resource type="AudioEffectReverb" id="AudioEffectReverb_g28q7"]
 resource_name = "Reverb"
-room_size = 0.6
+predelay_msec = 20.0
+predelay_feedback = 0.0
+room_size = 0.2
+damping = 1.0
+hipass = 0.025
 wet = 0.0
 
 [sub_resource type="AudioEffectLowPassFilter" id="AudioEffectLowPassFilter_g28q7"]
 resource_name = "LowPassFilter"
 cutoff_hz = 20500.0
+resonance = 0.7
+db = 1
 
-[sub_resource type="AudioEffectReverb" id="AudioEffectReverb_g28q7"]
-resource_name = "Reverb"
-room_size = 0.6
-wet = 0.0
+[sub_resource type="AudioEffectAmplify" id="AudioEffectAmplify_g28q7"]
+resource_name = "Amplify"
 
 [resource]
 bus/1/name = &"Music"
@@ -25,17 +43,21 @@ bus/1/mute = false
 bus/1/bypass_fx = false
 bus/1/volume_db = 0.0
 bus/1/send = &"Master"
-bus/1/effect/0/effect = SubResource("AudioEffectLowPassFilter_j3pel")
+bus/1/effect/0/effect = SubResource("AudioEffectReverb_j3pel")
 bus/1/effect/0/enabled = true
-bus/1/effect/1/effect = SubResource("AudioEffectReverb_j3pel")
+bus/1/effect/1/effect = SubResource("AudioEffectLowPassFilter_j3pel")
 bus/1/effect/1/enabled = true
+bus/1/effect/2/effect = SubResource("AudioEffectAmplify_j3pel")
+bus/1/effect/2/enabled = true
 bus/2/name = &"SFX"
 bus/2/solo = false
 bus/2/mute = false
 bus/2/bypass_fx = false
 bus/2/volume_db = 0.0
 bus/2/send = &"Master"
-bus/2/effect/0/effect = SubResource("AudioEffectLowPassFilter_g28q7")
+bus/2/effect/0/effect = SubResource("AudioEffectReverb_g28q7")
 bus/2/effect/0/enabled = true
-bus/2/effect/1/effect = SubResource("AudioEffectReverb_g28q7")
+bus/2/effect/1/effect = SubResource("AudioEffectLowPassFilter_g28q7")
 bus/2/effect/1/enabled = true
+bus/2/effect/2/effect = SubResource("AudioEffectAmplify_g28q7")
+bus/2/effect/2/enabled = true

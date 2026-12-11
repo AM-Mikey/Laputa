@@ -37,6 +37,7 @@ func on_break(method = "cut"):
 	var explosion = EXPLOSION.instantiate()
 	explosion.global_position = global_position + Vector2(8.0, 8.0)
 	w.middle_front.add_child(explosion)
+	crush_targets = []
 
 	for ray in [$GroundLeft, $GroundRight]:
 		if !ray.enabled:
@@ -95,7 +96,8 @@ func crush(type, target):
 				on_break()
 		"enemy":
 			if crush_enemies:
-				target.hit(999, Vector2.ZERO, $CrushDetector)
+				if target:
+					target.hit(999, Vector2.ZERO, $CrushDetector)
 			else:
 				on_break()
 

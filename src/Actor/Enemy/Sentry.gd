@@ -57,31 +57,31 @@ func setup():
 		0:
 			$Sprite2D.texture = TX_0
 			hp = 4
-			damage_on_contact = 1
+			damage_on_contact = 0
 			reward = 2
 			cooldown_time = normal_cooldown
 		1:
 			$Sprite2D.texture = TX_1
 			hp = 4
-			damage_on_contact = 1
+			damage_on_contact = 0
 			reward = 3
 			cooldown_time = normal_cooldown
 		2:
 			$Sprite2D.texture = TX_2
 			hp = 4
-			damage_on_contact = 1
+			damage_on_contact = 0
 			reward = 4
 			cooldown_time = normal_cooldown
 		3:
 			$Sprite2D.texture = TX_3
 			hp = 8
-			damage_on_contact = 2
+			damage_on_contact = 0
 			reward = 6
 			cooldown_time = diff_3_cooldown
 		4:
 			$Sprite2D.texture = TX_3
 			hp = 8
-			damage_on_contact = 2
+			damage_on_contact = 0
 			reward = 6
 			cooldown_time = normal_cooldown
 

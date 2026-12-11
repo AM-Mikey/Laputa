@@ -150,7 +150,7 @@ func _ready():
 	if actor.has_node("CollisionShape2D"):
 		collision_shape = actor.get_node("CollisionShape2D")
 	elif actor.has_node("Standable"):
-		collision_shape = actor.get_node("Standable/CollisionShape2D")
+		collision_shape = actor.get_node("Staandable/CollisionShape2D")
 	else:
 		collision_shape = actor.get_child(0)
 	$CollisionShape2D.shape = collision_shape.shape

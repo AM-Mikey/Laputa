@@ -71,6 +71,10 @@ func _on_physics_process(_delta):
 	set_up_direction(FLOOR_NORMAL)
 	var locked_x := global_position.x
 	move_and_slide()
+	if state == "stake" && is_on_floor() && get_platform_velocity() == Vector2.ZERO:
+		var on_pixel := roundf(global_position.y)
+		if absf(on_pixel - global_position.y) < 0.05:
+			global_position.y = on_pixel
 	if state in ["hang", "hangactive", "drop"]:
 		#falls straight down: move_and_slide would otherwise carry it with a moving floor it touches
 		#(e.g. a golem's Standable) or add that floor's velocity when it leaves it
@@ -152,8 +156,11 @@ func enter_run(_last_state):
 	self_knockback = true
 	speed = Vector2(100, 100)
 	$AnimationPlayer.play("Run")
+	$Hitbox/CollisionShape2D.disabled = true
+	$Hitbox/Run.disabled = false
 	$WallRight.enabled = true
 	$WallLeft.enabled = true
+
 
 func do_run(_delta):
 	var ahead := _wall_ray(move_dir)
