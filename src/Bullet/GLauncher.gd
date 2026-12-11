@@ -11,6 +11,7 @@ var start_avg_vel: float
 var touched_floor = false
 
 var calc_velocity: = Vector2.ZERO
+var exploded: = false
 
 
 @onready var pc = f.pc()
@@ -22,8 +23,6 @@ var calc_velocity: = Vector2.ZERO
 func setup():
 	break_method = "burn"
 	if ignored_cart: $WorldCast.add_exception(ignored_cart)
-	$ExplosionDetector.scale = Vector2.ZERO
-	$ExplosionDetector/CollisionShape2D.set_deferred("disabled", true)
 	calc_velocity = get_initial_velocity(speed, direction)
 	start_avg_vel = (abs(calc_velocity.x) + abs(calc_velocity.y)) / 2.0 #used to calculate animation slowdown
 	$Timer.start(explosion_time)
@@ -34,6 +33,7 @@ func setup():
 
 
 func _on_physics_process(delta):
+	if exploded: return
 	calc_velocity.y += gravity * delta
 	calc_velocity += velocity
 	var collision = move_and_collide(calc_velocity * delta)
@@ -90,9 +90,11 @@ func get_initial_velocity(scoped_projectile_speed, scoped_direction) -> Vector2:
 	return out
 
 func explode():
-	$ExplosionDetector/CollisionShape2D.set_deferred("disabled", false)
-	$ExplosionDetector.top_level = true
-	$ExplosionDetector.global_position = global_position
+	if exploded: return
+	exploded = true
+	$ExplosionDetector.set_deferred("monitoring", true)
+	$ExplosionDetector.set_deferred("monitorable", true)
+
 	$AnimationPlayer.stop()
 
 	var explosion = load("res://src/Effect/GrenadeExplosion.tscn").instantiate()
@@ -106,9 +108,10 @@ func explode():
 		explosion.size = "Large"
 	w.middle_front.add_child(explosion)
 	push_minecarts()
-	var tween = get_tree().create_tween()
-	tween.tween_property($ExplosionDetector, "scale", Vector2.ONE, 0.1).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	await tween.finished
+	#var tween = get_tree().create_tween()
+	#tween.tween_property($ExplosionDetector, "scale", Vector2.ONE, 0.1).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	#await tween.finished
+	await get_tree().create_timer(0.1).timeout
 	queue_free()
 
 
@@ -122,6 +125,7 @@ func is_world_blocking(target) -> bool:
 		target_center_global_position = target_shape.global_position
 	else:
 		printerr("ERROR: Cannot find child CollisionShape2D in target: ", target)
+
 	$WorldCast.target_position = to_local(target_center_global_position)
 	$WorldCast.force_raycast_update()
 	while $WorldCast.is_colliding() and $WorldCast.get_collider() != target:
@@ -132,6 +136,8 @@ func is_world_blocking(target) -> bool:
 			if collider.get_collision_layer_value(9): # breakable
 				$WorldCast.add_exception(collider)
 				$WorldCast.add_exception(collider.get_parent())
+				raycast_exception.append(collider)
+				raycast_exception.append(collider.get_parent())
 				$WorldCast.force_raycast_update()
 				#print("Pierce breakable")
 				continue
@@ -144,6 +150,12 @@ func is_world_blocking(target) -> bool:
 				return true
 
 	return false
+
+var raycast_exception: = []
+
+func world_raycast_remove_all_exception():
+	for e in raycast_exception:
+		$WorldCast.remove_exception(e)
 
 func change_side(to_player: bool):
 	var hitbox = get_node_or_null("PlayerCollisionDetector")
@@ -161,6 +173,23 @@ func deflect(vel: Vector2):
 	calc_velocity = vel
 	global_position = new_bullet_position
 	reset_physics_interpolation()
+
+func push_minecarts():
+	var radius: float = $ExplosionDetector/CollisionShape2D.shape.radius
+	for cart in get_tree().get_nodes_in_group("Minecarts"):
+		if !cart.has_method("explosion_push"): continue
+		var cart_rect := Rect2(cart.global_position, Vector2(16, 16))
+		var closest: Vector2 = global_position.clamp(cart_rect.position, cart_rect.end)
+		if closest.distance_to(global_position) > radius: continue
+		if is_blast_blocked(cart): continue
+		cart.explosion_push(self)
+
+
+func is_blast_blocked(target) -> bool:
+	var exclude := [target.get_rid()]
+	if is_riders_cart(ignored_cart): exclude.append(ignored_cart.get_rid())
+	var query := PhysicsRayQueryParameters2D.create(global_position, target.get_center(), 8, exclude)
+	return !get_world_2d().direct_space_state.intersect_ray(query).is_empty()
 
 ### SIGNALS ###
 
@@ -185,16 +214,16 @@ func _on_CollisionDetector_area_entered(area): #shadows
 				area.get_parent().hit(damage, blood_dir, $PlayerCollisionDetector, blood_dir, knockback_strength)
 			else:
 				area.get_parent().hit(int(damage/2.0), blood_dir, $PlayerCollisionDetector, blood_dir, knockback_strength)
-			queue_free()
+			explode()
 	if area.get_collision_layer_value(9):
 		var area_main = area.get_parent()
 		var is_breakable_enemy_bullet = area.get_collision_layer_value(14) || (area_main is CollisionObject2D && area_main.get_collision_layer_value(14))
 		if is_breakable_enemy_bullet:
 			area_main.on_break("cut")
-	if $BounceGraceTimer.time_left <= 0.0 && calc_velocity.length() > minimum_speed:
-		if area.get_collision_layer_value(18):
-			if blocked_by_armor_on_path(): return
-			explode()
+	#if $BounceGraceTimer.time_left <= 0.0 && calc_velocity.length() > minimum_speed:
+		#if area.get_collision_layer_value(18):
+			#if blocked_by_armor_on_path(): return
+			#explode()
 
 func _on_Timer_timeout():
 	explode()
@@ -203,26 +232,7 @@ func _on_ExplosionDetector_body_entered(body):
 	#breakable
 	if body.get_collision_layer_value(9):
 		if !is_world_blocking(body):
-			body.on_break("burn")
-
-
-func push_minecarts():
-	var radius: float = $ExplosionDetector/CollisionShape2D.shape.radius
-	for cart in get_tree().get_nodes_in_group("Minecarts"):
-		if !cart.has_method("explosion_push"): continue
-		var cart_rect := Rect2(cart.global_position, Vector2(16, 16))
-		var closest: Vector2 = global_position.clamp(cart_rect.position, cart_rect.end)
-		if closest.distance_to(global_position) > radius: continue
-		if is_blast_blocked(cart): continue
-		cart.explosion_push(self)
-
-
-func is_blast_blocked(target) -> bool:
-	var exclude := [target.get_rid()]
-	if is_riders_cart(ignored_cart): exclude.append(ignored_cart.get_rid())
-	var query := PhysicsRayQueryParameters2D.create(global_position, target.get_center(), 8, exclude)
-	return !get_world_2d().direct_space_state.intersect_ray(query).is_empty()
-
+			body.on_break(break_method)
 
 func _on_ExplosionDetector_area_entered(area):
 	#playerhurt
@@ -238,4 +248,4 @@ func _on_ExplosionDetector_area_entered(area):
 	#breakable
 	elif area.get_collision_layer_value(9):
 		if area != $PlayerCollisionDetector and !is_world_blocking(area):
-			area.get_parent().on_break("burn")
+			area.get_parent().on_break(break_method)

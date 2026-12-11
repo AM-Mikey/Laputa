@@ -61,7 +61,7 @@ _data = {
 
 [node name="GLauncher1" type="CharacterBody2D" unique_id=1056908659]
 collision_layer = 64
-collision_mask = 40
+collision_mask = 552
 script = ExtResource("3")
 damage = 2.0
 camera_recoil_distance = 5.0
@@ -89,6 +89,8 @@ debug_color = Color(0, 0.588235, 0.705882, 0.235294)
 [node name="ExplosionDetector" type="Area2D" parent="." unique_id=765851993]
 collision_layer = 0
 collision_mask = 196896
+monitoring = false
+monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ExplosionDetector" unique_id=918889167]
 shape = SubResource("3")
@@ -101,7 +103,7 @@ position = Vector2(0, 5)
 texture = ExtResource("2")
 hframes = 8
 vframes = 3
-frame = 7
+frame = 1
 
 [node name="BounceGraceTimer" type="Timer" parent="." unique_id=766296752]
 wait_time = 0.2
