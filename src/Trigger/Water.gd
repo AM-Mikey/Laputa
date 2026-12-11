@@ -22,6 +22,7 @@ func setup():
 
 func _on_Water_body_entered(body):
 	var do_bubbles = true
+	var is_bullet = false
 	var target
 	if body is RigidBody2D: # Use built in Area2D gravity instead.
 		return
@@ -31,6 +32,7 @@ func _on_Water_body_entered(body):
 	elif body.get_collision_layer_value(7) or body.get_collision_layer_value(14): # Bullet
 		target = body
 		do_bubbles = false
+		is_bullet = true
 	elif body.get_collision_layer_value(2) or body.get_collision_layer_value(8):
 		target = body
 		target.velocity *= velocity_dropoff
@@ -67,6 +69,8 @@ func _on_Water_body_entered(body):
 			splash.position.x = body.global_position.x
 			splash.position.y = global_position.y - 4
 			get_tree().get_root().get_node("World").middle_front.add_child(splash)
+			if !is_bullet: #remove this case if you like fun and overwhelming splash sounds
+				am.play("water_splash", splash)
 
 
 func _on_Water_body_exited(body):

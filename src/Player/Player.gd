@@ -70,11 +70,9 @@ var shoot_dir := Vector2.LEFT
 enum SoundProfile {NORMAL, UNDERWATER}
 var sound_profile = SoundProfile.NORMAL:
 	set(val):
+		if val == sound_profile: return
 		sound_profile = val
-		if (sound_profile == SoundProfile.UNDERWATER):
-			am.underwater_attenuate(true)
-		else:
-			am.underwater_attenuate(false)
+		am.underwater_attenuate(sound_profile == SoundProfile.UNDERWATER)
 
 
 @onready var w = get_tree().get_root().get_node("World")
@@ -376,7 +374,10 @@ func _on_ItemDetector_area_entered(area):
 func _on_Ear_area_entered(_area):
 	sound_profile = SoundProfile.UNDERWATER
 
-func _on_Ear_area_exited(_area):
+func _on_Ear_area_exited(area):
+	for a in $Ear.get_overlapping_areas():
+		if a != area && a.is_inside_tree():
+			return
 	sound_profile = SoundProfile.NORMAL
 
 
