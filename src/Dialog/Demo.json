@@ -1,0 +1,135 @@
+{
+	"mo_worry":
+	"
+	/newchar,mo,... I'm a mom and I'm worried about the kids.
+	",
+	
+	"kids_poke":
+	"
+	/newchar,lucille,Red-Hair We're poking Juniper, then running away.
+	",
+
+
+	"ben_area":
+	"
+	/newchar,ben,Boy Yikes, Junpier is here I'm running around the room.
+	",
+
+	"ben_capture":
+	"
+	/newchar,ben,Boy You've captured me! I'm Ben.
+	",
+
+	"ben_repeat":
+	"
+	/newchar,ben,Ben Let's have a small conversation about topics.
+	",
+
+	"ben_leave":
+	"
+	/newchar,ben,Ben You're leaving, I'm leaving before you and exiting this door.
+	",
+
+
+	"monster_room_enter":
+	"
+	/newchar,lucille,Red-Hair We're scared of the monsters!
+	",
+	
+	"monster_room_danger_lucille":
+	"
+	/newchar,lucille,Red-Hair Don't talk to me, shoot!
+	",
+
+	"monster_room_danger_ben":
+	"
+	/newchar,ben,Ben Don't talk to me, shoot!
+	",
+
+	"monster_room_safe:
+	"
+	/newchar,lucille,Red-Hair You just saved us. I'm Lucille.
+	",
+	
+	"monster_room_safe_lucille":
+	"
+	/newchar,lucille,Lucille Thanks again. Let's talk topics.
+	",
+
+	"monster_room_safe_ben":
+	"
+	/newchar,ben,Ben Thanks again. Let's talk topics.
+	",
+	
+	"monster_room_exit":
+	"
+	/newchar,lucille,Lucille Now we'll all leave.
+	",
+
+
+	"after_area_enter":
+	"
+	/newchar,lucille,Lucille Now we're in the same level.
+	We're running through the other door!
+	",
+
+	"after_area_door":
+	"
+	/newchar,lucille,Lucille You're talking to us through the door. We'll race you to Kido
+	",
+	
+	"after_area_door_repeat":
+	"
+	There's nobody on the other side of the door now.
+	",
+	
+	
+	"kido_area":
+	"
+	/newchar,kido,Kido I'm upset with you two! 
+	",
+
+	"kido_area2":
+	"
+	/newchar,kido,Kido I'm upset with you Juniper!
+	Actually I'm ok and i'm leaving here, I'll drop this key on the way out
+	",
+	
+	
+	"hallway_enter":
+	"
+	/newchar,lucille,Lucille we kids found out about your secret! The boss is to the right
+	",
+
+	"hallway_lucille":
+	"
+	/newchar,lucille,Lucille let's talk
+	",
+
+	"hallway_ben":
+	"
+	/newchar,ben,Ben let's talk
+	",
+
+	"hallway_kido":
+	"
+	/newchar,kido,Kido let's talk
+	",
+
+
+	"boss_enter":
+	"
+	/newchar,treasurehunter,TreasureHunter I'm going to fight you!
+	",
+	
+	"boss_exit:
+	"
+	/newchar,treasurehunter,TreasureHunter I'll get you next time!!
+	",
+	
+	
+	"thanks":
+	"
+	Thanks for playing the demo!
+	",
+}
