@@ -20,7 +20,7 @@ func _ready():
 	max_ammo = 0
 	max_level = 3
 	xp_loss_multiplier = 15
-	max_unlocked_level = 1
+	max_unlocked_level = 3
 	_set_level(level)
 	cd.connect("timeout", Callable(self, "_on_cd_timeout"))
 
