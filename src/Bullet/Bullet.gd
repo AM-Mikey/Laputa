@@ -308,7 +308,7 @@ func _on_CollisionDetector_area_entered(area): #TODO: double check breakable pie
 		if !piercing:
 			queue_free()
 	elif area.get_collision_layer_value(17): #playerhurt
-		area.get_parent().hit(damage, get_blood_dir(area.get_parent()), $PlayerCollisionDetector)
+		area.get_parent().hit(damage, get_blood_dir(area.get_parent()), get_node_or_null("EnemyCollisionDetector")) #null for Goalie-turned player bullets; Player.hit ignores the hitbox
 		if !piercing:
 			queue_free()
 	elif area.get_collision_layer_value(9): #breakable
