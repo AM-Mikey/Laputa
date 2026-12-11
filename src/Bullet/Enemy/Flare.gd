@@ -44,7 +44,8 @@ func create_flare_trail():
 func play_sound(sfx_name: String, volume_db: float = 0.0, pitch: float = 1.0):
 	if state == "explode": return
 	var sfx = am.play(sfx_name, self, null, volume_db)
-	sfx.pitch_scale = pitch
+	if sfx:
+		sfx.pitch_scale = pitch
 
 func explode():
 	if state != "explode":
@@ -91,14 +92,15 @@ func is_world_blocking(target) -> bool:
 		return false
 
 func on_break(_method):
-	explode()
-	do_death_drop()
+	if state != "explode":
+		explode()
+		do_death_drop()
 
 func do_death_drop():
 	var drop_chance: = randf()
 
-	if drop_chance < 0.7:
-		var reward = 4 + randi() % 2
+	if drop_chance < 1.0:
+		var reward = 3 + randi() % 3
 		var values = [1]
 		match reward:
 			1: pass

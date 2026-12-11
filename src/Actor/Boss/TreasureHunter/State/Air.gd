@@ -181,11 +181,11 @@ func process_phase_2(delta: float):
 			propeller_malfunction_elapsed = 0.0
 
 			if !phase_2_bullet_hell:
-				var xp_spawn_values = []
-				var xp_spawn = randi() % 3
-				for i in range(0, xp_spawn, 1):
-					xp_spawn_values.append(1)
-				main.spawn_xp(xp_spawn_values)
+				#var xp_spawn_values = []
+				#var xp_spawn = randi() % 3
+				#for i in range(0, xp_spawn, 1):
+					#xp_spawn_values.append(1)
+				#main.spawn_xp(xp_spawn_values)
 
 				if propeller_phase_2_spark_times % 4 == 3:
 					for index in range(8):
@@ -227,6 +227,7 @@ func propeller_malfunction():
 
 ### SIGNALS ###
 func _on_FlareTimer_timeout():
+	if sm.state != "air": return
 	var flare_direction = Vector2.DOWN
 	if !main.phase_2_active:
 		flare_direction = Vector2(

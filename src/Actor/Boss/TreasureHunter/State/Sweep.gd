@@ -112,10 +112,11 @@ func start_sweep():
 
 
 func _on_SweepFireTimer_timeout():
-	if sweep_phase != SweepPhase.SWEEPING:
-		return
-	main.ap.play("fly_shoot_down")
-	main.fire(Vector2.DOWN)
-	$SweepFireTimer.start(sweep_shot_interval)
-	await get_tree().create_timer(0.2).timeout
-	main.reload(2.0)
+	if sm.state == "sweep":
+		if sweep_phase != SweepPhase.SWEEPING:
+			return
+		main.ap.play("fly_shoot_down")
+		main.fire(Vector2.DOWN)
+		$SweepFireTimer.start(sweep_shot_interval)
+		await get_tree().create_timer(0.2).timeout
+		main.reload(2.0)
