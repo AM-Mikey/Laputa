@@ -35,21 +35,21 @@ func _physics_process(_delta):
 			active_gun = pc.guns.get_child(0)
 
 
-		$VBox/HBox/C1/A/HP.text = str("%2.f" % pc.hp) + "/" + str("%2.f" % pc.max_hp)
-		$VBox/HBox/C1/A/Money.text = str(pc.money)
-		$VBox/HBox/C1/A/XP.text = str("%2.f" % [active_gun.xp if active_gun else -1.0]) + "/" + str("%2.f" % [active_gun.max_xp if active_gun else -1.0])
-		$VBox/HBox/C1/A/WeaponCooldown.text = str("%2.2f" % active_gun.cd.time_left) if active_gun != null else "-"
+		$VBox/C1/A/HP.text = str("%2.f" % pc.hp) + "/" + str("%2.f" % pc.max_hp)
+		$VBox/C1/A/Money.text = str(pc.money)
+		$VBox/C1/A/XP.text = str("%2.f" % [active_gun.xp if active_gun else -1.0]) + "/" + str("%2.f" % [active_gun.max_xp if active_gun else -1.0])
+		$VBox/C1/A/WeaponCooldown.text = str("%2.2f" % active_gun.cd.time_left) if active_gun != null else "-"
 
-		$VBox/HBox/C1/A/Velocity.text = str("%4.f" % pc.velocity.x) + "," + str("%4.f" % pc.velocity.y)
-		$VBox/HBox/C1/A/Speed.text = str("%4.f" % mm.speed.x) + "," + str("%4.f" % mm.speed.y)
+		$VBox/C1/A/Velocity.text = str("%4.f" % pc.velocity.x) + "," + str("%4.f" % pc.velocity.y)
+		$VBox/C1/A/Speed.text = str("%4.f" % mm.speed.x) + "," + str("%4.f" % mm.speed.y)
 		var fan_vel: Vector2 = mm.get_applied_wind()
-		$VBox/HBox/C1/A/FanVelocity.text = str("%4.f" % fan_vel.x) + "," + str("%4.f" % fan_vel.y)
+		$VBox/C1/A/FanVelocity.text = str("%4.f" % fan_vel.x) + "," + str("%4.f" % fan_vel.y)
 		var total_vel: Vector2 = pc.get_real_velocity() #what the player actually moved at last tick: own + fan, after collisions
-		$VBox/HBox/C1/A/TotalVelocity.text = str("%4.f" % total_vel.x) + "," + str("%4.f" % total_vel.y)
-		$VBox/HBox/C1/A/Gravity.text = str("%.f" % pc.mm.gravity)
-		$VBox/HBox/C1/A/Pos.text = str("%4.2f" % pc.global_position.x) + "," + str("%4.2f" % pc.global_position.y)
-		$VBox/HBox/C1/A/Animation.text = str(pc.get_node("AnimationPlayer").current_animation)
-		$VBox/HBox/C1/A/State.text = str(pc.get_node("MovementManager").current_state.name)
+		$VBox/C1/A/TotalVelocity.text = str("%4.f" % total_vel.x) + "," + str("%4.f" % total_vel.y)
+		$VBox/C1/A/Gravity.text = str("%.f" % pc.mm.gravity)
+		$VBox/C1/A/Pos.text = str("%4.2f" % pc.global_position.x) + "," + str("%4.2f" % pc.global_position.y)
+		$VBox/C1/A/Animation.text = str(pc.get_node("AnimationPlayer").current_animation)
+		$VBox/C1/A/State.text = str(pc.get_node("MovementManager").current_state.name)
 
 		$VBox/C1/A/MoveDir.text = str("%4.1f" % pc.move_dir.x) + "," + str("%4.1f" % pc.move_dir.y)
 		$VBox/C1/A/LookDir.text = str("%4d" % pc.look_dir.x) + "," + str("%4d" % pc.look_dir.y)
