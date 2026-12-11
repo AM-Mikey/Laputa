@@ -1,11 +1,5 @@
 [gd_resource type="AudioBusLayout" format=3 uid="uid://d4hnruomcaxe6"]
 
-[sub_resource type="AudioEffectLowPassFilter" id="AudioEffectLowPassFilter_j3pel"]
-resource_name = "LowPassFilter"
-cutoff_hz = 20500.0
-resonance = 0.7
-db = 1
-
 [sub_resource type="AudioEffectReverb" id="AudioEffectReverb_j3pel"]
 resource_name = "Reverb"
 predelay_msec = 20.0
@@ -15,14 +9,14 @@ damping = 1.0
 hipass = 0.025
 wet = 0.0
 
-[sub_resource type="AudioEffectAmplify" id="AudioEffectAmplify_j3pel"]
-resource_name = "Amplify"
-
-[sub_resource type="AudioEffectLowPassFilter" id="AudioEffectLowPassFilter_g28q7"]
+[sub_resource type="AudioEffectLowPassFilter" id="AudioEffectLowPassFilter_j3pel"]
 resource_name = "LowPassFilter"
 cutoff_hz = 20500.0
 resonance = 0.7
 db = 1
+
+[sub_resource type="AudioEffectAmplify" id="AudioEffectAmplify_j3pel"]
+resource_name = "Amplify"
 
 [sub_resource type="AudioEffectReverb" id="AudioEffectReverb_g28q7"]
 resource_name = "Reverb"
@@ -32,6 +26,12 @@ room_size = 0.2
 damping = 1.0
 hipass = 0.025
 wet = 0.0
+
+[sub_resource type="AudioEffectLowPassFilter" id="AudioEffectLowPassFilter_g28q7"]
+resource_name = "LowPassFilter"
+cutoff_hz = 20500.0
+resonance = 0.7
+db = 1
 
 [sub_resource type="AudioEffectAmplify" id="AudioEffectAmplify_g28q7"]
 resource_name = "Amplify"
