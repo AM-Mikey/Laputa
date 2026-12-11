@@ -11,6 +11,7 @@ func _ready():
 	max_ammo = 0
 	max_level = 3
 	xp_loss_multiplier = 15
+	max_unlocked_level = 3
 	set_level(level)
 
 func _set_level(val: int) -> void:

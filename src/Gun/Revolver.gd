@@ -9,7 +9,7 @@ func _ready(): #since preload, this happens on game start
 	automatic = false
 	max_ammo = 0
 	max_level = 3
-	max_unlocked_level = 2
+	max_unlocked_level = 3
 	xp_loss_multiplier = 15
 	set_level(level)
 
