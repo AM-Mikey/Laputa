@@ -60,7 +60,10 @@ func fire(_type):
 				ammo -= 1
 			pc.emit_signal("guns_updated", pc.get_node("GunManager/Guns").get_children(), "fire")
 			am.play(sfx)
-			pc.velocity += (pc.shoot_dir * -1) * recoil
+			var recoil_dir = -pc.shoot_dir
+			if pc.is_on_floor():
+				recoil_dir.y = min(recoil_dir.y, 0.0)
+			pc.velocity += recoil_dir * recoil
 			activate()
 		else:
 			print("out of ammo")

@@ -156,8 +156,11 @@ func enter_run(_last_state):
 	self_knockback = true
 	speed = Vector2(100, 100)
 	$AnimationPlayer.play("Run")
+	$Hitbox/CollisionShape2D.disabled = true
+	$Hitbox/Run.disabled = false
 	$WallRight.enabled = true
 	$WallLeft.enabled = true
+
 
 func do_run(_delta):
 	var ahead := _wall_ray(move_dir)

@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://dutiad4j22gxd" path="res://src/Actor/Enemy/Stalagtite.gd" id="3"]
 
 [sub_resource type="RectangleShape2D" id="1"]
-size = Vector2(14, 16)
+size = Vector2(13, 16)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pbcgp"]
 radius = 4.0
@@ -13,8 +13,11 @@ height = 14.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_njk2w"]
 size = Vector2(14, 14)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_n2kuq"]
-size = Vector2(14, 8)
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_b0s3x"]
+points = PackedVector2Array(-7, -16, -7, -12, 0, -2, 7, -12, 7, -16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w2qjp"]
+size = Vector2(11, 7)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o0pis"]
 size = Vector2(14, 16)
@@ -166,8 +169,13 @@ collision_layer = 262144
 collision_mask = 196608
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1725023784]
-position = Vector2(0, -4)
-shape = SubResource("RectangleShape2D_n2kuq")
+shape = SubResource("ConvexPolygonShape2D_b0s3x")
+debug_color = Color(1, 0, 0, 0.235294)
+
+[node name="Run" type="CollisionShape2D" parent="Hitbox" unique_id=260029598]
+position = Vector2(-1.5, -3.5)
+shape = SubResource("RectangleShape2D_w2qjp")
+disabled = true
 debug_color = Color(1, 0, 0, 0.235294)
 
 [node name="Standable" type="CharacterBody2D" parent="." unique_id=2084552391]

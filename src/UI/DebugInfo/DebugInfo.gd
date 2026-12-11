@@ -35,10 +35,10 @@ func _physics_process(_delta):
 			active_gun = pc.guns.get_child(0)
 
 
-		$VBox/C1/A/HP.text = str("%2.f" % pc.hp) + "/" + str("%2.f" % pc.max_hp)
-		$VBox/C1/A/Money.text = str(pc.money)
-		$VBox/C1/A/XP.text = str("%2.f" % active_gun.xp) + "/" + str("%2.f" % active_gun.max_xp)
-		$VBox/C1/A/WeaponCooldown.text = str("%2.2f" % active_gun.cd.time_left) if active_gun != null else "-"
+		$VBox/HBox/C1/A/HP.text = str("%2.f" % pc.hp) + "/" + str("%2.f" % pc.max_hp)
+		$VBox/HBox/C1/A/Money.text = str(pc.money)
+		$VBox/HBox/C1/A/XP.text = str("%2.f" % [active_gun.xp if active_gun else -1.0]) + "/" + str("%2.f" % [active_gun.max_xp if active_gun else -1.0])
+		$VBox/HBox/C1/A/WeaponCooldown.text = str("%2.2f" % active_gun.cd.time_left) if active_gun != null else "-"
 
 		$VBox/HBox/C1/A/Velocity.text = str("%4.f" % pc.velocity.x) + "," + str("%4.f" % pc.velocity.y)
 		$VBox/HBox/C1/A/Speed.text = str("%4.f" % mm.speed.x) + "," + str("%4.f" % mm.speed.y)
