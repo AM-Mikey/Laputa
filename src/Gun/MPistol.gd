@@ -59,7 +59,7 @@ func _set_level(val: int) -> void:
 			manual_burst_shot = 4
 
 func fire(type):
-	if type == "automatic":
+	if type == "alternate":
 		if !manual_shooting && cd.time_left <= 0.0 && $ManualTimer.time_left <= 0.0:
 			if max_ammo == 0 || ammo != 0:
 				if max_ammo != 0:

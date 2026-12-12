@@ -205,6 +205,41 @@ focus_neighbor_right = NodePath("../../../../../Settings/JumpOnHold")
 toggle_mode = true
 text = "A"
 
+[node name="fire_alternate" type="Control" parent="Margin/HBox/Controls/Scroll/ActionSelections" unique_id=268609131]
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Panel" type="Panel" parent="Margin/HBox/Controls/Scroll/ActionSelections/fire_alternate" unique_id=1642800679]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 0
+offset_top = 3.0
+offset_right = 134.0
+offset_bottom = 23.0
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/panel = ExtResource("3_enb1l")
+
+[node name="Label" type="Label" parent="Margin/HBox/Controls/Scroll/ActionSelections/fire_alternate/Panel" unique_id=1950852958]
+layout_mode = 0
+offset_left = 56.0
+offset_right = 131.0
+offset_bottom = 20.0
+theme_override_colors/font_color = Color(0.843137, 0.682353, 0.533333, 1)
+theme_override_colors/font_shadow_color = Color(0.5176471, 0.25490198, 0.13333334, 1)
+theme_override_constants/shadow_outline_size = 0
+theme_override_fonts/font = ExtResource("3_vje3i")
+text = "Fire Alternate"
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Margin/HBox/Controls/Scroll/ActionSelections/fire_alternate" unique_id=1456829655]
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 23.0
+focus_neighbor_right = NodePath("../../../../../Settings/JumpOnHold")
+toggle_mode = true
+text = "A"
+
 [node name="move_left" type="Control" parent="Margin/HBox/Controls/Scroll/ActionSelections" unique_id=1634846049]
 custom_minimum_size = Vector2(0, 22)
 layout_mode = 2

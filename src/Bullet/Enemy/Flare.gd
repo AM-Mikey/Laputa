@@ -44,7 +44,8 @@ func create_flare_trail():
 func play_sound(sfx_name: String, volume_db: float = 0.0, pitch: float = 1.0):
 	if state == "explode": return
 	var sfx = am.play(sfx_name, self, null, volume_db)
-	sfx.pitch_scale = pitch
+	if sfx:
+		sfx.pitch_scale = pitch
 
 func explode():
 	if state != "explode":
