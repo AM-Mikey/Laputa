@@ -1,18 +1,38 @@
 [gd_scene format=3 uid="uid://bopnpt1we4pha"]
 
-[ext_resource type="Script" path="res://src/UI/BossHealthBar.gd" id="1_qm20l"]
+[ext_resource type="Script" uid="uid://cx3t4bu5jj46x" path="res://src/UI/BossHealthBar.gd" id="1_qm20l"]
 [ext_resource type="Texture2D" uid="uid://c0cvxrrh0rf6w" path="res://assets/UI/BossBar/BossBar.png" id="2_ia1sf"]
 [ext_resource type="Texture2D" uid="uid://qir1qos0nnsy" path="res://assets/UI/BossBar/BossBarProgressLost.png" id="3_3vpsn"]
 [ext_resource type="Texture2D" uid="uid://bkb72wfsoptor" path="res://assets/UI/BossBar/BossBarProgress.png" id="4_6xvhx"]
 [ext_resource type="Texture2D" uid="uid://8rbifw24v4kf" path="res://assets/UI/BossBar/BossBarProgressCap.png" id="5_cap"]
-[ext_resource type="Texture2D" uid="uid://cv8gfwapq7xax" path="res://assets/UI/BossBar/BossBarNameFont.png" id="5_l4n0h"]
+[ext_resource type="FontFile" uid="uid://c5ypxmms3w0vo" path="res://assets/UI/Font/LittleBad.ttf" id="5_little_bad"]
 [ext_resource type="Texture2D" uid="uid://dvce74drt35ss" path="res://assets/UI/BossBar/BossBarTop.png" id="6_bar_top"]
 [ext_resource type="Texture2D" uid="uid://dpsbt4s86jo7h" path="res://assets/UI/BossBar/BossBarNameBack.png" id="7_cxw8e"]
+[ext_resource type="Texture2D" uid="uid://cv8gfwapq7xax" path="res://assets/UI/BossBar/BossBarNameFont.png" id="8_flip_art"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_8cgsu"]
-atlas = ExtResource("5_l4n0h")
-region = Rect2(7, 0, 6, 8)
+[sub_resource type="AtlasTexture" id="AtlasTexture_flip_first"]
+atlas = ExtResource("8_flip_art")
+region = Rect2(84, 9, 6, 8)
 filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_flip_second"]
+atlas = ExtResource("8_flip_art")
+region = Rect2(91, 9, 6, 8)
+filter_clip = true
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_letter_flip"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_flip_first")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_flip_second")
+}],
+"loop": false,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3vpsn"]
 atlas = ExtResource("5_cap")
@@ -71,13 +91,38 @@ patch_margin_right = 9
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[node name="BossBarNameLetter" type="TextureRect" parent="MainBar/BarTopNineRect/BossBarNameBack" unique_id=1453218455]
+[node name="NameLetters" type="HBoxContainer" parent="MainBar/BarTopNineRect/BossBarNameBack" unique_id=984352463]
 layout_mode = 0
 offset_left = 1.0
-offset_top = 2.0
-offset_right = 7.0
-offset_bottom = 10.0
-texture = SubResource("AtlasTexture_8cgsu")
+offset_right = 16.000004
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="BossBarNameLetter" type="Label" parent="MainBar/BarTopNineRect/BossBarNameBack/NameLetters" unique_id=1453218455]
+custom_minimum_size = Vector2(7, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.043, 0.051, 0.106, 1)
+theme_override_fonts/font = ExtResource("5_little_bad")
+theme_override_font_sizes/font_size = 8
+text = "B"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LetterFlip" type="AnimatedSprite2D" parent="MainBar/BarTopNineRect/BossBarNameBack/NameLetters/BossBarNameLetter" unique_id=765331943]
+visible = false
+position = Vector2(3, 4)
+sprite_frames = SubResource("SpriteFrames_letter_flip")
+
+[node name="BossBarNameLetter2" type="Label" parent="MainBar/BarTopNineRect/BossBarNameBack/NameLetters" unique_id=678608199]
+custom_minimum_size = Vector2(7, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.043, 0.051, 0.106, 1)
+theme_override_fonts/font = ExtResource("5_little_bad")
+theme_override_font_sizes/font_size = 8
+text = "A"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Control" type="Control" parent="MainBar" unique_id=1372283391]
 visible = false
