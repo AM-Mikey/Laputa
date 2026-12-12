@@ -61,7 +61,7 @@ _data = {
 
 [node name="GLauncher1" type="CharacterBody2D" unique_id=1056908659]
 collision_layer = 64
-collision_mask = 552
+collision_mask = 40
 script = ExtResource("3")
 damage = 2.0
 camera_recoil_distance = 5.0

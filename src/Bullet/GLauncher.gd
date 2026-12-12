@@ -33,6 +33,9 @@ func setup():
 	else:
 		$AnimationPlayer.play("FlipRight")
 
+	await get_tree().create_timer(0.1).timeout
+	set_collision_mask_value(10, true)
+
 
 func _on_physics_process(delta):
 	if exploded: return
