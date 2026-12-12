@@ -41,6 +41,6 @@ func _on_AnimationPlayer_animation_finished(anim_name):
 		"FloatOut":
 			inp.can_act = previous_can_act
 			queue_free()
-
-func _resolution_scale_changed(resolution_scale):
-	set_deferred("size", get_tree().get_root().size / resolution_scale)
+			
+func _resolution_scale_changed(scale: float):
+	set_deferred("size", get_tree().get_root().size / vs.menu_resolution_scale)

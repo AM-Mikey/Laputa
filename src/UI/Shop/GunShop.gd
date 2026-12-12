@@ -42,7 +42,7 @@ func _ready():
 	_update_money()
 	%GunsTabButton.grab_focus()
 	vs.scale_changed.connect(_resolution_scale_changed)
-	_resolution_scale_changed(vs.resolution_scale)
+	_resolution_scale_changed(vs.menu_resolution_scale)
 	f.db().busy = true
 
 # TODO: remove in the future
@@ -378,7 +378,7 @@ func _on_BuildButton_pressed():
 	am.play_interrupt("get_item")
 	var got_gun = GOT_GUN.instantiate()
 	got_gun.assign_gun(gun)
-	w.ui.add_child(got_gun)
+	w.ml.add_child(got_gun)
 
 	shop.build_blueprint()
 	%BlueprintBox.grab_focus()
@@ -462,7 +462,7 @@ func _on_RebuildButton_pressed():
 	am.play_interrupt("get_item")
 	var got_gun = GOT_GUN.instantiate()
 	got_gun.assign_gun(gun)
-	w.ui.add_child(got_gun)
+	w.ml.add_child(got_gun)
 
 	shop.build_blueprint()
 	%BlueprintBox.grab_focus()
@@ -491,8 +491,8 @@ func _on_RebuildTabButton_focus_entered():
 	%TabContainer.current_tab = 3
 	_show_tab_hint("rebuild")
 
-func _resolution_scale_changed(resolution_scale: float):
-	set_deferred("size", Vector2(get_tree().root.size) / resolution_scale)
+func _resolution_scale_changed(_resolution_scale: float):
+	set_deferred("size", Vector2(get_tree().root.size) / vs.menu_resolution_scale)
 	
 ### HELPERS ###
 func _update_money():

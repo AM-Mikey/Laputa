@@ -69,7 +69,7 @@ func activate(player: Player):
 			popup_gun = owned_gun
 		var got_gun = GOT_GUN.instantiate()
 		got_gun.assign_gun(popup_gun)
-		w.ui.add_child(got_gun)
+		w.ml.add_child(got_gun)
 		return got_gun
 	else:
 		printerr("ERROR: INVALID GUN: ", gun_name)
