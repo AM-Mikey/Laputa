@@ -208,7 +208,7 @@ func parse_command(string, command_is_first):
 		"gun_shop":
 			var gun_shop = GUN_SHOP.instantiate()
 			await get_tree().create_timer(0.5).timeout #wait a brief period before opening the gun shop menu so that our dialog finishes properly
-			w.ui.add_child(gun_shop)
+			w.ml.add_child(gun_shop)
 
 
 ### COMMANDS ###

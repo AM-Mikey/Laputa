@@ -193,8 +193,8 @@ _data = {
 }
 
 [node name="GotItem" type="MarginContainer" unique_id=309332791]
-offset_right = 480.0
-offset_bottom = 270.0
+offset_right = 960.0
+offset_bottom = 540.0
 theme = ExtResource("1_81yb6")
 theme_override_constants/margin_left = 32
 theme_override_constants/margin_top = 32
@@ -207,7 +207,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 
 [node name="Control" type="Control" parent="VBoxItem" unique_id=727631205]
-custom_minimum_size = Vector2(0, 32)
+custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 
 [node name="ItemTitle" type="RichTextLabel" parent="VBoxItem" unique_id=85711888]
