@@ -12,6 +12,7 @@ var touched_floor = false
 
 var calc_velocity: = Vector2.ZERO
 var exploded: = false
+var explode_processed: = []
 
 
 @onready var pc = f.pc()
@@ -207,13 +208,13 @@ func _on_CollisionDetector_body_entered(body):
 func _on_CollisionDetector_area_entered(area): #shadows
 	#enemyhurt
 	if area.get_collision_layer_value(18):
-		if $BounceGraceTimer.time_left <= 0.0:
+		if $BounceGraceTimer.time_left <= 0.0 && calc_velocity.length() > minimum_speed:
 			if blocked_by_armor_on_path(): return
-			var blood_dir = get_blood_dir(area.get_parent())
-			if not touched_floor:
-				area.get_parent().hit(damage, blood_dir, $PlayerCollisionDetector, blood_dir, knockback_strength)
-			else:
-				area.get_parent().hit(int(damage/2.0), blood_dir, $PlayerCollisionDetector, blood_dir, knockback_strength)
+			#var blood_dir = get_blood_dir(area.get_parent())
+			#if not touched_floor:
+				#area.get_parent().hit(damage, blood_dir, $PlayerCollisionDetector, blood_dir, knockback_strength)
+			#else:
+				#area.get_parent().hit(int(damage/2.0), blood_dir, $PlayerCollisionDetector, blood_dir, knockback_strength)
 			explode()
 	if area.get_collision_layer_value(9):
 		var area_main = area.get_parent()
@@ -228,24 +229,23 @@ func _on_CollisionDetector_area_entered(area): #shadows
 func _on_Timer_timeout():
 	explode()
 
-func _on_ExplosionDetector_body_entered(body):
-	#breakable
-	if body.get_collision_layer_value(9):
-		if !is_world_blocking(body):
-			body.on_break(break_method)
-
-func _on_ExplosionDetector_area_entered(area):
+func _on_ExplosionDetector_area_entered(area):#
+	var area_main = area.get_parent()
+	if area_main in explode_processed: return
 	#playerhurt
 	if area.get_collision_layer_value(17):
+		explode_processed.append(area_main)
 		if !is_world_blocking(area):
-			var knockback_direction = Vector2(sign(area.get_parent().global_position.x - global_position.x), 0)
-			area.get_parent().hit(int(damage), knockback_direction, $ExplosionDetector)
+			var knockback_direction = Vector2(sign(area_main.global_position.x - global_position.x), 0)
+			area_main.hit(int(damage), knockback_direction, $ExplosionDetector)
 	#enemyhurt
 	elif area.get_collision_layer_value(18):
+		explode_processed.append(area_main)
 		if !is_world_blocking(area):
-			var blood_dir = get_blood_dir(area.get_parent())
-			area.get_parent().hit(int(damage), blood_dir, $ExplosionDetector, blood_dir, knockback_strength)
+			var blood_dir = get_blood_dir(area_main)
+			area_main.hit(int(damage), blood_dir, $ExplosionDetector, blood_dir, knockback_strength)
 	#breakable
 	elif area.get_collision_layer_value(9):
+		explode_processed.append(area_main)
 		if area != $PlayerCollisionDetector and !is_world_blocking(area):
-			area.get_parent().on_break(break_method)
+			area_main.on_break(break_method)
