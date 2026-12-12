@@ -118,8 +118,6 @@ tile_set = ExtResource("5_kiuv2")
 [node name="Spawns" type="Node2D" parent="." unique_id=1116492951]
 
 [node name="Door" type="MarginContainer" parent="Spawns" unique_id=1418959175 groups=["TriggerSpawns"] instance=ExtResource("7_xy46o")]
-overridden = Array[String](["door_index", "id", "level"])
-properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 custom_minimum_size = Vector2(8, 8)
@@ -142,11 +140,11 @@ properties = {
 "same_level": [false, 1, ""],
 "same_level_next_index": [0, 2, ""]
 }
+overridden = Array[String](["door_index", "id", "level"])
+properties_version = 1
 size_is_default = false
 
 [node name="Water" type="MarginContainer" parent="Spawns" unique_id=1239600405 groups=["TriggerSpawns"] instance=ExtResource("7_xy46o")]
-overridden = Array[String](["id"])
-properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 custom_minimum_size = Vector2(8, 8)
@@ -163,11 +161,11 @@ properties = {
 "id": [&"Water", 4, ""],
 "velocity_dropoff": [0.75, 3, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 size_is_default = false
 
 [node name="Door1" type="MarginContainer" parent="Spawns" unique_id=538452034 groups=["TriggerSpawns"] instance=ExtResource("7_xy46o")]
-overridden = Array[String](["id"])
-properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 custom_minimum_size = Vector2(8, 8)
@@ -190,11 +188,12 @@ properties = {
 "same_level": [false, 1, ""],
 "same_level_next_index": [0, 2, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 size_is_default = false
 
 [node name="Frog" type="Area2D" parent="Spawns" unique_id=1199277091 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
-overridden = Array[String](["difficulty", "id"])
-properties_version = 1
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2856, 2176)
@@ -215,18 +214,22 @@ properties = {
 "tongue_damage": [2.0, 3, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 
 [node name="LookVector" type="Area2D" parent="Spawns/Frog" unique_id=872564127 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("11_2cduu")]
+physics_interpolation_mode = 2
 position = Vector2(0, -7)
 collision_layer = 16384
 collision_mask = 0
 script = ExtResource("12_84byf")
 tag_name = "look"
-direction = Vector2(-1, -8.742278e-08)
+direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 movement_locked = true
 
 [node name="TongueRange" type="Area2D" parent="Spawns/Frog" unique_id=1432238783 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("13_1byb3")]
+physics_interpolation_mode = 2
 position = Vector2(-32, -8)
 collision_layer = 16384
 collision_mask = 0
@@ -235,14 +238,14 @@ tag_name = "tongue_range"
 lock_y = true
 
 [node name="VURect" type="Node2D" parent="Spawns/Frog" unique_id=688682803 groups=["Entities", "VURects", "VisualUtilities"] instance=ExtResource("15_v5rve")]
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 script = ExtResource("16_de1x1")
 tag_name = "player_detector"
 value = Rect2(-72, -64, 144, 112)
 
 [node name="Frog1" type="Area2D" parent="Spawns" unique_id=1382018302 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
-overridden = Array[String](["difficulty", "id"])
-properties_version = 1
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2648, 2144)
@@ -263,18 +266,22 @@ properties = {
 "tongue_damage": [2.0, 3, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 
 [node name="LookVector" type="Area2D" parent="Spawns/Frog1" unique_id=415843793 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("11_2cduu")]
+physics_interpolation_mode = 2
 position = Vector2(0, -7)
 collision_layer = 16384
 collision_mask = 0
 script = ExtResource("12_84byf")
 tag_name = "look"
-direction = Vector2(-1, -8.742278e-08)
+direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 movement_locked = true
 
 [node name="TongueRange" type="Area2D" parent="Spawns/Frog1" unique_id=2068254279 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("13_1byb3")]
+physics_interpolation_mode = 2
 position = Vector2(-32, -8)
 collision_layer = 16384
 collision_mask = 0
@@ -283,14 +290,13 @@ tag_name = "tongue_range"
 lock_y = true
 
 [node name="VURect" type="Node2D" parent="Spawns/Frog1" unique_id=266206508 groups=["Entities", "VURects", "VisualUtilities"] instance=ExtResource("15_v5rve")]
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 script = ExtResource("16_de1x1")
 tag_name = "player_detector"
 value = Rect2(-48, -48, 144, 112)
 
 [node name="Door2" type="MarginContainer" parent="Spawns" unique_id=1575083389 groups=["TriggerSpawns"] instance=ExtResource("7_xy46o")]
-overridden = Array[String](["door_index", "id", "level"])
-properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 custom_minimum_size = Vector2(8, 8)
@@ -313,11 +319,12 @@ properties = {
 "same_level": [false, 1, ""],
 "same_level_next_index": [0, 2, ""]
 }
+overridden = Array[String](["door_index", "id", "level"])
+properties_version = 1
 size_is_default = false
 
 [node name="BeetleCrawler" type="Area2D" parent="Spawns" unique_id=54430253 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
-overridden = Array[String](["id"])
-properties_version = 1
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2288, 2128)
@@ -335,8 +342,11 @@ properties = {
 "speed": [Vector2(150, 150), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 
 [node name="FlyVector" type="Area2D" parent="Spawns/BeetleCrawler" unique_id=745716248 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("11_2cduu")]
+physics_interpolation_mode = 2
 position = Vector2(0, -8)
 collision_layer = 16384
 collision_mask = 0
@@ -345,6 +355,7 @@ tag_name = "fly"
 movement_locked = true
 
 [node name="CrawlVector" type="Area2D" parent="Spawns/BeetleCrawler" unique_id=2126548652 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("11_2cduu")]
+physics_interpolation_mode = 2
 position = Vector2(0, -8)
 collision_layer = 16384
 collision_mask = 0
@@ -357,8 +368,7 @@ movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
 [node name="BeetleCrawler1" type="Area2D" parent="Spawns" unique_id=48515674 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
-overridden = Array[String](["id"])
-properties_version = 1
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2536, 2164)
@@ -376,8 +386,11 @@ properties = {
 "speed": [Vector2(150, 150), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 
 [node name="FlyVector" type="Area2D" parent="Spawns/BeetleCrawler1" unique_id=579301986 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("11_2cduu")]
+physics_interpolation_mode = 2
 position = Vector2(0, -8)
 collision_layer = 16384
 collision_mask = 0
@@ -387,6 +400,7 @@ direction = Vector2(-4.371139e-08, 1)
 movement_locked = true
 
 [node name="CrawlVector" type="Area2D" parent="Spawns/BeetleCrawler1" unique_id=24503428 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("11_2cduu")]
+physics_interpolation_mode = 2
 position = Vector2(0, -8)
 collision_layer = 16384
 collision_mask = 0
@@ -398,8 +412,7 @@ movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
 [node name="BeetleCrawler2" type="Area2D" parent="Spawns" unique_id=1634202272 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
-overridden = Array[String](["id"])
-properties_version = 1
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2616, 2240)
@@ -417,8 +430,11 @@ properties = {
 "speed": [Vector2(150, 150), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 
 [node name="FlyVector" type="Area2D" parent="Spawns/BeetleCrawler2" unique_id=1298306968 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("11_2cduu")]
+physics_interpolation_mode = 2
 position = Vector2(0, -8)
 collision_layer = 16384
 collision_mask = 0
@@ -428,20 +444,20 @@ direction = Vector2(-4.371139e-08, -1)
 movement_locked = true
 
 [node name="CrawlVector" type="Area2D" parent="Spawns/BeetleCrawler2" unique_id=352455954 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("11_2cduu")]
+physics_interpolation_mode = 2
 position = Vector2(0, -8)
 collision_layer = 16384
 collision_mask = 0
 script = ExtResource("12_84byf")
 arrow_length = 24.0
 tag_name = "crawl"
-direction = Vector2(-1, 8.742278e-08)
+direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
 [node name="BeetleCrawler3" type="Area2D" parent="Spawns" unique_id=956190798 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
-overridden = Array[String](["id"])
-properties_version = 1
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2760, 2228)
@@ -459,8 +475,11 @@ properties = {
 "speed": [Vector2(150, 150), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 
 [node name="FlyVector" type="Area2D" parent="Spawns/BeetleCrawler3" unique_id=1407424461 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("11_2cduu")]
+physics_interpolation_mode = 2
 position = Vector2(0, -8)
 collision_layer = 16384
 collision_mask = 0
@@ -470,20 +489,20 @@ direction = Vector2(-4.371139e-08, 1)
 movement_locked = true
 
 [node name="CrawlVector" type="Area2D" parent="Spawns/BeetleCrawler3" unique_id=2090356590 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("11_2cduu")]
+physics_interpolation_mode = 2
 position = Vector2(0, -8)
 collision_layer = 16384
 collision_mask = 0
 script = ExtResource("12_84byf")
 arrow_length = 24.0
 tag_name = "crawl"
-direction = Vector2(-1, -8.742278e-08)
+direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
 [node name="Fish" type="Area2D" parent="Spawns" unique_id=1394434048 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
-overridden = Array[String](["id"])
-properties_version = 1
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2352, 2472)
@@ -503,8 +522,11 @@ properties = {
 "swim_dir_x": [-1, 2, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 
 [node name="WaypointJump" type="Area2D" parent="Spawns/Fish" unique_id=1524473368 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("13_1byb3")]
+physics_interpolation_mode = 2
 position = Vector2(0, -112)
 collision_layer = 16384
 collision_mask = 0
@@ -513,6 +535,7 @@ tag_name = "jump"
 lock_x = true
 
 [node name="WaypointGlobalSpawnLeft" type="Area2D" parent="Spawns/Fish" unique_id=669830458 groups=["EditorEntities", "Entities", "VisualUtilities", "WaypointGlobalSpawns"] instance=ExtResource("17_2cduu")]
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(-64, -8)
 collision_layer = 16384
@@ -522,6 +545,7 @@ tag_name = "left"
 lock_y = true
 
 [node name="WaypointGlobalSpawnRight" type="Area2D" parent="Spawns/Fish" unique_id=331105630 groups=["EditorEntities", "Entities", "VisualUtilities", "WaypointGlobalSpawns"] instance=ExtResource("17_2cduu")]
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 position = Vector2(64, -8)
 collision_layer = 16384
@@ -531,8 +555,7 @@ tag_name = "right"
 lock_y = true
 
 [node name="Fish1" type="Area2D" parent="Spawns" unique_id=598416884 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
-overridden = Array[String](["id"])
-properties_version = 1
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2296, 2480)
@@ -552,8 +575,11 @@ properties = {
 "swim_dir_x": [-1, 2, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 
 [node name="WaypointJump" type="Area2D" parent="Spawns/Fish1" unique_id=1039741893 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("13_1byb3")]
+physics_interpolation_mode = 2
 position = Vector2(0, -94)
 collision_layer = 16384
 collision_mask = 0
@@ -562,6 +588,7 @@ tag_name = "jump"
 lock_x = true
 
 [node name="WaypointGlobalSpawnLeft" type="Area2D" parent="Spawns/Fish1" unique_id=931774544 groups=["EditorEntities", "Entities", "VisualUtilities", "WaypointGlobalSpawns"] instance=ExtResource("17_2cduu")]
+physics_interpolation_mode = 2
 modulate = Color(0, 0.502, 1, 1)
 position = Vector2(-64, -8)
 collision_layer = 16384
@@ -571,6 +598,7 @@ tag_name = "left"
 lock_y = true
 
 [node name="WaypointGlobalSpawnRight" type="Area2D" parent="Spawns/Fish1" unique_id=1841061080 groups=["EditorEntities", "Entities", "VisualUtilities", "WaypointGlobalSpawns"] instance=ExtResource("17_2cduu")]
+physics_interpolation_mode = 2
 modulate = Color(0, 0.502, 1, 1)
 position = Vector2(64, -8)
 collision_layer = 16384
@@ -580,8 +608,7 @@ tag_name = "right"
 lock_y = true
 
 [node name="Fish2" type="Area2D" parent="Spawns" unique_id=1488172197 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
-overridden = Array[String](["id"])
-properties_version = 1
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2504, 2480)
@@ -601,8 +628,11 @@ properties = {
 "swim_dir_x": [-1, 2, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 
 [node name="WaypointJump" type="Area2D" parent="Spawns/Fish2" unique_id=870123070 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("13_1byb3")]
+physics_interpolation_mode = 2
 position = Vector2(0, -94)
 collision_layer = 16384
 collision_mask = 0
@@ -611,6 +641,7 @@ tag_name = "jump"
 lock_x = true
 
 [node name="WaypointGlobalSpawnLeft" type="Area2D" parent="Spawns/Fish2" unique_id=1143480539 groups=["EditorEntities", "Entities", "VisualUtilities", "WaypointGlobalSpawns"] instance=ExtResource("17_2cduu")]
+physics_interpolation_mode = 2
 modulate = Color(0, 0.502, 1, 1)
 position = Vector2(-64, -8)
 collision_layer = 16384
@@ -620,6 +651,7 @@ tag_name = "left"
 lock_y = true
 
 [node name="WaypointGlobalSpawnRight" type="Area2D" parent="Spawns/Fish2" unique_id=106505421 groups=["EditorEntities", "Entities", "VisualUtilities", "WaypointGlobalSpawns"] instance=ExtResource("17_2cduu")]
+physics_interpolation_mode = 2
 modulate = Color(0, 0.502, 1, 1)
 position = Vector2(64, -8)
 collision_layer = 16384
@@ -629,8 +661,7 @@ tag_name = "right"
 lock_y = true
 
 [node name="Frog2" type="Area2D" parent="Spawns" unique_id=1587390539 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
-overridden = Array[String](["difficulty", "id"])
-properties_version = 1
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2424, 2432)
@@ -651,8 +682,11 @@ properties = {
 "tongue_damage": [2.0, 3, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 
 [node name="LookVector" type="Area2D" parent="Spawns/Frog2" unique_id=1440594895 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("11_2cduu")]
+physics_interpolation_mode = 2
 position = Vector2(0, -7)
 collision_layer = 16384
 collision_mask = 0
@@ -662,6 +696,7 @@ snap_degrees = 180.0
 movement_locked = true
 
 [node name="TongueRange" type="Area2D" parent="Spawns/Frog2" unique_id=1908310879 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("13_1byb3")]
+physics_interpolation_mode = 2
 position = Vector2(-32, -8)
 collision_layer = 16384
 collision_mask = 0
@@ -670,13 +705,13 @@ tag_name = "tongue_range"
 lock_y = true
 
 [node name="VURect" type="Node2D" parent="Spawns/Frog2" unique_id=389610336 groups=["Entities", "VURects", "VisualUtilities"] instance=ExtResource("15_v5rve")]
+physics_interpolation_mode = 2
 script = ExtResource("16_de1x1")
 tag_name = "player_detector"
 value = Rect2(-72, -64, 144, 112)
 
 [node name="Frog3" type="Area2D" parent="Spawns" unique_id=1172821233 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
-overridden = Array[String](["difficulty", "id"])
-properties_version = 1
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2184, 2448)
@@ -697,8 +732,11 @@ properties = {
 "tongue_damage": [2.0, 3, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 
 [node name="LookVector" type="Area2D" parent="Spawns/Frog3" unique_id=419820950 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("11_2cduu")]
+physics_interpolation_mode = 2
 position = Vector2(0, -7)
 collision_layer = 16384
 collision_mask = 0
@@ -708,6 +746,7 @@ snap_degrees = 180.0
 movement_locked = true
 
 [node name="TongueRange" type="Area2D" parent="Spawns/Frog3" unique_id=1825366035 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("13_1byb3")]
+physics_interpolation_mode = 2
 position = Vector2(-32, -8)
 collision_layer = 16384
 collision_mask = 0
@@ -716,14 +755,13 @@ tag_name = "tongue_range"
 lock_y = true
 
 [node name="VURect" type="Node2D" parent="Spawns/Frog3" unique_id=776457096 groups=["Entities", "VURects", "VisualUtilities"] instance=ExtResource("15_v5rve")]
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 script = ExtResource("16_de1x1")
 tag_name = "player_detector"
 value = Rect2(-72, -64, 144, 112)
 
 [node name="Door3" type="MarginContainer" parent="Spawns" unique_id=1354742007 groups=["TriggerSpawns"] instance=ExtResource("7_xy46o")]
-overridden = Array[String](["door_index", "id", "level"])
-properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 custom_minimum_size = Vector2(8, 8)
@@ -746,11 +784,12 @@ properties = {
 "same_level": [false, 1, ""],
 "same_level_next_index": [0, 2, ""]
 }
+overridden = Array[String](["door_index", "id", "level"])
+properties_version = 1
 size_is_default = false
 
 [node name="Lantern" type="Area2D" parent="Spawns" unique_id=1449282698 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
-overridden = Array[String](["id"])
-properties_version = 1
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2208, 2192)
@@ -764,10 +803,11 @@ properties = {
 "id": [&"Lantern", 4, ""],
 "style": [0, 2, ""]
 }
-
-[node name="HealthRefill" type="Area2D" parent="Spawns" unique_id=505321440 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="HealthRefill" type="Area2D" parent="Spawns" unique_id=505321440 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2176, 2192)
@@ -780,10 +820,11 @@ properties = {
 "editor_hidden": [false, 1, ""],
 "id": [&"HealthRefill", 4, ""]
 }
-
-[node name="BeetleCrawler4" type="Area2D" parent="Spawns" unique_id=1089939900 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="BeetleCrawler4" type="Area2D" parent="Spawns" unique_id=1089939900 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2248, 2208)
@@ -801,8 +842,11 @@ properties = {
 "speed": [Vector2(150, 150), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 
 [node name="FlyVector" type="Area2D" parent="Spawns/BeetleCrawler4" unique_id=343375035 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("11_2cduu")]
+physics_interpolation_mode = 2
 position = Vector2(0, -8)
 collision_layer = 16384
 collision_mask = 0
@@ -812,6 +856,7 @@ direction = Vector2(-4.371139e-08, -1)
 movement_locked = true
 
 [node name="CrawlVector" type="Area2D" parent="Spawns/BeetleCrawler4" unique_id=836550162 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("11_2cduu")]
+physics_interpolation_mode = 2
 position = Vector2(0, -8)
 collision_layer = 16384
 collision_mask = 0
@@ -823,8 +868,7 @@ movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
 [node name="Stalagtite" type="Area2D" parent="Spawns" unique_id=1258105028 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
-overridden = Array[String](["id"])
-properties_version = 1
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(1912, 2664)
@@ -843,10 +887,11 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Stalagtite1" type="Area2D" parent="Spawns" unique_id=1370365822 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Stalagtite1" type="Area2D" parent="Spawns" unique_id=1370365822 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2088, 2664)
 collision_layer = 16384
@@ -864,10 +909,11 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Stalagtite2" type="Area2D" parent="Spawns" unique_id=1565576444 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Stalagtite2" type="Area2D" parent="Spawns" unique_id=1565576444 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2136, 2648)
@@ -886,10 +932,11 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="BeetleCrawler5" type="Area2D" parent="Spawns" unique_id=685900677 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="BeetleCrawler5" type="Area2D" parent="Spawns" unique_id=685900677 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(1616, 2376)
@@ -907,8 +954,11 @@ properties = {
 "speed": [Vector2(150, 150), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 
 [node name="FlyVector" type="Area2D" parent="Spawns/BeetleCrawler5" unique_id=1401800123 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("11_2cduu")]
+physics_interpolation_mode = 2
 position = Vector2(0, -8)
 collision_layer = 16384
 collision_mask = 0
@@ -917,6 +967,7 @@ tag_name = "fly"
 movement_locked = true
 
 [node name="CrawlVector" type="Area2D" parent="Spawns/BeetleCrawler5" unique_id=1845976570 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("11_2cduu")]
+physics_interpolation_mode = 2
 position = Vector2(0, -8)
 collision_layer = 16384
 collision_mask = 0
@@ -929,8 +980,7 @@ movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
 [node name="BeetleCrawler6" type="Area2D" parent="Spawns" unique_id=23523086 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
-overridden = Array[String](["id"])
-properties_version = 1
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(1616, 2240)
@@ -948,8 +998,11 @@ properties = {
 "speed": [Vector2(150, 150), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 
 [node name="FlyVector" type="Area2D" parent="Spawns/BeetleCrawler6" unique_id=198890899 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("11_2cduu")]
+physics_interpolation_mode = 2
 position = Vector2(0, -8)
 collision_layer = 16384
 collision_mask = 0
@@ -958,6 +1011,7 @@ tag_name = "fly"
 movement_locked = true
 
 [node name="CrawlVector" type="Area2D" parent="Spawns/BeetleCrawler6" unique_id=924660132 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("11_2cduu")]
+physics_interpolation_mode = 2
 position = Vector2(0, -8)
 collision_layer = 16384
 collision_mask = 0
@@ -970,8 +1024,7 @@ movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
 [node name="BreakBlock" type="Area2D" parent="Spawns" unique_id=147389068 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
-overridden = Array[String](["id"])
-properties_version = 1
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(1488, 2016)
@@ -988,10 +1041,11 @@ properties = {
 "has_gravity": [true, 1, ""],
 "id": [&"BreakBlock6", 4, ""]
 }
-
-[node name="BreakBlock1" type="Area2D" parent="Spawns" unique_id=193192818 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="BreakBlock1" type="Area2D" parent="Spawns" unique_id=193192818 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(1472, 2000)
@@ -1008,10 +1062,11 @@ properties = {
 "has_gravity": [true, 1, ""],
 "id": [&"BreakBlock7", 4, ""]
 }
-
-[node name="BreakBlock2" type="Area2D" parent="Spawns" unique_id=891715864 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="BreakBlock2" type="Area2D" parent="Spawns" unique_id=891715864 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(1488, 2000)
@@ -1028,10 +1083,11 @@ properties = {
 "has_gravity": [true, 1, ""],
 "id": [&"BreakBlock8", 4, ""]
 }
-
-[node name="BreakBlock3" type="Area2D" parent="Spawns" unique_id=315078239 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="BreakBlock3" type="Area2D" parent="Spawns" unique_id=315078239 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(1472, 1984)
@@ -1048,10 +1104,11 @@ properties = {
 "has_gravity": [true, 1, ""],
 "id": [&"BreakBlock9", 4, ""]
 }
-
-[node name="BreakBlock4" type="Area2D" parent="Spawns" unique_id=1217692259 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="BreakBlock4" type="Area2D" parent="Spawns" unique_id=1217692259 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(1504, 2016)
@@ -1068,10 +1125,11 @@ properties = {
 "has_gravity": [true, 1, ""],
 "id": [&"BreakBlock10", 4, ""]
 }
-
-[node name="BreakBlock5" type="Area2D" parent="Spawns" unique_id=1598384968 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="BreakBlock5" type="Area2D" parent="Spawns" unique_id=1598384968 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(1472, 1968)
@@ -1088,10 +1146,11 @@ properties = {
 "has_gravity": [true, 1, ""],
 "id": [&"BreakBlock11", 4, ""]
 }
-
-[node name="BreakBlock6" type="Area2D" parent="Spawns" unique_id=1428099437 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="BreakBlock6" type="Area2D" parent="Spawns" unique_id=1428099437 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(1504, 2000)
@@ -1108,10 +1167,11 @@ properties = {
 "has_gravity": [true, 1, ""],
 "id": [&"BreakBlock12", 4, ""]
 }
-
-[node name="BreakBlock7" type="Area2D" parent="Spawns" unique_id=704766213 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="BreakBlock7" type="Area2D" parent="Spawns" unique_id=704766213 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(1472, 1952)
@@ -1128,10 +1188,11 @@ properties = {
 "has_gravity": [true, 1, ""],
 "id": [&"BreakBlock13", 4, ""]
 }
-
-[node name="BreakBlock8" type="Area2D" parent="Spawns" unique_id=1060258605 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="BreakBlock8" type="Area2D" parent="Spawns" unique_id=1060258605 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(1504, 2032)
@@ -1148,10 +1209,11 @@ properties = {
 "has_gravity": [true, 1, ""],
 "id": [&"BreakBlock14", 4, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 
 [node name="AmmoRefill" type="Area2D" parent="Spawns" unique_id=1416146485 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
-overridden = Array[String](["editor_hidden", "id"])
-properties_version = 1
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(1504, 1984)
@@ -1164,10 +1226,11 @@ properties = {
 "editor_hidden": [null, 1, ""],
 "id": [&"AmmoRefill", 4, ""]
 }
+overridden = Array[String](["editor_hidden", "id"])
+properties_version = 1
 
 [node name="SaveDisk" type="Area2D" parent="Spawns" unique_id=1754761122 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
-overridden = Array[String](["id"])
-properties_version = 1
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(1472, 1936)
@@ -1180,10 +1243,11 @@ properties = {
 "editor_hidden": [false, 1, ""],
 "id": [&"SaveDisk", 4, ""]
 }
-
-[node name="BreakBlock9" type="Area2D" parent="Spawns" unique_id=1271320103 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="BreakBlock9" type="Area2D" parent="Spawns" unique_id=1271320103 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(1488, 1984)
@@ -1200,10 +1264,11 @@ properties = {
 "has_gravity": [true, 1, ""],
 "id": [&"BreakBlock15", 4, ""]
 }
-
-[node name="BreakBlock10" type="Area2D" parent="Spawns" unique_id=1506419072 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="BreakBlock10" type="Area2D" parent="Spawns" unique_id=1506419072 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(1488, 1968)
@@ -1220,10 +1285,10 @@ properties = {
 "has_gravity": [true, 1, ""],
 "id": [&"BreakBlock16", 4, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 
 [node name="Sign" type="MarginContainer" parent="Spawns" unique_id=1800792368 groups=["TriggerSpawns"] instance=ExtResource("7_xy46o")]
-overridden = Array[String](["id", "text"])
-properties_version = 1
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 custom_minimum_size = Vector2(8, 8)
@@ -1240,11 +1305,12 @@ properties = {
 "id": [&"Sign", 4, ""],
 "text": ["All of the goods are taken already, what a dump.", 4, ""]
 }
+overridden = Array[String](["id", "text"])
+properties_version = 1
 size_is_default = false
 
 [node name="Frog4" type="Area2D" parent="Spawns" unique_id=1424407278 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
-overridden = Array[String](["difficulty", "id"])
-properties_version = 1
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(1544, 2048)
@@ -1265,8 +1331,11 @@ properties = {
 "tongue_damage": [2.0, 3, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 
 [node name="LookVector" type="Area2D" parent="Spawns/Frog4" unique_id=730699468 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("11_2cduu")]
+physics_interpolation_mode = 2
 position = Vector2(0, -7)
 collision_layer = 16384
 collision_mask = 0
@@ -1276,6 +1345,7 @@ snap_degrees = 180.0
 movement_locked = true
 
 [node name="TongueRange" type="Area2D" parent="Spawns/Frog4" unique_id=1721748267 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("13_1byb3")]
+physics_interpolation_mode = 2
 position = Vector2(-32, -8)
 collision_layer = 16384
 collision_mask = 0
@@ -1284,13 +1354,13 @@ tag_name = "tongue_range"
 lock_y = true
 
 [node name="VURect" type="Node2D" parent="Spawns/Frog4" unique_id=2106756556 groups=["Entities", "VURects", "VisualUtilities"] instance=ExtResource("15_v5rve")]
+physics_interpolation_mode = 2
 script = ExtResource("16_de1x1")
 tag_name = "player_detector"
 value = Rect2(-72, -64, 144, 112)
 
 [node name="Frog5" type="Area2D" parent="Spawns" unique_id=1394940968 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
-overridden = Array[String](["difficulty", "id"])
-properties_version = 1
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(1832, 1968)
@@ -1311,18 +1381,22 @@ properties = {
 "tongue_damage": [2.0, 3, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 
 [node name="LookVector" type="Area2D" parent="Spawns/Frog5" unique_id=1878289177 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("11_2cduu")]
+physics_interpolation_mode = 2
 position = Vector2(0, -7)
 collision_layer = 16384
 collision_mask = 0
 script = ExtResource("12_84byf")
 tag_name = "look"
-direction = Vector2(-1, 8.742278e-08)
+direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 movement_locked = true
 
 [node name="TongueRange" type="Area2D" parent="Spawns/Frog5" unique_id=354113242 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("13_1byb3")]
+physics_interpolation_mode = 2
 position = Vector2(-32, -8)
 collision_layer = 16384
 collision_mask = 0
@@ -1331,14 +1405,14 @@ tag_name = "tongue_range"
 lock_y = true
 
 [node name="VURect" type="Node2D" parent="Spawns/Frog5" unique_id=713272338 groups=["Entities", "VURects", "VisualUtilities"] instance=ExtResource("15_v5rve")]
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 script = ExtResource("16_de1x1")
 tag_name = "player_detector"
 value = Rect2(-128, -24, 144, 112)
 
 [node name="BeetleCrawler7" type="Area2D" parent="Spawns" unique_id=170965465 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
-overridden = Array[String](["id"])
-properties_version = 1
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(1856, 2248)
@@ -1356,17 +1430,21 @@ properties = {
 "speed": [Vector2(150, 150), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 
 [node name="FlyVector" type="Area2D" parent="Spawns/BeetleCrawler7" unique_id=1797953326 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("11_2cduu")]
+physics_interpolation_mode = 2
 position = Vector2(0, -8)
 collision_layer = 16384
 collision_mask = 0
 script = ExtResource("12_84byf")
 tag_name = "fly"
-direction = Vector2(-1, 8.742278e-08)
+direction = Vector2(-1, -8.742278e-08)
 movement_locked = true
 
 [node name="CrawlVector" type="Area2D" parent="Spawns/BeetleCrawler7" unique_id=1491181754 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("11_2cduu")]
+physics_interpolation_mode = 2
 position = Vector2(0, -8)
 collision_layer = 16384
 collision_mask = 0
@@ -1379,8 +1457,7 @@ movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
 [node name="BeetleCrawler8" type="Area2D" parent="Spawns" unique_id=485132986 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
-overridden = Array[String](["id"])
-properties_version = 1
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(2072, 2176)
@@ -1398,8 +1475,11 @@ properties = {
 "speed": [Vector2(150, 150), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 
 [node name="FlyVector" type="Area2D" parent="Spawns/BeetleCrawler8" unique_id=87327791 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("11_2cduu")]
+physics_interpolation_mode = 2
 position = Vector2(0, -8)
 collision_layer = 16384
 collision_mask = 0
@@ -1409,20 +1489,20 @@ direction = Vector2(-4.371139e-08, -1)
 movement_locked = true
 
 [node name="CrawlVector" type="Area2D" parent="Spawns/BeetleCrawler8" unique_id=1625073818 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("11_2cduu")]
+physics_interpolation_mode = 2
 position = Vector2(0, -8)
 collision_layer = 16384
 collision_mask = 0
 script = ExtResource("12_84byf")
 arrow_length = 24.0
 tag_name = "crawl"
-direction = Vector2(-1, -8.742278e-08)
+direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 90.0
 movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
 [node name="HealthUpgrade" type="Area2D" parent="Spawns" unique_id=1195343652 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
-overridden = Array[String](["id"])
-properties_version = 1
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(1760, 2848)
@@ -1435,10 +1515,11 @@ properties = {
 "editor_hidden": [false, 1, ""],
 "id": [&"HealthUpgrade", 4, ""]
 }
-
-[node name="BreakBlock11" type="Area2D" parent="Spawns" unique_id=431770733 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="BreakBlock11" type="Area2D" parent="Spawns" unique_id=431770733 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(1824, 2848)
@@ -1455,10 +1536,11 @@ properties = {
 "has_gravity": [true, 1, ""],
 "id": [&"BreakBlock17", 4, ""]
 }
-
-[node name="BreakBlock12" type="Area2D" parent="Spawns" unique_id=1997666554 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="BreakBlock12" type="Area2D" parent="Spawns" unique_id=1997666554 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(1808, 2832)
@@ -1475,10 +1557,11 @@ properties = {
 "has_gravity": [true, 1, ""],
 "id": [&"BreakBlock18", 4, ""]
 }
-
-[node name="BreakBlock13" type="Area2D" parent="Spawns" unique_id=55599699 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="BreakBlock13" type="Area2D" parent="Spawns" unique_id=55599699 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(1808, 2848)
@@ -1495,10 +1578,11 @@ properties = {
 "has_gravity": [true, 1, ""],
 "id": [&"BreakBlock19", 4, ""]
 }
-
-[node name="BreakBlock14" type="Area2D" parent="Spawns" unique_id=487077449 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="BreakBlock14" type="Area2D" parent="Spawns" unique_id=487077449 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(1792, 2832)
@@ -1515,10 +1599,11 @@ properties = {
 "has_gravity": [true, 1, ""],
 "id": [&"BreakBlock20", 4, ""]
 }
-
-[node name="BreakBlock15" type="Area2D" parent="Spawns" unique_id=1114538594 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="BreakBlock15" type="Area2D" parent="Spawns" unique_id=1114538594 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(1792, 2848)
@@ -1535,10 +1620,11 @@ properties = {
 "has_gravity": [true, 1, ""],
 "id": [&"BreakBlock21", 4, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 
 [node name="AmmoRefill1" type="Area2D" parent="Spawns" unique_id=1230972349 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
-overridden = Array[String](["editor_hidden", "id"])
-properties_version = 1
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(1824, 2832)
@@ -1551,10 +1637,11 @@ properties = {
 "editor_hidden": [null, 1, ""],
 "id": [&"AmmoRefill1", 4, ""]
 }
+overridden = Array[String](["editor_hidden", "id"])
+properties_version = 1
 
 [node name="Fan" type="Area2D" parent="Spawns" unique_id=463802478 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
-overridden = Array[String](["id"])
-properties_version = 1
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(1848, 2848)
@@ -1568,10 +1655,11 @@ properties = {
 "id": [&"Fan", 4, ""],
 "style": [0, 2, ""]
 }
-
-[node name="Lantern1" type="Area2D" parent="Spawns" unique_id=217547768 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Lantern1" type="Area2D" parent="Spawns" unique_id=217547768 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
+physics_interpolation_mode = 2
 modulate = Color(1, 1, 1, 0.75)
 z_index = 999
 position = Vector2(1776, 2848)
@@ -1585,10 +1673,11 @@ properties = {
 "id": [&"Lantern1", 4, ""],
 "style": [0, 2, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 
 [node name="Frog6" type="Area2D" parent="Spawns" unique_id=997632814 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
-overridden = Array[String](["difficulty", "id"])
-properties_version = 1
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2208, 2752)
 collision_layer = 16384
@@ -1608,8 +1697,11 @@ properties = {
 "tongue_damage": [2.0, 3, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 
 [node name="LookVector" type="Area2D" parent="Spawns/Frog6" unique_id=991666071 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("11_2cduu")]
+physics_interpolation_mode = 2
 position = Vector2(0, -7)
 collision_layer = 16384
 collision_mask = 0
@@ -1619,6 +1711,7 @@ snap_degrees = 180.0
 movement_locked = true
 
 [node name="TongueRange" type="Area2D" parent="Spawns/Frog6" unique_id=742532895 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("13_1byb3")]
+physics_interpolation_mode = 2
 position = Vector2(-32, -8)
 collision_layer = 16384
 collision_mask = 0
@@ -1627,13 +1720,13 @@ tag_name = "tongue_range"
 lock_y = true
 
 [node name="VURect" type="Node2D" parent="Spawns/Frog6" unique_id=992090903 groups=["Entities", "VURects", "VisualUtilities"] instance=ExtResource("15_v5rve")]
+physics_interpolation_mode = 2
 script = ExtResource("16_de1x1")
 tag_name = "player_detector"
 value = Rect2(-144, -64, 216, 112)
 
 [node name="Golem" type="Area2D" parent="Spawns" unique_id=1451545846 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
-overridden = Array[String](["id", "wallslam_time"])
-properties_version = 1
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(1992, 1984)
 collision_layer = 16384
@@ -1652,8 +1745,11 @@ properties = {
 "wallslam_time": [1.2, 3, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["id", "wallslam_time"])
+properties_version = 1
 
 [node name="VUVector" type="Area2D" parent="Spawns/Golem" unique_id=597974024 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("11_2cduu")]
+physics_interpolation_mode = 2
 collision_layer = 16384
 collision_mask = 0
 script = ExtResource("12_84byf")
@@ -1661,8 +1757,7 @@ tag_name = "move_dir"
 snap_degrees = 180.0
 
 [node name="Sphagnum" type="Area2D" parent="Spawns" unique_id=1067585710 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
-overridden = Array[String](["id"])
-properties_version = 1
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2872, 2032)
 collision_layer = 16384
@@ -1678,10 +1773,11 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Sphagnum1" type="Area2D" parent="Spawns" unique_id=1249457885 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Sphagnum1" type="Area2D" parent="Spawns" unique_id=1249457885 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2856, 2032)
 collision_layer = 16384
@@ -1697,10 +1793,11 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Sphagnum2" type="Area2D" parent="Spawns" unique_id=823342718 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Sphagnum2" type="Area2D" parent="Spawns" unique_id=823342718 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2840, 2032)
 collision_layer = 16384
@@ -1716,10 +1813,11 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Sphagnum3" type="Area2D" parent="Spawns" unique_id=1624150757 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Sphagnum3" type="Area2D" parent="Spawns" unique_id=1624150757 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2824, 2032)
 collision_layer = 16384
@@ -1735,10 +1833,11 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Sphagnum4" type="Area2D" parent="Spawns" unique_id=1149813375 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Sphagnum4" type="Area2D" parent="Spawns" unique_id=1149813375 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2792, 2032)
 collision_layer = 16384
@@ -1754,10 +1853,11 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Sphagnum5" type="Area2D" parent="Spawns" unique_id=166441701 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Sphagnum5" type="Area2D" parent="Spawns" unique_id=166441701 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2776, 2032)
 collision_layer = 16384
@@ -1773,10 +1873,11 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Sphagnum6" type="Area2D" parent="Spawns" unique_id=1011330038 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Sphagnum6" type="Area2D" parent="Spawns" unique_id=1011330038 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2712, 2032)
 collision_layer = 16384
@@ -1792,10 +1893,11 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Sphagnum7" type="Area2D" parent="Spawns" unique_id=848480859 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Sphagnum7" type="Area2D" parent="Spawns" unique_id=848480859 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2696, 2032)
 collision_layer = 16384
@@ -1811,10 +1913,11 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Sphagnum8" type="Area2D" parent="Spawns" unique_id=214979852 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Sphagnum8" type="Area2D" parent="Spawns" unique_id=214979852 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2680, 2032)
 collision_layer = 16384
@@ -1830,10 +1933,11 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Sphagnum9" type="Area2D" parent="Spawns" unique_id=822823008 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Sphagnum9" type="Area2D" parent="Spawns" unique_id=822823008 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2632, 2032)
 collision_layer = 16384
@@ -1849,10 +1953,11 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Sphagnum10" type="Area2D" parent="Spawns" unique_id=1394976855 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Sphagnum10" type="Area2D" parent="Spawns" unique_id=1394976855 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2568, 2032)
 collision_layer = 16384
@@ -1868,10 +1973,11 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Sphagnum11" type="Area2D" parent="Spawns" unique_id=162033346 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Sphagnum11" type="Area2D" parent="Spawns" unique_id=162033346 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2536, 2032)
 collision_layer = 16384
@@ -1887,10 +1993,11 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Sphagnum12" type="Area2D" parent="Spawns" unique_id=637076873 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Sphagnum12" type="Area2D" parent="Spawns" unique_id=637076873 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2552, 2032)
 collision_layer = 16384
@@ -1906,10 +2013,11 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Sphagnum13" type="Area2D" parent="Spawns" unique_id=1140425013 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Sphagnum13" type="Area2D" parent="Spawns" unique_id=1140425013 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2520, 2032)
 collision_layer = 16384
@@ -1925,10 +2033,11 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Sphagnum14" type="Area2D" parent="Spawns" unique_id=477694522 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Sphagnum14" type="Area2D" parent="Spawns" unique_id=477694522 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2488, 2032)
 collision_layer = 16384
@@ -1944,10 +2053,11 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Sphagnum15" type="Area2D" parent="Spawns" unique_id=894414795 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Sphagnum15" type="Area2D" parent="Spawns" unique_id=894414795 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2456, 2032)
 collision_layer = 16384
@@ -1963,10 +2073,11 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Sphagnum16" type="Area2D" parent="Spawns" unique_id=1946616291 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Sphagnum16" type="Area2D" parent="Spawns" unique_id=1946616291 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2440, 2032)
 collision_layer = 16384
@@ -1982,10 +2093,11 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Sphagnum17" type="Area2D" parent="Spawns" unique_id=780643121 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Sphagnum17" type="Area2D" parent="Spawns" unique_id=780643121 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2424, 2032)
 collision_layer = 16384
@@ -2001,10 +2113,11 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Sphagnum18" type="Area2D" parent="Spawns" unique_id=1416202620 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Sphagnum18" type="Area2D" parent="Spawns" unique_id=1416202620 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2408, 2032)
 collision_layer = 16384
@@ -2020,10 +2133,11 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Sphagnum19" type="Area2D" parent="Spawns" unique_id=1450225598 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Sphagnum19" type="Area2D" parent="Spawns" unique_id=1450225598 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2312, 2016)
 collision_layer = 16384
@@ -2039,10 +2153,11 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Sphagnum20" type="Area2D" parent="Spawns" unique_id=71941554 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Sphagnum20" type="Area2D" parent="Spawns" unique_id=71941554 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2296, 2016)
 collision_layer = 16384
@@ -2058,10 +2173,11 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Sphagnum21" type="Area2D" parent="Spawns" unique_id=489325795 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Sphagnum21" type="Area2D" parent="Spawns" unique_id=489325795 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2280, 2016)
 collision_layer = 16384
@@ -2077,10 +2193,11 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Sphagnum22" type="Area2D" parent="Spawns" unique_id=1248296218 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Sphagnum22" type="Area2D" parent="Spawns" unique_id=1248296218 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2208, 2016)
 collision_layer = 16384
@@ -2096,10 +2213,11 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Sphagnum23" type="Area2D" parent="Spawns" unique_id=676099991 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Sphagnum23" type="Area2D" parent="Spawns" unique_id=676099991 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2192, 2016)
 collision_layer = 16384
@@ -2115,10 +2233,11 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Sphagnum24" type="Area2D" parent="Spawns" unique_id=1494638496 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Sphagnum24" type="Area2D" parent="Spawns" unique_id=1494638496 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2176, 2016)
 collision_layer = 16384
@@ -2134,10 +2253,11 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Sphagnum25" type="Area2D" parent="Spawns" unique_id=1887320308 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Sphagnum25" type="Area2D" parent="Spawns" unique_id=1887320308 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2088, 2000)
 collision_layer = 16384
@@ -2153,10 +2273,11 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Sphagnum26" type="Area2D" parent="Spawns" unique_id=2028986566 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Sphagnum26" type="Area2D" parent="Spawns" unique_id=2028986566 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2056, 2000)
 collision_layer = 16384
@@ -2172,10 +2293,11 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Sphagnum27" type="Area2D" parent="Spawns" unique_id=454307288 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Sphagnum27" type="Area2D" parent="Spawns" unique_id=454307288 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2072, 2000)
 collision_layer = 16384
@@ -2191,10 +2313,11 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Stalagtite3" type="Area2D" parent="Spawns" unique_id=1050586194 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Stalagtite3" type="Area2D" parent="Spawns" unique_id=1050586194 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(3024, 1976)
 collision_layer = 16384
@@ -2212,10 +2335,11 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 
 [node name="Golem1" type="Area2D" parent="Spawns" unique_id=693492318 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
-overridden = Array[String](["id", "wallslam_time"])
-properties_version = 1
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(1768, 2784)
 collision_layer = 16384
@@ -2234,18 +2358,20 @@ properties = {
 "wallslam_time": [1.2, 3, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["id", "wallslam_time"])
+properties_version = 1
 
 [node name="VUVector" type="Area2D" parent="Spawns/Golem1" unique_id=745330608 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("11_2cduu")]
+physics_interpolation_mode = 2
 collision_layer = 16384
 collision_mask = 0
 script = ExtResource("12_84byf")
 tag_name = "move_dir"
-direction = Vector2(-1, -8.742278e-08)
+direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Frog7" type="Area2D" parent="Spawns" unique_id=1352202287 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
-overridden = Array[String](["difficulty", "id"])
-properties_version = 1
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2664, 2032)
 collision_layer = 16384
@@ -2265,8 +2391,11 @@ properties = {
 "tongue_damage": [2.0, 3, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 
 [node name="LookVector" type="Area2D" parent="Spawns/Frog7" unique_id=889894065 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("11_2cduu")]
+physics_interpolation_mode = 2
 position = Vector2(0, -7)
 collision_layer = 16384
 collision_mask = 0
@@ -2276,6 +2405,7 @@ snap_degrees = 180.0
 movement_locked = true
 
 [node name="TongueRange" type="Area2D" parent="Spawns/Frog7" unique_id=1759506842 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("13_1byb3")]
+physics_interpolation_mode = 2
 position = Vector2(-32, -8)
 collision_layer = 16384
 collision_mask = 0
@@ -2284,8 +2414,7 @@ tag_name = "tongue_range"
 lock_y = true
 
 [node name="BeetleCrawler9" type="Area2D" parent="Spawns" unique_id=1973779682 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
-overridden = Array[String](["id"])
-properties_version = 1
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2120, 2000)
 collision_layer = 16384
@@ -2302,17 +2431,21 @@ properties = {
 "speed": [Vector2(150, 150), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 
 [node name="FlyVector" type="Area2D" parent="Spawns/BeetleCrawler9" unique_id=260464522 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("11_2cduu")]
+physics_interpolation_mode = 2
 position = Vector2(0, -8)
 collision_layer = 16384
 collision_mask = 0
 script = ExtResource("12_84byf")
 tag_name = "fly"
-direction = Vector2(-1, -8.742278e-08)
+direction = Vector2(-1, 8.742278e-08)
 movement_locked = true
 
 [node name="CrawlVector" type="Area2D" parent="Spawns/BeetleCrawler9" unique_id=1431951144 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("11_2cduu")]
+physics_interpolation_mode = 2
 position = Vector2(0, -8)
 collision_layer = 16384
 collision_mask = 0
@@ -2324,8 +2457,7 @@ movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
 [node name="Golem2" type="Area2D" parent="Spawns" unique_id=618191646 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
-overridden = Array[String](["id", "wallslam_time"])
-properties_version = 1
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2560, 2784)
 collision_layer = 16384
@@ -2344,18 +2476,20 @@ properties = {
 "wallslam_time": [1.2, 3, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["id", "wallslam_time"])
+properties_version = 1
 
 [node name="VUVector" type="Area2D" parent="Spawns/Golem2" unique_id=429952592 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("11_2cduu")]
+physics_interpolation_mode = 2
 collision_layer = 16384
 collision_mask = 0
 script = ExtResource("12_84byf")
 tag_name = "move_dir"
-direction = Vector2(-1, 8.742278e-08)
+direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Golem3" type="Area2D" parent="Spawns" unique_id=1788321916 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
-overridden = Array[String](["id", "wallslam_time"])
-properties_version = 1
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2216, 2784)
 collision_layer = 16384
@@ -2374,18 +2508,20 @@ properties = {
 "wallslam_time": [1.2, 3, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["id", "wallslam_time"])
+properties_version = 1
 
 [node name="VUVector" type="Area2D" parent="Spawns/Golem3" unique_id=935814805 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("11_2cduu")]
+physics_interpolation_mode = 2
 collision_layer = 16384
 collision_mask = 0
 script = ExtResource("12_84byf")
 tag_name = "move_dir"
-direction = Vector2(-1, -8.742278e-08)
+direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Frog8" type="Area2D" parent="Spawns" unique_id=779294677 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
-overridden = Array[String](["difficulty", "id"])
-properties_version = 1
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2264, 2016)
 collision_layer = 16384
@@ -2405,8 +2541,11 @@ properties = {
 "tongue_damage": [2.0, 3, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["difficulty", "id"])
+properties_version = 1
 
 [node name="LookVector" type="Area2D" parent="Spawns/Frog8" unique_id=748748294 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("11_2cduu")]
+physics_interpolation_mode = 2
 position = Vector2(0, -7)
 collision_layer = 16384
 collision_mask = 0
@@ -2416,6 +2555,7 @@ snap_degrees = 180.0
 movement_locked = true
 
 [node name="TongueRange" type="Area2D" parent="Spawns/Frog8" unique_id=25486396 groups=["Entities", "VisualUtilities", "WaypointLocals", "Waypoints"] instance=ExtResource("13_1byb3")]
+physics_interpolation_mode = 2
 position = Vector2(-32, -8)
 collision_layer = 16384
 collision_mask = 0
@@ -2424,8 +2564,7 @@ tag_name = "tongue_range"
 lock_y = true
 
 [node name="Larry" type="Area2D" parent="Spawns" unique_id=1952231689 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
-overridden = Array[String](["id"])
-properties_version = 1
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2584, 2032)
 collision_layer = 16384
@@ -2441,10 +2580,10 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Water1" type="MarginContainer" parent="Spawns" unique_id=190189554 groups=["TriggerSpawns"] instance=ExtResource("7_xy46o")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Water1" type="MarginContainer" parent="Spawns" unique_id=190189554 groups=["TriggerSpawns"] instance=ExtResource("7_xy46o")]
 z_index = 999
 custom_minimum_size = Vector2(8, 8)
 offset_left = 2944.0
@@ -2460,11 +2599,12 @@ properties = {
 "id": [&"Water1", 4, ""],
 "velocity_dropoff": [0.75, 3, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 size_is_default = false
 
 [node name="Aikka" type="Area2D" parent="Spawns" unique_id=596578955 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
-overridden = Array[String](["id"])
-properties_version = 1
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(1656, 2304)
 collision_layer = 16384
@@ -2484,10 +2624,11 @@ properties = {
 "walk_speed": [Vector2(50, 50), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="BeetleCrawler10" type="Area2D" parent="Spawns" unique_id=1836887076 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="BeetleCrawler10" type="Area2D" parent="Spawns" unique_id=1836887076 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2368, 2816)
 collision_layer = 16384
@@ -2504,17 +2645,21 @@ properties = {
 "speed": [Vector2(150, 150), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 
 [node name="FlyVector" type="Area2D" parent="Spawns/BeetleCrawler10" unique_id=90997873 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("11_2cduu")]
+physics_interpolation_mode = 2
 position = Vector2(0, -8)
 collision_layer = 16384
 collision_mask = 0
 script = ExtResource("12_84byf")
 tag_name = "fly"
-direction = Vector2(-1, 8.742278e-08)
+direction = Vector2(-1, -8.742278e-08)
 movement_locked = true
 
 [node name="CrawlVector" type="Area2D" parent="Spawns/BeetleCrawler10" unique_id=390548415 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("11_2cduu")]
+physics_interpolation_mode = 2
 position = Vector2(0, -8)
 collision_layer = 16384
 collision_mask = 0
@@ -2527,8 +2672,7 @@ movement_locked = true
 color = Color(8.061901e-07, 0.41569918, 0.11087646, 1)
 
 [node name="SaveDisk1" type="Area2D" parent="Spawns" unique_id=16491674 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
-overridden = Array[String](["id"])
-properties_version = 1
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2544, 2736)
 collision_layer = 16384
@@ -2540,10 +2684,11 @@ properties = {
 "editor_hidden": [false, 1, ""],
 "id": [&"SaveDisk1", 4, ""]
 }
-
-[node name="HealthRefill1" type="Area2D" parent="Spawns" unique_id=1292728893 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="HealthRefill1" type="Area2D" parent="Spawns" unique_id=1292728893 groups=["Entities", "PropSpawns"] instance=ExtResource("19_1byb3")]
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2688, 2752)
 collision_layer = 16384
@@ -2555,10 +2700,11 @@ properties = {
 "editor_hidden": [false, 1, ""],
 "id": [&"HealthRefill1", 4, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 
 [node name="Golem4" type="Area2D" parent="Spawns" unique_id=1977466788 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
-overridden = Array[String](["id", "wallslam_time"])
-properties_version = 1
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2744, 2624)
 collision_layer = 16384
@@ -2577,18 +2723,20 @@ properties = {
 "wallslam_time": [1.2, 3, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["id", "wallslam_time"])
+properties_version = 1
 
 [node name="VUVector" type="Area2D" parent="Spawns/Golem4" unique_id=453198781 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("11_2cduu")]
+physics_interpolation_mode = 2
 collision_layer = 16384
 collision_mask = 0
 script = ExtResource("12_84byf")
 tag_name = "move_dir"
-direction = Vector2(-1, 8.742278e-08)
+direction = Vector2(-1, -8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Larry1" type="Area2D" parent="Spawns" unique_id=1444441736 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
-overridden = Array[String](["id"])
-properties_version = 1
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2752, 2032)
 collision_layer = 16384
@@ -2604,10 +2752,11 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Larry2" type="Area2D" parent="Spawns" unique_id=379812841 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Larry2" type="Area2D" parent="Spawns" unique_id=379812841 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2728, 2032)
 collision_layer = 16384
@@ -2623,10 +2772,11 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Larry3" type="Area2D" parent="Spawns" unique_id=99194744 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Larry3" type="Area2D" parent="Spawns" unique_id=99194744 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2744, 2032)
 collision_layer = 16384
@@ -2642,10 +2792,11 @@ properties = {
 "speed": [Vector2(150, 350), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["id"])
+properties_version = 1
 
 [node name="Golem5" type="Area2D" parent="Spawns" unique_id=461732444 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_3od5m")]
-overridden = Array[String](["id", "wallslam_time"])
-properties_version = 1
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2376, 2032)
 collision_layer = 16384
@@ -2664,13 +2815,16 @@ properties = {
 "wallslam_time": [1.2, 3, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["id", "wallslam_time"])
+properties_version = 1
 
 [node name="VUVector" type="Area2D" parent="Spawns/Golem5" unique_id=1707117826 groups=["Entities", "VUVectors", "VisualUtilities"] instance=ExtResource("11_2cduu")]
+physics_interpolation_mode = 2
 collision_layer = 16384
 collision_mask = 0
 script = ExtResource("12_84byf")
 tag_name = "move_dir"
-direction = Vector2(-1, -8.742278e-08)
+direction = Vector2(-1, 8.742278e-08)
 snap_degrees = 180.0
 
 [node name="Waypoints" type="Node2D" parent="." unique_id=1416282546]
@@ -2678,6 +2832,7 @@ snap_degrees = 180.0
 [node name="Notes" type="Node2D" parent="." unique_id=577013388]
 
 [node name="VanishingPoint" type="Area2D" parent="." unique_id=9884164 groups=["VanishingPoints"] instance=ExtResource("9_d2u17")]
+physics_interpolation_mode = 2
 z_index = 999
 position = Vector2(2248, 2504)
 collision_layer = 16384
@@ -2685,12 +2840,8 @@ collision_mask = 0
 script = ExtResource("18_v5rve")
 
 [node name="SpawnPoint" type="Area2D" parent="." unique_id=422711910 groups=["SpawnPoints"] instance=ExtResource("10_mf36k")]
+physics_interpolation_mode = 2
 position = Vector2(1760, 2600)
 collision_layer = 16384
 collision_mask = 0
 script = ExtResource("20_d5eb5")
-
-[connection signal="body_entered" from="Triggers/KillBoundaryU" to="Triggers/KillBoundaryU" method="_on_body_entered"]
-[connection signal="body_entered" from="Triggers/KillBoundaryD" to="Triggers/KillBoundaryD" method="_on_body_entered"]
-[connection signal="body_entered" from="Triggers/KillBoundaryL" to="Triggers/KillBoundaryL" method="_on_body_entered"]
-[connection signal="body_entered" from="Triggers/KillBoundaryR" to="Triggers/KillBoundaryR" method="_on_body_entered"]

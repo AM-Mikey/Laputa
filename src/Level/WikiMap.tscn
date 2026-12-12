@@ -1,16 +1,23 @@
-[gd_scene format=4 uid="uid://b8hhj0r45tscy"]
+[gd_scene format=4]
 
-[ext_resource type="Script" uid="uid://ucr1waa8u8j1" path="res://src/Level/Level.gd" id="1_53evh"]
-[ext_resource type="PackedScene" uid="uid://deyh6xyl8c6tr" path="res://src/Background/LevelLimiter.tscn" id="2_72to3"]
-[ext_resource type="Resource" uid="uid://551crugmnes0" path="res://src/Background/TiledPlains.tres" id="3_8qmvv"]
-[ext_resource type="Texture2D" uid="uid://bogxmmxvagqmt" path="res://assets/Background/TiledPlainsColor.png" id="4_leir5"]
-[ext_resource type="TileSet" uid="uid://dct5q86qhnom8" path="res://src/Tile/Debug.tres" id="5_5uu0q"]
-[ext_resource type="PackedScene" uid="uid://cs5m8mi2rih5f" path="res://src/Editor/Spawn/ActorSpawn.tscn" id="9_cowyq"]
-[ext_resource type="PackedScene" uid="uid://dovj8uq00xato" path="res://src/Editor/VanishingPoint.tscn" id="9_if8wo"]
-[ext_resource type="PackedScene" uid="uid://cpkdlvdxe3pdh" path="res://src/Editor/SpawnPoint.tscn" id="10_h4mej"]
-[ext_resource type="PackedScene" uid="uid://ciahlvrcyq5yt" path="res://src/Editor/Spawn/TriggerSpawn.tscn" id="11_1n8rj"]
-[ext_resource type="PackedScene" uid="uid://dim3av368jfya" path="res://src/Editor/VisualUtility/WaypointGlobal.tscn" id="11_2x06w"]
-[ext_resource type="PackedScene" uid="uid://beorrh1dm573t" path="res://src/Editor/Spawn/PropSpawn.tscn" id="13_516th"]
+[ext_resource type="Script" path="res://src/Level/Level.gd" id="1_53evh"]
+[ext_resource type="PackedScene" path="res://src/Background/LevelLimiter.tscn" id="2_72to3"]
+[ext_resource type="Script" path="res://src/Background/LevelLimiter.gd" id="3_8bjbe"]
+[ext_resource type="Resource" path="res://src/Background/TiledPlains.tres" id="3_8qmvv"]
+[ext_resource type="Texture2D" path="res://assets/Background/TiledPlainsColor.png" id="4_leir5"]
+[ext_resource type="TileSet" path="res://src/Tile/Debug.tres" id="5_5uu0q"]
+[ext_resource type="Script" path="res://src/Editor/Spawn/TriggerSpawn.gd" id="8_2x06w"]
+[ext_resource type="PackedScene" path="res://src/Editor/Spawn/ActorSpawn.tscn" id="9_cowyq"]
+[ext_resource type="PackedScene" path="res://src/Editor/VanishingPoint.tscn" id="9_if8wo"]
+[ext_resource type="Script" path="res://src/Editor/Spawn/ActorSpawn.gd" id="10_516th"]
+[ext_resource type="PackedScene" path="res://src/Editor/SpawnPoint.tscn" id="10_h4mej"]
+[ext_resource type="PackedScene" path="res://src/Editor/Spawn/TriggerSpawn.tscn" id="11_1n8rj"]
+[ext_resource type="PackedScene" path="res://src/Editor/VisualUtility/WaypointGlobal.tscn" id="11_2x06w"]
+[ext_resource type="Script" path="res://src/Editor/Spawn/PropSpawn.gd" id="12_2gg18"]
+[ext_resource type="PackedScene" path="res://src/Editor/Spawn/PropSpawn.tscn" id="13_516th"]
+[ext_resource type="Script" path="res://src/Editor/VisualUtility/WaypointGlobal.gd" id="14_f6et4"]
+[ext_resource type="Script" path="res://src/Editor/VanishingPoint.gd" id="16_oxnal"]
+[ext_resource type="Script" path="res://src/Editor/SpawnPoint.gd" id="18_qefwt"]
 
 [sub_resource type="Gradient" id="Gradient_c4qnx"]
 interpolation_mode = 2
@@ -27,11 +34,13 @@ mission_level_update = "res://src/Mission/WikiMap.json"
 debug_main_mission_stage_name = "textbox_demo"
 controller_color_gradient = SubResource("Gradient_c4qnx")
 
-[node name="LevelLimiter" parent="." unique_id=1355825292 instance=ExtResource("2_72to3")]
+[node name="LevelLimiter" type="MarginContainer" parent="." unique_id=1355825292 instance=ExtResource("2_72to3")]
 offset_left = 16.0
 offset_top = -464.0
 offset_right = 1040.0
 offset_bottom = 304.0
+mouse_filter = 2
+script = ExtResource("3_8bjbe")
 background_resource = ExtResource("3_8qmvv")
 texture = ExtResource("4_leir5")
 layers = 5
@@ -85,14 +94,16 @@ tile_set = ExtResource("5_5uu0q")
 
 [node name="Spawns" type="Node2D" parent="." unique_id=1116492951]
 
-[node name="Door" parent="Spawns" unique_id=1797776311 instance=ExtResource("11_1n8rj")]
-overridden = Array[String](["level", "same_level", "same_level_next_index"])
-properties_version = 1
+[node name="Door" type="MarginContainer" parent="Spawns" unique_id=1797776311 groups=["TriggerSpawns"] instance=ExtResource("11_1n8rj")]
 modulate = Color(1, 1, 1, 0.75)
+z_index = 999
+custom_minimum_size = Vector2(8, 8)
 offset_left = 32.0
 offset_top = 256.0
 offset_right = 48.0
 offset_bottom = 288.0
+mouse_filter = 2
+script = ExtResource("8_2x06w")
 trigger_path = "res://src/Trigger/Door.tscn"
 properties = {
 "color": [Color(0, 0.4, 0, 1), 20, ""],
@@ -104,12 +115,17 @@ properties = {
 "same_level": [true, 1, ""],
 "same_level_next_index": [1, 2, ""]
 }
+overridden = Array[String](["level", "same_level", "same_level_next_index"])
+properties_version = 1
 size_is_default = false
 
-[node name="Aikka" parent="Spawns" unique_id=1199277091 instance=ExtResource("9_cowyq")]
-overridden = Array[String]([])
-properties_version = 1
+[node name="Aikka" type="Area2D" parent="Spawns" unique_id=1199277091 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_cowyq")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(104, 240)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_516th")
 actor_path = "res://src/Actor/NPC/Aikka.tscn"
 properties = {
 "base_gravity": [300.0, 3, ""],
@@ -124,11 +140,15 @@ properties = {
 "walk_speed": [Vector2(50, 50), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Basil" parent="Spawns" unique_id=1274148112 instance=ExtResource("9_cowyq")]
-overridden = Array[String]([])
 properties_version = 1
+
+[node name="Basil" type="Area2D" parent="Spawns" unique_id=1274148112 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_cowyq")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(200, 240)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_516th")
 actor_path = "res://src/Actor/NPC/Basil.tscn"
 properties = {
 "base_gravity": [300.0, 3, ""],
@@ -143,11 +163,15 @@ properties = {
 "walk_speed": [Vector2(50, 50), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Ben" parent="Spawns" unique_id=844841359 instance=ExtResource("9_cowyq")]
-overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Ben" type="Area2D" parent="Spawns" unique_id=844841359 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_cowyq")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(104, 200)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_516th")
 actor_path = "res://src/Actor/NPC/Ben.tscn"
 properties = {
 "base_gravity": [300.0, 3, ""],
@@ -162,11 +186,16 @@ properties = {
 "walk_speed": [Vector2(50, 50), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Child" parent="Spawns" unique_id=1120650293 instance=ExtResource("9_cowyq")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Child" type="Area2D" parent="Spawns" unique_id=1120650293 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_cowyq")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(200, 200)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_516th")
 actor_path = "res://src/Actor/NPC/Child.tscn"
 properties = {
 "base_gravity": [300.0, 3, ""],
@@ -181,11 +210,16 @@ properties = {
 "walk_speed": [Vector2(50, 50), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Dola" parent="Spawns" unique_id=1750972848 instance=ExtResource("9_cowyq")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Dola" type="Area2D" parent="Spawns" unique_id=1750972848 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_cowyq")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(296, 248)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_516th")
 actor_path = "res://src/Actor/NPC/Dola.tscn"
 properties = {
 "base_gravity": [300.0, 3, ""],
@@ -200,11 +234,16 @@ properties = {
 "walk_speed": [Vector2(50, 50), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Fuuka" parent="Spawns" unique_id=503623607 instance=ExtResource("9_cowyq")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Fuuka" type="Area2D" parent="Spawns" unique_id=503623607 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_cowyq")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(304, 208)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_516th")
 actor_path = "res://src/Actor/NPC/Fuuka.tscn"
 properties = {
 "base_gravity": [300.0, 3, ""],
@@ -219,11 +258,16 @@ properties = {
 "walk_speed": [Vector2(50, 50), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Gote" parent="Spawns" unique_id=1768550464 instance=ExtResource("9_cowyq")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Gote" type="Area2D" parent="Spawns" unique_id=1768550464 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_cowyq")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(392, 200)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_516th")
 actor_path = "res://src/Actor/NPC/Gote.tscn"
 properties = {
 "base_gravity": [300.0, 3, ""],
@@ -238,11 +282,16 @@ properties = {
 "walk_speed": [Vector2(50, 50), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Grandma" parent="Spawns" unique_id=1853839356 instance=ExtResource("9_cowyq")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Grandma" type="Area2D" parent="Spawns" unique_id=1853839356 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_cowyq")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(392, 248)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_516th")
 actor_path = "res://src/Actor/NPC/Grandma.tscn"
 properties = {
 "base_gravity": [300.0, 3, ""],
@@ -257,11 +306,16 @@ properties = {
 "walk_speed": [Vector2(50, 50), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Hermit" parent="Spawns" unique_id=1824199142 instance=ExtResource("9_cowyq")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Hermit" type="Area2D" parent="Spawns" unique_id=1824199142 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_cowyq")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(104, 144)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_516th")
 actor_path = "res://src/Actor/NPC/Hermit.tscn"
 properties = {
 "base_gravity": [300.0, 3, ""],
@@ -276,11 +330,16 @@ properties = {
 "walk_speed": [Vector2(50, 50), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Jackal" parent="Spawns" unique_id=1721627652 instance=ExtResource("9_cowyq")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Jackal" type="Area2D" parent="Spawns" unique_id=1721627652 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_cowyq")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(200, 144)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_516th")
 actor_path = "res://src/Actor/NPC/Jackal.tscn"
 properties = {
 "base_gravity": [300.0, 3, ""],
@@ -295,11 +354,16 @@ properties = {
 "walk_speed": [Vector2(50, 50), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Lucille" parent="Spawns" unique_id=1476943517 instance=ExtResource("9_cowyq")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Lucille" type="Area2D" parent="Spawns" unique_id=1476943517 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_cowyq")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(296, 160)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_516th")
 actor_path = "res://src/Actor/NPC/Lucille.tscn"
 properties = {
 "base_gravity": [300.0, 3, ""],
@@ -314,11 +378,16 @@ properties = {
 "walk_speed": [Vector2(50, 50), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Mink" parent="Spawns" unique_id=406948610 instance=ExtResource("9_cowyq")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Mink" type="Area2D" parent="Spawns" unique_id=406948610 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_cowyq")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(392, 144)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_516th")
 actor_path = "res://src/Actor/NPC/Mink.tscn"
 properties = {
 "base_gravity": [300.0, 3, ""],
@@ -333,11 +402,16 @@ properties = {
 "walk_speed": [Vector2(50, 50), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Nun" parent="Spawns" unique_id=165022813 instance=ExtResource("9_cowyq")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Nun" type="Area2D" parent="Spawns" unique_id=165022813 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_cowyq")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(104, 96)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_516th")
 actor_path = "res://src/Actor/NPC/Nun.tscn"
 properties = {
 "base_gravity": [300.0, 3, ""],
@@ -352,11 +426,16 @@ properties = {
 "walk_speed": [Vector2(50, 50), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Quincy" parent="Spawns" unique_id=1304566032 instance=ExtResource("9_cowyq")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Quincy" type="Area2D" parent="Spawns" unique_id=1304566032 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_cowyq")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(200, 96)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_516th")
 actor_path = "res://src/Actor/NPC/Quincy.tscn"
 properties = {
 "base_gravity": [300.0, 3, ""],
@@ -371,11 +450,16 @@ properties = {
 "walk_speed": [Vector2(50, 50), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Sage" parent="Spawns" unique_id=1593077351 instance=ExtResource("9_cowyq")]
-overridden = Array[String]([])
+overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Sage" type="Area2D" parent="Spawns" unique_id=1593077351 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_cowyq")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(296, 96)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_516th")
 actor_path = "res://src/Actor/NPC/Sage.tscn"
 properties = {
 "base_gravity": [300.0, 3, ""],
@@ -390,11 +474,15 @@ properties = {
 "walk_speed": [Vector2(50, 50), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Sasuke" parent="Spawns" unique_id=602425215 instance=ExtResource("9_cowyq")]
-overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Sasuke" type="Area2D" parent="Spawns" unique_id=602425215 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_cowyq")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(392, 96)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_516th")
 actor_path = "res://src/Actor/NPC/Sasuke.tscn"
 properties = {
 "base_gravity": [300.0, 3, ""],
@@ -409,11 +497,16 @@ properties = {
 "walk_speed": [Vector2(50, 50), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Tabith" parent="Spawns" unique_id=835460141 instance=ExtResource("9_cowyq")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Tabith" type="Area2D" parent="Spawns" unique_id=835460141 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_cowyq")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(488, 288)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_516th")
 actor_path = "res://src/Actor/NPC/Tabith.tscn"
 properties = {
 "base_gravity": [300.0, 3, ""],
@@ -428,15 +521,19 @@ properties = {
 "walk_speed": [Vector2(50, 50), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Door1" parent="Spawns" unique_id=1800792368 instance=ExtResource("11_1n8rj")]
-overridden = Array[String](["door_index", "id", "same_level"])
+overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Door1" type="MarginContainer" parent="Spawns" unique_id=1800792368 groups=["TriggerSpawns"] instance=ExtResource("11_1n8rj")]
 modulate = Color(1, 1, 1, 0.75)
+z_index = 999
+custom_minimum_size = Vector2(8, 8)
 offset_left = 992.0
 offset_top = 48.0
 offset_right = 1008.0
 offset_bottom = 80.0
+mouse_filter = 2
+script = ExtResource("8_2x06w")
 trigger_path = "res://src/Trigger/Door.tscn"
 properties = {
 "color": [Color(0, 0.4, 0, 1), 20, ""],
@@ -448,15 +545,19 @@ properties = {
 "same_level": [true, 1, ""],
 "same_level_next_index": [0, 2, ""]
 }
+overridden = Array[String](["door_index", "id", "same_level"])
+properties_version = 1
 size_is_default = false
 
-[node name="Sign" parent="Spawns" unique_id=788296705 instance=ExtResource("11_1n8rj")]
-overridden = Array[String](["id", "text"])
-properties_version = 1
+[node name="Sign" type="MarginContainer" parent="Spawns" unique_id=788296705 groups=["TriggerSpawns"] instance=ExtResource("11_1n8rj")]
+z_index = 999
+custom_minimum_size = Vector2(8, 8)
 offset_left = 192.0
 offset_top = 272.0
 offset_right = 208.0
 offset_bottom = 288.0
+mouse_filter = 2
+script = ExtResource("8_2x06w")
 trigger_path = "res://src/Trigger/Sign.tscn"
 properties = {
 "color": [Color(0.901961, 0.74902, 0, 1), 20, ""],
@@ -466,15 +567,19 @@ properties = {
 It can print multiple lines.
 But I can only print three!", 4, ""]
 }
-size_is_default = false
-
-[node name="FlavorText" parent="Spawns" unique_id=690933644 instance=ExtResource("11_1n8rj")]
 overridden = Array[String](["id", "text"])
 properties_version = 1
+size_is_default = false
+
+[node name="FlavorText" type="MarginContainer" parent="Spawns" unique_id=690933644 groups=["TriggerSpawns"] instance=ExtResource("11_1n8rj")]
+z_index = 999
+custom_minimum_size = Vector2(8, 8)
 offset_left = 288.0
 offset_top = 272.0
 offset_right = 304.0
 offset_bottom = 288.0
+mouse_filter = 2
+script = ExtResource("8_2x06w")
 trigger_path = "res://src/Trigger/FlavorText.tscn"
 properties = {
 "color": [Color(0.901961, 0.74902, 0, 1), 20, ""],
@@ -485,12 +590,17 @@ It can print multiple lines.
 Let's try a third.
 A forth?", 4, ""]
 }
+overridden = Array[String](["id", "text"])
+properties_version = 1
 size_is_default = false
 
-[node name="Aikka1" parent="Spawns" unique_id=1959399737 instance=ExtResource("9_cowyq")]
-overridden = Array[String](["id"])
-properties_version = 1
+[node name="Aikka1" type="Area2D" parent="Spawns" unique_id=1959399737 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_cowyq")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(152, 288)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_516th")
 actor_path = "res://src/Actor/NPC/Aikka.tscn"
 properties = {
 "base_gravity": [300.0, 3, ""],
@@ -505,11 +615,16 @@ properties = {
 "walk_speed": [Vector2(50, 50), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="Aikka2" parent="Spawns" unique_id=483181597 instance=ExtResource("9_cowyq")]
 overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="Aikka2" type="Area2D" parent="Spawns" unique_id=483181597 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_cowyq")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(264, 288)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_516th")
 actor_path = "res://src/Actor/NPC/Aikka.tscn"
 properties = {
 "base_gravity": [300.0, 3, ""],
@@ -524,22 +639,32 @@ properties = {
 "walk_speed": [Vector2(50, 50), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
-
-[node name="AmmoRefill" parent="Spawns" unique_id=1449282698 instance=ExtResource("13_516th")]
-overridden = Array[String](["editor_hidden", "id"])
+overridden = Array[String](["id"])
 properties_version = 1
+
+[node name="AmmoRefill" type="Area2D" parent="Spawns" unique_id=1449282698 groups=["Entities", "PropSpawns"] instance=ExtResource("13_516th")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(136, 216)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("12_2gg18")
 prop_path = "res://src/Prop/AmmoRefill.tscn"
 properties = {
 "do_bubble": [false, 1, ""],
 "editor_hidden": [null, 1, ""],
 "id": [&"AmmoRefill", 4, ""]
 }
-
-[node name="Basil1" parent="Spawns" unique_id=385201492 instance=ExtResource("9_cowyq")]
-overridden = Array[String](["id", "walk_speed"])
+overridden = Array[String](["editor_hidden", "id"])
 properties_version = 1
+
+[node name="Basil1" type="Area2D" parent="Spawns" unique_id=385201492 groups=["ActorSpawns", "Entities"] instance=ExtResource("9_cowyq")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(264, 48)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_516th")
 actor_path = "res://src/Actor/NPC/Basil.tscn"
 properties = {
 "base_gravity": [300.0, 3, ""],
@@ -554,23 +679,46 @@ properties = {
 "walk_speed": [Vector2(5000, 50), 5, ""],
 "water_gravity": [150.0, 3, ""]
 }
+overridden = Array[String](["id", "walk_speed"])
+properties_version = 1
 
 [node name="Waypoints" type="Node2D" parent="." unique_id=1416282546]
 
-[node name="WaypointGlobal" parent="Waypoints" unique_id=1432238783 instance=ExtResource("11_2x06w")]
+[node name="WaypointGlobal" type="Area2D" parent="Waypoints" unique_id=1432238783 groups=["Entities", "VisualUtilities", "WaypointGlobals", "Waypoints"] instance=ExtResource("11_2x06w")]
+physics_interpolation_mode = 2
 position = Vector2(56, -312)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("14_f6et4")
 tag_name = "Camera0"
 
-[node name="WaypointGlobal1" parent="Waypoints" unique_id=1035375471 instance=ExtResource("11_2x06w")]
+[node name="WaypointGlobal1" type="Area2D" parent="Waypoints" unique_id=1035375471 groups=["Entities", "VisualUtilities", "WaypointGlobals", "Waypoints"] instance=ExtResource("11_2x06w")]
+physics_interpolation_mode = 2
 position = Vector2(392, 280)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("14_f6et4")
 
-[node name="WaypointGlobal2" parent="Waypoints" unique_id=37205092 instance=ExtResource("11_2x06w")]
+[node name="WaypointGlobal2" type="Area2D" parent="Waypoints" unique_id=37205092 groups=["Entities", "VisualUtilities", "WaypointGlobals", "Waypoints"] instance=ExtResource("11_2x06w")]
+physics_interpolation_mode = 2
 position = Vector2(472, 280)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("14_f6et4")
 
 [node name="Notes" type="Node2D" parent="." unique_id=1220156191]
 
-[node name="VanishingPoint" parent="." unique_id=9884164 instance=ExtResource("9_if8wo")]
+[node name="VanishingPoint" type="Area2D" parent="." unique_id=9884164 groups=["VanishingPoints"] instance=ExtResource("9_if8wo")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(296, -152)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("16_oxnal")
 
-[node name="SpawnPoint" parent="." unique_id=422711910 instance=ExtResource("10_h4mej")]
+[node name="SpawnPoint" type="Area2D" parent="." unique_id=422711910 groups=["SpawnPoints"] instance=ExtResource("10_h4mej")]
+physics_interpolation_mode = 2
 position = Vector2(88, 288)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("18_qefwt")

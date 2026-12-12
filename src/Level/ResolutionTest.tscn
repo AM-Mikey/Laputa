@@ -1,13 +1,16 @@
-[gd_scene format=4 uid="uid://n6ea8m1k3fcw"]
+[gd_scene format=4]
 
-[ext_resource type="Script" uid="uid://ucr1waa8u8j1" path="res://src/Level/Level.gd" id="1_gx8aw"]
-[ext_resource type="PackedScene" uid="uid://deyh6xyl8c6tr" path="res://src/Background/LevelLimiter.tscn" id="2_sq4vt"]
-[ext_resource type="Resource" uid="uid://551crugmnes0" path="res://src/Background/TiledPlains.tres" id="3_7g3rt"]
-[ext_resource type="Texture2D" uid="uid://bogxmmxvagqmt" path="res://assets/Background/TiledPlainsColor.png" id="4_2c3n3"]
-[ext_resource type="TileSet" uid="uid://dct5q86qhnom8" path="res://src/Tile/Debug.tres" id="5_geqql"]
-[ext_resource type="PackedScene" uid="uid://dovj8uq00xato" path="res://src/Editor/VanishingPoint.tscn" id="9_xnfmc"]
-[ext_resource type="PackedScene" uid="uid://cpkdlvdxe3pdh" path="res://src/Editor/SpawnPoint.tscn" id="10_pgbq8"]
-[ext_resource type="PackedScene" uid="uid://dhjqke0pgo21f" path="res://src/Editor/TitlePreview.tscn" id="11_ejdl4"]
+[ext_resource type="Script" path="res://src/Level/Level.gd" id="1_gx8aw"]
+[ext_resource type="PackedScene" path="res://src/Background/LevelLimiter.tscn" id="2_sq4vt"]
+[ext_resource type="Resource" path="res://src/Background/TiledPlains.tres" id="3_7g3rt"]
+[ext_resource type="Script" path="res://src/Background/LevelLimiter.gd" id="3_gx8aw"]
+[ext_resource type="Texture2D" path="res://assets/Background/TiledPlainsColor.png" id="4_2c3n3"]
+[ext_resource type="TileSet" path="res://src/Tile/Debug.tres" id="5_geqql"]
+[ext_resource type="Script" path="res://src/Editor/VanishingPoint.gd" id="8_sq4vt"]
+[ext_resource type="PackedScene" path="res://src/Editor/VanishingPoint.tscn" id="9_xnfmc"]
+[ext_resource type="Script" path="res://src/Editor/SpawnPoint.gd" id="10_7g3rt"]
+[ext_resource type="PackedScene" path="res://src/Editor/SpawnPoint.tscn" id="10_pgbq8"]
+[ext_resource type="PackedScene" path="res://src/Editor/TitlePreview.tscn" id="11_ejdl4"]
 
 [sub_resource type="Gradient" id="Gradient_53evh"]
 interpolation_mode = 2
@@ -21,11 +24,13 @@ script = ExtResource("1_gx8aw")
 level_name = "ResolutionTest"
 controller_color_gradient = SubResource("Gradient_53evh")
 
-[node name="LevelLimiter" parent="." unique_id=1355825292 instance=ExtResource("2_sq4vt")]
+[node name="LevelLimiter" type="MarginContainer" parent="." unique_id=1355825292 instance=ExtResource("2_sq4vt")]
 offset_left = 16.0
 offset_top = 32.0
 offset_right = 496.0
 offset_bottom = 304.0
+mouse_filter = 2
+script = ExtResource("3_gx8aw")
 background_resource = ExtResource("3_7g3rt")
 texture = ExtResource("4_2c3n3")
 layers = 5
@@ -83,11 +88,24 @@ tile_set = ExtResource("5_geqql")
 
 [node name="Notes" type="Node2D" parent="." unique_id=1550338718]
 
-[node name="VanishingPoint" parent="." unique_id=9884164 instance=ExtResource("9_xnfmc")]
+[node name="VanishingPoint" type="Area2D" parent="." unique_id=9884164 groups=["VanishingPoints"] instance=ExtResource("9_xnfmc")]
+physics_interpolation_mode = 2
+z_index = 999
 position = Vector2(296, -152)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_sq4vt")
 
-[node name="SpawnPoint" parent="." unique_id=422711910 instance=ExtResource("10_pgbq8")]
+[node name="SpawnPoint" type="Area2D" parent="." unique_id=422711910 groups=["SpawnPoints"] instance=ExtResource("10_pgbq8")]
+physics_interpolation_mode = 2
 position = Vector2(184, 288)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("10_7g3rt")
 
-[node name="TitlePreview" parent="." unique_id=2052223351 instance=ExtResource("11_ejdl4")]
+[node name="TitlePreview" type="Area2D" parent="." unique_id=2052223351 groups=["TitlePreviews"] instance=ExtResource("11_ejdl4")]
+z_index = 999
 position = Vector2(256, 168)
+collision_layer = 16384
+collision_mask = 0
+script = ExtResource("8_sq4vt")
