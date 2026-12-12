@@ -13,6 +13,7 @@ var touched_floor = false
 var calc_velocity: = Vector2.ZERO
 var exploded: = false
 var explode_processed: = []
+var explode_contact = null
 
 
 @onready var pc = f.pc()
@@ -112,8 +113,16 @@ func explode():
 	#var tween = get_tree().create_tween()
 	#tween.tween_property($ExplosionDetector, "scale", Vector2.ONE, 0.1).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	#await tween.finished
-	await get_tree().create_timer(0.1).timeout
+	await get_tree().create_timer(0.1, false, true).timeout
 	queue_free()
+
+func calc_damage(area) -> int:
+	if area == explode_contact: return damage
+	var dist_to_area = global_position.distance_to(area.global_position)
+	var dist_dropoff = 24.0
+	var min_damage = 1
+	var damage_reduction = floor(dist_to_area / dist_dropoff)
+	return int(max(min_damage, damage - damage_reduction))
 
 
 func is_world_blocking(target) -> bool:
@@ -200,31 +209,24 @@ func _on_CollisionDetector_body_entered(body):
 		if body.has_method("bullet_push"): return #minecarts are pushed from the bounce, which knows the face hit
 		if body.get_collision_layer_value(6): #armor
 			armor_check(body)
-		elif body.get_collision_layer_value(18): #enemy
-			if $BounceGraceTimer.time_left <= 0.0 && calc_velocity.length() > minimum_speed:
-				if blocked_by_armor_on_path(): return
-				explode()
+		#elif body.get_collision_layer_value(18): #enemy
+			#if $BounceGraceTimer.time_left <= 0.0 && calc_velocity.length() > minimum_speed:
+				#if blocked_by_armor_on_path(): return
+				#explode_contact = body
+				#explode()
 
 func _on_CollisionDetector_area_entered(area): #shadows
 	#enemyhurt
 	if area.get_collision_layer_value(18):
 		if $BounceGraceTimer.time_left <= 0.0 && calc_velocity.length() > minimum_speed:
 			if blocked_by_armor_on_path(): return
-			#var blood_dir = get_blood_dir(area.get_parent())
-			#if not touched_floor:
-				#area.get_parent().hit(damage, blood_dir, $PlayerCollisionDetector, blood_dir, knockback_strength)
-			#else:
-				#area.get_parent().hit(int(damage/2.0), blood_dir, $PlayerCollisionDetector, blood_dir, knockback_strength)
+			explode_contact = area
 			explode()
 	if area.get_collision_layer_value(9):
 		var area_main = area.get_parent()
 		var is_breakable_enemy_bullet = area.get_collision_layer_value(14) || (area_main is CollisionObject2D && area_main.get_collision_layer_value(14))
 		if is_breakable_enemy_bullet:
 			area_main.on_break("cut")
-	#if $BounceGraceTimer.time_left <= 0.0 && calc_velocity.length() > minimum_speed:
-		#if area.get_collision_layer_value(18):
-			#if blocked_by_armor_on_path(): return
-			#explode()
 
 func _on_Timer_timeout():
 	explode()
@@ -237,13 +239,13 @@ func _on_ExplosionDetector_area_entered(area):#
 		explode_processed.append(area_main)
 		if !is_world_blocking(area):
 			var knockback_direction = Vector2(sign(area_main.global_position.x - global_position.x), 0)
-			area_main.hit(int(damage), knockback_direction, $ExplosionDetector)
+			area_main.hit(calc_damage(area), knockback_direction, $ExplosionDetector)
 	#enemyhurt
 	elif area.get_collision_layer_value(18):
 		explode_processed.append(area_main)
 		if !is_world_blocking(area):
 			var blood_dir = get_blood_dir(area_main)
-			area_main.hit(int(damage), blood_dir, $ExplosionDetector, blood_dir, knockback_strength)
+			area_main.hit(calc_damage(area), blood_dir, $ExplosionDetector, blood_dir, knockback_strength)
 	#breakable
 	elif area.get_collision_layer_value(9):
 		explode_processed.append(area_main)
