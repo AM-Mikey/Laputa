@@ -61,6 +61,7 @@ func _on_physics_process(delta):
 			if !pushes_cart and collider is not TileMapLayer and collider.get_collision_layer_value(6):
 				collider.blocked.emit(self, collider)
 		else:
+			touched_floor = true
 			calc_velocity = Vector2.ZERO
 		if calc_velocity.x < 0:
 			$AnimationPlayer.play("FlipLeft")
@@ -241,10 +242,11 @@ func _on_CollisionDetector_area_entered(area): #shadows
 			explode_contact = area
 			explode()
 	if area.get_collision_layer_value(9):
-		var area_main = area.get_parent()
-		var is_breakable_enemy_bullet = area.get_collision_layer_value(14) || (area_main is CollisionObject2D && area_main.get_collision_layer_value(14))
-		if is_breakable_enemy_bullet:
-			area_main.on_break("cut")
+		if !touched_floor:
+			var area_main = area.get_parent()
+			var is_breakable_enemy_bullet = area.get_collision_layer_value(14) || (area_main is CollisionObject2D && area_main.get_collision_layer_value(14))
+			if is_breakable_enemy_bullet:
+				area_main.on_break("cut")
 
 func _on_Timer_timeout():
 	explode()
