@@ -26,7 +26,7 @@ func _set_level(val: int) -> void:
 			speed = 200
 			cooldown_time = 1
 			knockback_strength = 32
-			max_ammo = 10
+			max_ammo = 15
 			max_xp = 20
 		2:
 			bullet_scene = load("res://src/Bullet/GLauncher2.tscn")
@@ -42,7 +42,7 @@ func _set_level(val: int) -> void:
 			speed = 200
 			cooldown_time = 0.5
 			knockback_strength = 64
-			max_ammo = 20
+			max_ammo = 15
 			max_xp = 20
 
 func activate():
