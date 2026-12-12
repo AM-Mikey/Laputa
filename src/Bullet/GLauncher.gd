@@ -233,7 +233,7 @@ func _on_CollisionDetector_body_entered(body):
 func _on_CollisionDetector_area_entered(area): #shadows
 	#enemyhurt
 	if area.get_collision_layer_value(18):
-		if $BounceGraceTimer.time_left <= 0.0 && calc_velocity.length() > minimum_speed:
+		if !touched_floor:
 			if blocked_by_armor_on_path(): return
 			explode_contact = area
 			explode()
