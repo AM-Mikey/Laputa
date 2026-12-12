@@ -40,7 +40,7 @@ func _set_level(val: int) -> void:
 			max_xp = 15
 		3:
 			recoil = 30 #NOTE: this level of recoil allows jp to reach up +1 and over +0, don't allow more than this.
-			bullets_per_activate = 16
+			bullets_per_activate = 12
 			knockback_strength = 16
 			speed = 748
 			max_xp = 20
