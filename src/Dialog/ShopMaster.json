@@ -1,4 +1,19 @@
 {
+	"tab_hint_guns":
+	"
+	/newchar,basil,Basil /auto,on /voice,0.01,false,npc_voice_normal [GUN DIALOGUE HERE]
+	",
+
+	"guns_hint_shotgun":
+	"
+	/newchar,basil,Basil /auto,on /voice,0.01,false,npc_voice_normal [Shotgun PLACEHOLDER]
+	",
+
+	"guns_hint_g_launcher":
+	"
+	/newchar,basil,Basil /auto,on /voice,0.01,false,npc_voice_normal [Grenade Launcher PLACEHOLDER]
+	",
+
 	"tab_hint_blueprints":
 	"
 	/newchar,basil,Basil /auto,on /voice,0.01,false,npc_voice_normal I can create new weapons using blueprints you bring to me.
@@ -44,11 +59,27 @@
 	"build_button":
 	"
 	/newchar,basil,Basil /auto,on /voice,0.01,false,npc_voice_normal Here you go! In future versions this will use a 10-minute timer.
+	
+	",
+	"gun_buy_shotgun":
+	"
+	/newchar,basil,Basil /auto,on /voice,0.01,false,npc_voice_normal [SHOTGUN PURCHASE PLACEHOLDER]
+	",
+
+	"gun_buy_g_launcher":
+	"
+	/newchar,basil,Basil /auto,on /voice,0.01,false,npc_voice_normal [GRENADE LAUNCHER PURCHASE PLACEHOLDER]
 	",
 
 	"deny_gun_price":
 	"
 	/newchar,basil,Basil /auto,on /voice,0.01,false,npc_voice_normal Sorry, looks like you can't afford that.
+	",
+	
+	
+	"deny_no_selection":
+	"
+	/newchar,basil,Basil /auto,on /voice,0.01,false,npc_voice_normal [DIALOGUE NO GUN SELECTION]
 	",
 
 }
