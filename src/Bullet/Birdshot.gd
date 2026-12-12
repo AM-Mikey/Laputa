@@ -95,12 +95,15 @@ func _on_CollisionDetector_body_entered(body):
 func _on_CollisionDetector_area_entered(area):
 	if cool: return
 
+	var main = area.get_parent()
 	if area.get_collision_layer_value(18): #enemyhurt
-		if blocked_by_armor_on_path(): return
+		if blocked_by_armor_on_path() || main.dead: return
 		var blood_dir = get_blood_dir(area.get_parent())
-		area.get_parent().hit(damage, blood_dir, $PlayerCollisionDetector, blood_dir, knockback_strength)
+		main.hit(damage, blood_dir, $PlayerCollisionDetector, blood_dir, knockback_strength)
 		queue_free()
 	elif area.get_collision_layer_value(9): #breakable
+		var is_breakable_enemy_bullet = area.get_collision_layer_value(14) || (main is CollisionObject2D && main.get_collision_layer_value(14))
+		if (is_breakable_enemy_bullet && main.is_queued_for_deletion()) || (!is_breakable_enemy_bullet && main.broken): return
 		area.get_parent().on_break(break_method)
 		#on_break(break_method) produced two fizzle particles so instead do:
 		queue_free()
