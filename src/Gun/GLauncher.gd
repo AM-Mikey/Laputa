@@ -11,7 +11,7 @@ func _ready():
 	sfx = "gun_grenade"
 	do_bullet_casing = false
 	automatic = false
-	ammo = 10
+	ammo = 15
 	max_level = 3
 	max_unlocked_level = 3
 	xp_loss_multiplier = 20
