@@ -4,7 +4,7 @@ const PLACEHOLDER_ICON: Texture2D = preload("res://assets/Icon/ActorIcon.png")
 
 enum ActorTeamFilter {NONE, ENEMY, NPC}
 
-@export_file var actor_path: String = "":
+@export_file("*.tscn") var actor_path: String = "":
 	set(val):
 		var old_val = actor_path
 		actor_path = val
@@ -13,8 +13,9 @@ enum ActorTeamFilter {NONE, ENEMY, NPC}
 
 		if !is_node_ready(): return
 
-		if (FileAccess.file_exists(actor_path)):
-			var actor = load(actor_path).instantiate()
+		var scene = actor_scene()
+		if scene:
+			var actor = scene.instantiate()
 
 			var collision_shape
 			if actor.has_node("CollisionShape2D"):
@@ -196,10 +197,11 @@ func _ready():
 	actor_path = actor_path
 
 func spawn() -> Node:
-	if !(FileAccess.file_exists(actor_path)):
+	var scene = actor_scene()
+	if !scene:
 		return null
 
-	var actor = load(actor_path).instantiate()
+	var actor = scene.instantiate()
 	for p in SpawnProperties.get_applied(properties, overridden, properties_version, actor):
 		actor.set(p, properties[p][0])
 	actor.name = name
@@ -220,9 +222,14 @@ func spawn() -> Node:
 
 ### HELPERS ###
 
+func actor_scene() -> PackedScene: #null if actor_path is missing or not a scene 
+	if !ResourceLoader.exists(actor_path): return null
+	return load(actor_path) as PackedScene
+
 func set_sprite():
-	if (FileAccess.file_exists(actor_path)):
-		var actor = load(actor_path).instantiate()
+	var scene = actor_scene()
+	if scene:
+		var actor = scene.instantiate()
 		if "difficulty" in actor:
 			var texture_const_string = "TX_%s" % properties["difficulty"][0]
 			$Sprite2D.texture = actor.get(texture_const_string)

@@ -314,6 +314,7 @@ func _on_SpawnTimer_timeout() -> void:
 			enemy.dir = curr_spawn_direction
 
 			actors.add_child(enemy)
+			if enemy.has_method("link"): enemy.link() #most actors start their first state in link() when spawned so lets link them here
 			processed_enemy.append(enemy)
 			if (spawn_limit != -1):
 				spawn_left -= 1

@@ -32,7 +32,7 @@ func setup():
 	sample_actor = $VUActor.spawn()
 
 	if !sample_actor:
-		printerr("SpawnHole %s | _setup(): Invalid actor's file path %s" % [name, $VUActor.enemy_path])
+		printerr("SpawnHole %s | _setup(): Invalid actor's file path %s" % [name, $VUActor.actor_path])
 		w.emit_signal("finished_spawn_entities_step")
 		return
 
@@ -80,6 +80,7 @@ func _on_SpawnTimer_timeout() -> void:
 	new_actor.velocity = launch_force
 	new_actor.global_position = $CollisionShape2D.global_position
 	actors.add_child(new_actor)
+	if new_actor.has_method("link"): new_actor.link() #most actors start their first state in link() when spawned so lets link them here
 
 func _on_StartTimer_timeout() -> void:
 	$SpawnTimer.start()

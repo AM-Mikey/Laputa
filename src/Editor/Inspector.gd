@@ -101,7 +101,7 @@ func display_data():
 					actor_path_str = ResourceUID.uid_to_path(actor_path_str)
 
 				create_button("actor_path", actor_path_str, "load")
-				create_properties_button(active.get_property_list().filter(func (ele): return ele["name"] not in ["actor_path", "properties"]))
+				create_properties_button(active.get_property_list().filter(func (ele): return ele["name"] not in ["actor_path", "properties", "overridden", "properties_version"])) #overridden and properties_version are spawn-property bookkeeping
 				var actor_label = $Margin/VBox/Label.duplicate()
 				actor_label.text = actor_path_str.split("/")[-1].rstrip(".tscn")
 				$Margin/VBox/Scroll/VBox.add_child.call_deferred(actor_label)
@@ -185,7 +185,7 @@ func clear_data():
 func create_properties_button(property_list):
 	for p in property_list:
 		if p["usage"] & EXPORT == EXPORT:
-			if p["hint"] & PROPERTY_HINT_ENUM == PROPERTY_HINT_ENUM:
+			if p["hint"] == PROPERTY_HINT_ENUM:
 				var enum_keys = Array(p["hint_string"].split(",", false))
 				if (p["hint_string"].find(":") != -1):
 					enum_keys = enum_keys.map(func (ele): return ele.split(":", false)[0])
@@ -329,6 +329,10 @@ func on_property_changed(property_name, property_value):
 				active.level_limiter.setup_layers()
 
 		"actor_spawn", "vu_actor":
+			if active_type == "vu_actor" and property_name == "actor_path" and !(load(property_value) is PackedScene):
+				editor.e_log.lprint("Can't spawn %s: pick the actor's .tscn" % property_value.get_file())
+				am.play("wrong")
+				return
 			if (active_type == "vu_actor" and property_name in ["actor_path" , "filter_team", "filter_actor", "tag_name"]):
 				active.set(property_name, property_value)
 			else:
