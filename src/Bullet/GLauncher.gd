@@ -125,8 +125,16 @@ func calc_damage(area) -> int:
 			target_shape = c #NOTE: gets the LAST collisionshape
 	if target_shape:
 		target_center_global_position = target_shape.global_position
+	var explosion_radius = $ExplosionDetector/CollisionShape2D.shape.radius
 	var dist_to_area = global_position.distance_to(target_center_global_position)
-	var dist_dropoff = 24.0
+	var dist_dropoff = max(explosion_radius / 3.0, 20.0)
+	match explosion_radius:
+		32.0:
+			dist_dropoff = 24.0
+		48.0:
+			dist_dropoff = 24.0
+		64.0:
+			dist_dropoff = 20.0
 	var min_damage = 1
 	var damage_reduction = floor(dist_to_area / dist_dropoff)
 	return int(max(min_damage, damage - damage_reduction))
