@@ -43,7 +43,7 @@ func _set_level(val: int) -> void:
 			bullets_per_activate = 12
 			knockback_strength = 16
 			speed = 748
-			max_xp = 20
+			max_xp = 6
 
 func activate():
 	for i in bullets_per_activate:
