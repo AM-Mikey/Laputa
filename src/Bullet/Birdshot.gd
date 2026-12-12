@@ -23,8 +23,7 @@ func _on_physics_process(delta):
 		velocity.y = lerp(velocity.y, 0.0, air_cof)
 
 	if velocity.length() < initial_velocity.length() * cool_speed_percent:
-		cool = true
-		$AnimationPlayer.play("Cool")
+		cool_down()
 
 	var collision = move_and_collide(velocity * delta)
 	if collision:
@@ -34,10 +33,9 @@ func _on_physics_process(delta):
 			collider.on_break(break_method)
 			queue_free()
 			return
-		cool = true
-		$AnimationPlayer.play("Cool")
-		if collider is not TileMapLayer && collider.get_collision_layer_value(6) && armor_check(collider):
-			do_fizzle("armor")
+		elif !cool && collider is not TileMapLayer && collider.get_collision_layer_value(6):
+			if armor_check(collider):
+				do_fizzle("armor")
 		else:
 			if velocity.length() > free_speed:
 				velocity *= bounciness
@@ -46,7 +44,15 @@ func _on_physics_process(delta):
 			else:
 				velocity = Vector2.ZERO
 				queue_free()
+		cool_down()
 
+
+func cool_down():
+	if cool: return
+	cool = true
+	$PlayerCollisionDetector.set_deferred("monitoring", false)
+	$PlayerCollisionDetector.set_deferred("monitorable", false)
+	$AnimationPlayer.play("Cool")
 
 ### GETTERS ###
 
@@ -115,5 +121,4 @@ func _on_FreeTimer_timeout() -> void:
 	queue_free()
 
 func _on_CoolTimer_timeout() -> void:
-	cool = true
-	$AnimationPlayer.play("Cool")
+	cool_down()
