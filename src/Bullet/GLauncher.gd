@@ -117,8 +117,15 @@ func explode():
 	queue_free()
 
 func calc_damage(area) -> int:
-	if area == explode_contact: return damage
-	var dist_to_area = global_position.distance_to(area.global_position)
+	if area == explode_contact: return int(damage)
+	var target_center_global_position: = Vector2.ZERO
+	var target_shape = null
+	for c in area.get_children():
+		if (c is CollisionShape2D or c is CollisionPolygon2D) and !c.disabled:
+			target_shape = c #NOTE: gets the LAST collisionshape
+	if target_shape:
+		target_center_global_position = target_shape.global_position
+	var dist_to_area = global_position.distance_to(target_center_global_position)
 	var dist_dropoff = 24.0
 	var min_damage = 1
 	var damage_reduction = floor(dist_to_area / dist_dropoff)
@@ -129,7 +136,7 @@ func is_world_blocking(target) -> bool:
 	var target_center_global_position: Vector2
 	var target_shape : CollisionShape2D #NOTE: only works on CollisionShape2D
 	for c in target.get_children():
-		if c is CollisionShape2D:
+		if (c is CollisionShape2D or c is CollisionPolygon2D) and !c.disabled:
 			target_shape = c #NOTE: gets the LAST collisionshape
 	if target_shape:
 		target_center_global_position = target_shape.global_position
