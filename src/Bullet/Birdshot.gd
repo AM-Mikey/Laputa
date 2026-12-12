@@ -23,8 +23,7 @@ func _on_physics_process(delta):
 		velocity.y = lerp(velocity.y, 0.0, air_cof)
 
 	if velocity.length() < initial_velocity.length() * cool_speed_percent:
-		cool = true
-		$AnimationPlayer.play("Cool")
+		cool_down()
 
 	var collision = move_and_collide(velocity * delta)
 	if collision:
@@ -34,10 +33,9 @@ func _on_physics_process(delta):
 			collider.on_break(break_method)
 			queue_free()
 			return
-		cool = true
-		$AnimationPlayer.play("Cool")
-		if collider is not TileMapLayer && collider.get_collision_layer_value(6) && armor_check(collider):
-			do_fizzle("armor")
+		elif !cool && collider is not TileMapLayer && collider.get_collision_layer_value(6):
+			if armor_check(collider):
+				do_fizzle("armor")
 		else:
 			if velocity.length() > free_speed:
 				velocity *= bounciness
@@ -46,7 +44,15 @@ func _on_physics_process(delta):
 			else:
 				velocity = Vector2.ZERO
 				queue_free()
+		cool_down()
 
+
+func cool_down():
+	if cool: return
+	cool = true
+	$PlayerCollisionDetector.set_deferred("monitoring", false)
+	$PlayerCollisionDetector.set_deferred("monitorable", false)
+	$AnimationPlayer.play("Cool")
 
 ### GETTERS ###
 
@@ -95,12 +101,15 @@ func _on_CollisionDetector_body_entered(body):
 func _on_CollisionDetector_area_entered(area):
 	if cool: return
 
+	var main = area.get_parent()
 	if area.get_collision_layer_value(18): #enemyhurt
-		if blocked_by_armor_on_path(): return
+		if blocked_by_armor_on_path() || main.dead: return
 		var blood_dir = get_blood_dir(area.get_parent())
-		area.get_parent().hit(damage, blood_dir, $PlayerCollisionDetector, blood_dir, knockback_strength)
+		main.hit(damage, blood_dir, $PlayerCollisionDetector, blood_dir, knockback_strength)
 		queue_free()
 	elif area.get_collision_layer_value(9): #breakable
+		var is_breakable_enemy_bullet = area.get_collision_layer_value(14) || (main is CollisionObject2D && main.get_collision_layer_value(14))
+		if (is_breakable_enemy_bullet && main.is_queued_for_deletion()) || (!is_breakable_enemy_bullet && main.broken): return
 		area.get_parent().on_break(break_method)
 		#on_break(break_method) produced two fizzle particles so instead do:
 		queue_free()
@@ -112,5 +121,4 @@ func _on_FreeTimer_timeout() -> void:
 	queue_free()
 
 func _on_CoolTimer_timeout() -> void:
-	cool = true
-	$AnimationPlayer.play("Cool")
+	cool_down()

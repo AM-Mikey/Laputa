@@ -19,12 +19,16 @@ func _physics_process(_delta: float):
 
 	if inp.pressed("fire_manual"):
 		active_gun.fire("manual")
+	if inp.pressed("fire_alternate"):
+		active_gun.fire("alternate")
 	if inp.held("fire_automatic") and active_gun.automatic:
 		active_gun.fire("automatic")
 	if inp.released("fire_manual"):
-		active_gun.release_manual_fire()
+		active_gun.release_fire("manual")
+	if inp.pressed("fire_alternate"):
+		active_gun.release_fire("alternate")
 	if inp.released("fire_automatic"):
-		active_gun.release_auto_fire()
+		active_gun.release_fire("automatic")
 
 	if $Guns.get_child_count() > 1: #only swap if more than one gun
 		if Input.is_action_just_pressed("gun_left"):
@@ -67,8 +71,8 @@ func shift_gun(direction, audio: bool = true):
 	if $Guns.get_child_count() < 2: #no guns to swap, bozo!
 		return
 	var active_gun = $Guns.get_child(0)
-	active_gun.release_manual_fire()
-	active_gun.release_auto_fire()
+	active_gun.release_fire("manual")
+	active_gun.release_fire("alternate")
 
 	match direction:
 		"left":

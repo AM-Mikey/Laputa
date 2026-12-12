@@ -13,9 +13,10 @@ func _ready():
 	sfx = "gun_pistol"
 	bullet_scene = load("res://src/Bullet/MPistol.tscn")
 	automatic = true
-	ammo = 30
+	ammo = 50
 	xp_to_rebuild = 10 #TODO: for debug this is 10, edit this later
 	max_level = 3
+	max_unlocked_level = 3
 	xp_loss_multiplier = 20
 	set_level(level)
 
@@ -28,7 +29,7 @@ func _set_level(val: int) -> void:
 			cooldown_time = 0.2
 			recoil = 6
 			knockback_strength = 16
-			max_ammo = 40
+			max_ammo = 50
 			max_xp = 20
 			manual_cooldown_time = 0.8
 			manual_burst_gap = 0.1
@@ -58,7 +59,7 @@ func _set_level(val: int) -> void:
 			manual_burst_shot = 4
 
 func fire(type):
-	if type == "automatic":
+	if type == "alternate":
 		if !manual_shooting && cd.time_left <= 0.0 && $ManualTimer.time_left <= 0.0:
 			if max_ammo == 0 || ammo != 0:
 				if max_ammo != 0:

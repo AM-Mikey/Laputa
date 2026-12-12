@@ -5,12 +5,12 @@ func _ready(): #since preload, this happens on game start
 	icon_texture = load("res://assets/Gun/RevolverIcon.png")
 	icon_small_texture = load("res://assets/Gun/RevolverIconSmall.png")
 	sfx = "gun_pistol"
-	cooldown_time = 0.1
 	automatic = false
 	max_ammo = 0
 	max_level = 3
-	max_unlocked_level = 2
+	max_unlocked_level = 3
 	xp_loss_multiplier = 15
+	cooldown_time = 0.13
 	set_level(level)
 
 func _set_level(val: int) -> void:
@@ -23,13 +23,13 @@ func _set_level(val: int) -> void:
 			max_xp = 10
 		2:
 			bullet_scene = load("res://src/Bullet/BulletRevolver2.tscn")
-			damage = 2
+			damage = 1
 			f_range = 96
 			speed = 320
 			max_xp = 15
 		3:
 			bullet_scene = load("res://src/Bullet/BulletRevolver3.tscn")
-			damage = 3
+			damage = 2
 			f_range = 128
 			speed = 384
 			max_xp = 20

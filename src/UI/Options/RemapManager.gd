@@ -24,6 +24,7 @@ var remappable_actions : Array[String] = [
 	"jump",
 	"fire_manual",
 	"fire_automatic",
+	"fire_alternate",
 	"direction_lock",
 	"gun_right",
 	"gun_left",

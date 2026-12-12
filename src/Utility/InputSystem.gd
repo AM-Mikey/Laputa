@@ -79,6 +79,7 @@ const BUFFERED_ACTIONS: Array[String] = [
 	"fire_manual",
 	"fire_automatic",
 	"direction_lock",
+	"fire_alternate",
 	"inspect",
 	"inventory",
 	"ui_up",
